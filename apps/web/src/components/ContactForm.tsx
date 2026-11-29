@@ -46,11 +46,12 @@ export function ContactForm({ apiUrl }: { apiUrl: string }): ReactElement {
 
     return (
         <form
-            className="flex max-w-xl flex-col gap-4"
+            className="grid grid-cols-2 gap-6"
             noValidate
             onSubmit={event => void submit(event)}>
             {FIELDS.map(({ name, type }) => (
                 <TextControl
+                    className="col-span-full md:col-span-1"
                     control={control}
                     key={name}
                     label={t(`contact.${name}`)}
@@ -59,15 +60,20 @@ export function ContactForm({ apiUrl }: { apiUrl: string }): ReactElement {
                 />
             ))}
             <TextControl
+                className="col-span-full"
                 control={control}
                 label={t('contact.message')}
                 name="message"
-                rows={5}
+                rows={10}
             />
-            <Button isDisabled={formState.isSubmitting} type="submit">
+            <Button
+                className="col-span-full w-full rounded-xl md:h-10"
+                isDisabled={formState.isSubmitting}
+                type="submit">
                 {t('contact.submit')}
             </Button>
             <FormStatus
+                className="col-span-full"
                 messages={{
                     'rate-limited': t('contact.tooMany'),
                     'rejected': t('contact.rejected'),

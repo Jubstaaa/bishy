@@ -31,9 +31,9 @@ describe('todeb-hakem-heyeti page', () => {
         const { container } = render(<Page />)
         const links = [...container.querySelectorAll('li a')]
         expect(links.map(link => link.textContent)).toEqual([
-            'Ek1 - Bilgilendirme metni(Word belgesi)',
-            'Ek2 - Bireysel müşteri hakem heyeti yönetmeliği(Word belgesi)',
-            'Ek3 - Hakem heyeti broşür(PDF belgesi)',
+            'Ek1 - Bilgilendirme metni',
+            'Ek2 - Bireysel müşteri hakem heyeti yönetmeliği',
+            'Ek3 - Hakem heyeti broşür',
         ])
         for (const link of links) {
             const href = link.getAttribute('href') ?? ''

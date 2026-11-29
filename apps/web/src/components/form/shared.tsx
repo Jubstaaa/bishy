@@ -15,20 +15,23 @@ import type { Outcome } from '@/forms/submit'
 export type OutcomeMessages = Record<Exclude<Outcome, 'idle'>, string>
 
 export function FormStatus({
+    className,
     messages,
     outcome,
 }: {
+    className?: string
     messages: OutcomeMessages
     outcome: Outcome
 }): null | ReactElement {
     return outcome === 'idle' ? null : (
-        <p aria-live="polite" role="status">
+        <p aria-live="polite" className={className} role="status">
             {messages[outcome]}
         </p>
     )
 }
 
 export function TextControl<Values extends FieldValues>({
+    className,
     control,
     inputMode,
     label,
@@ -36,6 +39,7 @@ export function TextControl<Values extends FieldValues>({
     rows,
     type = 'text',
 }: {
+    className?: string
     control: Control<Values>
     inputMode?: 'decimal' | 'numeric'
     label: string
@@ -49,6 +53,7 @@ export function TextControl<Values extends FieldValues>({
             name={name}
             render={({ field, fieldState }) => (
                 <TextField
+                    className={className}
                     isInvalid={fieldState.invalid}
                     isRequired
                     name={name}
