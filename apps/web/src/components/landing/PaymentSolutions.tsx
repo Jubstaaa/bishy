@@ -1,26 +1,14 @@
-import type { LucideIcon } from 'lucide-react'
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
-import {
-    ArrowLeftRight,
-    CreditCard,
-    Link2,
-    MousePointerClick,
-    Percent,
-    ShieldCheck,
-    Store,
-    Users,
-    Wallet,
-} from 'lucide-react'
-import Link from 'next/link'
 
-import { card } from '@/components/styles'
+import { AnimatedCard } from '@/components/AnimatedCard'
+import { DragIcon } from '@/components/landing/DragIcon'
 
 interface Solution {
     color: string
     href?: string
-    icon: LucideIcon
+    icon: string
     key:
         | 'bulk'
         | 'cashback'
@@ -34,75 +22,86 @@ interface Solution {
 }
 
 const SOLUTIONS: readonly Solution[] = [
-    { color: 'text-brand', icon: Wallet, key: 'wallet' },
-    { color: 'text-solution-green', icon: ArrowLeftRight, key: 'transfer' },
+    { color: 'text-brand', icon: 'icon-[ph--wallet-duotone]', key: 'wallet' },
+    {
+        color: 'text-solution-green',
+        icon: 'icon-[ph--money-duotone]',
+        key: 'transfer',
+    },
     {
         color: 'text-solution-purple',
         href: '/pay-with-link',
-        icon: Link2,
+        icon: 'icon-[ph--link-duotone]',
         key: 'link',
     },
     {
         color: 'text-solution-purple',
         href: '/vpos',
-        icon: MousePointerClick,
+        icon: 'icon-[ph--mouse-fill]',
         key: 'virtualPos',
     },
     {
         color: 'text-solution-pink',
         href: '/cashback',
-        icon: Percent,
+        icon: 'icon-[ph--money-wavy-fill]',
         key: 'cashback',
     },
     {
         color: 'text-solution-orange',
         href: '/vpos',
-        icon: Store,
+        icon: 'icon-[ph--handbag-fill]',
         key: 'physicalPos',
     },
     {
         color: 'text-brand',
         href: '/bishy-card',
-        icon: CreditCard,
+        icon: 'icon-[ph--cardholder-fill]',
         key: 'virtualCard',
     },
-    { color: 'text-solution-green', icon: ShieldCheck, key: 'safe' },
-    { color: 'text-solution-purple', icon: Users, key: 'bulk' },
+    {
+        color: 'text-solution-green',
+        icon: 'icon-[ph--shield-check-duotone]',
+        key: 'safe',
+    },
+    {
+        color: 'text-solution-purple',
+        icon: 'icon-[ph--users-three-fill]',
+        key: 'bulk',
+    },
 ]
 
 export function PaymentSolutions(): ReactElement {
     const t = getTranslator()
     return (
-        <section aria-labelledby="solutions" className="py-12">
-            <h2
-                className="mb-10 text-center text-3xl font-medium lg:text-5xl"
-                id="solutions">
-                {t('home.solutions.title')}
-            </h2>
-            <ul className="grid gap-5 lg:grid-cols-3">
-                {SOLUTIONS.map(({ color, href, icon: Icon, key }) => (
-                    <li
-                        className={`${card.base()} relative gap-3 p-5 pb-7`}
-                        key={key}>
-                        <Icon
-                            aria-hidden
-                            className={`size-7 ${color}`}
-                            strokeWidth={1.75}
-                        />
-                        <h3 className="text-xl font-medium">
-                            {href ? (
-                                <Link
-                                    className="after:absolute after:inset-0"
-                                    href={href}>
-                                    {t(`home.solutions.items.${key}.title`)}
-                                </Link>
-                            ) : (
-                                t(`home.solutions.items.${key}.title`)
-                            )}
-                        </h3>
-                        <p className="text-muted">
-                            {t(`home.solutions.items.${key}.description`)}
-                        </p>
+        <section
+            aria-labelledby="solutions"
+            className="container mx-auto flex flex-col items-center justify-center gap-10 px-4 md:px-8">
+            <div className="flex flex-col items-center justify-center gap-5">
+                <DragIcon icon="icon-[ph--credit-card-duotone]" />
+                <h2
+                    className="text-foreground relative block text-center text-4xl font-medium lg:text-5xl"
+                    id="solutions">
+                    {t('home.solutions.title')}
+                </h2>
+            </div>
+            <ul className="grid w-full grid-cols-1 gap-5 lg:grid-cols-3">
+                {SOLUTIONS.map(({ color, href, icon, key }) => (
+                    <li className="flex" key={key}>
+                        <AnimatedCard
+                            cardClassName="gap-3 p-4 pb-7"
+                            className="w-full"
+                            href={href}>
+                            <h3 className="flex items-center gap-1.5 text-xl font-medium">
+                                <span
+                                    aria-hidden
+                                    className={`${icon} ${color} size-6`}
+                                />
+                                {t(`home.solutions.items.${key}.title`)}
+                            </h3>
+                            <p className="text-default-600 relative block w-full text-base">
+                                {t(`home.solutions.items.${key}.description`)}
+                            </p>
+                        </AnimatedCard>
                     </li>
                 ))}
             </ul>

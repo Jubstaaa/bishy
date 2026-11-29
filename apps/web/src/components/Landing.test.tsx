@@ -37,18 +37,10 @@ const full: LandingData = {
             title: 'Nakit iade',
         },
     ],
-    faqs: [
-        {
-            ...meta,
-            answer: 'Evet.',
-            id: 'f',
-            question: 'Ücretsiz mi?',
-            sequence: 1,
-        },
-    ],
 }
 
-const empty: LandingData = { cashbacks: [], faqs: [] }
+const empty: LandingData = { cashbacks: [] }
+
 
 function page(data: LandingData) {
     return render(
@@ -93,44 +85,30 @@ describe('Landing', () => {
         expect((await axe(container)).violations).toEqual([])
     })
 
-    it('shows the cashback logos once for assistive technology and once as a looping copy', () => {
+    it('names each cashback logo once for assistive technology and repeats them as a looping decoration', () => {
         const { container } = page(full)
-        const logos = [
+        const named = [
             ...container.querySelectorAll('#cashback-strip ~ div img'),
-        ]
-        expect(logos.map(logo => logo.getAttribute('alt'))).toEqual([
+        ].filter(logo => logo.getAttribute('alt') !== '')
+        expect(named.map(logo => logo.getAttribute('alt'))).toEqual([
             'Nakit iade',
-            '',
         ])
-    })
-
-    it('lists the FAQs with the first answers collapsed', () => {
-        const { container } = page(full)
-        expect(container.querySelectorAll('details')).toHaveLength(1)
-        expect(container.querySelector('#sss ~ div a[href="/faq"]')).toBeNull()
-    })
-
-    it('shows five FAQs and a link to the full list when there are more', () => {
-        const many = {
-            ...full,
-            faqs: Array.from({ length: 7 }, (_, index) => ({
-                ...full.faqs[0],
-                id: `f${String(index)}`,
-                question: `Soru ${String(index)}?`,
-            })) as LandingData['faqs'],
-        }
-        const { container } = page(many)
-        expect(container.querySelectorAll('#sss ~ div details')).toHaveLength(5)
         expect(
-            container.querySelector('#sss ~ div a[href="/faq"]')?.textContent
-        ).toBe('Daha Fazla')
+            container.querySelectorAll('#cashback-strip ~ div ul[aria-hidden]')
+        ).toHaveLength(1)
+    })
+
+    it('does not list FAQs on the home page', () => {
+        const { container } = page(full)
+        expect(container.querySelector('#sss')).toBeNull()
+        expect(container.querySelector('details')).toBeNull()
     })
 
     it('links the solutions that have a page', () => {
         const { container } = page(full)
-        const hrefs = [...container.querySelectorAll('#solutions ~ ul a')].map(
-            link => link.getAttribute('href')
-        )
+        const hrefs = [
+            ...container.querySelectorAll('[aria-labelledby="solutions"] ul a'),
+        ].map(link => link.getAttribute('href'))
         expect(hrefs).toEqual([
             '/pay-with-link',
             '/vpos',
@@ -143,7 +121,6 @@ describe('Landing', () => {
     it('keeps the static sections and drops the data sections when the API returned nothing', async () => {
         const { container } = page(empty)
         expect(container.querySelector('#cashback-strip')).toBeNull()
-        expect(container.querySelector('#sss')).toBeNull()
         expect(container.querySelector('#solutions')).not.toBeNull()
         expect(
             container.querySelectorAll('a[href^="https://apps.apple.com"]')

@@ -38,10 +38,12 @@ export const home = {
         cashback:
             'Harcadıkça <span>Kazandıran</span> Cashback <span>Avantajları</span>',
         cashbackAlt: 'Telefon ekranında cashback kampanyaları',
-        smart: '<span>Dijital</span> Dünyada <span>Akıllı</span> Finans <span>Yönetimi</span>',
+        smart: '<spanInverted>Dijital</spanInverted> <span>Dünyada</span> <spanInverted>Akıllı</spanInverted> <span>Finans</span> <spanInverted>Yönetimi</spanInverted>',
         support:
             'Bishy ile Her Zaman Yanındayız <span>Bishy’nin 7/24 hizmet veren destek ekibi, sorularına hızlı ve etkili çözümler sunar.</span>',
     },
+    infoTitle:
+        'Bishy ile Binlerce kişi Ödemelerinde Yeni Bir Döneme Adım Atıyor',
     more: 'Daha Fazla',
     security: {
         description:
