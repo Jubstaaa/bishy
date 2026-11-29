@@ -1,9 +1,11 @@
+import { about } from './about'
 import { cashback } from './cashback'
 import { home } from './home'
 import { payLink } from './payLink'
 import { vpos } from './vpos'
 
 export const tr = {
+    about,
     blog: {
         description:
             'En son haberlerimiz, içgörülerimiz ve hikayelerimizle güncel kalın',
@@ -29,10 +31,16 @@ export const tr = {
         title: 'Ölçüm tercihi',
     },
     contact: {
+        address:
+            'ODTÜ Kuzey Kıbrıs Kampusu, 99738 Kalkanlı, Güzelyurt, KKTC / Mersin 10, Türkiye',
+        addressLabel: 'Adres',
         email: 'E-posta',
+        emailAddress: 'info@bishy.com.tr',
         fullName: 'Tam Ad',
         message: 'Mesaj',
         phone: 'Telefon',
+        phoneNumber: '444 2 749',
+        reach: 'Bize Ulaşın',
         rejected:
             'Mesajınız kabul edilmedi. Lütfen bilgilerinizi kontrol edip tekrar deneyin.',
         sent: 'Mesajınız bize ulaştı. Teşekkür ederiz.',

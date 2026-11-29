@@ -2,7 +2,7 @@ import type { MDXComponents } from 'mdx/types'
 import type { ComponentType } from 'react'
 
 import type { FrontMatter } from './frontmatter'
-import type { CampaignSlug, LegalSlug, PageSlug } from './slugs'
+import type { CampaignSlug, LegalSlug } from './slugs'
 
 export type { FrontMatter } from './frontmatter'
 
@@ -34,11 +34,6 @@ export const campaignLoaders: Record<CampaignSlug, Loader> = {
     'mesafeli-satis-sozlesmesi': () =>
         import('./docs/mesafeli-satis-sozlesmesi.mdx'),
     'uyelik-sozlesmesi': () => import('./docs/uyelik-sozlesmesi.mdx'),
-}
-
-export const pageLoaders: Record<PageSlug, Loader> = {
-    'about-us': () => import('./pages/about-us.mdx'),
-    'contact': () => import('./pages/contact.mdx'),
 }
 
 export const blogLoaders: Record<string, Loader> = {}
