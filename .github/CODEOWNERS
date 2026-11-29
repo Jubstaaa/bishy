@@ -1,0 +1,5 @@
+/apps/ @hakanberkbalcilar
+/packages/ @hakanberkbalcilar
+/.github/workflows/ @hakanberkbalcilar
+/apps/*/package.json
+/packages/*/package.json
