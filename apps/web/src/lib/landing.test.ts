@@ -1,13 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import {
-    isrFetch,
-    loadCardTypes,
-    loadCashbacks,
-    loadFaqs,
-    loadLimits,
-    REVALIDATE_SECONDS,
-} from './landing'
+import { loadCardTypes, loadCashbacks, loadFaqs, loadLimits } from './landing'
 
 const BASE = 'https://api.example.com'
 
@@ -113,7 +106,7 @@ afterEach(() => {
 })
 
 describe('landing loaders', () => {
-    it('map each endpoint and ask Next to revalidate every hour', async () => {
+    it('map each endpoint', async () => {
         const fetchMock = respondWith(payloads)
         vi.stubGlobal('fetch', fetchMock)
 
@@ -130,21 +123,15 @@ describe('landing loaders', () => {
         expect(limits.limits[0]?.daily).toBe(5000)
         expect(fetchMock).toHaveBeenCalledTimes(4)
         for (const call of fetchMock.mock.calls as [Request, RequestInit][]) {
-            expect(call[1]).toMatchObject({ next: { revalidate: 3600 } })
             expect(call[0].headers.get('Platform-Type')).toBe('1')
             expect(call[0].headers.get('Accept-Language')).toBe('tr')
         }
     })
 
-    it('reject while serving so the last good page stays cached', async () => {
-        vi.stubGlobal('fetch', respondWith({}))
-        await expect(loadCashbacks(BASE)).rejects.toThrow()
-        await expect(loadLimits(BASE)).rejects.toThrow()
-    })
-
-    it('return empty data at build time when the API is unreachable', async () => {
-        vi.stubEnv('NEXT_PHASE', 'phase-production-build')
-        vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    it('return empty data and warn when the API is unreachable', async () => {
+        const warn = vi
+            .spyOn(console, 'warn')
+            .mockImplementation(() => undefined)
         vi.stubGlobal(
             'fetch',
             vi.fn(() => Promise.reject(new Error('offline')))
@@ -157,11 +144,38 @@ describe('landing loaders', () => {
             fees: [],
             limits: [],
         })
+        expect(warn).toHaveBeenCalledTimes(4)
+        expect(String(warn.mock.calls[0]?.[0])).toContain('Build warning')
     })
 
-    it('keep the good endpoints when one fails at build time', async () => {
-        vi.stubEnv('NEXT_PHASE', 'phase-production-build')
-        vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    it('return empty data when the API answers a challenge page', async () => {
+        const warn = vi
+            .spyOn(console, 'warn')
+            .mockImplementation(() => undefined)
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(() =>
+                Promise.resolve(
+                    new Response('<html>Just a moment...</html>', {
+                        headers: { 'Content-Type': 'text/html' },
+                        status: 200,
+                    })
+                )
+            )
+        )
+
+        await expect(loadCashbacks(BASE)).resolves.toEqual([])
+        await expect(loadCardTypes(BASE)).resolves.toEqual([])
+        await expect(loadFaqs(BASE)).resolves.toEqual([])
+        await expect(loadLimits(BASE)).resolves.toEqual({
+            fees: [],
+            limits: [],
+        })
+        expect(warn).toHaveBeenCalledTimes(4)
+    })
+
+    it('keep the good endpoints when one fails', async () => {
+        vi.spyOn(console, 'warn').mockImplementation(() => undefined)
         vi.stubGlobal(
             'fetch',
             respondWith({ '/Customer/Faqs': payloads['/Customer/Faqs'] })
@@ -169,17 +183,5 @@ describe('landing loaders', () => {
 
         await expect(loadFaqs(BASE)).resolves.toHaveLength(1)
         await expect(loadCashbacks(BASE)).resolves.toEqual([])
-    })
-})
-
-describe('isrFetch', () => {
-    it('passes the revalidate window through to fetch', async () => {
-        const fetchMock = vi.fn(() => Promise.resolve(new Response('{}')))
-        vi.stubGlobal('fetch', fetchMock)
-        await isrFetch('https://api.example.com/x', { method: 'GET' })
-        expect(fetchMock).toHaveBeenCalledWith('https://api.example.com/x', {
-            method: 'GET',
-            next: { revalidate: REVALIDATE_SECONDS },
-        })
     })
 })

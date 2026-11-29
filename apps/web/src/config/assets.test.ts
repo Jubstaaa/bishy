@@ -47,16 +47,9 @@ describe('committed assets', () => {
                 key =>
                     !known.has(key) &&
                     !key.startsWith('.well-known/') &&
-                    key !== '_headers' &&
                     !key.startsWith(`${MEDIA_DIRECTORY}/`)
             )
         expect(stray).toEqual([])
-    })
-
-    it('ship long immutable caching for the hero videos through the static assets headers', () => {
-        expect(readFileSync(join(PUBLIC, '_headers'), 'utf8')).toBe(
-            '/media/*\n  Cache-Control: public, max-age=31536000, immutable\n'
-        )
     })
 
     it('stay below one MiB, or two MiB for the documents under docs', () => {

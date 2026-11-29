@@ -17,8 +17,6 @@ import { loadCashbacks } from '@/lib/landing'
 import { pageMetadata } from '@/lib/metadata'
 import { storesFromEnv } from '@/lib/stores'
 
-export const revalidate = 3600
-
 const t = getTranslator()
 
 const STEPS = [

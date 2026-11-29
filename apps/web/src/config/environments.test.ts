@@ -8,24 +8,17 @@ import { parseEnv } from '@/env'
 
 const ROOT = join(import.meta.dirname, '..', '..')
 
-interface Binding {
-    binding?: string
-    id?: string
-    service?: string
-}
-
 interface WranglerEnv {
-    kv_namespaces: Binding[]
+    main?: string
     name?: string
     routes: { custom_domain: boolean; pattern: string }[]
-    services: Binding[]
-    vars: Record<string, string>
     workers_dev: boolean
 }
 
 const wrangler = parseJsonc(
     readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8')
 ) as WranglerEnv & {
+    assets: { directory: string; not_found_handling: string }
     env: { dev: WranglerEnv }
     name: string
 }
@@ -34,40 +27,35 @@ const dotenv = (name: string) => parse(readFileSync(join(ROOT, name), 'utf8'))
 
 describe.each([
     ['production', '.env.production', wrangler],
-    [
-        'dev',
-        '.env.dev',
-        { ...wrangler.env.dev, name: wrangler.env.dev.name ?? '' },
-    ],
+    ['dev', '.env.dev', wrangler.env.dev],
 ] as const)('%s environment', (deploy, file, worker) => {
     it('has a valid committed env file', () => {
         expect(parseEnv(dotenv(file)).DEPLOY_ENV).toBe(deploy)
-    })
-
-    it('repeats the runtime variables in wrangler.jsonc', () => {
-        const values = dotenv(file)
-        for (const key of Object.keys(worker.vars)) {
-            expect(worker.vars[key], key).toBe(values[key])
-        }
-    })
-
-    it('binds its own ISR cache namespace and calls itself', () => {
-        expect(worker.services[0]?.service).toBe(worker.name)
-        expect(worker.kv_namespaces[0]?.binding).toBe('NEXT_INC_CACHE_KV')
     })
 
     it('is served on custom domains only', () => {
         expect(worker.workers_dev).toBe(false)
         expect(worker.routes.every(route => route.custom_domain)).toBe(true)
     })
+
+    it('has no Worker script', () => {
+        expect(worker.main).toBeUndefined()
+    })
+})
+
+describe('assets', () => {
+    it('serves the static export and its 404 page', () => {
+        expect(wrangler.assets).toEqual({
+            directory: 'out',
+            not_found_handling: '404-page',
+        })
+    })
 })
 
 describe('worker names', () => {
-    it('keeps the dev worker, ISR namespace and hostname apart from production', () => {
-        expect(wrangler.env.dev.name).not.toBe(wrangler.name)
-        expect(wrangler.env.dev.kv_namespaces[0]?.id).not.toBe(
-            wrangler.kv_namespaces[0]?.id
-        )
+    it('keeps the dev deployment and hostname apart from production', () => {
+        expect(wrangler.env.dev.name).toBe('bishy-web-dev')
+        expect(wrangler.name).toBe('bishy-web')
         expect(wrangler.env.dev.routes.map(route => route.pattern)).toEqual([
             'testwww.bishy.com.tr',
         ])

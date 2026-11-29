@@ -63,6 +63,7 @@ function requestOptions({ baseUrl, fetch }: LandingOptions): {
     baseUrl: string
     fetch?: typeof fetch
     headers: Record<string, string>
+    parseAs: 'json'
     throwOnError: true
 } {
     return {
@@ -71,6 +72,7 @@ function requestOptions({ baseUrl, fetch }: LandingOptions): {
             'Accept-Language': 'tr',
             'Platform-Type': String(WEB_PLATFORM),
         },
+        parseAs: 'json',
         throwOnError: true,
         ...(fetch ? { fetch } : {}),
     }

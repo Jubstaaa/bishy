@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next'
 
 import { SITE_NAME } from '@/config/site'
 
+export const dynamic = 'force-static'
+
 export default function manifest(): MetadataRoute.Manifest {
     return {
         background_color: '#ffffff',

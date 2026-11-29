@@ -10,8 +10,6 @@ import { breadcrumbJsonLd } from '@/lib/jsonld'
 import { loadLimits } from '@/lib/landing'
 import { pageMetadata } from '@/lib/metadata'
 
-export const revalidate = 3600
-
 const t = getTranslator()
 
 export const metadata: Metadata = pageMetadata({

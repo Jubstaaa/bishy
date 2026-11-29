@@ -11,10 +11,7 @@ const value = (headers: ReturnType<typeof securityHeaders>, key: string) =>
     headers.find(header => header.key === key)?.value
 
 describe('securityHeaders', () => {
-    const production = securityHeaders({
-        deployEnv: 'production',
-        development: false,
-    })
+    const production = securityHeaders({ deployEnv: 'production' })
 
     it('sends the fixed protections on every environment', () => {
         expect(value(production, 'X-Content-Type-Options')).toBe('nosniff')
@@ -49,27 +46,18 @@ describe('securityHeaders', () => {
 
     it('keeps production indexable and hides dev from crawlers', () => {
         expect(value(production, 'X-Robots-Tag')).toBeUndefined()
-        const dev = securityHeaders({ deployEnv: 'dev', development: false })
+        const dev = securityHeaders({ deployEnv: 'dev' })
         expect(value(dev, 'X-Robots-Tag')).toBe('noindex, nofollow')
     })
 })
 
 describe('content security policy', () => {
     it('forbids framing, plugins and foreign bases', () => {
-        const policy = contentSecurityPolicy({ development: false })
+        const policy = contentSecurityPolicy()
         expect(policy).toContain("frame-ancestors 'none'")
         expect(policy).toContain("object-src 'none'")
         expect(policy).toContain("base-uri 'self'")
         expect(policy).toContain('upgrade-insecure-requests')
-    })
-
-    it('allows eval only while developing', () => {
-        expect(contentSecurityPolicy({ development: false })).not.toContain(
-            'unsafe-eval'
-        )
-        expect(contentSecurityPolicy({ development: true })).toContain(
-            'unsafe-eval'
-        )
     })
 
     it('reports against a script policy without inline scripts', () => {
@@ -82,7 +70,7 @@ describe('content security policy', () => {
 
     it('allows only the analytics beacon as a third-party script', () => {
         const script =
-            contentSecurityPolicy({ development: false })
+            contentSecurityPolicy()
                 .split('; ')
                 .find(directive => directive.startsWith('script-src')) ?? ''
         const hosts = script
@@ -92,10 +80,7 @@ describe('content security policy', () => {
     })
 
     it('no longer mentions Turnstile and sets no frame-src', () => {
-        for (const policy of [
-            contentSecurityPolicy({ development: false }),
-            strictScriptPolicy(),
-        ]) {
+        for (const policy of [contentSecurityPolicy(), strictScriptPolicy()]) {
             expect(policy).not.toContain('challenges.cloudflare.com')
             expect(policy).not.toContain('frame-src')
         }
@@ -104,15 +89,13 @@ describe('content security policy', () => {
     it('lets the browser reach only itself, the beacon and the API origin', () => {
         const connect = (policy: string) =>
             policy.split('; ').find(part => part.startsWith('connect-src'))
-        expect(connect(contentSecurityPolicy({ development: false }))).toBe(
+        expect(connect(contentSecurityPolicy())).toBe(
             "connect-src 'self' https://cloudflareinsights.com"
         )
         const api = 'https://api.bishy.com.tr'
-        expect(
-            connect(
-                contentSecurityPolicy({ apiOrigin: api, development: false })
-            )
-        ).toBe(`connect-src 'self' https://cloudflareinsights.com ${api}`)
+        expect(connect(contentSecurityPolicy(api))).toBe(
+            `connect-src 'self' https://cloudflareinsights.com ${api}`
+        )
         expect(connect(strictScriptPolicy(api))).toBe(
             `connect-src 'self' https://cloudflareinsights.com ${api}`
         )
@@ -122,7 +105,6 @@ describe('content security policy', () => {
         const headers = securityHeaders({
             apiOrigin: 'https://testapi.bishy.com.tr',
             deployEnv: 'dev',
-            development: false,
         })
         expect(value(headers, 'Content-Security-Policy')).toContain(
             'https://testapi.bishy.com.tr'

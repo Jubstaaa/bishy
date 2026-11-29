@@ -4,7 +4,7 @@ Web front end of Bishy, a Turkish multi-currency wallet: the marketing site and,
 
 ## Features
 
-- `apps/web`: the marketing site, Next.js 16 deployed to a Cloudflare Worker with OpenNext. Landing data (campaigns, card types, limits, FAQ) is fetched in Server Components and refreshed by ISR every hour, so editing it in the back-office needs no rebuild. Pages: home, `/cashback`, `/bishy-card`, `/fees-and-limits`, `/faq`, `/todeb-hakem-heyeti`, `/pay-with-link`, `/vpos` (with the application form), `/iletisim`, the legal documents, blog, press and projects; the old URLs are unchanged, and the legacy `/tr` and `/en` prefixes redirect.
+- `apps/web`: the marketing site, a Next.js 16 static export (`output: 'export'`) served by Cloudflare Workers static assets with no Worker script. Landing data (campaigns, card types, limits, FAQ) is fetched from the API at build time, so a change in the back-office reaches the site with the next deploy. Pages: home, `/cashback`, `/bishy-card`, `/fees-and-limits`, `/faq`, `/todeb-hakem-heyeti`, `/pay-with-link`, `/vpos` (with the application form), `/iletisim`, the legal documents, blog, press and projects; the old URLs are unchanged, and the legacy `/tr` and `/en` prefixes redirect.
 - `packages/ui`: HeroUI v3 theme with the brand tokens (blue `#008CFF`, light primary `#088CFF`, dark primary `#006FEE`) and the Maven Pro font setup.
 - `packages/i18n`: Turkish message catalog with typed keys on `use-intl`. There is no locale path prefix; adding a locale means adding a catalog and a negotiation step.
 - `packages/api`: typed client, Zod schemas and TanStack Query options generated from the committed OpenAPI snapshot.
@@ -35,24 +35,24 @@ Validated with Zod when the build starts (`apps/web/src/env.ts`); only public id
 | `NEXT_PUBLIC_PLAY_STORE_URL`     | Optional; same                                                | empty                      |
 | `NEXT_PUBLIC_SAME_AS`            | Optional comma separated social profile URLs for Organization | empty                      |
 
-`apps/web/.env.production` and `apps/web/.env.dev` hold the non-secret values of each deployment and are committed; `wrangler.jsonc` repeats the runtime ones, and a test keeps both in step.
+`apps/web/.env.production` and `apps/web/.env.dev` hold the non-secret values of each deployment and are committed; they are read at build time only, because the deployed site has no runtime.
 
 ## Usage
 
-| Command                               | What it does                                                     |
-| ------------------------------------- | ---------------------------------------------------------------- |
-| `bun run dev`                         | Start every app in watch mode                                    |
-| `bun run build`                       | Build every workspace                                            |
-| `bun run lint`                        | ESLint with type information, zero warnings                      |
-| `bun run typecheck`                   | TypeScript in every workspace                                    |
-| `bun run test`                        | Vitest in every workspace, including axe checks                  |
-| `bun run knip`                        | Unused files, exports and dependencies                           |
-| `bun run jscpd`                       | Duplicate code, at most 3 percent                                |
-| `bun run depcruise`                   | Layering rules                                                   |
-| `bun run api:sync`                    | Fetch the backend spec and regenerate the client (needs secrets) |
-| `bun run content:manifest`            | Rewrite `content.manifest.json` after a deliberate content edit  |
-| `bun run --cwd apps/web build:worker` | OpenNext build, then print the compressed Worker size            |
-| `bun run --cwd apps/web lighthouse`   | Lighthouse CI with budgets (needs a production build and Chrome) |
+| Command                             | What it does                                                            |
+| ----------------------------------- | ----------------------------------------------------------------------- |
+| `bun run dev`                       | Start every app in watch mode                                           |
+| `bun run build`                     | Build every workspace                                                   |
+| `bun run lint`                      | ESLint with type information, zero warnings                             |
+| `bun run typecheck`                 | TypeScript in every workspace                                           |
+| `bun run test`                      | Vitest in every workspace, including axe checks                         |
+| `bun run knip`                      | Unused files, exports and dependencies                                  |
+| `bun run jscpd`                     | Duplicate code, at most 3 percent                                       |
+| `bun run depcruise`                 | Layering rules                                                          |
+| `bun run api:sync`                  | Fetch the backend spec and regenerate the client (needs secrets)        |
+| `bun run content:manifest`          | Rewrite `content.manifest.json` after a deliberate content edit         |
+| `bun run --cwd apps/web preview`    | Serve `out/` with `wrangler dev`, honouring `_headers` and `_redirects` |
+| `bun run --cwd apps/web lighthouse` | Lighthouse CI with budgets against `out/` (needs a build and Chrome)    |
 
 ## Development
 
@@ -81,14 +81,18 @@ The old hero scrolled through 158 desktop and 153 mobile JPEG frames (27 MB and 
 
 ### Pages and data
 
-The home page and every data page (`/cashback`, `/bishy-card`, `/fees-and-limits`, `/faq`) set `revalidate = 3600` and load their own endpoint through `packages/api` (`loadCashbacks`, `loadCardTypes`, `loadLimits`, `loadFaqs`), so a page fetches only what it shows: the home page two endpoints, each other page one. FAQ structured data is emitted only on the pages that show the questions (`/faq` and `/cashback`). At build time an unreachable API renders the section empty; while serving, a failed revalidation throws so Next keeps the last good page. A cold cache with an unreachable API therefore answers 500 instead of an empty page.
+`next build` writes the whole site to `apps/web/out`. The home page and every data page (`/cashback`, `/bishy-card`, `/fees-and-limits`, `/faq`) load their own endpoint through `packages/api` (`loadCashbacks`, `loadCardTypes`, `loadLimits`, `loadFaqs`) while the build prerenders them, so a page fetches only what it shows: the home page two endpoints, each other page one. FAQ structured data is emitted only on the pages that show the questions (`/faq` and `/cashback`). When the API is unreachable, answers an error or answers a challenge page instead of JSON, the build does not fail: it logs `Build warning: <section> could not be loaded from the API` and renders that section in its empty state. Check the build log of every deploy for that warning, because the deployed pages keep the empty state until the next successful build.
+
+The sales contract (`/docs/mesafeli-satis-sozlesmesi`) is prerendered with empty placeholders. The mobile app opens it with query parameters; a small client component reads them with `useSearchParams` inside `Suspense`, renders them as text only (trimmed, at most 200 characters) and shows the Turkish notice when any parameter is present. The page is `noindex`, absent from the sitemap, sent with `Cache-Control: no-store` and never loads the analytics beacon.
+
+Blog, press and project posts have index pages but no detail route: a static export needs at least one generated path per dynamic route, and no post exists yet. Add the `[slug]` route together with the first post.
 
 ### SEO and security
 
-- Metadata API with `metadataBase`, title template, canonical per page, Open Graph and Twitter cards, icons, manifest and theme color; `sitemap.ts` is generated from `src/config/site.ts`, and a test fails if a listed route has no page.
+- Metadata API with `metadataBase`, title template, canonical per page, Open Graph and Twitter cards, icons, manifest and theme color; `sitemap.ts`, `robots.ts` and `manifest.ts` are static metadata routes (`force-static`) generated at build from `src/config/site.ts`, and a test fails if a listed route has no page.
 - JSON-LD (Organization, WebSite, MobileApplication, FAQPage, BreadcrumbList, Article) goes through one escaping helper.
-- `www` redirects to the apex in production; legacy `/tr` and `/en` URLs redirect through a typed map; dev is `noindex` through `X-Robots-Tag` and `robots.txt`.
-- Headers (`src/config/headers.ts`): an enforced CSP, a Report-Only CSP, HSTS without preload, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP, CORP, `X-Frame-Options`. The enforced policy still allows inline scripts because Next's inline flight payload cannot be hashed on cached pages; the Report-Only policy removes them so violations can be measured before tightening `script-src`.
+- Legacy `/tr` and `/en` URLs and the old `/minted-docs/*` documents redirect through the typed list in `src/config/redirects.ts`; dev is `noindex` through `X-Robots-Tag` and `robots.txt`. Static hosting cannot redirect by host, so `www` is served as is and the canonical URLs point at the apex.
+- Headers (`src/config/headers.ts`, written to `out/_headers` by `scripts/edge-files.ts` after every build, with `out/_redirects` from `src/config/redirects.ts`): an enforced CSP, a Report-Only CSP, HSTS without preload, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP, CORP, `X-Frame-Options`, immutable caching for `/_next/static/*` and `/media/*`, and `no-store` plus `noindex` for the contract path. A test asserts the generated files and the Cloudflare limits (100 header rules, 2,000 characters per header line, 2,000 static and 100 dynamic redirects, 1,000 characters per redirect line). The enforced policy still allows inline scripts because Next's inline flight payload cannot be hashed on static pages; the Report-Only policy removes them so violations can be measured before tightening `script-src`.
 - `/.well-known/security.txt` expires on 2027-11-29; a test fails after that date so it is renewed.
 - Forms: the contact and Sanal POS application forms contain no server code of their own. The browser validates with Zod and react-hook-form and posts straight to the backend through `packages/api` (`commonContactCreateContact`, `commonVposApplyCreateVposApply`, `Accept-Language: tr`); `apps/web/src/forms/submit.ts` turns the answer into a Turkish success or error state and never throws. The API origin is added to `connect-src` at build time from `API_URL`.
 - Analytics: Cloudflare Web Analytics, loaded only after the visitor accepts in the consent banner and only when a token is set.
@@ -105,24 +109,25 @@ The web app has no server code, so the backend project has to do what the remove
 
 ## Deployment
 
-Environments run on Cloudflare (zone `bishy.com.tr`). A merge to `main` deploys the dev Worker `bishy-web-dev` on `testwww.bishy.com.tr`. A release tag (cut by release-please, one version for the repository, manifest mode) uploads a version of the production Worker `bishy-web` on `bishy.com.tr` and `www.bishy.com.tr`, then promotes it to 100 percent in a job on the `production` GitHub environment, where required reviewers can be added. The Rollback workflow serves the previous production version or a given version id.
+Environments run on Cloudflare (zone `bishy.com.tr`) as Workers static assets: `wrangler.jsonc` has an `assets` block (`directory: out`, `not_found_handling: 404-page`) and no `main`, so there is no Worker script, KV namespace or other binding. A merge to `main` builds with `.env.dev` and deploys `bishy-web-dev` on `testwww.bishy.com.tr`. A release tag (cut by release-please, one version for the repository, manifest mode) builds with `.env.production`, uploads a version of `bishy-web` on `bishy.com.tr` and `www.bishy.com.tr`, then promotes it to 100 percent in a job on the `production` GitHub environment, where required reviewers can be added. The Rollback workflow serves the previous production version or a given version id.
 
 Deploy jobs are skipped until `CLOUDFLARE_DEPLOY` is `true`.
 
+The data pages are built from the API, so there is no schedule: when the back-office data changes, trigger a deploy by hand.
+
+```sh
+gh workflow run deploy-dev.yml
+gh workflow run deploy.yml --ref v1.0.0
+```
+
+The second command rebuilds and promotes the given release tag; the first rebuilds `main` for dev.
+
 One time setup:
 
-1. Repository variable `CLOUDFLARE_DEPLOY` set to `true`; repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts and Workers KV Storage edit) and `CLOUDFLARE_ACCOUNT_ID`.
+1. Repository variable `CLOUDFLARE_DEPLOY` set to `true`; repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts edit) and `CLOUDFLARE_ACCOUNT_ID`.
 2. Repository variable `APP_ID` and secret `APP_PRIVATE_KEY` of the GitHub App used by release-please.
-3. The two KV namespaces already exist in the account and are bound in `wrangler.jsonc`: `bishy-web-isr` (production) and `bishy-web-isr-dev` (dev). Enable Cloudflare image transformations on the zone, otherwise `/cdn-cgi/image` URLs return 404. The API token needs Workers Scripts edit and Workers KV Storage edit.
-4. A zone rule that lets the Worker reach `API_URL`: the API zone currently answers non-browser clients with a Cloudflare challenge, which makes the landing sections render empty.
-
-### ISR cache (KV)
-
-OpenNext's incremental cache is the KV namespace bound as `NEXT_INC_CACHE_KV` (`kvIncrementalCache` in `open-next.config.ts`). There is no R2, D1 or Durable Object. Deploys write the prerendered pages into it (`populateCache`), and a revalidation writes the refreshed page and the fetch results it needs back. The KV free plan allows 1,000 writes and 100,000 reads per day per account. Each of the five data pages (home, cashback, Bishy Kart, fees and limits, FAQ) revalidates at most once per 3600 seconds and only when someone visits, and the four endpoints are cached once each however many pages use them: at most 5 page entries and 4 fetch entries an hour, 216 writes a day, below the free write limit even with the dev Worker sharing it, and reads are far below the read limit. If the write limit is ever hit, writes fail while stale pages keep being served; the option is the Workers Paid plan. The dev Worker shares the account quota.
-
-### Worker size
-
-Cloudflare limits a Worker to 3 MiB compressed on the Workers Free plan and 10 MiB on the Paid plan. `build:worker` prints the compressed size of the bundle (currently about 1.4 MiB) and warns above 3 MiB; it fails above 10 MiB.
+3. Enable Cloudflare image transformations on the zone, otherwise `/cdn-cgi/image` URLs return 404; images go through the custom loader in `src/lib/imageLoader.ts`.
+4. A zone rule that lets the build runner reach `API_URL`: the API zone currently answers non-browser clients with a Cloudflare challenge, which makes the landing sections build empty.
 
 ## License
 

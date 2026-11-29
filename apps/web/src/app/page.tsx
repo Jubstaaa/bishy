@@ -9,8 +9,6 @@ import { loadCashbacks, loadFaqs } from '@/lib/landing'
 import { pageMetadata } from '@/lib/metadata'
 import { storesFromEnv } from '@/lib/stores'
 
-export const revalidate = 3600
-
 export const metadata: Metadata = pageMetadata({ path: '/' })
 
 export default async function HomePage(): Promise<ReactElement> {

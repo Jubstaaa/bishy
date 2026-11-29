@@ -10,8 +10,8 @@
         },
         "collect": {
             "numberOfRuns": 3,
-            "startServerCommand": "bun run start --port 3000",
-            "startServerReadyPattern": "Ready",
+            "startServerCommand": "bun run start",
+            "startServerReadyPattern": "Accepting connections",
             "url": [
                 "http://localhost:3000/",
                 "http://localhost:3000/iletisim",

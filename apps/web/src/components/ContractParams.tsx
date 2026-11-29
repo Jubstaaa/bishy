@@ -1,12 +1,41 @@
-import type { MDXComponents } from 'mdx/types'
-import type { ReactElement } from 'react'
+'use client'
 
-import { cleanParam, type ContractQuery } from '@/lib/contractParams'
+import { getTranslator } from '@bishy/i18n'
+import { useSearchParams } from 'next/navigation'
+import { type ReactElement, Suspense } from 'react'
 
-export function contractComponents(query: ContractQuery): MDXComponents {
-    return {
-        Param: ({ name }: { name: string }): ReactElement => (
-            <>{cleanParam(query[name])}</>
-        ),
+import { cleanParam } from '@/lib/contractParams'
+
+export function ContractNotice(): ReactElement {
+    return (
+        <Suspense>
+            <Notice />
+        </Suspense>
+    )
+}
+
+export function ContractParam({ name }: { name: string }): ReactElement {
+    return (
+        <Suspense>
+            <Value name={name} />
+        </Suspense>
+    )
+}
+
+function Notice(): null | ReactElement {
+    const query = useSearchParams()
+    if (query.size === 0) {
+        return null
     }
+    return (
+        <p
+            className="border-separator bg-overlay rounded-lg border px-4 py-3 text-sm"
+            role="note">
+            {getTranslator()('contract.notice')}
+        </p>
+    )
+}
+
+function Value({ name }: { name: string }): ReactElement {
+    return <>{cleanParam(useSearchParams().get(name))}</>
 }
