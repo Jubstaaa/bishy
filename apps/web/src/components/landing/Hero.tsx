@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 import { getTranslator } from '@bishy/i18n'
 import Link from 'next/link'
 
-import { primaryLink } from '@/components/styles'
+import { primaryAction } from '@/components/styles'
 
 export function Hero(): ReactElement {
     const t = getTranslator()
@@ -14,7 +14,7 @@ export function Hero(): ReactElement {
                 {t('home.subtitle')}
             </p>
             <Link
-                className={`${primaryLink} mt-8 inline-flex`}
+                className={`${primaryAction} mt-8 inline-flex`}
                 href="/iletisim">
                 {t('home.cta')}
             </Link>

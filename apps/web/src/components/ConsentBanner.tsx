@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Script from 'next/script'
 import { type ReactElement, useSyncExternalStore } from 'react'
 
-import { primaryButton, secondaryButton } from '@/components/styles'
+import { primaryAction, secondaryButton } from '@/components/styles'
 import {
     analyticsAllowed,
     type Consent,
@@ -57,7 +57,7 @@ export function ConsentBanner({
                             {t('consent.decline')}
                         </button>
                         <button
-                            className={primaryButton}
+                            className={primaryAction}
                             onClick={() => {
                                 store('accepted')
                             }}
