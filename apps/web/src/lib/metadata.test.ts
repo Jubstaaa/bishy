@@ -11,7 +11,7 @@ const env = (deploy: string) =>
         SITE_URL:
             deploy === 'production'
                 ? 'https://bishy.com.tr'
-                : 'https://testwww.bishy.com.tr',
+                : 'https://test.bishy.com.tr',
     })
 
 describe('rootMetadata', () => {
@@ -33,7 +33,7 @@ describe('rootMetadata', () => {
             'https://bishy.com.tr/'
         )
         expect(String(rootMetadata(env('dev')).metadataBase)).toBe(
-            'https://testwww.bishy.com.tr/'
+            'https://test.bishy.com.tr/'
         )
     })
 
