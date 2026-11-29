@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
+import { CONTRACT_PATH } from './contract'
 import { ROUTES } from './site'
 
 const APP = join(import.meta.dirname, '..', 'app')
@@ -32,5 +33,11 @@ describe('ROUTES', () => {
             expect(path.startsWith('/')).toBe(true)
             expect(path === '/' || !path.endsWith('/')).toBe(true)
         }
+    })
+})
+
+describe('sitemap', () => {
+    it('never lists the query-filled contract page', () => {
+        expect(ROUTES.map(route => route.path)).not.toContain(CONTRACT_PATH)
     })
 })

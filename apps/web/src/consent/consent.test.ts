@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
+import { CONTRACT_PATH } from '@/config/contract'
+
 import { analyticsAllowed, parseConsent, serializeConsent } from './consent'
 
 describe('consent', () => {
@@ -24,9 +26,13 @@ describe('consent', () => {
     })
 
     it('allows analytics only after an opt-in and with a configured token', () => {
-        expect(analyticsAllowed('unset', 'tok')).toBe(false)
-        expect(analyticsAllowed('declined', 'tok')).toBe(false)
-        expect(analyticsAllowed('accepted', undefined)).toBe(false)
-        expect(analyticsAllowed('accepted', 'tok')).toBe(true)
+        expect(analyticsAllowed('unset', 'tok', '/')).toBe(false)
+        expect(analyticsAllowed('declined', 'tok', '/')).toBe(false)
+        expect(analyticsAllowed('accepted', undefined, '/')).toBe(false)
+        expect(analyticsAllowed('accepted', 'tok', '/')).toBe(true)
+    })
+
+    it('never sends analytics from the query-filled contract page', () => {
+        expect(analyticsAllowed('accepted', 'tok', CONTRACT_PATH)).toBe(false)
     })
 })

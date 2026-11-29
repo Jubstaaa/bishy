@@ -1,4 +1,5 @@
 declare module '*.mdx' {
+    import type { MDXComponents } from 'mdx/types'
     import type { ComponentType } from 'react'
 
     export const frontmatter: {
@@ -8,6 +9,6 @@ declare module '*.mdx' {
         title: string
     }
 
-    const Content: ComponentType
+    const Content: ComponentType<{ components?: MDXComponents }>
     export default Content
 }

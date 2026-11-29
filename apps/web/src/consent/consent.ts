@@ -1,3 +1,5 @@
+import { CONTRACT_PATH } from '@/config/contract'
+
 export type Consent = 'accepted' | 'declined' | 'unset'
 
 const CONSENT_COOKIE = 'bishy_consent'
@@ -5,9 +7,14 @@ const MAX_AGE_SECONDS = 60 * 60 * 24 * 180
 
 export function analyticsAllowed(
     consent: Consent,
-    token: string | undefined
+    token: string | undefined,
+    pathname: string
 ): boolean {
-    return consent === 'accepted' && token !== undefined
+    return (
+        consent === 'accepted' &&
+        token !== undefined &&
+        pathname !== CONTRACT_PATH
+    )
 }
 
 export function parseConsent(cookieHeader: string): Consent {

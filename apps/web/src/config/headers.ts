@@ -52,6 +52,13 @@ export function contentSecurityPolicy({
     ].join('; ')
 }
 
+export function contractHeaders(): Header[] {
+    return [
+        { key: 'Cache-Control', value: 'no-store' },
+        { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+    ]
+}
+
 export function mediaCacheHeaders(): Header[] {
     return [
         { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },

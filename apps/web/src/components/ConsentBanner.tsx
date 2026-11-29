@@ -2,6 +2,7 @@
 
 import { getTranslator } from '@bishy/i18n'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import Script from 'next/script'
 import { type ReactElement, useSyncExternalStore } from 'react'
 
@@ -22,6 +23,7 @@ export function ConsentBanner({
     analyticsToken: string | undefined
 }): null | ReactElement {
     const t = getTranslator()
+    const pathname = usePathname()
     const consent = useSyncExternalStore(
         subscribe,
         readConsent,
@@ -68,7 +70,7 @@ export function ConsentBanner({
                 </section>
             ) : null}
             {analyticsToken !== undefined &&
-            analyticsAllowed(consent, analyticsToken) ? (
+            analyticsAllowed(consent, analyticsToken, pathname) ? (
                 <Script
                     data-cf-beacon={JSON.stringify({ token: analyticsToken })}
                     defer

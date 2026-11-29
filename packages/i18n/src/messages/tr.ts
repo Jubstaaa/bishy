@@ -29,6 +29,9 @@ export const tr = {
             'Mesaj şu anda gönderilemiyor. Lütfen daha sonra tekrar deneyin.',
         verifyFailed: 'Doğrulama başarısız oldu. Lütfen tekrar deneyin.',
     },
+    contract: {
+        notice: 'Bu belge, bağlantıdaki bilgilerle doldurulmuş bir bilgilendirme örneğidir; bağlayıcı sipariş sözleşmesi uygulama içinde size sunulandır.',
+    },
     footer: {
         copyright: '© 2025 Bishy. Tüm hakları saklıdır.',
         legal: 'Yasal',

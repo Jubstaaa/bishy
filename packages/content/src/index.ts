@@ -1,3 +1,4 @@
+import type { MDXComponents } from 'mdx/types'
 import type { ComponentType } from 'react'
 
 import type { FrontMatter } from './frontmatter'
@@ -6,7 +7,7 @@ import type { CampaignSlug, LegalSlug, PageSlug } from './slugs'
 export type { FrontMatter } from './frontmatter'
 
 export interface DocumentModule {
-    default: ComponentType
+    default: ComponentType<{ components?: MDXComponents }>
     frontmatter: FrontMatter
 }
 

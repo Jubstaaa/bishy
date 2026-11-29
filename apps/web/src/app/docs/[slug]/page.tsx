@@ -5,6 +5,7 @@ import { campaignLoaders } from '@bishy/content'
 import { campaignDocuments, type CampaignSlug } from '@bishy/content/slugs'
 
 import { DocumentPage } from '@/components/DocumentPage'
+import { CONTRACT_SLUG } from '@/config/contract'
 import { loadDocument } from '@/lib/documents'
 import { pageMetadata } from '@/lib/metadata'
 
@@ -26,7 +27,6 @@ export default async function CampaignDocumentPage({
         <DocumentPage
             Content={Content}
             crumbs={[{ name: frontmatter.title, path: `/docs/${slug}` }]}
-            suspense
             title={frontmatter.title}
         />
     )
@@ -43,5 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export function generateStaticParams(): { slug: CampaignSlug }[] {
-    return campaignDocuments.map(({ slug }) => ({ slug }))
+    return campaignDocuments
+        .filter(({ slug }) => slug !== CONTRACT_SLUG)
+        .map(({ slug }) => ({ slug }))
 }
