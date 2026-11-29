@@ -114,7 +114,7 @@ describe('Landing', () => {
     it('lists the FAQs with the first answers collapsed', () => {
         const { container } = page(full)
         expect(container.querySelectorAll('details')).toHaveLength(1)
-        expect(container.querySelector('a[href="/faq"]')).toBeNull()
+        expect(container.querySelector('#sss ~ div a[href="/faq"]')).toBeNull()
     })
 
     it('links the solutions that have a page', () => {

@@ -130,6 +130,10 @@ export const tr = {
     contract: {
         notice: 'Bu belge, bağlantıdaki bilgilerle doldurulmuş bir bilgilendirme örneğidir; bağlayıcı sipariş sözleşmesi uygulama içinde size sunulandır.',
     },
+    faq: {
+        empty: 'Sık sorulan sorular şu anda gösterilemiyor. Lütfen daha sonra tekrar deneyin.',
+        title: 'Sormak istediğin bishy var mı?',
+    },
     fees: {
         daily: 'Günlük Limit',
         empty: 'Ücret ve limit bilgileri şu anda gösterilemiyor. Lütfen daha sonra tekrar deneyin.',
@@ -143,7 +147,7 @@ export const tr = {
     footer: {
         copyright: '© 2025 Bishy. Tüm hakları saklıdır.',
         legal: 'Yasal',
-        products: 'Ürünler',
+        products: 'Bishy',
     },
     home: {
         cashbackStrip: 'Cashback ile kazanmak harika <span>bishy</span>',
@@ -261,6 +265,8 @@ export const tr = {
         contactDescription: 'Sorularınızı yanıtlamak için buradayız',
         description:
             'Her an, her yerde ücretsiz para transferi yap, Bishy Card ile ücretsiz harcama özgürlüğünün tadını çıkar, internette ve dünyada dilediğin gibi harca, anında nakit avantajını yakala.',
+        faqDescription:
+            'Bishy hakkında sık sorulan soruların yanıtlarını burada bulabilirsin.',
         feesDescription:
             'Bishy hesabındaki işlemlerin ücretlerini ve hesap limitlerini buradan inceleyebilirsin.',
         title: 'Bishy',
@@ -269,6 +275,7 @@ export const tr = {
         card: 'Bishy Kart',
         cashback: 'Cashback',
         contact: 'İletişim',
+        faq: 'SSS',
         fees: 'Ücretler ve Limitler',
         home: 'Ana Sayfa',
         label: 'Ana gezinme',

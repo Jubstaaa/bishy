@@ -16,4 +16,5 @@ export const PRODUCT_LINKS: readonly NavLink[] = [
     { href: '/cashback', label: 'cashback' },
     { href: '/bishy-card', label: 'card' },
     { href: '/fees-and-limits', label: 'fees' },
+    { href: '/faq', label: 'faq' },
 ]
