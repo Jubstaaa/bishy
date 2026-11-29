@@ -6,14 +6,10 @@ export interface LoaderArgs {
     width: number
 }
 
-export default function cloudflareImageLoader({
-    quality,
-    src,
-    width,
-}: LoaderArgs): string {
+export default function imageUrl({ quality, src, width }: LoaderArgs): string {
     if (process.env.NODE_ENV !== 'production') {
         return src
     }
-    const options = `width=${width},quality=${quality ?? QUALITY},format=auto`
+    const options = `width=${String(width)},quality=${String(quality ?? QUALITY)},format=auto`
     return `/cdn-cgi/image/${options}/${src.replace(/^\//, '')}`
 }

@@ -10,6 +10,7 @@
     "preview_urls": false,
     "vars": {
         "API_URL": "https://api.bishy.com.tr",
+        "ASSET_BASE_URL": "https://assets.bishy.com.tr",
         "SITE_URL": "https://bishy.com.tr",
         "DEPLOY_ENV": "production",
         "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
@@ -41,6 +42,7 @@
             "preview_urls": false,
             "vars": {
                 "API_URL": "https://testapi.bishy.com.tr",
+                "ASSET_BASE_URL": "https://testassets.bishy.com.tr",
                 "SITE_URL": "https://testwww.bishy.com.tr",
                 "DEPLOY_ENV": "dev",
                 "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "1x00000000000000000000AA",

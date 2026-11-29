@@ -14,6 +14,7 @@ async function load(phase: string) {
 
 function stubEnv(deploy: 'dev' | 'production', site: string): void {
     vi.stubEnv('API_URL', 'https://api.example.com')
+    vi.stubEnv('ASSET_BASE_URL', 'https://assets.example.com')
     vi.stubEnv('DEPLOY_ENV', deploy)
     vi.stubEnv('NEXT_PUBLIC_TURNSTILE_SITE_KEY', 'site')
     vi.stubEnv('SITE_URL', site)

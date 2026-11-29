@@ -16,6 +16,8 @@
     "scripts": {
         "api:check": "bun run --cwd packages/api generate && test -z \"$(git status --porcelain -- packages/api)\"",
         "api:sync": "bun packages/api/scripts/sync.ts",
+        "assets:sync": "bun apps/web/scripts/assets.ts sync",
+        "assets:upload": "bun apps/web/scripts/assets.ts upload",
         "audit": "bun audit --audit-level=high",
         "build": "turbo run build",
         "depcruise": "bun run depcruise:root && bun run depcruise:packages && bun run depcruise:web",

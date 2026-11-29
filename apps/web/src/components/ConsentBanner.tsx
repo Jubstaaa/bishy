@@ -39,7 +39,7 @@ export function ConsentBanner({
                             <h2 className="font-semibold" id="consent-title">
                                 {t('consent.title')}
                             </h2>
-                            <p className="text-sm">
+                            <p className="text-xs">
                                 {t('consent.description')}{' '}
                                 <Link
                                     className="underline"

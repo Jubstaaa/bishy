@@ -2,3 +2,5 @@ bun.lock
 .claude
 packages/api/openapi.json
 packages/api/src/generated
+assets.committed.json
+assets.remote.json

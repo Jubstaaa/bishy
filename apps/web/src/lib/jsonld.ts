@@ -11,6 +11,8 @@ import type {
 
 import type { Env } from '@/env'
 
+import { LOGO_PATH } from '@/config/site'
+
 export interface Crumb {
     name: string
     path: string
@@ -48,7 +50,7 @@ export function articleJsonLd(env: Env, post: Post): WithContext<Article> {
             '@type': 'Organization',
             'logo': {
                 '@type': 'ImageObject',
-                'url': `${env.SITE_URL}/logo.png`,
+                'url': `${env.SITE_URL}${LOGO_PATH}`,
             },
             'name': 'Bishy',
         },
@@ -115,7 +117,7 @@ export function organizationJsonLd(env: Env): WithContext<Organization> {
     return {
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        'logo': `${env.SITE_URL}/logo.png`,
+        'logo': `${env.SITE_URL}${LOGO_PATH}`,
         'name': 'Bishy',
         'url': env.SITE_URL,
         ...(env.NEXT_PUBLIC_SAME_AS ? { sameAs: env.NEXT_PUBLIC_SAME_AS } : {}),

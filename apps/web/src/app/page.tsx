@@ -19,7 +19,14 @@ export default async function HomePage(): Promise<ReactElement> {
     const app = mobileApplicationJsonLd(env)
     return (
         <>
-            <Landing data={data} />
+            <Landing
+                assetBase={env.ASSET_BASE_URL}
+                data={data}
+                stores={{
+                    appStore: env.NEXT_PUBLIC_APP_STORE_URL,
+                    playStore: env.NEXT_PUBLIC_PLAY_STORE_URL,
+                }}
+            />
             {faq ? <JsonLd data={faq} /> : null}
             {app ? <JsonLd data={app} /> : null}
         </>

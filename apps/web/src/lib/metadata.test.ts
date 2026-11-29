@@ -7,6 +7,7 @@ import { indexable, pageMetadata, rootMetadata } from './metadata'
 const env = (deploy: string) =>
     parseEnv({
         API_URL: 'https://api.example.com',
+        ASSET_BASE_URL: 'https://assets.example.com',
         DEPLOY_ENV: deploy,
         NEXT_PUBLIC_TURNSTILE_SITE_KEY: 'site',
         SITE_URL:
@@ -38,9 +39,28 @@ describe('rootMetadata', () => {
         )
     })
 
+    it('shares the old company logo and ships the old favicon set', () => {
+        const metadata = rootMetadata(env('production'))
+        expect(metadata.openGraph?.images).toEqual([
+            {
+                alt: 'Bishy',
+                height: 486,
+                url: '/images/company-logo.png',
+                width: 1216,
+            },
+        ])
+        expect(JSON.stringify(metadata.icons)).toContain(
+            '/apple-touch-icon.png'
+        )
+        expect(JSON.stringify(metadata.icons)).toContain('/favicon-96x96.png')
+    })
+
     it('carries a title template, Open Graph and Twitter cards', () => {
         const metadata = rootMetadata(env('production'))
-        expect(metadata.title).toMatchObject({ template: '%s | Bishy' })
+        expect(metadata.title).toMatchObject({
+            default: 'Bishy',
+            template: '%s | Bishy',
+        })
         expect(metadata.openGraph).toMatchObject({
             locale: 'tr_TR',
             type: 'website',

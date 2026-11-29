@@ -5,15 +5,23 @@ import { getTranslator } from '@bishy/i18n'
 import type { LandingData } from '@/lib/landing'
 
 import { Faqs } from '@/components/landing/Faqs'
-import { Hero } from '@/components/landing/Hero'
+import { Hero, type Stores } from '@/components/landing/Hero'
 import { Limits } from '@/components/landing/Limits'
 import { Tiles } from '@/components/landing/Tiles'
 
-export function Landing({ data }: { data: LandingData }): ReactElement {
+export function Landing({
+    assetBase,
+    data,
+    stores,
+}: {
+    assetBase: string
+    data: LandingData
+    stores: Stores
+}): ReactElement {
     const t = getTranslator()
     return (
         <>
-            <Hero />
+            <Hero assetBase={assetBase} stores={stores} />
             <Tiles
                 heading={t('landing.cashbacks')}
                 id="kampanyalar"

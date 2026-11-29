@@ -1,31 +1,28 @@
 import type { MetadataRoute } from 'next'
 
 import { legalDocuments } from '@bishy/content/slugs'
+import { getTranslator } from '@bishy/i18n'
 
 export interface SiteRoute {
     changeFrequency: NonNullable<
         MetadataRoute.Sitemap[number]['changeFrequency']
     >
-    label: string
     path: string
     priority: number
 }
 
-export const SITE_NAME = 'Bishy'
-export const SITE_DESCRIPTION =
-    'Bishy ile TL, dolar, euro ve daha fazlası için tek bir cüzdan ve kart.'
+const t = getTranslator()
+
+export const SITE_NAME = t('meta.title')
+export const SITE_DESCRIPTION = t('meta.description')
+export const LOGO_PATH = '/images/company-logo.png'
+export const LOGO_SIZE = { height: 486, width: 1216 } as const
 
 export const ROUTES: readonly SiteRoute[] = [
-    { changeFrequency: 'daily', label: 'Ana sayfa', path: '/', priority: 1 },
-    {
-        changeFrequency: 'yearly',
-        label: 'İletişim',
-        path: '/iletisim',
-        priority: 0.6,
-    },
+    { changeFrequency: 'daily', path: '/', priority: 1 },
+    { changeFrequency: 'yearly', path: '/iletisim', priority: 0.6 },
     ...legalDocuments.map((document): SiteRoute => ({
         changeFrequency: 'yearly',
-        label: document.title,
         path: `/${document.slug}`,
         priority: 0.3,
     })),

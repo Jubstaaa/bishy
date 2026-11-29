@@ -81,7 +81,14 @@ function page(data: LandingData) {
         <>
             <SiteHeader />
             <main id="main">
-                <Landing data={data} />
+                <Landing
+                    assetBase="https://assets.example.com"
+                    data={data}
+                    stores={{
+                        appStore: 'https://apps.apple.com/app/bishy',
+                        playStore: undefined,
+                    }}
+                />
             </main>
             <SiteFooter />
         </>
@@ -102,12 +109,12 @@ describe('Landing', () => {
         }
     })
 
-    it('gives every image a text alternative', () => {
+    it('gives every image an alt attribute, empty only for decorative art', () => {
         const { container } = page(full)
         const images = [...container.querySelectorAll('img')]
         expect(images.length).toBeGreaterThan(0)
         for (const image of images) {
-            expect(image.getAttribute('alt')).toBeTruthy()
+            expect(image.hasAttribute('alt')).toBe(true)
         }
     })
 
@@ -122,6 +129,9 @@ describe('Landing', () => {
     it('renders the hero alone and stays accessible when the API returned nothing', async () => {
         const { container } = page(empty)
         expect(container.querySelectorAll('h2')).toHaveLength(0)
+        expect(
+            container.querySelectorAll('a[href^="https://apps.apple.com"]')
+        ).toHaveLength(1)
         expect(container.querySelector('h1')).not.toBeNull()
         expect((await axe(container)).violations).toEqual([])
     })

@@ -14,6 +14,7 @@ import {
 
 const env: Env = {
     API_URL: 'https://api.example.com',
+    ASSET_BASE_URL: 'https://assets.example.com',
     DEPLOY_ENV: 'production',
     NEXT_PUBLIC_APP_STORE_URL: undefined,
     NEXT_PUBLIC_CF_ANALYTICS_TOKEN: undefined,
@@ -43,7 +44,7 @@ describe('serializeJsonLd', () => {
 describe('builders', () => {
     it('builds the organization with a logo and optional sameAs', () => {
         expect(organizationJsonLd(env)).toMatchObject({
-            logo: 'https://bishy.com.tr/logo.png',
+            logo: 'https://bishy.com.tr/images/company-logo.png',
         })
         expect(organizationJsonLd(env)).not.toHaveProperty('sameAs')
         expect(

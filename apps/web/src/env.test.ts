@@ -4,6 +4,7 @@ import { parseEnv, parseServerEnv } from './env'
 
 const base = {
     API_URL: 'https://api.example.com',
+    ASSET_BASE_URL: 'https://assets.example.com/',
     DEPLOY_ENV: 'production',
     NEXT_PUBLIC_TURNSTILE_SITE_KEY: 'site',
     SITE_URL: 'https://bishy.com.tr/',
@@ -13,6 +14,7 @@ describe('parseEnv', () => {
     it('normalises the site url and leaves optional ids unset', () => {
         const env = parseEnv(base)
         expect(env.SITE_URL).toBe('https://bishy.com.tr')
+        expect(env.ASSET_BASE_URL).toBe('https://assets.example.com')
         expect(env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN).toBeUndefined()
         expect(env.NEXT_PUBLIC_SAME_AS).toBeUndefined()
     })

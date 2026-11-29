@@ -21,7 +21,7 @@ export function SiteFooter(): ReactElement {
                     </ul>
                 </nav>
                 <p className="text-muted mt-4 text-sm">
-                    {t('common.appName')}. {t('footer.rights')}
+                    {t('footer.copyright')}
                 </p>
             </div>
         </footer>

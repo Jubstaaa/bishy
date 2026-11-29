@@ -1,24 +1,27 @@
 import type { MetadataRoute } from 'next'
 
-import { SITE_DESCRIPTION, SITE_NAME } from '@/config/site'
+import { SITE_NAME } from '@/config/site'
 
 export default function manifest(): MetadataRoute.Manifest {
     return {
         background_color: '#ffffff',
-        description: SITE_DESCRIPTION,
         display: 'standalone',
         icons: [
             {
-                purpose: 'any',
+                purpose: 'maskable',
+                sizes: '192x192',
+                src: '/web-app-manifest-192x192.png',
+                type: 'image/png',
+            },
+            {
+                purpose: 'maskable',
                 sizes: '512x512',
-                src: '/icon.png',
+                src: '/web-app-manifest-512x512.png',
                 type: 'image/png',
             },
         ],
-        lang: 'tr',
         name: SITE_NAME,
         short_name: SITE_NAME,
-        start_url: '/',
-        theme_color: '#088cff',
+        theme_color: '#ffffff',
     }
 }
