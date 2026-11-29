@@ -11,7 +11,7 @@ export const MAX_BODY_BYTES = 16_384
 
 const envelope = z.object({
     turnstileToken: z.string().min(1).max(2048),
-    website: z.string().max(200).optional(),
+    faxNumber: z.string().max(200).optional(),
 })
 
 type Body = { body: unknown } | { response: Response }
@@ -41,7 +41,7 @@ export async function handleForm<Schema extends z.ZodType>(
     if (!checked.success) {
         return reply(422, 'invalid')
     }
-    if (checked.data.website) {
+    if (checked.data.faxNumber) {
         return reply(200, 'accepted')
     }
 

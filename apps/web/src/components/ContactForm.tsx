@@ -149,10 +149,10 @@ function HoneypotField(): ReactElement {
     return (
         <div aria-hidden className="absolute -start-[9999px]">
             <label>
-                Website
+                Fax
                 <input
                     autoComplete="off"
-                    name="website"
+                    name="faxNumber"
                     tabIndex={-1}
                     type="text"
                 />
