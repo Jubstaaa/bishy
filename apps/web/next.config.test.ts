@@ -16,7 +16,6 @@ async function load(phase: string) {
 function stubEnv(deploy: 'dev' | 'production', site: string): void {
     vi.stubEnv('API_URL', 'https://api.example.com')
     vi.stubEnv('DEPLOY_ENV', deploy)
-    vi.stubEnv('NEXT_PUBLIC_TURNSTILE_SITE_KEY', 'site')
     vi.stubEnv('SITE_URL', site)
 }
 
@@ -53,6 +52,17 @@ describe('next config', () => {
         )
         expect(keys).toContain('X-Robots-Tag')
         expect(keys).toContain('Content-Security-Policy')
+    })
+
+    it('allows the API origin in connect-src from the build environment', async () => {
+        stubEnv('production', 'https://bishy.com.tr')
+        const { headers } = await load(BUILD)
+        const csp = headers
+            .flatMap(rule => rule.headers)
+            .find(header => header.key === 'Content-Security-Policy')
+        expect(csp?.value).toContain(
+            "connect-src 'self' https://cloudflareinsights.com https://api.example.com;"
+        )
     })
 
     it('caches the content-hashed hero videos for a year', async () => {

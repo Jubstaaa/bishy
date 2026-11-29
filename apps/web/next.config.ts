@@ -28,6 +28,11 @@ export default function config(phase: string): NextConfig {
     const building = phase === PHASE_PRODUCTION_BUILD
     const env = building ? parseEnv(process.env) : undefined
     const siteUrl = env?.DEPLOY_ENV === 'production' ? env.SITE_URL : undefined
+    const apiUrl = env?.API_URL ?? process.env.API_URL
+    const apiOrigin =
+        apiUrl !== undefined && URL.canParse(apiUrl)
+            ? new URL(apiUrl).origin
+            : undefined
 
     return withMDX({
         env: {
@@ -44,6 +49,7 @@ export default function config(phase: string): NextConfig {
                 },
                 {
                     headers: securityHeaders({
+                        apiOrigin,
                         deployEnv: siteUrl === undefined ? 'dev' : 'production',
                         development: !building,
                     }),

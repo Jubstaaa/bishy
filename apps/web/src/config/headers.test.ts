@@ -80,7 +80,7 @@ describe('content security policy', () => {
         expect(script).toMatch(/^script-src 'self' https:/)
     })
 
-    it('allows only Turnstile and the analytics beacon as third-party scripts', () => {
+    it('allows only the analytics beacon as a third-party script', () => {
         const script =
             contentSecurityPolicy({ development: false })
                 .split('; ')
@@ -88,10 +88,48 @@ describe('content security policy', () => {
         const hosts = script
             .split(' ')
             .filter(token => token.startsWith('https:'))
-        expect(hosts).toEqual([
-            'https://challenges.cloudflare.com',
-            'https://static.cloudflareinsights.com',
-        ])
+        expect(hosts).toEqual(['https://static.cloudflareinsights.com'])
+    })
+
+    it('no longer mentions Turnstile and sets no frame-src', () => {
+        for (const policy of [
+            contentSecurityPolicy({ development: false }),
+            strictScriptPolicy(),
+        ]) {
+            expect(policy).not.toContain('challenges.cloudflare.com')
+            expect(policy).not.toContain('frame-src')
+        }
+    })
+
+    it('lets the browser reach only itself, the beacon and the API origin', () => {
+        const connect = (policy: string) =>
+            policy.split('; ').find(part => part.startsWith('connect-src'))
+        expect(connect(contentSecurityPolicy({ development: false }))).toBe(
+            "connect-src 'self' https://cloudflareinsights.com"
+        )
+        const api = 'https://api.bishy.com.tr'
+        expect(
+            connect(
+                contentSecurityPolicy({ apiOrigin: api, development: false })
+            )
+        ).toBe(`connect-src 'self' https://cloudflareinsights.com ${api}`)
+        expect(connect(strictScriptPolicy(api))).toBe(
+            `connect-src 'self' https://cloudflareinsights.com ${api}`
+        )
+    })
+
+    it('puts the API origin in the policy that securityHeaders sends', () => {
+        const headers = securityHeaders({
+            apiOrigin: 'https://testapi.bishy.com.tr',
+            deployEnv: 'dev',
+            development: false,
+        })
+        expect(value(headers, 'Content-Security-Policy')).toContain(
+            'https://testapi.bishy.com.tr'
+        )
+        expect(value(headers, 'Content-Security-Policy-Report-Only')).toContain(
+            'https://testapi.bishy.com.tr'
+        )
     })
 })
 
