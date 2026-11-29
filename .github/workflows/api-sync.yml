@@ -1,0 +1,69 @@
+name: API sync
+
+on:
+    schedule:
+        - cron: '17 5 * * 1'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: api-sync
+    cancel-in-progress: false
+
+jobs:
+    sync:
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        permissions:
+            contents: read
+        env:
+            OPENAPI_BASIC_PASSWORD: ${{ secrets.OPENAPI_BASIC_PASSWORD }}
+            OPENAPI_BASIC_USER: ${{ secrets.OPENAPI_BASIC_USER }}
+        steps:
+            - id: gate
+              run: |
+                  if [ -z "$OPENAPI_BASIC_USER" ] || [ -z "$OPENAPI_BASIC_PASSWORD" ]; then
+                      echo "::notice title=API sync skipped::Set the OPENAPI_BASIC_USER and OPENAPI_BASIC_PASSWORD repository secrets to enable the sync."
+                      echo "ready=false" >> "$GITHUB_OUTPUT"
+                  else
+                      echo "ready=true" >> "$GITHUB_OUTPUT"
+                  fi
+            - if: steps.gate.outputs.ready == 'true'
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - if: steps.gate.outputs.ready == 'true'
+              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  node-version-file: .node-version
+            - if: steps.gate.outputs.ready == 'true'
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+              with:
+                  bun-version-file: package.json
+            - if: steps.gate.outputs.ready == 'true'
+              run: bun install --frozen-lockfile
+            - if: steps.gate.outputs.ready == 'true'
+              run: bun run api:sync
+            - id: app
+              if: steps.gate.outputs.ready == 'true'
+              uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+              with:
+                  app-id: ${{ vars.APP_ID }}
+                  private-key: ${{ secrets.APP_PRIVATE_KEY }}
+                  permission-contents: write
+                  permission-pull-requests: write
+            - if: steps.gate.outputs.ready == 'true'
+              uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+              with:
+                  token: ${{ steps.app.outputs.token }}
+                  add-paths: packages/api/src/generated
+                  branch: chore/api-sync
+                  delete-branch: true
+                  commit-message: 'chore(api): sync the generated client with the backend spec'
+                  title: 'chore(api): sync the generated client with the backend spec'
+                  body: |
+                      Regenerated `packages/api/src/generated` from the backend spec endpoint with `bun run api:sync`.
+
+                      Review the diff for renamed or removed operations before merging.
