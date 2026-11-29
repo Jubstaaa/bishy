@@ -32,7 +32,12 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         ),
         li: props => <li className="mb-1 leading-7" {...props} />,
         ol: props => <ol className="mb-4 list-decimal ps-6" {...props} />,
-        p: props => <p className="mb-4 leading-7" {...props} />,
+        p: props => (
+            <p
+                className="mb-4 leading-7 [contain-intrinsic-size:auto_6rem] [content-visibility:auto]"
+                {...props}
+            />
+        ),
         Param: QueryValue,
         summary: props => (
             <summary className="cursor-pointer font-medium" {...props} />
