@@ -4,7 +4,7 @@ import { legalDocuments } from '@bishy/content/slugs'
 import { getTranslator } from '@bishy/i18n'
 import Link from 'next/link'
 
-import { PRODUCT_LINKS } from '@/config/navigation'
+import { LEGAL_LINKS, PRODUCT_LINKS } from '@/config/navigation'
 
 export function SiteFooter(): ReactElement {
     const t = getTranslator()
@@ -28,6 +28,13 @@ export function SiteFooter(): ReactElement {
                             <li key={document.slug}>
                                 <Link href={`/${document.slug}`}>
                                     {document.title}
+                                </Link>
+                            </li>
+                        ))}
+                        {LEGAL_LINKS.map(link => (
+                            <li key={link.href}>
+                                <Link href={link.href}>
+                                    {t(`nav.${link.label}`)}
                                 </Link>
                             </li>
                         ))}

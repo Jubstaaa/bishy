@@ -7,6 +7,8 @@ import {
     type AssetEntry,
     COMMITTED_MANIFEST,
     MAX_COMMITTED_BYTES,
+    MAX_DOCUMENT_BYTES,
+    maxBytes,
 } from './assets'
 import heroMedia from './hero-media.json'
 import { DEVICES, MEDIA_DIRECTORY } from './heroMedia'
@@ -57,10 +59,12 @@ describe('committed assets', () => {
         )
     })
 
-    it('stay below one MiB', () => {
+    it('stay below one MiB, or two MiB for the documents under docs', () => {
+        expect(maxBytes('images/hero.webp')).toBe(MAX_COMMITTED_BYTES)
+        expect(maxBytes('docs/brosur.pdf')).toBe(MAX_DOCUMENT_BYTES)
         for (const entry of committed) {
             expect(entry.size, entry.key).toBeLessThanOrEqual(
-                MAX_COMMITTED_BYTES
+                maxBytes(entry.key)
             )
         }
     })

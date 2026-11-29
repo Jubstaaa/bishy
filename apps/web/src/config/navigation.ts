@@ -18,3 +18,7 @@ export const PRODUCT_LINKS: readonly NavLink[] = [
     { href: '/fees-and-limits', label: 'fees' },
     { href: '/faq', label: 'faq' },
 ]
+
+export const LEGAL_LINKS: readonly NavLink[] = [
+    { href: '/todeb-hakem-heyeti', label: 'hakem' },
+]

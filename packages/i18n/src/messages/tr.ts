@@ -149,6 +149,15 @@ export const tr = {
         legal: 'Yasal',
         products: 'Bishy',
     },
+    hakem: {
+        brochure: 'Ek3 - Hakem heyeti broşür',
+        docx: 'Word belgesi',
+        info: 'Ek1 - Bilgilendirme metni',
+        listLabel: 'Hakem heyeti belgeleri',
+        pdf: 'PDF belgesi',
+        regulation: 'Ek2 - Bireysel müşteri hakem heyeti yönetmeliği',
+        title: 'TÖDEB Hakem Heyeti',
+    },
     home: {
         cashbackStrip: 'Cashback ile kazanmak harika <span>bishy</span>',
         cta: 'Cüzdan İndir',
@@ -269,6 +278,8 @@ export const tr = {
             'Bishy hakkında sık sorulan soruların yanıtlarını burada bulabilirsin.',
         feesDescription:
             'Bishy hesabındaki işlemlerin ücretlerini ve hesap limitlerini buradan inceleyebilirsin.',
+        hakemDescription:
+            'TÖDEB Hakem Heyeti başvurusuna ilişkin bilgilendirme metni, yönetmelik ve broşür.',
         title: 'Bishy',
     },
     nav: {
@@ -277,6 +288,7 @@ export const tr = {
         contact: 'İletişim',
         faq: 'SSS',
         fees: 'Ücretler ve Limitler',
+        hakem: 'TÖDEB Hakem Heyeti',
         home: 'Ana Sayfa',
         label: 'Ana gezinme',
         skip: 'Ana içeriğe geç',

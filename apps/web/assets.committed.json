@@ -6,6 +6,24 @@
         "size": 6445
     },
     {
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "key": "docs/birseysel-musteri-hakem-heyetine-iliskin-esas-ve-usulleri-hakkinda-yonetmelik-.docx",
+        "sha256": "8f17340f2aae191795ff1c2047e85745b0c2dbf5a0267d943a94ebc265d0f4b3",
+        "size": 45050
+    },
+    {
+        "contentType": "application/pdf",
+        "key": "docs/hakem-heyeti-brosur.pdf",
+        "sha256": "cf400a1f6d626f099c47c7789f7b38dc002dce1c910289ec9436b408539c1a79",
+        "size": 1119601
+    },
+    {
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "key": "docs/internet-sitesinde-alacak-bilgilendirme-metni-.docx",
+        "sha256": "4771f71b4d2f942bd2cf9f481db0f0e3f8597401d79730824eceb022eeb09d91",
+        "size": 22899
+    },
+    {
         "contentType": "image/png",
         "key": "favicon-96x96.png",
         "sha256": "131a6efb391997dd4e268848f74747f76f2ace29d890fc9a337ae4fd393c03e5",
