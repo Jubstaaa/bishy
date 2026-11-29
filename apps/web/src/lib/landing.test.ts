@@ -106,7 +106,7 @@ afterEach(() => {
 })
 
 describe('loadLanding', () => {
-    it('returns the four sections and asks Next to revalidate every five minutes', async () => {
+    it('returns the four sections and asks Next to revalidate every hour', async () => {
         const fetchMock = respondWith(payloads)
         vi.stubGlobal('fetch', fetchMock)
 
@@ -118,7 +118,7 @@ describe('loadLanding', () => {
         expect(data.limits.limits[0]?.daily).toBe(5000)
         expect(fetchMock).toHaveBeenCalledTimes(4)
         for (const call of fetchMock.mock.calls as [Request, RequestInit][]) {
-            expect(call[1]).toMatchObject({ next: { revalidate: 300 } })
+            expect(call[1]).toMatchObject({ next: { revalidate: 3600 } })
             expect(call[0].headers.get('Platform-Type')).toBe('1')
             expect(call[0].headers.get('Accept-Language')).toBe('tr')
         }

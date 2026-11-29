@@ -79,7 +79,7 @@ The old hero scrolled through 158 desktop and 153 mobile JPEG frames (27 MB and 
 
 ### Pages and data
 
-The home page sets `revalidate = 300` and loads data through `packages/api`. At build time an unreachable API renders the section empty; while serving, a failed revalidation throws so Next keeps the last good page. A cold cache with an unreachable API therefore answers 500 instead of an empty page.
+The home page sets `revalidate = 3600` and loads data through `packages/api`. At build time an unreachable API renders the section empty; while serving, a failed revalidation throws so Next keeps the last good page. A cold cache with an unreachable API therefore answers 500 instead of an empty page.
 
 ### SEO and security
 
@@ -109,7 +109,7 @@ One time setup:
 
 ### ISR cache (KV)
 
-OpenNext's incremental cache is the KV namespace bound as `NEXT_INC_CACHE_KV` (`kvIncrementalCache` in `open-next.config.ts`). There is no R2, D1 or Durable Object. Deploys write the prerendered pages into it (`populateCache`), and a revalidation writes the refreshed page and its four fetch results back. The KV free plan allows 1,000 writes and 100,000 reads per day per account. A revalidation happens at most once per 300 seconds and only when someone visits, and it writes one page entry plus four fetch entries: at most 288 revalidations and 1,440 writes a day under constant traffic, which is above the free write limit; with normal gaps in traffic it stays below, and reads are far below the read limit. If the write limit is hit, writes fail while stale pages keep being served; the options are the Workers Paid plan, or raising `revalidate` and `REVALIDATE_SECONDS` to 900 seconds (at most 480 writes a day). The dev Worker shares the account quota.
+OpenNext's incremental cache is the KV namespace bound as `NEXT_INC_CACHE_KV` (`kvIncrementalCache` in `open-next.config.ts`). There is no R2, D1 or Durable Object. Deploys write the prerendered pages into it (`populateCache`), and a revalidation writes the refreshed page and its four fetch results back. The KV free plan allows 1,000 writes and 100,000 reads per day per account. A revalidation happens at most once per 3600 seconds and only when someone visits, and it writes one page entry plus four fetch entries: at most 24 revalidations and 120 writes a day, far below the free write limit, and reads are far below the read limit. If the write limit is ever hit, writes fail while stale pages keep being served; the option is the Workers Paid plan. The dev Worker shares the account quota.
 
 ### Worker size
 

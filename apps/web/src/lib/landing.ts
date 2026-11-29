@@ -16,7 +16,7 @@ export interface LandingData {
     limits: Limits
 }
 
-export const REVALIDATE_SECONDS = 300
+export const REVALIDATE_SECONDS = 3600
 
 const EMPTY_LIMITS: Limits = { fees: [], limits: [] }
 

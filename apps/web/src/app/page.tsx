@@ -8,7 +8,7 @@ import { faqPageJsonLd, mobileApplicationJsonLd } from '@/lib/jsonld'
 import { loadLanding } from '@/lib/landing'
 import { pageMetadata } from '@/lib/metadata'
 
-export const revalidate = 300
+export const revalidate = 3600
 
 export const metadata: Metadata = pageMetadata({ path: '/' })
 
