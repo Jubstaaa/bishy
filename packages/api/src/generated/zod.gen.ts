@@ -8,7 +8,64 @@ export const zAccountType = z.union([
     z.literal(2)
 ]);
 
-export const zBoolean = z.boolean();
+export const zAuthForgotPasswordModel = z.object({
+    username: z.string()
+});
+
+export const zAuthForgotPasswordVerifyModel = z.object({
+    otpCode: z.string()
+});
+
+export const zAuthLoginModel = z.object({
+    username: z.string(),
+    password: z.string()
+});
+
+export const zAuthLoginVerifyModel = z.object({
+    otpCode: z.string(),
+    password: z.string()
+});
+
+export const zAuthRefreshTokenModel = z.object({
+    refreshToken: z.string(),
+    password: z.string().nullish()
+});
+
+export const zAuthRegisterModel = z.object({
+    dialCode: z.string(),
+    phone: z.string()
+});
+
+export const zAuthRegisterUpdateInfoUserModel = z.object({
+    name: z.string(),
+    surname: z.string(),
+    email: z.string(),
+    password: z.string(),
+    passwordVerify: z.string(),
+    referenceCode: z.string().nullish()
+});
+
+export const zAuthRegisterVerifyModel = z.object({
+    otpCode: z.string()
+});
+
+export const zAuthResetPasswordModel = z.object({
+    password: z.string(),
+    passwordVerify: z.string()
+});
+
+export const zBlockStatus = z.union([
+    z.literal(0),
+    z.literal(1),
+    z.literal(2),
+    z.literal(3),
+    z.literal(4),
+    z.literal(5)
+]);
+
+export const zBrandPaymentFileHandlingModel = z.object({
+    uploadProcessDate: z.iso.datetime()
+});
 
 export const zCallRequestStatus = z.union([
     z.literal(0),
@@ -19,9 +76,71 @@ export const zCallRequestStatus = z.union([
 
 export const zCampaignUsageAmountType = z.union([z.literal(0), z.literal(1)]);
 
+export const zCommonCreateContactModel = z.object({
+    fullName: z.string(),
+    email: z.string(),
+    phone: z.string(),
+    subject: z.string(),
+    message: z.string()
+});
+
+export const zCommonCreateNotificationRequestModel = z.object({
+    key: z.string(),
+    value: z.string()
+});
+
+export const zCommonCreateVposApplyModel = z.object({
+    companyName: z.string(),
+    taxNumber: z.string(),
+    fullName: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    website: z.string(),
+    address: z.string(),
+    companyIndustry: z.string(),
+    dailySalesVolume: z.string(),
+    averageSales: z.string(),
+    monthlySalesVolume: z.string(),
+    minMaxProductPrice: z.string(),
+    isUsingVpos: z.boolean(),
+    providerCompany: z.string().nullish(),
+    balanceTransferDay: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    vposRate: z.number()
+});
+
+export const zCommonGetCommunicationSettingViewModel = z.object({
+    email: z.boolean(),
+    sms: z.boolean()
+});
+
 export const zCommonUpdateCommunicationSettingsModel = z.object({
-    email: zBoolean.optional(),
-    sms: zBoolean.optional()
+    email: z.boolean(),
+    sms: z.boolean()
+});
+
+export const zCommunicationCampaignFilter = z.object({
+    startCreateDate: z.iso.datetime().nullish(),
+    endCreateDate: z.iso.datetime().nullish(),
+    minAccountBalance: z.number().nullish(),
+    maxAccountBalance: z.number().nullish(),
+    currencyId: z.uuid().nullish(),
+    isFirstDepositCompleted: z.boolean().nullish(),
+    transactionType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5),
+        z.literal(6),
+        z.literal(7),
+        z.literal(8),
+        z.literal(9),
+        z.literal(10),
+        z.literal(11)
+    ]).nullish(),
+    transactionStartDate: z.iso.datetime().nullish(),
+    transactionEndDate: z.iso.datetime().nullish()
 });
 
 export const zCommunicationChannel = z.union([
@@ -38,51 +157,569 @@ export const zCurrencyType = z.union([
     z.literal(3)
 ]);
 
+export const zBasicCurrencyViewModel = z.object({
+    id: z.uuid(),
+    title: z.string(),
+    code: z.string(),
+    symbol: z.string(),
+    pattern: z.string(),
+    isSymbolOnRight: z.boolean(),
+    type: zCurrencyType
+});
+
+export const zCustomerAddressVerificationModel = z.object({
+    identityNumber: z.string(),
+    serialNumber: z.string()
+});
+
+export const zCustomerBuyProductModel = z.object({
+    productId: z.uuid()
+});
+
+export const zCustomerCardActivationModel = z.object({
+    number: z.string(),
+    month: z.string(),
+    year: z.string(),
+    cvv: z.string()
+});
+
+export const zCustomerChangeEmailModel = z.object({
+    currentEmail: z.string(),
+    newEmail: z.string()
+});
+
+export const zCustomerChangeEmailVerifyModel = z.object({
+    otpCode: z.string(),
+    token: z.string()
+});
+
+export const zCustomerChangeEmailViewModel = z.object({
+    token: z.string(),
+    expireDate: z.iso.datetime()
+});
+
+export const zCustomerChangePhoneNumberModel = z.object({
+    currentPhoneNumber: z.string(),
+    newDialCode: z.string(),
+    newPhoneNumber: z.string()
+});
+
+export const zCustomerChangePhoneNumberVerifyModel = z.object({
+    otpCode: z.string(),
+    token: z.string()
+});
+
+export const zCustomerChangePhoneNumberViewModel = z.object({
+    token: z.string(),
+    expireDate: z.iso.datetime()
+});
+
+export const zCustomerCreateBankAccountForCustomerModel = z.object({
+    name: z.string(),
+    iban: z.string()
+});
+
+export const zCustomerCreateBankCardForCustomerModel = z.object({
+    name: z.string(),
+    number: z.string(),
+    month: z.string(),
+    year: z.string(),
+    cvv: z.string()
+});
+
+export const zCustomerCreateBlockForCustomerModel = z.object({
+    blockedCustomerId: z.uuid(),
+    blockActionIds: z.array(z.uuid())
+});
+
+export const zCustomerCreateCardForCustomerModel = z.object({
+    accountId: z.uuid(),
+    cardTypeId: z.uuid(),
+    districtId: z.uuid().nullish(),
+    address: z.string().nullish()
+});
+
+export const zCustomerCreateFeedbackForCustomerModel = z.object({
+    feedbackTemplateId: z.uuid()
+});
+
+export const zCustomerCreateFriendForCustomerModel = z.object({
+    accountCode: z.string().nullish(),
+    phoneNumber: z.string().nullish(),
+    email: z.string().nullish()
+});
+
+export const zCustomerCreateInviteListForCustomerViewModel = z.object({
+    phoneNumber: z.string(),
+    isExist: z.boolean()
+});
+
+export const zCustomerCreatePreciousMetalBuyViewModel = z.object({
+    token: z.string(),
+    fixedPrice: z.number(),
+    currency: zBasicCurrencyViewModel,
+    preciousMetalCurrency: zBasicCurrencyViewModel,
+    expireDate: z.iso.datetime()
+});
+
+export const zCustomerCreatePreciousMetalSellViewModel = z.object({
+    token: z.string(),
+    fixedPrice: z.number(),
+    currency: zBasicCurrencyViewModel,
+    preciousMetalCurrency: zBasicCurrencyViewModel,
+    expireDate: z.iso.datetime()
+});
+
 export const zCustomerDenyTransferRequestModel = z.object({
-    canResendRequest: zBoolean.optional()
+    canResendRequest: z.boolean()
+});
+
+export const zCustomerEmailVerificationCompleteModel = z.object({
+    otpCode: z.string(),
+    token: z.string()
+});
+
+export const zCustomerEmailVerificationViewModel = z.object({
+    token: z.string(),
+    expireDate: z.iso.datetime()
+});
+
+export const zCustomerGetAccountDetailsForCustomerViewModel = z.object({
+    title: z.string(),
+    description: z.string(),
+    value: z.string()
+});
+
+export const zCustomerGetAccountSummaryForCustomerCardSpend = z.object({
+    category: z.string(),
+    amount: z.number(),
+    color: z.string()
+});
+
+export const zCustomerGetAccountSummaryForCustomerViewModel = z.object({
+    totalIncoming: z.number(),
+    incomingTransfer: z.number(),
+    incomingCashBack: z.number(),
+    totalOutgoing: z.number(),
+    outgoingPhysicalCard: z.number(),
+    outgoingVirtualCard: z.number(),
+    outgoingTransfer: z.number(),
+    depositMoney: z.number(),
+    outgoingQr: z.number(),
+    withdrawMoney: z.number(),
+    outgoingBillPayment: z.number(),
+    earnedPoints: z.number(),
+    fiatCurrency: zBasicCurrencyViewModel,
+    pointCurrency: zBasicCurrencyViewModel,
+    cardSpendList: z.array(zCustomerGetAccountSummaryForCustomerCardSpend).nullish()
+});
+
+export const zCustomerGetBlockedActionsForCustomerViewModel = z.object({
+    id: z.uuid(),
+    name: z.string()
+});
+
+export const zCustomerGetFeedbackTemplatesForCustomerViewModel = z.object({
+    id: z.uuid(),
+    title: z.string(),
+    message: z.string()
+});
+
+export const zCustomerIdCardBackSideVerificationModel = z.object({
+    image: z.string()
+});
+
+export const zCustomerIdCardBackSideVerificationViewModel = z.object({
+    encodedMrzString: z.string()
+});
+
+export const zCustomerIdCardFrontSideVerificationModel = z.object({
+    image: z.string()
+});
+
+export const zCustomerIdCardNfcVerificationModel = z.object({
+    dg1Base64: z.string().nullish(),
+    dg2Base64: z.string().nullish(),
+    dg3Base64: z.string().nullish(),
+    dg4Base64: z.string().nullish(),
+    dg5Base64: z.string().nullish(),
+    dg6Base64: z.string().nullish(),
+    dg7Base64: z.string().nullish(),
+    dg8Base64: z.string().nullish(),
+    dg9Base64: z.string().nullish(),
+    dg10Base64: z.string().nullish(),
+    dg11Base64: z.string().nullish(),
+    dg12Base64: z.string().nullish(),
+    dg13Base64: z.string().nullish(),
+    dg14Base64: z.string().nullish(),
+    dg15Base64: z.string().nullish(),
+    dg16Base64: z.string().nullish(),
+    efComBase64: z.string(),
+    challangeBase64: z.string(),
+    activeAuthenticationResponseBase64: z.string(),
+    mrzString: z.string(),
+    efSodBase64: z.string()
+});
+
+export const zCustomerSelfieVerificationModel = z.object({
+    firstImage: z.string(),
+    otherImages: z.array(z.string())
+});
+
+export const zCustomerUpdateBankAccountForCustomerModel = z.object({
+    name: z.string(),
+    iban: z.string()
+});
+
+export const zCustomerUpdateBankCardForCustomerModel = z.object({
+    name: z.string()
 });
 
 export const zCustomerUpdateCardAuthSettingsForCustomerModel = z.object({
-    useOnlinePayment: zBoolean.optional(),
-    useContactlessPayment: zBoolean.optional()
+    useOnlinePayment: z.boolean(),
+    useContactlessPayment: z.boolean()
 });
-
-export const zDateTime = z.iso.datetime();
-
-export const zBrandPaymentFileHandlingModel = z.object({
-    uploadProcessDate: zDateTime.optional()
-});
-
-export const zDecimal = z.union([
-    z.number(),
-    z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-]);
 
 export const zCustomerUpdateFiatDepositAmountModel = z.object({
-    amount: zDecimal.optional()
+    amount: z.number()
+});
+
+export const zCustomerUpdateFiatTransferAmountModel = z.object({
+    amount: z.number(),
+    description: z.string().nullish()
 });
 
 export const zCustomerUpdateFiatWithdrawAmountModel = z.object({
-    amount: zDecimal.optional()
+    amount: z.number()
 });
 
 export const zCustomerUpdateFiatWithdrawWithQrAmountModel = z.object({
-    amount: zDecimal.optional()
+    amount: z.number()
 });
 
 export const zCustomerUpdatePreciousMetalBuyAmountModel = z.object({
-    isFiatAmount: zBoolean.optional(),
-    amount: zDecimal.optional()
+    isFiatAmount: z.boolean(),
+    amount: z.number()
+});
+
+export const zCustomerUpdatePreciousMetalBuyAmountViewModel = z.object({
+    token: z.string(),
+    preciousMetalAmount: z.number(),
+    amount: z.number(),
+    fee: z.number(),
+    total: z.number(),
+    fixedPrice: z.number(),
+    point: z.number(),
+    currency: zBasicCurrencyViewModel,
+    preciousMetalCurrency: zBasicCurrencyViewModel,
+    expireDate: z.iso.datetime()
 });
 
 export const zCustomerUpdatePreciousMetalSellAmountModel = z.object({
-    isFiatAmount: zBoolean.optional(),
-    amount: zDecimal.optional()
+    isFiatAmount: z.boolean(),
+    amount: z.number()
 });
+
+export const zCustomerUpdatePreciousMetalSellAmountViewModel = z.object({
+    token: z.string(),
+    preciousMetalAmount: z.number(),
+    amount: z.number(),
+    fee: z.number(),
+    total: z.number(),
+    fixedPrice: z.number(),
+    point: z.number(),
+    currency: zBasicCurrencyViewModel,
+    preciousMetalCurrency: zBasicCurrencyViewModel,
+    expireDate: z.iso.datetime()
+});
+
+export const zDeliveryStatus = z.union([
+    z.literal(0),
+    z.literal(1),
+    z.literal(2),
+    z.literal(3),
+    z.literal(4),
+    z.literal(5),
+    z.literal(6),
+    z.literal(7),
+    z.literal(8),
+    z.literal(9)
+]);
 
 export const zDiscountType = z.union([z.literal(0), z.literal(1)]);
 
-export const zDouble = z.number();
+export const zEmployeeCreateBankModel = z.object({
+    lightImage: z.string(),
+    darkImage: z.string(),
+    name: z.string(),
+    code: z.string()
+});
+
+export const zEmployeeCreateBrandModel = z.object({
+    userId: z.uuid(),
+    roleId: z.uuid(),
+    employeeId: z.uuid(),
+    password: z.string(),
+    title: z.string()
+});
+
+export const zEmployeeCreateCommunicationCampaignFilterModel = z.object({
+    cashbackId: z.uuid().nullish(),
+    cardTypeId: z.uuid().nullish(),
+    startCreateDate: z.iso.datetime().nullish(),
+    endCreateDate: z.iso.datetime().nullish(),
+    minAccountBalance: z.number().nullish(),
+    maxAccountBalance: z.number().nullish(),
+    currencyId: z.uuid().nullish(),
+    isFirstDepositCompleted: z.boolean().nullish(),
+    isEmailVerified: z.boolean().nullish(),
+    transactionType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5),
+        z.literal(6),
+        z.literal(7),
+        z.literal(8),
+        z.literal(9),
+        z.literal(10),
+        z.literal(11)
+    ]).nullish(),
+    transactionStartDate: z.iso.datetime().nullish(),
+    transactionEndDate: z.iso.datetime().nullish(),
+    minTransactionVolume: z.number().nullish(),
+    maxTransactionVolume: z.number().nullish(),
+    hasSmsPermission: z.boolean().nullish(),
+    hasCard: z.boolean().nullish(),
+    operatingSystem: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5),
+        z.literal(6),
+        z.literal(7)
+    ]).nullish(),
+    sortBy: z.string().nullish(),
+    isDescending: z.boolean()
+});
+
+export const zEmployeeCreateCommunicationCampaignParameterModel = z.object({
+    tag: z.string(),
+    value: z.string()
+});
+
+export const zEmployeeCreateCommunicationCampaignNotificationModel = z.object({
+    templateId: z.uuid().nullish(),
+    templateConfigId: z.uuid().nullish(),
+    title: z.string().nullish(),
+    content: z.string().nullish(),
+    platformType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).nullish(),
+    type: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5),
+        z.literal(6),
+        z.literal(7),
+        z.literal(8)
+    ]).nullish(),
+    userType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).nullish(),
+    parameters: z.array(zEmployeeCreateCommunicationCampaignParameterModel)
+});
+
+export const zEmployeeCreateCommunicationCampaignSmsModel = z.object({
+    templateId: z.uuid().nullish(),
+    content: z.string().nullish(),
+    userType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).nullish(),
+    parameters: z.array(zEmployeeCreateCommunicationCampaignParameterModel)
+});
+
+export const zEmployeeCreateCommunicationCampaignModel = z.object({
+    title: z.string(),
+    description: z.string().nullish(),
+    deliveryDate: z.iso.datetime().nullish(),
+    channel: zCommunicationChannel,
+    filter: zEmployeeCreateCommunicationCampaignFilterModel,
+    notification: zEmployeeCreateCommunicationCampaignNotificationModel.nullish(),
+    sms: zEmployeeCreateCommunicationCampaignSmsModel.nullish()
+});
+
+export const zEmployeeCreateContractedBankAccountModel = z.object({
+    accountHolder: z.string(),
+    iban: z.string()
+});
+
+export const zEmployeeCreateCorporateModel = z.object({
+    userId: z.uuid(),
+    roleId: z.uuid(),
+    veParaUserId: z.string(),
+    name: z.string(),
+    displayName: z.string(),
+    accountCode: z.string(),
+    password: z.string()
+});
+
+export const zEmployeeCreateCurrencyLocalizationModel = z.object({
+    title: z.string(),
+    accountTitle: z.string(),
+    symbol: z.string(),
+    languageCode: z.string()
+});
+
+export const zEmployeeCreateCurrencyModel = z.object({
+    code: z.string(),
+    pattern: z.string(),
+    type: zCurrencyType,
+    accountImage: z.string(),
+    canCreateAccount: z.boolean(),
+    isSymbolOnRight: z.boolean(),
+    accountGradientStops: z.array(z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' })),
+    accountLightGradientColors: z.array(z.coerce.bigint().min(BigInt('-9223372036854775808'), { error: 'Invalid value: Expected int64 to be >= -9223372036854775808' }).max(BigInt('9223372036854775807'), { error: 'Invalid value: Expected int64 to be <= 9223372036854775807' })),
+    accountDarkGradientColors: z.array(z.coerce.bigint().min(BigInt('-9223372036854775808'), { error: 'Invalid value: Expected int64 to be >= -9223372036854775808' }).max(BigInt('9223372036854775807'), { error: 'Invalid value: Expected int64 to be <= 9223372036854775807' })),
+    localizations: z.array(zEmployeeCreateCurrencyLocalizationModel)
+});
+
+export const zEmployeeCreateEmployeeModel = z.object({
+    userId: z.uuid(),
+    roleId: z.uuid(),
+    password: z.string()
+});
+
+export const zEmployeeCreateFaqLocalizationModel = z.object({
+    question: z.string(),
+    answer: z.string(),
+    languageCode: z.string()
+});
+
+export const zEmployeeCreateFeedbackTemplateLocalizationModel = z.object({
+    title: z.string(),
+    message: z.string(),
+    response: z.string(),
+    languageCode: z.string()
+});
+
+export const zEmployeeCreateFortuneWheelModel = z.object({
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    probability: z.number(),
+    amount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' })
+});
+
+export const zEmployeeCreateNotificationParameterModel = z.object({
+    tag: z.string(),
+    value: z.string()
+});
+
+export const zEmployeeCreateNotificationModel = z.object({
+    userId: z.uuid(),
+    templateId: z.uuid().nullish(),
+    templateConfigId: z.uuid().nullish(),
+    title: z.string().nullish(),
+    content: z.string().nullish(),
+    platformType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).nullish(),
+    type: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5),
+        z.literal(6),
+        z.literal(7),
+        z.literal(8)
+    ]).nullish(),
+    userType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).nullish(),
+    parameters: z.array(zEmployeeCreateNotificationParameterModel)
+});
+
+export const zEmployeeCreateProductStockModel = z.object({
+    productId: z.uuid(),
+    amount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' })
+});
+
+export const zEmployeeCreateRoleLocalizationModel = z.object({
+    name: z.string(),
+    description: z.string(),
+    languageCode: z.string()
+});
+
+export const zEmployeeCreateSmsParameterModel = z.object({
+    tag: z.string(),
+    value: z.string()
+});
+
+export const zEmployeeCreateSmsModel = z.object({
+    userId: z.uuid(),
+    templateId: z.uuid().nullish(),
+    content: z.string().nullish(),
+    userType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).nullish(),
+    parameters: z.array(zEmployeeCreateSmsParameterModel)
+});
+
+export const zEmployeeCreateSmsTemplateLocalizationModel = z.object({
+    content: z.string(),
+    languageCode: z.string()
+});
+
+export const zEmployeeCreateSplashModel = z.object({
+    image: z.string(),
+    name: z.string(),
+    startDate: z.iso.datetime(),
+    endDate: z.iso.datetime(),
+    onlyUseTime: z.boolean()
+});
+
+export const zEmployeeCreateTemplateParameterLocalizationModel = z.object({
+    name: z.string(),
+    languageCode: z.string()
+});
+
+export const zEmployeeCreateTemplateParameterModel = z.object({
+    tag: z.string(),
+    databaseField: z.string().nullish(),
+    fieldType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5)
+    ]).nullish(),
+    localizations: z.array(zEmployeeCreateTemplateParameterLocalizationModel)
+});
 
 export const zEmployeeCustomerEventType = z.union([
     z.literal(0),
@@ -92,6 +729,102 @@ export const zEmployeeCustomerEventType = z.union([
     z.literal(4),
     z.literal(5)
 ]);
+
+export const zEmployeeGetDashboardInfoViewModel = z.object({
+    totalUnCompletedUserCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    totalCompletedUserCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    totalUserCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    totalBalanceInWallet: z.number(),
+    dailyNewCompletedUserCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    dailyNewUnCompletedUserCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    dailyUserCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    dailyTransferCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    dailyDepositCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    dailyWithdrawCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    dailyCancelCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    dailyRefundCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    dailyPaymentCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    dailyCashbackCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    dailyTransferAmount: z.number(),
+    dailyDepositAmount: z.number(),
+    dailyWithdrawAmount: z.number(),
+    dailyCancelAmount: z.number(),
+    dailyRefundAmount: z.number(),
+    dailyPaymentAmount: z.number(),
+    dailyCashbackAmount: z.number(),
+    dailyCreatedVirtualCardCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    dailyVirtualCardPaymentCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    dailyVirtualCardPaymentAmount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    dailyCreatedPhysicalCardCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    dailyPhysicalCardPaymentCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    dailyPhysicalCardPaymentAmount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    dailyQrPaymentCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    dailyQrPaymentAmount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' })
+});
+
+export const zEmployeeGetPermissionsViewModel = z.object({
+    id: z.uuid(),
+    key: z.string(),
+    name: z.string(),
+    status: z.boolean()
+});
+
+export const zEmployeeGetPermissionGroupsViewModel = z.object({
+    key: z.string(),
+    name: z.string(),
+    permissions: z.array(zEmployeeGetPermissionsViewModel)
+});
+
+export const zEmployeeGetProductStockByIdViewModel = z.object({
+    id: z.uuid(),
+    productId: z.uuid(),
+    customerFullName: z.string().nullish(),
+    customerAccountCode: z.string().nullish(),
+    customerPhone: z.string().nullish(),
+    customerEmail: z.string().nullish(),
+    productName: z.string(),
+    deliveryStatus: zDeliveryStatus,
+    productCode: z.string(),
+    value: z.string().nullish()
+});
+
+export const zEmployeeUpdateCallRequestModel = z.object({
+    callRequestStatus: zCallRequestStatus,
+    callCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' })
+});
+
+export const zEmployeeUpdateCurrencyLocalizationModel = z.object({
+    title: z.string(),
+    accountTitle: z.string(),
+    symbol: z.string(),
+    languageCode: z.string()
+});
+
+export const zEmployeeUpdateCurrencyModel = z.object({
+    code: z.string(),
+    pattern: z.string(),
+    accountImage: z.string(),
+    canCreateAccount: z.boolean(),
+    isSymbolOnRight: z.boolean(),
+    accountGradientStops: z.array(z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' })),
+    accountLightGradientColors: z.array(z.coerce.bigint().min(BigInt('-9223372036854775808'), { error: 'Invalid value: Expected int64 to be >= -9223372036854775808' }).max(BigInt('9223372036854775807'), { error: 'Invalid value: Expected int64 to be <= 9223372036854775807' })),
+    accountDarkGradientColors: z.array(z.coerce.bigint().min(BigInt('-9223372036854775808'), { error: 'Invalid value: Expected int64 to be >= -9223372036854775808' }).max(BigInt('9223372036854775807'), { error: 'Invalid value: Expected int64 to be <= 9223372036854775807' })),
+    localizations: z.array(zEmployeeUpdateCurrencyLocalizationModel)
+});
+
+export const zEmployeeUpdateCustomerModel = z.object({
+    name: z.string(),
+    surname: z.string(),
+    dialCode: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    isBlocked: z.boolean(),
+    permissions: z.array(z.uuid())
+});
+
+export const zEmployeeUpdateFeedbackModel = z.object({
+    response: z.string().nullish()
+});
 
 export const zEntityPlatformType = z.union([
     z.literal(0),
@@ -105,13 +838,853 @@ export const zEntityStatus = z.union([
     z.literal(2)
 ]);
 
+export const zCommonGetCitiesByCountryViewModel = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zCommonGetCountriesViewModel = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zCommonGetDistrictsByCityViewModel = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zCommonGetNeighbourhoodsByDistrictViewModel = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zCustomerGetFaqsForCustomerViewModel = z.object({
+    id: z.uuid(),
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    question: z.string(),
+    answer: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zCustomerUpdateTransferRequestAmountModel = z.object({
+    amount: z.number(),
+    description: z.string().nullish(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeCreateBankBinModel = z.object({
+    bankId: z.uuid(),
+    bin: z.string(),
+    panLength: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    status: zEntityStatus
+});
+
+export const zEmployeeCreateCardTypeLocalizationModel = z.object({
+    image: z.string().nullish(),
+    name: z.string(),
+    description: z.string(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeCreateCardTypeModel = z.object({
+    productCode: z.string(),
+    isVirtual: z.boolean(),
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeCreateCardTypeLocalizationModel)
+});
+
+export const zEmployeeCreateCashbackLocalizationModel = z.object({
+    lightThumbnail: z.string().nullish(),
+    darkThumbnail: z.string().nullish(),
+    image: z.string().nullish(),
+    title: z.string(),
+    description: z.string(),
+    termsOfUse: z.string(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeCreateCashbackModel = z.object({
+    currencyId: z.uuid(),
+    organizationId: z.uuid(),
+    veParaCashbackId: z.string().nullish(),
+    discount: z.number(),
+    profit: z.number(),
+    discountType: zDiscountType,
+    maxDiscountAmount: z.number().nullish(),
+    maxUsageAmount: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }).nullish(),
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    startDate: z.iso.datetime(),
+    endDate: z.iso.datetime().nullish(),
+    status: zEntityStatus,
+    campaignUsageAmountType: zCampaignUsageAmountType,
+    localizations: z.array(zEmployeeCreateCashbackLocalizationModel)
+});
+
+export const zEmployeeCreateNotificationTemplateConfigLocalizationModel = z.object({
+    title: z.string(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeCreateNotificationTemplateConfigModel = z.object({
+    sound: z.string(),
+    androidChannelId: z.string(),
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeCreateNotificationTemplateConfigLocalizationModel)
+});
+
+export const zEmployeeCreateNotificationTemplateLocalizationModel = z.object({
+    image: z.string().nullish(),
+    title: z.string(),
+    content: z.string(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeCreateOrganizationCategoryLocalizationModel = z.object({
+    title: z.string(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeCreateOrganizationCategoryModel = z.object({
+    lightImage: z.string().nullish(),
+    darkImage: z.string().nullish(),
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeCreateOrganizationCategoryLocalizationModel)
+});
+
+export const zEmployeeCreateOrganizationModel = z.object({
+    organizationCategoryId: z.uuid(),
+    image: z.string(),
+    name: z.string(),
+    definitionKey: z.string().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeCreateProductLocalizationModel = z.object({
+    lightImage: z.string().nullish(),
+    darkImage: z.string().nullish(),
+    name: z.string(),
+    description: z.string(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeCreateStoryCategoryLocalizationModel = z.object({
+    lightImage: z.string().nullish(),
+    darkImage: z.string().nullish(),
+    title: z.string().nullish(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeCreateStoryCategoryModel = z.object({
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeCreateStoryCategoryLocalizationModel)
+});
+
+export const zEmployeeGetAccountByIdViewModel = z.object({
+    id: z.uuid(),
+    currencyId: z.uuid(),
+    iban: z.string(),
+    balance: z.number(),
+    creditBalance: z.number(),
+    debitBalance: z.number(),
+    isDefault: z.boolean(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetAccountsViewModel = z.object({
+    id: z.uuid(),
+    iban: z.string(),
+    balance: z.number(),
+    creditBalance: z.number(),
+    debitBalance: z.number(),
+    isDefault: z.boolean(),
+    currency: zBasicCurrencyViewModel,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCallRequestByIdViewModel = z.object({
+    id: z.uuid(),
+    userId: z.uuid(),
+    customerId: z.uuid(),
+    name: z.string(),
+    phone: z.string(),
+    surname: z.string(),
+    callRequestStatus: zCallRequestStatus,
+    callCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCallRequestsViewModel = z.object({
+    id: z.uuid(),
+    userId: z.uuid(),
+    phone: z.string(),
+    name: z.string(),
+    surname: z.string(),
+    callRequestStatus: zCallRequestStatus,
+    callCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCommunicationCampaignByIdViewModel = z.object({
+    id: z.uuid(),
+    title: z.string(),
+    description: z.string().nullish(),
+    channel: zCommunicationChannel,
+    filter: zCommunicationCampaignFilter,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCommunicationCampaignsViewModel = z.object({
+    id: z.uuid(),
+    title: z.string(),
+    description: z.string().nullish(),
+    channel: zCommunicationChannel,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetContactByIdViewModel = z.object({
+    id: z.uuid(),
+    fullName: z.string(),
+    email: z.string(),
+    phone: z.string(),
+    subject: z.string(),
+    message: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetContactsViewModel = z.object({
+    id: z.uuid(),
+    fullName: z.string(),
+    email: z.string(),
+    phone: z.string(),
+    subject: z.string(),
+    message: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCurrenciesViewModel = z.object({
+    id: z.uuid(),
+    title: z.string(),
+    code: z.string(),
+    symbol: z.string(),
+    isSymbolOnRight: z.boolean(),
+    type: zCurrencyType,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCurrencyByIdLocalizationsViewModel = z.object({
+    id: z.uuid(),
+    title: z.string(),
+    accountTitle: z.string(),
+    symbol: z.string(),
+    languageCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCustomerAuthorizationAttemptsViewModel = z.object({
+    ipAddress: z.string(),
+    deviceId: z.string(),
+    appInformation: z.string(),
+    deviceName: z.string(),
+    operatingSystem: z.string(),
+    latitude: z.number(),
+    longitude: z.number(),
+    isSuccess: z.boolean(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetFaqByIdLocalizationsViewModel = z.object({
+    id: z.uuid(),
+    question: z.string(),
+    answer: z.string(),
+    languageCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetFeedbackTemplateByIdLocalizationsViewModel = z.object({
+    id: z.uuid(),
+    title: z.string(),
+    message: z.string(),
+    response: z.string(),
+    languageCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetNotificationTemplateConfigByIdLocalizationsViewModel = z.object({
+    id: z.uuid(),
+    title: z.string(),
+    languageCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetNotificationTemplateConfigByIdViewModel = z.object({
+    id: z.uuid(),
+    sound: z.string(),
+    androidChannelId: z.string(),
+    localizations: z.array(zEmployeeGetNotificationTemplateConfigByIdLocalizationsViewModel),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetNotificationTemplateConfigsViewModel = z.object({
+    id: z.uuid(),
+    sound: z.string(),
+    androidChannelId: z.string(),
+    title: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetOrganizationCategoryByIdLocalizationsViewModel = z.object({
+    id: z.uuid(),
+    title: z.string(),
+    languageCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetReferenceCodeByIdViewModel = z.object({
+    id: z.uuid(),
+    userId: z.uuid(),
+    currencyId: z.uuid().nullish(),
+    code: z.string(),
+    isDefault: z.boolean(),
+    startDate: z.iso.datetime().nullish(),
+    endDate: z.iso.datetime().nullish(),
+    referrerAmount: z.number(),
+    referredAmount: z.number(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetReferenceCodesViewModel = z.object({
+    id: z.uuid(),
+    userId: z.uuid(),
+    currencyId: z.uuid().nullish(),
+    code: z.string(),
+    isDefault: z.boolean(),
+    startDate: z.iso.datetime().nullish(),
+    endDate: z.iso.datetime().nullish(),
+    referrerAmount: z.number(),
+    referredAmount: z.number(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetRoleByIdLocalizationsViewModel = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    description: z.string(),
+    languageCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetSmsTemplateByIdLocalizationsViewModel = z.object({
+    id: z.uuid(),
+    content: z.string(),
+    languageCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetSmsViewModel = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    surname: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    content: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetTemplateParameterByIdLocalizationsViewModel = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    languageCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetUnCompletedCustomersViewModel = z.object({
+    userId: z.uuid(),
+    name: z.string(),
+    surname: z.string(),
+    email: z.string(),
+    phone: z.string(),
+    identityNumber: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetUsersViewModel = z.object({
+    id: z.uuid(),
+    email: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetVposAppliesViewModel = z.object({
+    id: z.uuid(),
+    companyName: z.string(),
+    taxNumber: z.string(),
+    fullName: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    website: z.string(),
+    address: z.string(),
+    companyIndustry: z.string(),
+    dailySalesVolume: z.string(),
+    averageSales: z.string(),
+    monthlySalesVolume: z.string(),
+    minMaxProductPrice: z.string(),
+    isUsingVpos: z.boolean(),
+    providerCompany: z.string().nullish(),
+    balanceTransferDay: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    vposRate: z.number(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetVposApplyByIdViewModel = z.object({
+    id: z.uuid(),
+    companyName: z.string(),
+    taxNumber: z.string(),
+    fullName: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    website: z.string(),
+    address: z.string(),
+    companyIndustry: z.string(),
+    dailySalesVolume: z.string(),
+    averageSales: z.string(),
+    monthlySalesVolume: z.string(),
+    minMaxProductPrice: z.string(),
+    isUsingVpos: z.boolean(),
+    providerCompany: z.string().nullish(),
+    balanceTransferDay: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    vposRate: z.number(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateBankAccountModel = z.object({
+    name: z.string(),
+    iban: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateBankBinModel = z.object({
+    bankId: z.uuid(),
+    bin: z.string(),
+    panLength: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateBankModel = z.object({
+    lightImage: z.string(),
+    darkImage: z.string(),
+    name: z.string(),
+    code: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateBrandModel = z.object({
+    roleId: z.uuid(),
+    title: z.string(),
+    password: z.string().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateCardTypeLocalizationModel = z.object({
+    image: z.string().nullish(),
+    name: z.string(),
+    description: z.string(),
+    id: z.uuid().nullish(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateCardTypeModel = z.object({
+    productCode: z.string(),
+    localizations: z.array(zEmployeeUpdateCardTypeLocalizationModel),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateCashbackLocalizationModel = z.object({
+    lightThumbnail: z.string().nullish(),
+    darkThumbnail: z.string().nullish(),
+    image: z.string().nullish(),
+    title: z.string(),
+    description: z.string(),
+    termsOfUse: z.string(),
+    id: z.uuid().nullish(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateCashbackModel = z.object({
+    veParaCashbackId: z.string().nullish(),
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    discount: z.number(),
+    profit: z.number(),
+    startDate: z.iso.datetime(),
+    endDate: z.iso.datetime().nullish(),
+    status: zEntityStatus,
+    campaignUsageAmountType: zCampaignUsageAmountType,
+    localizations: z.array(zEmployeeUpdateCashbackLocalizationModel)
+});
+
+export const zEmployeeUpdateContractedBankAccountModel = z.object({
+    accountHolder: z.string(),
+    iban: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateCorporateModel = z.object({
+    roleId: z.uuid(),
+    name: z.string(),
+    displayName: z.string(),
+    password: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateEmployeeModel = z.object({
+    roleId: z.uuid(),
+    password: z.string().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateFaqLocalizationModel = z.object({
+    id: z.uuid().nullish(),
+    question: z.string(),
+    answer: z.string(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateFeedbackTemplateLocalizationModel = z.object({
+    id: z.uuid().nullish(),
+    title: z.string(),
+    message: z.string(),
+    response: z.string(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateFortuneWheelModel = z.object({
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    probability: z.number(),
+    amount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateNotificationTemplateConfigLocalizationModel = z.object({
+    title: z.string(),
+    id: z.uuid().nullish(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateNotificationTemplateConfigModel = z.object({
+    sound: z.string(),
+    androidChannelId: z.string(),
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeUpdateNotificationTemplateConfigLocalizationModel)
+});
+
+export const zEmployeeUpdateNotificationTemplateLocalizationModel = z.object({
+    image: z.string().nullish(),
+    title: z.string(),
+    content: z.string(),
+    id: z.uuid().nullish(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateOrganizationCategoryLocalizationModel = z.object({
+    id: z.uuid().nullish(),
+    title: z.string(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateOrganizationCategoryModel = z.object({
+    lightImage: z.string().nullish(),
+    darkImage: z.string().nullish(),
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeUpdateOrganizationCategoryLocalizationModel)
+});
+
+export const zEmployeeUpdateOrganizationModel = z.object({
+    organizationCategoryId: z.uuid(),
+    image: z.string(),
+    name: z.string(),
+    definitionKey: z.string().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateProductLocalizationModel = z.object({
+    id: z.uuid().nullish(),
+    name: z.string(),
+    description: z.string(),
+    lightImage: z.string().nullish(),
+    darkImage: z.string().nullish(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateProductStockModel = z.object({
+    productId: z.uuid(),
+    value: z.string(),
+    status: zEntityStatus
+});
+
 export const zEmployeeUpdateReferenceCodeModel = z.object({
     startDate: z.iso.datetime().nullish(),
     endDate: z.iso.datetime().nullish(),
-    status: zEntityStatus.optional()
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateRoleLocalizationModel = z.object({
+    id: z.uuid().nullish(),
+    name: z.string(),
+    description: z.string(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateRoleModel = z.object({
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeUpdateRoleLocalizationModel),
+    permissions: z.array(z.uuid())
+});
+
+export const zEmployeeUpdateSmsTemplateLocalizationModel = z.object({
+    id: z.uuid().nullish(),
+    content: z.string(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateSplashModel = z.object({
+    image: z.string(),
+    name: z.string(),
+    startDate: z.iso.datetime(),
+    endDate: z.iso.datetime(),
+    onlyUseTime: z.boolean(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateStoryCategoryLocalizationModel = z.object({
+    id: z.uuid().nullish(),
+    title: z.string(),
+    lightImage: z.string().nullish(),
+    darkImage: z.string().nullish(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateStoryCategoryModel = z.object({
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeUpdateStoryCategoryLocalizationModel)
+});
+
+export const zEmployeeUpdateTemplateParameterLocalizationModel = z.object({
+    id: z.uuid().nullish(),
+    name: z.string(),
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateTemplateParameterModel = z.object({
+    databaseField: z.string().nullish(),
+    fieldType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5)
+    ]).nullish(),
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeUpdateTemplateParameterLocalizationModel)
+});
+
+export const zErrorResponse = z.object({
+    error: z.string()
+});
+
+export const zFeedbackStatus = z.union([z.literal(0), z.literal(1)]);
+
+export const zCustomerGetFeedbacksForCustomerViewModel = z.object({
+    id: z.uuid(),
+    title: z.string(),
+    message: z.string(),
+    response: z.string().nullish(),
+    feedbackStatus: zFeedbackStatus,
+    date: z.iso.datetime()
+});
+
+export const zEmployeeGetFeedbackByIdForCustomerViewModel = z.object({
+    id: z.uuid(),
+    title: z.string(),
+    message: z.string(),
+    response: z.string().nullish(),
+    feedbackStatus: zFeedbackStatus,
+    date: z.iso.datetime(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetFeedbackByIdViewModel = z.object({
+    id: z.uuid(),
+    customerId: z.uuid(),
+    phone: z.string(),
+    title: z.string(),
+    message: z.string(),
+    defaultResponse: z.string(),
+    customerName: z.string(),
+    customerSurname: z.string(),
+    customerAccountCode: z.string(),
+    feedbackResponseTemplateId: z.uuid().nullish(),
+    response: z.string().nullish(),
+    feedbackStatus: zFeedbackStatus,
+    date: z.iso.datetime(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetFeedbacksViewModel = z.object({
+    id: z.uuid(),
+    customerName: z.string(),
+    customerSurname: z.string(),
+    customerAccountCode: z.string(),
+    feedbackStatus: zFeedbackStatus,
+    date: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish()
 });
 
 export const zFeedbackTemplateType = z.union([z.literal(0), z.literal(1)]).default(0);
+
+export const zFieldType = z.union([
+    z.literal(0),
+    z.literal(1),
+    z.literal(2),
+    z.literal(3),
+    z.literal(4),
+    z.literal(5)
+]);
+
+export const zEmployeeGetNotificationTemplatesParametersViewModel = z.object({
+    id: z.uuid(),
+    tag: z.string(),
+    name: z.string(),
+    fieldType: zFieldType,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetSmsTemplatesParametersViewModel = z.object({
+    id: z.uuid(),
+    tag: z.string(),
+    name: z.string(),
+    fieldType: zFieldType,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetTemplateParameterByIdViewModel = z.object({
+    id: z.uuid(),
+    tag: z.string(),
+    databaseField: z.string().nullish(),
+    fieldType: zFieldType,
+    localizations: z.array(zEmployeeGetTemplateParameterByIdLocalizationsViewModel),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetTemplateParametersViewModel = z.object({
+    id: z.uuid(),
+    tag: z.string(),
+    isAutomated: z.boolean(),
+    name: z.string(),
+    fieldType: zFieldType,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
 
 export const zFileType = z.union([
     z.literal(0),
@@ -121,60 +1694,1170 @@ export const zFileType = z.union([
     z.literal(4)
 ]);
 
+export const zEmployeeCreateChangelogStoryLocalizationModel = z.object({
+    file: z.string().nullish(),
+    fileType: zFileType,
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeCreateChangelogStoryModel = z.object({
+    name: z.string(),
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    iosAppVersion: z.string(),
+    androidAppVersion: z.string(),
+    harmonyOsAppVersion: z.string(),
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeCreateChangelogStoryLocalizationModel)
+});
+
+export const zEmployeeCreateStoryLocalizationModel = z.object({
+    description: z.string().nullish(),
+    file: z.string().nullish(),
+    fileType: zFileType,
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateChangelogStoryLocalizationModel = z.object({
+    id: z.uuid().nullish(),
+    file: z.string().nullish(),
+    fileType: zFileType,
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateChangelogStoryModel = z.object({
+    name: z.string(),
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    iosAppVersion: z.string(),
+    androidAppVersion: z.string(),
+    harmonyOsAppVersion: z.string(),
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeUpdateChangelogStoryLocalizationModel)
+});
+
+export const zEmployeeUpdateStoryLocalizationModel = z.object({
+    id: z.uuid().nullish(),
+    description: z.string().nullish(),
+    file: z.string().nullish(),
+    fileType: zFileType,
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zFortuneWheelType = z.union([
+    z.literal(0),
+    z.literal(1),
+    z.literal(2)
+]);
+
+export const zCustomerGetFortuneWheelsForCustomerViewModel = z.object({
+    id: z.uuid(),
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    type: zFortuneWheelType,
+    amount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' })
+});
+
+export const zCustomerGetUserFortuneWheelForCustomerViewModel = z.object({
+    id: z.uuid(),
+    type: zFortuneWheelType,
+    amount: z.number(),
+    date: z.iso.datetime()
+});
+
+export const zEmployeeGetFortuneWheelByIdViewModel = z.object({
+    id: z.uuid(),
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    type: zFortuneWheelType,
+    probability: z.number(),
+    amount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' })
+});
+
+export const zEmployeeGetFortuneWheelsViewModel = z.object({
+    id: z.uuid(),
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    type: zFortuneWheelType,
+    probability: z.number(),
+    amount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
 export const zGender = z.union([
     z.literal(0),
     z.literal(1),
     z.literal(2)
 ]);
 
-export const zGuid = z.uuid();
-
-export const zCustomerBuyProductModel = z.object({
-    productId: zGuid.optional()
+export const zAuthRegisterUpdateInfoKycModel = z.object({
+    neighbourhoodId: z.uuid(),
+    identityNumber: z.string(),
+    serialNumber: z.string(),
+    birthday: z.iso.datetime(),
+    gender: zGender,
+    address: z.string(),
+    workStatus: z.string(),
+    profiency: z.string(),
+    monthlyIncome: z.string(),
+    incomeResource: z.string(),
+    productType: z.string(),
+    estimatedMonthlyTransactionNumber: z.string(),
+    estimatedMontlyTransactionVolume: z.string()
 });
 
-export const zCustomerCreateBlockForCustomerModel = z.object({
-    blockedCustomerId: zGuid.optional(),
-    blockActionIds: z.array(zGuid)
-});
-
-export const zCustomerCreateFeedbackForCustomerModel = z.object({
-    feedbackTemplateId: zGuid.optional()
+export const zAuthRegisterUpdateInfoModel = z.object({
+    user: zAuthRegisterUpdateInfoUserModel.nullish(),
+    kyc: zAuthRegisterUpdateInfoKycModel.nullish()
 });
 
 export const zIFormFile = z.string();
 
-export const zInt16 = z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' });
-
-export const zInt32 = z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' });
-
-export const zEmployeeCreateFortuneWheelModel = z.object({
-    sequence: zInt16.optional(),
-    probability: zDouble.optional(),
-    amount: zInt32.optional()
+export const zImageSchema = z.object({
+    thumbnail: z.string().nullish(),
+    small: z.string().nullish(),
+    medium: z.string().nullish(),
+    large: z.string().nullish()
 });
 
-export const zEmployeeCreateProductStockModel = z.object({
-    productId: zGuid.optional(),
-    amount: zInt32.optional()
+export const zBrandGetBrandUserByTokenEmployeeViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    surname: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
 });
 
-export const zEmployeeUpdateCallRequestModel = z.object({
-    callRequestStatus: zCallRequestStatus.optional(),
-    callCount: zInt32.optional()
+export const zBrandGetBrandUserByTokenViewModel = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    surname: z.string(),
+    imageUrl: zImageSchema,
+    dialCode: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    title: z.string(),
+    employee: zBrandGetBrandUserByTokenEmployeeViewModel,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
 });
 
-export const zEmployeeUpdateFortuneWheelModel = z.object({
-    sequence: zInt16.optional(),
-    probability: zDouble.optional(),
-    amount: zInt32.optional(),
-    status: zEntityStatus.optional()
+export const zCommonGetNotificationRequestsViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    surname: z.string(),
+    requestedProduct: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
 });
 
-export const zInt64 = z.union([
-    z.coerce.bigint().min(BigInt('-9223372036854775808'), { error: 'Invalid value: Expected int64 to be >= -9223372036854775808' }).max(BigInt('9223372036854775807'), { error: 'Invalid value: Expected int64 to be <= 9223372036854775807' }),
-    z.coerce.bigint().min(BigInt('-9223372036854775808'), { error: 'Invalid value: Expected int64 to be >= -9223372036854775808' }).max(BigInt('9223372036854775807'), { error: 'Invalid value: Expected int64 to be <= 9223372036854775807' })
+export const zCustomerCreateFiatDepositViewModel = z.object({
+    token: z.string(),
+    name: z.string(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    currency: zBasicCurrencyViewModel,
+    expireDate: z.iso.datetime()
+});
+
+export const zCustomerCreateFiatTransferViewModel = z.object({
+    token: z.string(),
+    name: z.string(),
+    surname: z.string(),
+    imageUrl: zImageSchema,
+    currency: zBasicCurrencyViewModel,
+    expireDate: z.iso.datetime()
+});
+
+export const zCustomerCreateFiatTransferWithTransferRequestViewModel = z.object({
+    token: z.string(),
+    name: z.string(),
+    surname: z.string(),
+    imageUrl: zImageSchema,
+    description: z.string().nullish(),
+    amount: z.number(),
+    fee: z.number(),
+    total: z.number(),
+    point: z.number(),
+    canAddAsFriend: z.boolean(),
+    currency: zBasicCurrencyViewModel,
+    expireDate: z.iso.datetime()
+});
+
+export const zCustomerCreateFiatWithdrawViewModel = z.object({
+    token: z.string(),
+    name: z.string(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    currency: zBasicCurrencyViewModel,
+    expireDate: z.iso.datetime()
+});
+
+export const zCustomerCreateFiatWithdrawWithQrViewModel = z.object({
+    token: z.string(),
+    name: z.string(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    currency: zBasicCurrencyViewModel,
+    expireDate: z.iso.datetime()
+});
+
+export const zCustomerCreateTransferRequestViewModel = z.object({
+    token: z.string(),
+    name: z.string(),
+    surname: z.string(),
+    imageUrl: zImageSchema,
+    currency: zBasicCurrencyViewModel,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zCustomerGetBankAccountByIdForCustomerViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    bankName: z.string(),
+    name: z.string(),
+    iban: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zCustomerGetBankAccountsForCustomerViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    bankName: z.string(),
+    name: z.string(),
+    iban: z.string()
+});
+
+export const zCustomerGetBankByCardNumberViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    name: z.string()
+});
+
+export const zCustomerGetBankByIbanViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    name: z.string()
+});
+
+export const zCustomerGetBankCardByIdForCustomerViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    name: z.string(),
+    number: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zCustomerGetBankCardsViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    name: z.string(),
+    number: z.string()
+});
+
+export const zCustomerGetBlockByIdForCustomerViewModel = z.object({
+    id: z.uuid(),
+    blockActionId: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    surname: z.string(),
+    blockActionTitle: z.string()
+});
+
+export const zCustomerGetBlocksForCustomerViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    surname: z.string(),
+    actions: z.array(zCustomerGetBlockedActionsForCustomerViewModel)
+});
+
+export const zCustomerGetCardByIdForCustomerViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    holder: z.string(),
+    number: z.string(),
+    cvv: z.string(),
+    month: z.string(),
+    year: z.string(),
+    limit: z.number(),
+    isVirtual: z.boolean(),
+    useOnlinePayment: z.boolean(),
+    useContactlessPayment: z.boolean(),
+    isActive: z.boolean(),
+    isBlocked: z.boolean(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zCustomerGetCardTypesForCustomerViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    description: z.string(),
+    isVirtual: z.boolean(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zCustomerGetCashbacksForCustomerViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    title: z.string(),
+    description: z.string(),
+    termsOfUse: z.string(),
+    discount: z.number(),
+    discountType: zDiscountType,
+    maxDiscountAmount: z.number().nullish(),
+    maxUsageAmount: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }).nullish(),
+    startDate: z.iso.datetime(),
+    endDate: z.iso.datetime().nullish(),
+    currency: zBasicCurrencyViewModel,
+    campaignUsageAmountType: zCampaignUsageAmountType,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zCustomerGetChangeLogStoriesForCustomerViewModel = z.object({
+    id: z.uuid(),
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    imageUrl: zImageSchema,
+    videoUrl: z.string().nullish()
+});
+
+export const zCustomerGetContractedBankAccountsForCustomerViewModel = z.object({
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    bankName: z.string(),
+    accountHolder: z.string(),
+    description: z.string(),
+    iban: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zCustomerGetCustomerUserByTokenViewModel = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    surname: z.string(),
+    imageUrl: zImageSchema,
+    dialCode: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    referenceCode: z.string(),
+    accountCode: z.string(),
+    isEmailVerified: z.boolean(),
+    isPasswordExpired: z.boolean(),
+    fortuneWheelSpinDate: z.iso.datetime().nullish(),
+    isFortuneWheelAgreementAccepted: z.boolean(),
+    isAddressVerified: z.boolean(),
+    canRequestCard: z.boolean(),
+    blockStatus: zBlockStatus,
+    permissions: z.array(z.uuid()),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zCustomerGetFriendsViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    surname: z.string()
+});
+
+export const zCustomerGetIncomingTransferRequestsViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    surname: z.string(),
+    amount: z.number(),
+    description: z.string().nullish(),
+    date: z.iso.datetime(),
+    currency: zBasicCurrencyViewModel
+});
+
+export const zCustomerGetOrganizationCategoriesForCustomerViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema.nullish(),
+    darkImageUrl: zImageSchema.nullish(),
+    title: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zCustomerGetOrganizationsByCategoryIdViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zCustomerGetProductByIdLocalizationsForCustomerViewModel = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    description: z.string(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    languageCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zCustomerGetProductPurchaseHistoriesForCustomerViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    name: z.string(),
+    purchaseAmount: z.number(),
+    purchaseDate: z.iso.datetime()
+});
+
+export const zCustomerGetTransferRequestByIdViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    surname: z.string(),
+    amount: z.number(),
+    description: z.string().nullish(),
+    date: z.iso.datetime(),
+    currency: zBasicCurrencyViewModel
+});
+
+export const zCustomerGetTransferRequestsViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    surname: z.string(),
+    amount: z.number(),
+    description: z.string().nullish(),
+    date: z.iso.datetime(),
+    currency: zBasicCurrencyViewModel
+});
+
+export const zCustomerUpdateFiatDepositAmountViewModel = z.object({
+    token: z.string(),
+    name: z.string(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    amount: z.number(),
+    fee: z.number(),
+    total: z.number(),
+    currency: zBasicCurrencyViewModel,
+    point: z.number(),
+    expireDate: z.iso.datetime()
+});
+
+export const zCustomerUpdateFiatTransferAmountViewModel = z.object({
+    token: z.string(),
+    name: z.string(),
+    surname: z.string(),
+    imageUrl: zImageSchema,
+    description: z.string().nullish(),
+    amount: z.number(),
+    fee: z.number(),
+    total: z.number(),
+    canAddAsFriend: z.boolean(),
+    currency: zBasicCurrencyViewModel,
+    point: z.number(),
+    expireDate: z.iso.datetime()
+});
+
+export const zCustomerUpdateFiatWithdrawAmountViewModel = z.object({
+    token: z.string(),
+    name: z.string(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    amount: z.number(),
+    fee: z.number(),
+    total: z.number(),
+    currency: zBasicCurrencyViewModel,
+    expireDate: z.iso.datetime()
+});
+
+export const zCustomerUpdateFiatWithdrawWithQrAmountViewModel = z.object({
+    token: z.string(),
+    name: z.string(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    amount: z.number(),
+    fee: z.number(),
+    total: z.number(),
+    currency: zBasicCurrencyViewModel,
+    expireDate: z.iso.datetime()
+});
+
+export const zCustomerUpdateTransferRequestAmountViewModel = z.object({
+    token: z.string(),
+    name: z.string(),
+    surname: z.string(),
+    imageUrl: zImageSchema,
+    description: z.string().nullish(),
+    amount: z.number(),
+    canAddAsFriend: z.boolean(),
+    currency: zBasicCurrencyViewModel,
+    point: z.number(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetBankAccountByIdViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    bankName: z.string(),
+    name: z.string(),
+    iban: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetBankAccountsViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    bankName: z.string(),
+    name: z.string(),
+    iban: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetBankBinsViewModel = z.object({
+    id: z.uuid(),
+    bin: z.string(),
+    panLength: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    bankId: z.uuid(),
+    lightBankImageUrl: zImageSchema,
+    darkBankImageUrl: zImageSchema,
+    bankName: z.string(),
+    bankCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetBankByIdViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    name: z.string(),
+    code: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetBanksViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    name: z.string(),
+    code: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetBankBinByIdViewModel = z.object({
+    id: z.uuid(),
+    bin: z.string(),
+    panLength: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    bank: zEmployeeGetBanksViewModel,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetBrandsViewModel = z.object({
+    id: z.uuid(),
+    roleId: z.uuid(),
+    imageUrl: zImageSchema,
+    roleName: z.string(),
+    name: z.string(),
+    surname: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    title: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetByIdChangelogStoryLocalizationModel = z.object({
+    id: z.uuid().nullish(),
+    videoUrl: z.string().nullish(),
+    imageUrl: zImageSchema,
+    languageCode: z.string(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetByIdChangelogStoryViewModel = z.object({
+    name: z.string(),
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    iosAppVersion: z.string().nullish(),
+    androidAppVersion: z.string().nullish(),
+    harmonyOsAppVersion: z.string().nullish(),
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeGetByIdChangelogStoryLocalizationModel)
+});
+
+export const zEmployeeGetCardsViewModel = z.object({
+    id: z.uuid(),
+    accountId: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    number: z.string(),
+    isVirtual: z.boolean(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCardTypeByIdLocalizationsViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    description: z.string(),
+    languageCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCardTypeByIdViewModel = z.object({
+    id: z.uuid(),
+    isVirtual: z.boolean(),
+    productCode: z.string(),
+    localizations: z.array(zEmployeeGetCardTypeByIdLocalizationsViewModel),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCardTypesViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    productCode: z.string(),
+    isVirtual: z.boolean(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCashbackByIdLocalizationsViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    title: z.string(),
+    description: z.string(),
+    termsOfUse: z.string(),
+    languageCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCashbackByIdViewModel = z.object({
+    id: z.uuid(),
+    organizationId: z.uuid(),
+    veParaCashbackId: z.string().nullish(),
+    currency: zBasicCurrencyViewModel,
+    discount: z.number(),
+    profit: z.number(),
+    discountType: zDiscountType,
+    maxDiscountAmount: z.number().nullish(),
+    maxUsageAmount: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }).nullish(),
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    startDate: z.iso.datetime(),
+    endDate: z.iso.datetime().nullish(),
+    campaignUsageAmountType: zCampaignUsageAmountType,
+    localizations: z.array(zEmployeeGetCashbackByIdLocalizationsViewModel),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCashbacksViewModel = z.object({
+    id: z.uuid(),
+    organizationId: z.uuid(),
+    veParaCashbackId: z.string().nullish(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    title: z.string(),
+    description: z.string(),
+    termsOfUse: z.string(),
+    discount: z.number(),
+    discountType: zDiscountType,
+    maxDiscountAmount: z.number().nullish(),
+    maxUsageAmount: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }).nullish(),
+    startDate: z.iso.datetime(),
+    endDate: z.iso.datetime().nullish(),
+    currency: zBasicCurrencyViewModel,
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    campaignUsageAmountType: zCampaignUsageAmountType,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetChangelogStoriesViewModel = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    iosAppVersion: z.string().nullish(),
+    androidAppVersion: z.string().nullish(),
+    harmonyOsAppVersion: z.string().nullish(),
+    videoUrl: z.string().nullish(),
+    imageUrl: zImageSchema,
+    status: zEntityStatus
+});
+
+export const zEmployeeGetContractedBankAccountByIdViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    bankName: z.string(),
+    accountHolder: z.string(),
+    iban: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetContractedBankAccountsViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    bankName: z.string(),
+    accountHolder: z.string(),
+    iban: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCorporatesViewModel = z.object({
+    id: z.uuid(),
+    roleId: z.uuid(),
+    imageUrl: zImageSchema,
+    roleName: z.string(),
+    name: z.string(),
+    displayName: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    accountCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCurrencyByIdViewModel = z.object({
+    id: z.uuid(),
+    code: z.string(),
+    pattern: z.string(),
+    type: zCurrencyType,
+    accountImageUrl: zImageSchema,
+    canCreateAccount: z.boolean(),
+    isSymbolOnRight: z.boolean(),
+    accountGradientStops: z.array(z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' })),
+    accountLightGradientColors: z.array(z.coerce.bigint().min(BigInt('-9223372036854775808'), { error: 'Invalid value: Expected int64 to be >= -9223372036854775808' }).max(BigInt('9223372036854775807'), { error: 'Invalid value: Expected int64 to be <= 9223372036854775807' })),
+    accountDarkGradientColors: z.array(z.coerce.bigint().min(BigInt('-9223372036854775808'), { error: 'Invalid value: Expected int64 to be >= -9223372036854775808' }).max(BigInt('9223372036854775807'), { error: 'Invalid value: Expected int64 to be <= 9223372036854775807' })),
+    localizations: z.array(zEmployeeGetCurrencyByIdLocalizationsViewModel),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCustomerByIdViewModel = z.object({
+    id: z.uuid(),
+    userId: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    surname: z.string(),
+    dialCode: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    accountCode: z.string(),
+    identityNumber: z.string(),
+    birthday: z.iso.datetime(),
+    gender: zGender,
+    address: z.string(),
+    neighbourhood: z.string(),
+    district: z.string(),
+    city: z.string(),
+    country: z.string(),
+    workStatus: z.string().nullish(),
+    profiency: z.string().nullish(),
+    monthlyIncome: z.string().nullish(),
+    incomeResource: z.string().nullish(),
+    productType: z.string().nullish(),
+    estimatedMonthlyTransactionNumber: z.string().nullish(),
+    estimatedMontlyTransactionVolume: z.string().nullish(),
+    blockStatus: zBlockStatus,
+    isBlocked: z.boolean(),
+    permissions: z.array(z.uuid()),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCustomerReportsViewModel = z.object({
+    id: z.uuid(),
+    userId: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    surname: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    identityNumber: z.string(),
+    accountCode: z.string(),
+    hasSmsPermission: z.boolean(),
+    hasCard: z.boolean(),
+    operationSystem: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCustomersViewModel = z.object({
+    id: z.uuid(),
+    userId: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    surname: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    identityNumber: z.string(),
+    accountCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetEmployeesViewModel = z.object({
+    id: z.uuid(),
+    userId: z.uuid(),
+    roleId: z.uuid(),
+    imageUrl: zImageSchema,
+    roleName: z.string(),
+    name: z.string(),
+    surname: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetEmployeeUserByTokenViewModel = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    surname: z.string(),
+    imageUrl: zImageSchema,
+    dialCode: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    permissions: z.array(z.string()),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetNotificationTemplateByIdLocalizationsViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    title: z.string(),
+    content: z.string(),
+    languageCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetOrganizationCategoriesViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema.nullish(),
+    darkImageUrl: zImageSchema.nullish(),
+    title: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetOrganizationByIdViewModel = z.object({
+    id: z.uuid(),
+    organizationCategory: zEmployeeGetOrganizationCategoriesViewModel,
+    imageUrl: zImageSchema,
+    name: z.string(),
+    definitionKey: z.string().nullish(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetOrganizationCategoryByIdViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema.nullish(),
+    darkImageUrl: zImageSchema.nullish(),
+    localizations: z.array(zEmployeeGetOrganizationCategoryByIdLocalizationsViewModel),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetOrganizationsViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    definitionKey: z.string().nullish(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetProductByIdLocalizationsViewModel = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    description: z.string(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    languageCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetProductPurchaseHistoriesViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    name: z.string(),
+    purchaseAmount: z.number(),
+    purchaseDate: z.iso.datetime()
+});
+
+export const zEmployeeGetProductStocksViewModel = z.object({
+    id: z.uuid(),
+    productId: z.uuid(),
+    customerId: z.uuid().nullish(),
+    customerFullName: z.string().nullish(),
+    productName: z.string(),
+    productLightImageUrl: zImageSchema,
+    productDarkImageUrl: zImageSchema,
+    deliveryStatus: zDeliveryStatus,
+    productCode: z.string(),
+    value: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetSplashByIdViewModel = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    imageUrl: zImageSchema,
+    startDate: z.iso.datetime(),
+    endDate: z.iso.datetime(),
+    onlyUseTime: z.boolean(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetSplashesViewModel = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    imageUrl: zImageSchema,
+    startDate: z.iso.datetime(),
+    endDate: z.iso.datetime(),
+    onlyUseTime: z.boolean(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetStoryByIdLocalizationsViewModel = z.object({
+    id: z.uuid(),
+    description: z.string(),
+    videoUrl: z.string().nullish(),
+    imageUrl: zImageSchema,
+    languageCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetStoryCategoriesViewModel = z.object({
+    id: z.uuid(),
+    title: z.string(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetStoryCategoryByIdLocalizationsViewModel = z.object({
+    id: z.uuid(),
+    title: z.string(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    languageCode: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetStoryCategoryByIdViewModel = z.object({
+    id: z.uuid(),
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    localizations: z.array(zEmployeeGetStoryCategoryByIdLocalizationsViewModel),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetUnCompletedCustomerByIdViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    surname: z.string(),
+    dialCode: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    identityNumber: z.string(),
+    birthday: z.iso.datetime(),
+    gender: zGender,
+    address: z.string(),
+    neighbourhood: z.string(),
+    district: z.string(),
+    city: z.string(),
+    country: z.string(),
+    workStatus: z.string().nullish(),
+    profiency: z.string().nullish(),
+    monthlyIncome: z.string().nullish(),
+    incomeResource: z.string().nullish(),
+    productType: z.string().nullish(),
+    estimatedMonthlyTransactionNumber: z.string().nullish(),
+    estimatedMontlyTransactionVolume: z.string().nullish(),
+    blockStatus: zBlockStatus,
+    isBlocked: z.boolean(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zLogType = z.union([
+    z.literal(0),
+    z.literal(1),
+    z.literal(2),
+    z.literal(3),
+    z.literal(4)
 ]);
+
+export const zEmployeeGetLogByIdViewModel = z.object({
+    id: z.uuid(),
+    userId: z.uuid().nullish(),
+    requestId: z.string(),
+    ipAddress: z.string(),
+    userAgent: z.string(),
+    deviceName: z.string().nullish(),
+    operatingSystem: z.string().nullish(),
+    method: z.string(),
+    path: z.string(),
+    query: z.string().nullish(),
+    body: z.string(),
+    response: z.string(),
+    tokenType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5)
+    ]).nullish(),
+    platformType: z.union([z.literal(0), z.literal(1)]).nullish(),
+    userType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).nullish(),
+    statusCode: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    date: z.iso.datetime(),
+    elapsedMilliseconds: z.coerce.bigint().min(BigInt('-9223372036854775808'), { error: 'Invalid value: Expected int64 to be >= -9223372036854775808' }).max(BigInt('9223372036854775807'), { error: 'Invalid value: Expected int64 to be <= 9223372036854775807' }),
+    logType: zLogType
+});
+
+export const zEmployeeGetLogsViewModel = z.object({
+    id: z.uuid(),
+    userId: z.uuid().nullish(),
+    requestId: z.string(),
+    ipAddress: z.string(),
+    userAgent: z.string(),
+    deviceName: z.string().nullish(),
+    operatingSystem: z.string().nullish(),
+    method: z.string(),
+    path: z.string(),
+    query: z.string().nullish(),
+    body: z.string(),
+    response: z.string(),
+    tokenType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5)
+    ]).nullish(),
+    platformType: z.union([z.literal(0), z.literal(1)]).nullish(),
+    userType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).nullish(),
+    statusCode: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    date: z.iso.datetime(),
+    elapsedMilliseconds: z.coerce.bigint().min(BigInt('-9223372036854775808'), { error: 'Invalid value: Expected int64 to be >= -9223372036854775808' }).max(BigInt('9223372036854775807'), { error: 'Invalid value: Expected int64 to be <= 9223372036854775807' }),
+    logType: zLogType
+});
 
 export const zNotificationType = z.union([
     z.literal(0),
@@ -188,7 +2871,116 @@ export const zNotificationType = z.union([
     z.literal(8)
 ]);
 
+export const zCommonGetNotificationsViewModel = z.object({
+    id: z.uuid(),
+    entityId: z.uuid().nullish(),
+    title: z.string(),
+    content: z.string(),
+    imageUrl: zImageSchema.nullish(),
+    date: z.iso.datetime(),
+    isRead: z.boolean(),
+    type: zNotificationType,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetNotificationsForEmployeeViewModel = z.object({
+    id: z.uuid(),
+    entityId: z.uuid().nullish(),
+    name: z.string(),
+    surname: z.string(),
+    email: z.string(),
+    phoneNumber: z.string(),
+    fiatBalance: z.number(),
+    pointBalance: z.number(),
+    title: z.string(),
+    content: z.string(),
+    imageUrl: zImageSchema.nullish(),
+    date: z.iso.datetime(),
+    isRead: z.boolean(),
+    type: zNotificationType,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zObject = z.unknown();
+
+export const zEmployeeGetCustomerEventReportsViewModel = z.object({
+    entityData: zObject,
+    accountCode: z.string(),
+    date: z.iso.datetime(),
+    type: zEmployeeCustomerEventType
+});
+
+export const zProblemDetails = z.object({
+    type: z.string().nullish(),
+    title: z.string().nullish(),
+    status: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).nullish(),
+    detail: z.string().nullish(),
+    instance: z.string().nullish()
+});
+
 export const zProductType = z.union([z.literal(0), z.literal(1)]);
+
+export const zCustomerGetProductByIdForCustomerViewModel = z.object({
+    id: z.uuid(),
+    code: z.string(),
+    amount: z.number(),
+    type: zProductType,
+    localizations: z.array(zCustomerGetProductByIdLocalizationsForCustomerViewModel)
+});
+
+export const zCustomerGetProductsForCustomerViewModel = z.object({
+    id: z.uuid(),
+    code: z.string(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    name: z.string(),
+    amount: z.number(),
+    description: z.string(),
+    type: zProductType
+});
+
+export const zEmployeeCreateProductModel = z.object({
+    code: z.string(),
+    amount: z.number(),
+    type: zProductType,
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeCreateProductLocalizationModel)
+});
+
+export const zEmployeeGetProductByIdViewModel = z.object({
+    id: z.uuid(),
+    code: z.string(),
+    amount: z.number(),
+    type: zProductType,
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeGetProductByIdLocalizationsViewModel)
+});
+
+export const zEmployeeGetProductsViewModel = z.object({
+    id: z.uuid(),
+    code: z.string(),
+    amount: z.number(),
+    type: zProductType,
+    name: z.string(),
+    description: z.string(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeUpdateProductModel = z.object({
+    code: z.string(),
+    amount: z.number(),
+    type: zProductType,
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeUpdateProductLocalizationModel)
+});
 
 export const zStoryType = z.union([
     z.literal(0),
@@ -197,885 +2989,44 @@ export const zStoryType = z.union([
     z.literal(3)
 ]);
 
-export const zString = z.string();
-
-export const zAuthForgotPasswordModel = z.object({
-    username: zString.optional()
-});
-
-export const zAuthForgotPasswordVerifyModel = z.object({
-    otpCode: zString.optional()
-});
-
-export const zAuthLoginModel = z.object({
-    username: zString.optional(),
-    password: zString.optional()
-});
-
-export const zAuthLoginVerifyModel = z.object({
-    otpCode: zString.optional(),
-    password: zString.optional()
-});
-
-export const zAuthLoginWebhookModel = z.object({
-    user: zString.optional(),
-    password: zString.optional()
-});
-
-export const zAuthRefreshTokenModel = z.object({
-    refreshToken: zString.optional(),
-    password: zString.nullish()
-});
-
-export const zAuthRegisterModel = z.object({
-    dialCode: zString.optional(),
-    phone: zString.optional()
-});
-
-export const zAuthRegisterUpdateInfoKycModel = z.object({
-    neighbourhoodId: zGuid.optional(),
-    identityNumber: zString.optional(),
-    serialNumber: zString.optional(),
-    birthday: zDateTime.optional(),
-    gender: zGender.optional(),
-    address: zString.optional(),
-    workStatus: zString.optional(),
-    profiency: zString.optional(),
-    monthlyIncome: zString.optional(),
-    incomeResource: zString.optional(),
-    productType: zString.optional(),
-    estimatedMonthlyTransactionNumber: zString.optional(),
-    estimatedMontlyTransactionVolume: zString.optional()
-});
-
-export const zAuthRegisterUpdateInfoUserModel = z.object({
-    name: zString.optional(),
-    surname: zString.optional(),
-    email: zString.optional(),
-    password: zString.optional(),
-    passwordVerify: zString.optional(),
-    referenceCode: zString.nullish()
-});
-
-export const zAuthRegisterUpdateInfoModel = z.object({
-    user: zAuthRegisterUpdateInfoUserModel.nullish(),
-    kyc: zAuthRegisterUpdateInfoKycModel.nullish()
-});
-
-export const zAuthRegisterVerifyModel = z.object({
-    otpCode: zString.optional()
-});
-
-export const zAuthResetPasswordModel = z.object({
-    password: zString.optional(),
-    passwordVerify: zString.optional()
-});
-
-export const zCommonCreateContactModel = z.object({
-    fullName: zString.optional(),
-    email: zString.optional(),
-    phone: zString.optional(),
-    subject: zString.optional(),
-    message: zString.optional()
-});
-
-export const zCommonCreateNotificationRequestModel = z.object({
-    key: zString.optional(),
-    value: zString.optional()
-});
-
-export const zCommonCreateVposApplyModel = z.object({
-    companyName: zString.optional(),
-    taxNumber: zString.optional(),
-    fullName: zString.optional(),
-    phone: zString.optional(),
-    email: zString.optional(),
-    website: zString.optional(),
-    address: zString.optional(),
-    companyIndustry: zString.optional(),
-    dailySalesVolume: zString.optional(),
-    averageSales: zString.optional(),
-    monthlySalesVolume: zString.optional(),
-    minMaxProductPrice: zString.optional(),
-    isUsingVpos: zBoolean.optional(),
-    providerCompany: zString.nullish(),
-    balanceTransferDay: zInt32.optional(),
-    vposRate: zDouble.optional()
-});
-
-export const zCommonNotifyTransactionsModel = z.object({
-    externalTransactionId: zInt32.optional(),
-    amount: zDouble.optional(),
-    senderAccount: zString.optional(),
-    senderWalletNumber: zString.optional(),
-    receiverCustomerWallet: zString.optional()
-});
-
-export const zCustomerAddressVerificationModel = z.object({
-    identityNumber: zString.optional(),
-    serialNumber: zString.optional()
-});
-
-export const zCustomerCardActivationModel = z.object({
-    number: zString.optional(),
-    month: zString.optional(),
-    year: zString.optional(),
-    cvv: zString.optional()
-});
-
-export const zCustomerChangeEmailModel = z.object({
-    currentEmail: zString.optional(),
-    newEmail: zString.optional()
-});
-
-export const zCustomerChangeEmailVerifyModel = z.object({
-    otpCode: zString.optional(),
-    token: zString.optional()
-});
-
-export const zCustomerChangePhoneNumberModel = z.object({
-    currentPhoneNumber: zString.optional(),
-    newDialCode: zString.optional(),
-    newPhoneNumber: zString.optional()
-});
-
-export const zCustomerChangePhoneNumberVerifyModel = z.object({
-    otpCode: zString.optional(),
-    token: zString.optional()
-});
-
-export const zCustomerCreateBankAccountForCustomerModel = z.object({
-    name: zString.optional(),
-    iban: zString.optional()
-});
-
-export const zCustomerCreateBankCardForCustomerModel = z.object({
-    name: zString.optional(),
-    number: zString.optional(),
-    month: zString.optional(),
-    year: zString.optional(),
-    cvv: zString.optional()
-});
-
-export const zCustomerCreateCardForCustomerModel = z.object({
-    accountId: zGuid.optional(),
-    cardTypeId: zGuid.optional(),
-    districtId: z.uuid().nullish(),
-    address: zString.nullish()
-});
-
-export const zCustomerCreateFriendForCustomerModel = z.object({
-    accountCode: zString.nullish(),
-    phoneNumber: zString.nullish(),
-    email: zString.nullish()
-});
-
-export const zCustomerEmailVerificationCompleteModel = z.object({
-    otpCode: zString.optional(),
-    token: zString.optional()
-});
-
-export const zCustomerIdCardBackSideVerificationModel = z.object({
-    image: zString.optional()
-});
-
-export const zCustomerIdCardFrontSideVerificationModel = z.object({
-    image: zString.optional()
-});
-
-export const zCustomerIdCardNfcVerificationModel = z.object({
-    dg1Base64: zString.nullish(),
-    dg2Base64: zString.nullish(),
-    dg3Base64: zString.nullish(),
-    dg4Base64: zString.nullish(),
-    dg5Base64: zString.nullish(),
-    dg6Base64: zString.nullish(),
-    dg7Base64: zString.nullish(),
-    dg8Base64: zString.nullish(),
-    dg9Base64: zString.nullish(),
-    dg10Base64: zString.nullish(),
-    dg11Base64: zString.nullish(),
-    dg12Base64: zString.nullish(),
-    dg13Base64: zString.nullish(),
-    dg14Base64: zString.nullish(),
-    dg15Base64: zString.nullish(),
-    dg16Base64: zString.nullish(),
-    efComBase64: zString.optional(),
-    challangeBase64: zString.optional(),
-    activeAuthenticationResponseBase64: zString.optional(),
-    mrzString: zString.optional(),
-    efSodBase64: zString.optional()
-});
-
-export const zCustomerSelfieVerificationModel = z.object({
-    firstImage: zString.optional(),
-    otherImages: z.array(zString).optional()
-});
-
-export const zCustomerUpdateBankAccountForCustomerModel = z.object({
-    name: zString.optional(),
-    iban: zString.optional()
-});
-
-export const zCustomerUpdateBankCardForCustomerModel = z.object({
-    name: zString.optional()
-});
-
-export const zCustomerUpdateFiatTransferAmountModel = z.object({
-    amount: zDecimal.optional(),
-    description: zString.nullish()
-});
-
-export const zCustomerUpdateTransferRequestAmountModel = z.object({
-    amount: zDecimal.optional(),
-    description: zString.nullish(),
-    createDate: zDateTime.optional(),
-    updateDate: z.iso.datetime().nullish(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeCreateBankBinModel = z.object({
-    bankId: zGuid.optional(),
-    bin: zString.optional(),
-    panLength: zInt32.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeCreateBankModel = z.object({
-    lightImage: zString.optional(),
-    darkImage: zString.optional(),
-    name: zString.optional(),
-    code: zString.optional()
-});
-
-export const zEmployeeCreateBrandModel = z.object({
-    userId: zGuid.optional(),
-    roleId: zGuid.optional(),
-    employeeId: zGuid.optional(),
-    password: zString.optional(),
-    title: zString.optional()
-});
-
-export const zEmployeeCreateCardTypeLocalizationModel = z.object({
-    image: zString.nullish(),
-    name: zString.optional(),
-    description: zString.optional(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeCreateCardTypeModel = z.object({
-    productCode: zString.optional(),
-    isVirtual: zBoolean.optional(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeCreateCardTypeLocalizationModel).optional()
-});
-
-export const zEmployeeCreateCashbackLocalizationModel = z.object({
-    lightThumbnail: zString.nullish(),
-    darkThumbnail: zString.nullish(),
-    image: zString.nullish(),
-    title: zString.optional(),
-    description: zString.optional(),
-    termsOfUse: zString.optional(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeCreateCashbackModel = z.object({
-    currencyId: zGuid.optional(),
-    organizationId: zGuid.optional(),
-    veParaCashbackId: zString.nullish(),
-    discount: zDecimal.optional(),
-    profit: zDecimal.optional(),
-    discountType: zDiscountType.optional(),
-    maxDiscountAmount: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).nullish(),
-    maxUsageAmount: z.union([
-        z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
-        z.string().regex(/^-?(?:0|[1-9]\d*)$/)
-    ]).nullish(),
-    sequence: zInt16.optional(),
-    startDate: zDateTime.optional(),
-    endDate: z.iso.datetime().nullish(),
-    status: zEntityStatus.optional(),
-    campaignUsageAmountType: zCampaignUsageAmountType.optional(),
-    localizations: z.array(zEmployeeCreateCashbackLocalizationModel).optional()
-});
-
-export const zEmployeeCreateChangelogStoryLocalizationModel = z.object({
-    file: zString.nullish(),
-    fileType: zFileType.optional(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeCreateChangelogStoryModel = z.object({
-    name: zString.optional(),
-    sequence: zInt16.optional(),
-    iosAppVersion: zString.optional(),
-    androidAppVersion: zString.optional(),
-    harmonyOsAppVersion: zString.optional(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeCreateChangelogStoryLocalizationModel).optional()
-});
-
-export const zEmployeeCreateCommunicationCampaignFilterModel = z.object({
-    cashbackId: z.uuid().nullish(),
-    cardTypeId: z.uuid().nullish(),
-    startCreateDate: z.iso.datetime().nullish(),
-    endCreateDate: z.iso.datetime().nullish(),
-    minAccountBalance: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).nullish(),
-    maxAccountBalance: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).nullish(),
-    currencyId: z.uuid().nullish(),
-    isFirstDepositCompleted: z.boolean().nullish(),
-    isEmailVerified: z.boolean().nullish(),
-    transactionType: z.int().nullish(),
-    transactionStartDate: z.iso.datetime().nullish(),
-    transactionEndDate: z.iso.datetime().nullish(),
-    minTransactionVolume: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).nullish(),
-    maxTransactionVolume: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).nullish(),
-    hasSmsPermission: z.boolean().nullish(),
-    hasCard: z.boolean().nullish(),
-    operatingSystem: z.int().nullish(),
-    sortBy: zString.nullish(),
-    isDescending: zBoolean.optional()
-});
-
-export const zEmployeeCreateCommunicationCampaignParameterModel = z.object({
-    tag: zString.optional(),
-    value: zString.optional()
-});
-
-export const zEmployeeCreateCommunicationCampaignNotificationModel = z.object({
-    templateId: z.uuid().nullish(),
-    templateConfigId: z.uuid().nullish(),
-    title: zString.nullish(),
-    content: zString.nullish(),
-    platformType: z.int().nullish(),
-    type: z.int().nullish(),
-    userType: z.int().nullish(),
-    parameters: z.array(zEmployeeCreateCommunicationCampaignParameterModel).optional()
-});
-
-export const zEmployeeCreateCommunicationCampaignSmsModel = z.object({
-    templateId: z.uuid().nullish(),
-    content: zString.nullish(),
-    userType: z.int().nullish(),
-    parameters: z.array(zEmployeeCreateCommunicationCampaignParameterModel).optional()
-});
-
-export const zEmployeeCreateCommunicationCampaignModel = z.object({
-    title: zString.optional(),
-    description: zString.nullish(),
-    deliveryDate: z.iso.datetime().nullish(),
-    channel: zCommunicationChannel.optional(),
-    filter: zEmployeeCreateCommunicationCampaignFilterModel.optional(),
-    notification: zEmployeeCreateCommunicationCampaignNotificationModel.nullish(),
-    sms: zEmployeeCreateCommunicationCampaignSmsModel.nullish()
-});
-
-export const zEmployeeCreateContractedBankAccountModel = z.object({
-    accountHolder: zString.optional(),
-    iban: zString.optional()
-});
-
-export const zEmployeeCreateCorporateModel = z.object({
-    userId: zGuid.optional(),
-    roleId: zGuid.optional(),
-    veParaUserId: zString.optional(),
-    name: zString.optional(),
-    displayName: zString.optional(),
-    accountCode: zString.optional(),
-    password: zString.optional()
-});
-
-export const zEmployeeCreateCurrencyLocalizationModel = z.object({
-    title: zString.optional(),
-    accountTitle: zString.optional(),
-    symbol: zString.optional(),
-    languageCode: zString.optional()
-});
-
-export const zEmployeeCreateCurrencyModel = z.object({
-    code: zString.optional(),
-    pattern: zString.optional(),
-    type: zCurrencyType.optional(),
-    accountImage: zString.optional(),
-    canCreateAccount: zBoolean.optional(),
-    isSymbolOnRight: zBoolean.optional(),
-    accountGradientStops: z.array(zInt32).optional(),
-    accountLightGradientColors: z.array(zInt64).optional(),
-    accountDarkGradientColors: z.array(zInt64).optional(),
-    localizations: z.array(zEmployeeCreateCurrencyLocalizationModel).optional()
-});
-
-export const zEmployeeCreateEmployeeModel = z.object({
-    userId: zGuid.optional(),
-    roleId: zGuid.optional(),
-    password: zString.optional()
-});
-
-export const zEmployeeCreateFaqLocalizationModel = z.object({
-    question: zString.optional(),
-    answer: zString.optional(),
-    languageCode: zString.optional()
-});
-
-export const zEmployeeCreateFeedbackTemplateLocalizationModel = z.object({
-    title: zString.optional(),
-    message: zString.optional(),
-    response: zString.optional(),
-    languageCode: zString.optional()
-});
-
-export const zEmployeeCreateNotificationParameterModel = z.object({
-    tag: zString.optional(),
-    value: zString.optional()
-});
-
-export const zEmployeeCreateNotificationModel = z.object({
-    userId: zGuid.optional(),
-    templateId: z.uuid().nullish(),
-    templateConfigId: z.uuid().nullish(),
-    title: zString.nullish(),
-    content: zString.nullish(),
-    platformType: z.int().nullish(),
-    type: z.int().nullish(),
-    userType: z.int().nullish(),
-    parameters: z.array(zEmployeeCreateNotificationParameterModel).optional()
-});
-
-export const zEmployeeCreateNotificationTemplateConfigLocalizationModel = z.object({
-    title: zString.optional(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeCreateNotificationTemplateConfigModel = z.object({
-    sound: zString.optional(),
-    androidChannelId: zString.optional(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeCreateNotificationTemplateConfigLocalizationModel).optional()
-});
-
-export const zEmployeeCreateNotificationTemplateLocalizationModel = z.object({
-    image: zString.nullish(),
-    title: zString.optional(),
-    content: zString.optional(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeCreateOrganizationCategoryLocalizationModel = z.object({
-    title: zString.optional(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeCreateOrganizationCategoryModel = z.object({
-    lightImage: zString.nullish(),
-    darkImage: zString.nullish(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeCreateOrganizationCategoryLocalizationModel).optional()
-});
-
-export const zEmployeeCreateOrganizationModel = z.object({
-    organizationCategoryId: zGuid.optional(),
-    image: zString.optional(),
-    name: zString.optional(),
-    definitionKey: zString.nullish(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeCreateProductLocalizationModel = z.object({
-    lightImage: zString.nullish(),
-    darkImage: zString.nullish(),
-    name: zString.optional(),
-    description: zString.optional(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeCreateProductModel = z.object({
-    code: zString.optional(),
-    amount: zDecimal.optional(),
-    type: zProductType.optional(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeCreateProductLocalizationModel).optional()
-});
-
-export const zEmployeeCreateRoleLocalizationModel = z.object({
-    name: zString.optional(),
-    description: zString.optional(),
-    languageCode: zString.optional()
-});
-
-export const zEmployeeCreateSmsParameterModel = z.object({
-    tag: zString.optional(),
-    value: zString.optional()
-});
-
-export const zEmployeeCreateSmsModel = z.object({
-    userId: zGuid.optional(),
-    templateId: z.uuid().nullish(),
-    content: zString.nullish(),
-    userType: z.int().nullish(),
-    parameters: z.array(zEmployeeCreateSmsParameterModel).optional()
-});
-
-export const zEmployeeCreateSmsTemplateLocalizationModel = z.object({
-    content: zString.optional(),
-    languageCode: zString.optional()
-});
-
-export const zEmployeeCreateSplashModel = z.object({
-    image: zString.optional(),
-    name: zString.optional(),
-    startDate: zDateTime.optional(),
-    endDate: zDateTime.optional(),
-    onlyUseTime: zBoolean.optional()
-});
-
-export const zEmployeeCreateStoryCategoryLocalizationModel = z.object({
-    lightImage: zString.nullish(),
-    darkImage: zString.nullish(),
-    title: zString.nullish(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeCreateStoryCategoryModel = z.object({
-    sequence: zInt16.optional(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeCreateStoryCategoryLocalizationModel).optional()
-});
-
-export const zEmployeeCreateStoryLocalizationModel = z.object({
-    description: zString.nullish(),
-    file: zString.nullish(),
-    fileType: zFileType.optional(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeCreateTemplateParameterLocalizationModel = z.object({
-    name: zString.optional(),
-    languageCode: zString.optional()
-});
-
-export const zEmployeeCreateTemplateParameterModel = z.object({
-    tag: zString.optional(),
-    databaseField: zString.nullish(),
-    fieldType: z.int().nullish(),
-    localizations: z.array(zEmployeeCreateTemplateParameterLocalizationModel).optional()
-});
-
-export const zEmployeeUpdateBankAccountModel = z.object({
-    name: zString.optional(),
-    iban: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateBankBinModel = z.object({
-    bankId: zGuid.optional(),
-    bin: zString.optional(),
-    panLength: zInt32.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateBankModel = z.object({
-    lightImage: zString.optional(),
-    darkImage: zString.optional(),
-    name: zString.optional(),
-    code: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateBrandModel = z.object({
-    roleId: zGuid.optional(),
-    title: zString.optional(),
-    password: zString.nullish(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateCardTypeLocalizationModel = z.object({
-    image: zString.nullish(),
-    name: zString.optional(),
-    description: zString.optional(),
-    id: z.uuid().nullish(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateCardTypeModel = z.object({
-    productCode: zString.optional(),
-    localizations: z.array(zEmployeeUpdateCardTypeLocalizationModel).optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateCashbackLocalizationModel = z.object({
-    lightThumbnail: zString.nullish(),
-    darkThumbnail: zString.nullish(),
-    image: zString.nullish(),
-    title: zString.optional(),
-    description: zString.optional(),
-    termsOfUse: zString.optional(),
-    id: z.uuid().nullish(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateCashbackModel = z.object({
-    veParaCashbackId: zString.nullish(),
-    sequence: zInt16.optional(),
-    discount: zDecimal.optional(),
-    profit: zDecimal.optional(),
-    startDate: zDateTime.optional(),
-    endDate: z.iso.datetime().nullish(),
-    status: zEntityStatus.optional(),
-    campaignUsageAmountType: zCampaignUsageAmountType.optional(),
-    localizations: z.array(zEmployeeUpdateCashbackLocalizationModel).optional()
-});
-
-export const zEmployeeUpdateChangelogStoryLocalizationModel = z.object({
-    id: z.uuid().nullish(),
-    file: zString.nullish(),
-    fileType: zFileType.optional(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateChangelogStoryModel = z.object({
-    name: zString.optional(),
-    sequence: zInt16.optional(),
-    iosAppVersion: zString.optional(),
-    androidAppVersion: zString.optional(),
-    harmonyOsAppVersion: zString.optional(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeUpdateChangelogStoryLocalizationModel).optional()
-});
-
-export const zEmployeeUpdateContractedBankAccountModel = z.object({
-    accountHolder: zString.optional(),
-    iban: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateCorporateModel = z.object({
-    roleId: zGuid.optional(),
-    name: zString.optional(),
-    displayName: zString.optional(),
-    password: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateCurrencyLocalizationModel = z.object({
-    title: zString.optional(),
-    accountTitle: zString.optional(),
-    symbol: zString.optional(),
-    languageCode: zString.optional()
-});
-
-export const zEmployeeUpdateCurrencyModel = z.object({
-    code: zString.optional(),
-    pattern: zString.optional(),
-    accountImage: zString.optional(),
-    canCreateAccount: zBoolean.optional(),
-    isSymbolOnRight: zBoolean.optional(),
-    accountGradientStops: z.array(zInt32).optional(),
-    accountLightGradientColors: z.array(zInt64).optional(),
-    accountDarkGradientColors: z.array(zInt64).optional(),
-    localizations: z.array(zEmployeeUpdateCurrencyLocalizationModel).optional()
-});
-
-export const zEmployeeUpdateCustomerModel = z.object({
-    name: zString.optional(),
-    surname: zString.optional(),
-    dialCode: zString.optional(),
-    phone: zString.optional(),
-    email: zString.optional(),
-    isBlocked: zBoolean.optional(),
-    permissions: z.array(zGuid).optional()
-});
-
-export const zEmployeeUpdateEmployeeModel = z.object({
-    roleId: zGuid.optional(),
-    password: zString.nullish(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateFaqLocalizationModel = z.object({
-    id: z.uuid().nullish(),
-    question: zString.optional(),
-    answer: zString.optional(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateFeedbackModel = z.object({
-    response: zString.nullish()
-});
-
-export const zEmployeeUpdateFeedbackTemplateLocalizationModel = z.object({
-    id: z.uuid().nullish(),
-    title: zString.optional(),
-    message: zString.optional(),
-    response: zString.optional(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateNotificationTemplateConfigLocalizationModel = z.object({
-    title: zString.optional(),
-    id: z.uuid().nullish(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateNotificationTemplateConfigModel = z.object({
-    sound: zString.optional(),
-    androidChannelId: zString.optional(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeUpdateNotificationTemplateConfigLocalizationModel).optional()
-});
-
-export const zEmployeeUpdateNotificationTemplateLocalizationModel = z.object({
-    image: zString.nullish(),
-    title: zString.optional(),
-    content: zString.optional(),
-    id: z.uuid().nullish(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateOrganizationCategoryLocalizationModel = z.object({
-    id: z.uuid().nullish(),
-    title: zString.optional(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateOrganizationCategoryModel = z.object({
-    lightImage: zString.nullish(),
-    darkImage: zString.nullish(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeUpdateOrganizationCategoryLocalizationModel).optional()
-});
-
-export const zEmployeeUpdateOrganizationModel = z.object({
-    organizationCategoryId: zGuid.optional(),
-    image: zString.optional(),
-    name: zString.optional(),
-    definitionKey: zString.nullish(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateProductLocalizationModel = z.object({
-    id: z.uuid().nullish(),
-    name: zString.optional(),
-    description: zString.optional(),
-    lightImage: zString.nullish(),
-    darkImage: zString.nullish(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateProductModel = z.object({
-    code: zString.optional(),
-    amount: zDecimal.optional(),
-    type: zProductType.optional(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeUpdateProductLocalizationModel).optional()
-});
-
-export const zEmployeeUpdateProductStockModel = z.object({
-    productId: zGuid.optional(),
-    value: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateRoleLocalizationModel = z.object({
-    id: z.uuid().nullish(),
-    name: zString.optional(),
-    description: zString.optional(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateRoleModel = z.object({
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeUpdateRoleLocalizationModel).optional(),
-    permissions: z.array(zGuid).optional()
-});
-
-export const zEmployeeUpdateSmsTemplateLocalizationModel = z.object({
-    id: z.uuid().nullish(),
-    content: zString.optional(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateSplashModel = z.object({
-    image: zString.optional(),
-    name: zString.optional(),
-    startDate: zDateTime.optional(),
-    endDate: zDateTime.optional(),
-    onlyUseTime: zBoolean.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateStoryCategoryLocalizationModel = z.object({
-    id: z.uuid().nullish(),
-    title: zString.optional(),
-    lightImage: zString.nullish(),
-    darkImage: zString.nullish(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateStoryCategoryModel = z.object({
-    sequence: zInt16.optional(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeUpdateStoryCategoryLocalizationModel).optional()
-});
-
-export const zEmployeeUpdateStoryLocalizationModel = z.object({
-    id: z.uuid().nullish(),
-    description: zString.nullish(),
-    file: zString.nullish(),
-    fileType: zFileType.optional(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateTemplateParameterLocalizationModel = z.object({
-    id: z.uuid().nullish(),
-    name: zString.optional(),
-    languageCode: zString.optional(),
-    status: zEntityStatus.optional()
-});
-
-export const zEmployeeUpdateTemplateParameterModel = z.object({
-    databaseField: zString.nullish(),
-    fieldType: z.int().nullish(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeUpdateTemplateParameterLocalizationModel).optional()
-});
+export const zCustomerGetStoriesForCustomerViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    videoUrl: z.string().nullish(),
+    description: z.string().nullish(),
+    content: z.string(),
+    sequence: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    isViewed: z.boolean(),
+    type: zStoryType
+});
+
+export const zCustomerGetStoryCategoriesForCustomerViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    title: z.string(),
+    sequence: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    stories: z.array(zCustomerGetStoriesForCustomerViewModel)
+});
+
+export const zTokenType = z.union([
+    z.literal(0),
+    z.literal(1),
+    z.literal(2),
+    z.literal(3),
+    z.literal(4),
+    z.literal(5)
+]);
+
+export const zTransactionChannelType = z.union([
+    z.literal(0),
+    z.literal(1),
+    z.literal(2),
+    z.literal(3),
+    z.literal(4),
+    z.literal(5),
+    z.literal(6)
+]);
 
 export const zTransactionType = z.union([
     z.literal(0),
@@ -1092,18 +3043,146 @@ export const zTransactionType = z.union([
     z.literal(11)
 ]);
 
+export const zCustomerGetTransactionReceiptByIdForCustomerViewModel = z.object({
+    id: z.string(),
+    number: z.string(),
+    senderName: z.string(),
+    senderAccountCode: z.string().nullish(),
+    senderIban: z.string().nullish(),
+    receiverName: z.string(),
+    receiverAccountCode: z.string().nullish(),
+    receiverIban: z.string().nullish(),
+    description: z.string(),
+    amount: z.number(),
+    fee: z.number(),
+    date: z.iso.datetime(),
+    currency: zBasicCurrencyViewModel,
+    type: zTransactionType,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zCustomerGetTransactionsForCustomerViewModel = z.object({
+    id: z.string(),
+    senderId: z.uuid().nullish(),
+    receiverId: z.uuid().nullish(),
+    number: z.string().nullish(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    title: z.string(),
+    description: z.string(),
+    amount: z.number(),
+    balance: z.number(),
+    fee: z.number(),
+    total: z.number(),
+    date: z.iso.datetime(),
+    currency: zBasicCurrencyViewModel,
+    type: zTransactionType,
+    channelType: zTransactionChannelType
+});
+
+export const zCustomerGetAccountsForCustomerViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    gradientStops: z.array(z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' })),
+    lightGradientColors: z.array(z.coerce.bigint().min(BigInt('-9223372036854775808'), { error: 'Invalid value: Expected int64 to be >= -9223372036854775808' }).max(BigInt('9223372036854775807'), { error: 'Invalid value: Expected int64 to be <= 9223372036854775807' })),
+    darkGradientColors: z.array(z.coerce.bigint().min(BigInt('-9223372036854775808'), { error: 'Invalid value: Expected int64 to be >= -9223372036854775808' }).max(BigInt('9223372036854775807'), { error: 'Invalid value: Expected int64 to be <= 9223372036854775807' })),
+    title: z.string(),
+    iban: z.string(),
+    balance: z.number(),
+    creditBalance: z.number(),
+    transferableBalance: z.number(),
+    withdrawableBalance: z.number(),
+    currency: zBasicCurrencyViewModel,
+    isDefault: z.boolean(),
+    isCreated: z.boolean(),
+    canCreate: z.boolean(),
+    isNotificationRequested: z.boolean(),
+    lastTransactions: z.array(zCustomerGetTransactionsForCustomerViewModel)
+});
+
+export const zEmployeeGetTransactionByIdForCustomerViewModel = z.object({
+    id: z.uuid(),
+    lightImageUrl: zImageSchema,
+    darkImageUrl: zImageSchema,
+    number: z.string(),
+    title: z.string(),
+    description: z.string(),
+    amount: z.number(),
+    balance: z.number(),
+    fee: z.number(),
+    date: z.iso.datetime(),
+    currency: zBasicCurrencyViewModel,
+    type: zTransactionType
+});
+
+export const zEmployeeGetTransactionByIdViewModel = z.object({
+    id: z.uuid(),
+    senderName: z.string(),
+    receiverName: z.string(),
+    description: z.string(),
+    amount: z.number(),
+    senderBalance: z.number(),
+    receiverBalance: z.number(),
+    fee: z.number(),
+    date: z.iso.datetime(),
+    currency: zBasicCurrencyViewModel,
+    type: zTransactionType,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetTransactionsViewModel = z.object({
+    id: z.string(),
+    veParaTransactionId: z.string().nullish(),
+    number: z.string().nullish(),
+    senderAccountCode: z.string().nullish(),
+    senderName: z.string(),
+    senderBalance: z.number(),
+    receiverAccountCode: z.string().nullish(),
+    receiverName: z.string(),
+    receiverBalance: z.number(),
+    description: z.string(),
+    amount: z.number(),
+    fee: z.number(),
+    date: z.iso.datetime(),
+    currency: zBasicCurrencyViewModel,
+    type: zTransactionType,
+    channelType: zTransactionChannelType,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zUnauthorizedAttempt = z.object({
+    date: z.iso.datetime(),
+    operatingSystem: z.string()
+});
+
+export const zToken = z.object({
+    accessToken: z.string(),
+    refreshToken: z.string(),
+    timezone: z.string(),
+    expireDate: z.iso.datetime(),
+    refreshTokenExpireDate: z.iso.datetime(),
+    type: zTokenType,
+    unauthorizedAttempts: z.array(zUnauthorizedAttempt)
+});
+
 export const zUserChangePasswordModel = z.object({
-    currentPassword: zString.optional(),
-    newPassword: zString.optional(),
-    newPasswordVerify: zString.optional()
+    currentPassword: z.string(),
+    newPassword: z.string(),
+    newPasswordVerify: z.string()
 });
 
 export const zUserNoteType = z.union([z.literal(0), z.literal(1)]);
 
 export const zEmployeeCreateUserNoteModel = z.object({
-    userId: zGuid.optional(),
-    content: zString.optional(),
-    type: zUserNoteType.optional()
+    userId: z.uuid(),
+    content: z.string(),
+    type: zUserNoteType
 });
 
 export const zUserType = z.union([
@@ -1114,1210 +3193,2415 @@ export const zUserType = z.union([
 ]);
 
 export const zCommonUnsubscribeEmailModel = z.object({
-    id: zGuid.optional(),
-    userType: zUserType.optional(),
-    secretKey: zString.optional()
+    id: z.uuid(),
+    userType: zUserType,
+    secretKey: z.string()
 });
 
 export const zEmployeeCreateFaqModel = z.object({
-    userType: zUserType.optional(),
-    platformType: zEntityPlatformType.optional(),
-    sequence: zInt16.optional(),
-    localizations: z.array(zEmployeeCreateFaqLocalizationModel).optional()
+    userType: zUserType,
+    platformType: zEntityPlatformType,
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    localizations: z.array(zEmployeeCreateFaqLocalizationModel)
 });
 
 export const zEmployeeCreateFeedbackTemplateModel = z.object({
-    userType: zUserType.optional(),
-    platformType: zEntityPlatformType.optional(),
-    type: zFeedbackTemplateType.optional(),
-    sequence: zInt16.optional(),
-    localizations: z.array(zEmployeeCreateFeedbackTemplateLocalizationModel).optional()
+    userType: zUserType,
+    platformType: zEntityPlatformType,
+    type: zFeedbackTemplateType,
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    localizations: z.array(zEmployeeCreateFeedbackTemplateLocalizationModel)
 });
 
 export const zEmployeeCreateNotificationTemplateModel = z.object({
-    notificationTemplateConfigId: zGuid.optional(),
-    type: zNotificationType.optional(),
-    userType: zUserType.optional(),
-    platformType: zEntityPlatformType.optional(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeCreateNotificationTemplateLocalizationModel).optional()
+    notificationTemplateConfigId: z.uuid(),
+    type: zNotificationType,
+    userType: zUserType,
+    platformType: zEntityPlatformType,
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeCreateNotificationTemplateLocalizationModel)
 });
 
 export const zEmployeeCreateReferenceCodeModel = z.object({
-    userId: zGuid.optional(),
-    currencyId: zGuid.optional(),
-    code: zString.optional(),
+    userId: z.uuid(),
+    currencyId: z.uuid(),
+    code: z.string(),
     startDate: z.iso.datetime().nullish(),
     endDate: z.iso.datetime().nullish(),
-    referrerAmount: zDecimal.optional(),
-    referredAmount: zDecimal.optional(),
-    userType: zUserType.optional()
+    referrerAmount: z.number(),
+    referredAmount: z.number(),
+    userType: zUserType
 });
 
 export const zEmployeeCreateRoleModel = z.object({
-    key: zString.optional(),
-    userType: zUserType.optional(),
-    localizations: z.array(zEmployeeCreateRoleLocalizationModel).optional(),
-    permissions: z.array(zGuid).optional()
+    key: z.string(),
+    userType: zUserType,
+    localizations: z.array(zEmployeeCreateRoleLocalizationModel),
+    permissions: z.array(z.uuid())
 });
 
 export const zEmployeeCreateSmsTemplateModel = z.object({
-    userType: zUserType.optional(),
-    localizations: z.array(zEmployeeCreateSmsTemplateLocalizationModel).optional()
+    userType: zUserType,
+    localizations: z.array(zEmployeeCreateSmsTemplateLocalizationModel)
 });
 
 export const zEmployeeCreateStoryModel = z.object({
-    storyCategoryId: zGuid.optional(),
-    startDate: zDateTime.optional(),
+    storyCategoryId: z.uuid(),
+    startDate: z.iso.datetime(),
     endDate: z.iso.datetime().nullish(),
-    sequence: zInt16.optional(),
-    content: zString.optional(),
-    type: zStoryType.optional(),
-    userType: zUserType.optional(),
-    platformType: zEntityPlatformType.optional(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeCreateStoryLocalizationModel).optional()
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    content: z.string(),
+    type: zStoryType,
+    userType: zUserType,
+    platformType: zEntityPlatformType,
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeCreateStoryLocalizationModel)
+});
+
+export const zEmployeeGetFaqByIdViewModel = z.object({
+    id: z.uuid(),
+    userType: zUserType,
+    platformType: zEntityPlatformType,
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    localizations: z.array(zEmployeeGetFaqByIdLocalizationsViewModel),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetFaqsViewModel = z.object({
+    id: z.uuid(),
+    userType: zUserType,
+    platformType: zEntityPlatformType,
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    question: z.string(),
+    answer: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetFeedbackTemplateByIdViewModel = z.object({
+    id: z.uuid(),
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    userType: zUserType,
+    platformType: zEntityPlatformType,
+    type: zFeedbackTemplateType,
+    localizations: z.array(zEmployeeGetFeedbackTemplateByIdLocalizationsViewModel),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetFeedbackTemplatesViewModel = z.object({
+    id: z.uuid(),
+    userType: zUserType,
+    platformType: zEntityPlatformType,
+    type: zFeedbackTemplateType,
+    title: z.string(),
+    message: z.string(),
+    response: z.string(),
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetNotificationTemplateByIdViewModel = z.object({
+    id: z.uuid(),
+    notificationTemplateConfig: zEmployeeGetNotificationTemplateConfigsViewModel,
+    type: zNotificationType,
+    userType: zUserType,
+    platformType: zEntityPlatformType,
+    localizations: z.array(zEmployeeGetNotificationTemplateByIdLocalizationsViewModel),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetNotificationTemplatesViewModel = z.object({
+    id: z.uuid(),
+    notificationTemplateConfigId: z.uuid(),
+    type: zNotificationType,
+    userType: zUserType,
+    platformType: zEntityPlatformType,
+    imageUrl: zImageSchema,
+    title: z.string(),
+    content: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetNotificationTemplatesWithParametersViewModel = z.object({
+    id: z.uuid(),
+    notificationTemplateConfigId: z.uuid(),
+    type: zNotificationType,
+    userType: zUserType,
+    platformType: zEntityPlatformType,
+    imageUrl: zImageSchema,
+    title: z.string(),
+    content: z.string(),
+    parameters: z.array(zEmployeeGetNotificationTemplatesParametersViewModel),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetRoleByIdViewModel = z.object({
+    id: z.uuid(),
+    key: z.string(),
+    userType: zUserType,
+    permissions: z.array(z.uuid()),
+    localizations: z.array(zEmployeeGetRoleByIdLocalizationsViewModel),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetRolesViewModel = z.object({
+    id: z.uuid(),
+    key: z.string(),
+    name: z.string(),
+    description: z.string(),
+    userType: zUserType,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetBrandByIdViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    roleName: z.string(),
+    name: z.string(),
+    surname: z.string(),
+    dialCode: z.string(),
+    phone: z.string(),
+    title: z.string(),
+    email: z.string(),
+    role: zEmployeeGetRolesViewModel,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetCorporateByIdViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    displayName: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    accountCode: z.string(),
+    role: zEmployeeGetRolesViewModel,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetEmployeeByIdViewModel = z.object({
+    id: z.uuid(),
+    imageUrl: zImageSchema,
+    name: z.string(),
+    surname: z.string(),
+    dialCode: z.string(),
+    phone: z.string(),
+    email: z.string(),
+    role: zEmployeeGetRolesViewModel,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetSmsTemplateByIdViewModel = z.object({
+    id: z.uuid(),
+    userType: zUserType,
+    localizations: z.array(zEmployeeGetSmsTemplateByIdLocalizationsViewModel),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetSmsTemplatesViewModel = z.object({
+    id: z.uuid(),
+    userType: zUserType,
+    content: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetSmsTemplatesWithParametersViewModel = z.object({
+    id: z.uuid(),
+    userType: zUserType,
+    content: z.string(),
+    parameters: z.array(zEmployeeGetSmsTemplatesParametersViewModel),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetStoriesViewModel = z.object({
+    id: z.uuid(),
+    storyCategoryId: z.uuid(),
+    storyCategoryTitle: z.string(),
+    description: z.string(),
+    content: z.string(),
+    videoUrl: z.string().nullish(),
+    imageUrl: zImageSchema,
+    type: zStoryType,
+    startDate: z.iso.datetime(),
+    endDate: z.iso.datetime().nullish(),
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    userType: zUserType,
+    platformType: zEntityPlatformType,
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetStoryByIdViewModel = z.object({
+    id: z.uuid(),
+    startDate: z.iso.datetime(),
+    endDate: z.iso.datetime().nullish(),
+    type: zStoryType,
+    content: z.string(),
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    userType: zUserType,
+    platformType: zEntityPlatformType,
+    storyCategory: zEmployeeGetStoryCategoriesViewModel,
+    localizations: z.array(zEmployeeGetStoryByIdLocalizationsViewModel),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetUserFortuneWheelsViewModel = z.object({
+    id: z.string(),
+    userType: zUserType,
+    userId: z.uuid(),
+    name: z.string().nullish(),
+    surname: z.string().nullish(),
+    type: zFortuneWheelType,
+    fortuneWheelId: z.uuid(),
+    amount: z.number(),
+    expireDate: z.iso.datetime(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetUserNoteByIdViewModel = z.object({
+    id: z.uuid(),
+    content: z.string(),
+    type: zUserNoteType,
+    userType: zUserType,
+    createdBy: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
+});
+
+export const zEmployeeGetUserNotesViewModel = z.object({
+    id: z.uuid(),
+    content: z.string(),
+    type: zUserNoteType,
+    userType: zUserType,
+    createdBy: z.string(),
+    createDate: z.iso.datetime(),
+    updateDate: z.iso.datetime().nullish(),
+    status: zEntityStatus
 });
 
 export const zEmployeeUpdateFaqModel = z.object({
-    userType: zUserType.optional(),
-    platformType: zEntityPlatformType.optional(),
-    sequence: zInt16.optional(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeUpdateFaqLocalizationModel).optional()
+    userType: zUserType,
+    platformType: zEntityPlatformType,
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeUpdateFaqLocalizationModel)
 });
 
 export const zEmployeeUpdateFeedbackTemplateModel = z.object({
-    userType: zUserType.optional(),
-    platformType: zEntityPlatformType.optional(),
-    type: zFeedbackTemplateType.optional(),
-    sequence: zInt16.optional(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeUpdateFeedbackTemplateLocalizationModel).optional()
+    userType: zUserType,
+    platformType: zEntityPlatformType,
+    type: zFeedbackTemplateType,
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeUpdateFeedbackTemplateLocalizationModel)
 });
 
 export const zEmployeeUpdateNotificationTemplateModel = z.object({
-    notificationTemplateConfigId: zGuid.optional(),
-    type: zNotificationType.optional(),
-    userType: zUserType.optional(),
-    platformType: zEntityPlatformType.optional(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeUpdateNotificationTemplateLocalizationModel).optional()
+    notificationTemplateConfigId: z.uuid(),
+    type: zNotificationType,
+    userType: zUserType,
+    platformType: zEntityPlatformType,
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeUpdateNotificationTemplateLocalizationModel)
 });
 
 export const zEmployeeUpdateSmsTemplateModel = z.object({
-    userType: zUserType.optional(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeUpdateSmsTemplateLocalizationModel).optional()
+    userType: zUserType,
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeUpdateSmsTemplateLocalizationModel)
 });
 
 export const zEmployeeUpdateStoryModel = z.object({
-    storyCategoryId: zGuid.optional(),
-    startDate: zDateTime.optional(),
+    storyCategoryId: z.uuid(),
+    startDate: z.iso.datetime(),
     endDate: z.iso.datetime().nullish(),
-    sequence: zInt16.optional(),
-    type: zStoryType.optional(),
-    content: zString.optional(),
-    userType: zUserType.optional(),
-    platformType: zEntityPlatformType.optional(),
-    status: zEntityStatus.optional(),
-    localizations: z.array(zEmployeeUpdateStoryLocalizationModel).optional()
+    sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
+    type: zStoryType,
+    content: z.string(),
+    userType: zUserType,
+    platformType: zEntityPlatformType,
+    status: zEntityStatus,
+    localizations: z.array(zEmployeeUpdateStoryLocalizationModel)
 });
 
 export const zUserUpdateUserModel = z.object({
-    image: zString.nullish()
+    image: z.string().nullish()
 });
 
-export const zPostAuthRefreshTokenBody = zAuthRefreshTokenModel;
+export const zAuthRefreshTokenBody = zAuthRefreshTokenModel;
 
-export const zPostAuthRefreshTokenHeaders = z.object({
+export const zAuthRefreshTokenHeaders = z.object({
     'Device-Id': z.string().default('fd7092cc-22ea-48ad-9833-ca57630a87f3'),
-    'Platform-Type': z.string().default('0'),
-    'User-Type': z.string().default('0')
+    'Platform-Type': z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).default(0),
+    'User-Type': z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).default(0)
 });
 
-export const zGetAuthCheckSessionHeaders = z.object({
+/**
+ * OK
+ */
+export const zAuthRefreshTokenResponse = zToken;
+
+export const zAuthCheckSessionHeaders = z.object({
     'Device-Id': z.string().default('fd7092cc-22ea-48ad-9833-ca57630a87f3'),
-    'Platform-Type': z.string().default('0'),
-    'User-Type': z.string().default('0')
+    'Platform-Type': z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).default(0),
+    'User-Type': z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).default(0)
 });
 
-export const zGetAuthCheckSessionQuery = z.object({
-    refreshToken: zString.optional()
+export const zAuthCheckSessionQuery = z.object({
+    refreshToken: z.string().optional()
 });
 
-export const zPostAuthLoginBody = zAuthLoginModel;
+export const zAuthLoginBody = zAuthLoginModel;
 
-export const zPostAuthLoginHeaders = z.object({
+export const zAuthLoginHeaders = z.object({
     'Device-Id': z.string().default('fd7092cc-22ea-48ad-9833-ca57630a87f3'),
-    'Platform-Type': z.string().default('0'),
-    'User-Type': z.string().default('0')
+    'Platform-Type': z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).default(0),
+    'User-Type': z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).default(0)
 });
 
-export const zPostAuthLoginWebhookBody = zAuthLoginWebhookModel;
+/**
+ * OK
+ */
+export const zAuthLoginResponse = zToken;
 
-export const zPostAuthLoginVerifyBody = zAuthLoginVerifyModel;
+export const zAuthLoginVerifyBody = zAuthLoginVerifyModel;
 
-export const zPostAuthLoginVerifyHeaders = z.object({
+export const zAuthLoginVerifyHeaders = z.object({
     'Device-Id': z.string().default('fd7092cc-22ea-48ad-9833-ca57630a87f3')
 });
 
-export const zPostCustomerAuthRegisterBody = zAuthRegisterModel;
+/**
+ * OK
+ */
+export const zAuthLoginVerifyResponse = zToken;
 
-export const zPostCustomerAuthRegisterHeaders = z.object({
+export const zCustomerAuthRegisterBody = zAuthRegisterModel;
+
+export const zCustomerAuthRegisterHeaders = z.object({
     'Device-Id': z.string().default('fd7092cc-22ea-48ad-9833-ca57630a87f3'),
-    'Platform-Type': z.string().default('0')
+    'Platform-Type': z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).default(0)
 });
 
-export const zPostCustomerAuthRegisterVerifyBody = zAuthRegisterVerifyModel;
+/**
+ * OK
+ */
+export const zCustomerAuthRegisterResponse = zToken;
 
-export const zPostCustomerAuthRegisterVerifyHeaders = z.object({
+export const zCustomerAuthRegisterVerifyBody = zAuthRegisterVerifyModel;
+
+export const zCustomerAuthRegisterVerifyHeaders = z.object({
     'Device-Id': z.string().default('fd7092cc-22ea-48ad-9833-ca57630a87f3')
 });
 
-export const zPostAuthForgotPasswordBody = zAuthForgotPasswordModel;
+/**
+ * OK
+ */
+export const zCustomerAuthRegisterVerifyResponse = zToken;
 
-export const zPostAuthForgotPasswordHeaders = z.object({
+export const zAuthForgotPasswordBody = zAuthForgotPasswordModel;
+
+export const zAuthForgotPasswordHeaders = z.object({
     'Device-Id': z.string().default('fd7092cc-22ea-48ad-9833-ca57630a87f3'),
-    'Platform-Type': z.string().default('0'),
-    'User-Type': z.string().default('0')
+    'Platform-Type': z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).default(0),
+    'User-Type': z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).default(0)
 });
 
-export const zPostAuthForgotPasswordVerifyBody = zAuthForgotPasswordVerifyModel;
+/**
+ * OK
+ */
+export const zAuthForgotPasswordResponse = zToken;
 
-export const zPostAuthForgotPasswordVerifyHeaders = z.object({
+export const zAuthForgotPasswordVerifyBody = zAuthForgotPasswordVerifyModel;
+
+export const zAuthForgotPasswordVerifyHeaders = z.object({
     'Device-Id': z.string().default('fd7092cc-22ea-48ad-9833-ca57630a87f3')
 });
 
-export const zPutAuthResetPasswordBody = zAuthResetPasswordModel;
+/**
+ * OK
+ */
+export const zAuthForgotPasswordVerifyResponse = zToken;
 
-export const zPutAuthResetPasswordHeaders = z.object({
+export const zAuthResetPasswordBody = zAuthResetPasswordModel;
+
+export const zAuthResetPasswordHeaders = z.object({
     'Device-Id': z.string().default('fd7092cc-22ea-48ad-9833-ca57630a87f3')
 });
 
-export const zPostCustomerAuthRegisterInfoBody = zAuthRegisterUpdateInfoModel;
+export const zCustomerAuthRegisterUpdateInfoBody = zAuthRegisterUpdateInfoModel;
 
-export const zPostCustomerAuthRegisterInfoHeaders = z.object({
+export const zCustomerAuthRegisterUpdateInfoHeaders = z.object({
     'Device-Id': z.string().default('fd7092cc-22ea-48ad-9833-ca57630a87f3')
 });
 
-export const zPostCustomerAuthRegisterCompleteHeaders = z.object({
+export const zCustomerAuthRegisterCompleteHeaders = z.object({
     'Device-Id': z.string().default('fd7092cc-22ea-48ad-9833-ca57630a87f3')
 });
 
-export const zPostAuthResendVerifyCodeHeaders = z.object({
+/**
+ * OK
+ */
+export const zCustomerAuthRegisterCompleteResponse = zToken;
+
+export const zAuthResendVerifyCodeHeaders = z.object({
     'Device-Id': z.string().default('fd7092cc-22ea-48ad-9833-ca57630a87f3')
 });
 
-export const zPostAuthResendVerifyCodeQuery = z.object({
-    RefreshToken: zString.optional()
+export const zAuthResendVerifyCodeQuery = z.object({
+    RefreshToken: z.string().optional()
 });
 
-export const zPostAuthReportByIdPath = z.object({
-    id: zString
+/**
+ * OK
+ */
+export const zAuthResendVerifyCodeResponse = zToken;
+
+export const zAuthReportAuthorizationPath = z.object({
+    id: z.string()
 });
 
-export const zPutAuthUnblockLineQuery = z.object({
-    phone: zString.optional()
+export const zAuthUserUnblockLineQuery = z.object({
+    phone: z.string().optional()
 });
 
-export const zGetCommonAddressesCitiesQuery = z.object({
-    countryId: zGuid.optional()
+/**
+ * OK
+ */
+export const zCommonAddressGetCountriesResponse = z.array(zCommonGetCountriesViewModel);
+
+export const zCommonAddressGetCitiesByCountryQuery = z.object({
+    countryId: z.uuid().optional()
 });
 
-export const zGetCommonAddressesDistrictsQuery = z.object({
-    cityId: zGuid.optional()
+/**
+ * OK
+ */
+export const zCommonAddressGetCitiesByCountryResponse = z.array(zCommonGetCitiesByCountryViewModel);
+
+export const zCommonAddressGetDistrictsByCityQuery = z.object({
+    cityId: z.uuid().optional()
 });
 
-export const zGetCommonAddressesNeighbourhoodsQuery = z.object({
-    districtId: zGuid.optional()
+/**
+ * OK
+ */
+export const zCommonAddressGetDistrictsByCityResponse = z.array(zCommonGetDistrictsByCityViewModel);
+
+export const zCommonAddressGetNeighbourhoodsByDistrictQuery = z.object({
+    districtId: z.uuid().optional()
 });
 
-export const zPostCommonContactsBody = zCommonCreateContactModel;
+/**
+ * OK
+ */
+export const zCommonAddressGetNeighbourhoodsByDistrictResponse = z.array(zCommonGetNeighbourhoodsByDistrictViewModel);
 
-export const zPutCommonUsersNotificationIdQuery = z.object({
-    notificationId: zString.optional()
+/**
+ * OK
+ */
+export const zCommonAddressGetProfessionsResponse = z.array(z.record(z.string(), z.string()));
+
+/**
+ * OK
+ */
+export const zCommonAgreementGetAgreementsResponse = z.array(z.record(z.string(), z.string()));
+
+export const zCommonContactCreateContactBody = zCommonCreateContactModel;
+
+/**
+ * OK
+ */
+export const zCommonContactCreateContactResponse = z.uuid();
+
+export const zCommonUserUpdateNotificationIdQuery = z.object({
+    notificationId: z.string().optional()
 });
 
-export const zPutCommonUsersProfileBody = zUserUpdateUserModel;
+export const zCommonUserUpdateUserBody = zUserUpdateUserModel;
 
-export const zPutCommonUsersPasswordBody = zUserChangePasswordModel;
+export const zCommonUserChangePasswordBody = zUserChangePasswordModel;
 
-export const zPostCommonVposAppliesBody = zCommonCreateVposApplyModel;
+export const zCommonVposApplyCreateVposApplyBody = zCommonCreateVposApplyModel;
 
-export const zGetEmployeeAccountsQuery = z.object({
-    UserId: zGuid.optional(),
+/**
+ * OK
+ */
+export const zCommonVposApplyCreateVposApplyResponse = z.uuid();
+
+export const zEmployeeAccountGetAccountsQuery = z.object({
+    UserId: z.uuid().optional(),
     Type: zAccountType.optional(),
-    IbanQuery: zString.optional(),
-    FullNameQuery: zString.optional(),
-    PhoneQuery: zString.optional(),
-    EmailQuery: zString.optional(),
-    MinBalance: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
+    IbanQuery: z.string().optional(),
+    FullNameQuery: z.string().optional(),
+    PhoneQuery: z.string().optional(),
+    EmailQuery: z.string().optional(),
+    MinBalance: z.number().nullish(),
+    MaxBalance: z.number().nullish(),
+    MinCreditBalance: z.number().nullish(),
+    MaxCreditBalance: z.number().nullish(),
+    MaxDebitBalance: z.number().nullish(),
+    MinDebitBalance: z.number().nullish(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
     ]).optional(),
-    MaxBalance: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).optional(),
-    MinCreditBalance: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).optional(),
-    MaxCreditBalance: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).optional(),
-    MaxDebitBalance: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).optional(),
-    MinDebitBalance: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zDeleteEmployeeAccountsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeAccountGetAccountsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetAccountsViewModel)
 });
 
-export const zGetEmployeeAccountsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeAccountDeleteAccountPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeBankAccountsQuery = z.object({
-    CustomerId: zGuid.optional(),
-    IbanQuery: zString.optional(),
-    BankNameQuery: zString.optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+export const zEmployeeAccountGetAccountByIdPath = z.object({
+    id: z.uuid()
+});
+
+/**
+ * OK
+ */
+export const zEmployeeAccountGetAccountByIdResponse = zEmployeeGetAccountByIdViewModel;
+
+export const zEmployeeBankAccountGetBankAccountsQuery = z.object({
+    CustomerId: z.uuid().optional(),
+    IbanQuery: z.string().optional(),
+    BankNameQuery: z.string().optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zDeleteEmployeeBankAccountsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeBankAccountGetBankAccountsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetBankAccountsViewModel)
 });
 
-export const zGetEmployeeBankAccountsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeBankAccountDeleteBankAccountPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeBankAccountsByIdBody = zEmployeeUpdateBankAccountModel;
-
-export const zPutEmployeeBankAccountsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeBankAccountGetBankAccountByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeBankBinsQuery = z.object({
+/**
+ * OK
+ */
+export const zEmployeeBankAccountGetBankAccountByIdResponse = zEmployeeGetBankAccountByIdViewModel;
+
+export const zEmployeeBankAccountUpdateBankAccountBody = zEmployeeUpdateBankAccountModel;
+
+export const zEmployeeBankAccountUpdateBankAccountPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeBankBinGetBankBinsQuery = z.object({
     BankId: z.uuid().optional(),
-    BinQuery: zString.optional(),
-    PanLength: z.union([
-        z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
-        z.string().regex(/^-?(?:0|[1-9]\d*)$/)
+    BinQuery: z.string().optional(),
+    PanLength: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).nullish(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
     ]).optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeBankBinsBody = zEmployeeCreateBankBinModel;
-
-export const zDeleteEmployeeBankBinsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeBankBinGetBankBinsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetBankBinsViewModel)
 });
 
-export const zGetEmployeeBankBinsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeBankBinCreateBankBinBody = zEmployeeCreateBankBinModel;
+
+/**
+ * OK
+ */
+export const zEmployeeBankBinCreateBankBinResponse = z.uuid();
+
+export const zEmployeeBankBinDeleteBankBinPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeBankBinsByIdBody = zEmployeeUpdateBankBinModel;
-
-export const zPutEmployeeBankBinsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeBankBinGetBankBinByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeBanksQuery = z.object({
-    NameQuery: zString.optional(),
-    CodeQuery: zString.optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+/**
+ * OK
+ */
+export const zEmployeeBankBinGetBankBinByIdResponse = zEmployeeGetBankBinByIdViewModel;
+
+export const zEmployeeBankBinUpdateBankBinBody = zEmployeeUpdateBankBinModel;
+
+export const zEmployeeBankBinUpdateBankBinPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeBankGetBanksQuery = z.object({
+    NameQuery: z.string().optional(),
+    CodeQuery: z.string().optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeBanksBody = zEmployeeCreateBankModel;
-
-export const zDeleteEmployeeBanksByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeBankGetBanksResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetBanksViewModel)
 });
 
-export const zGetEmployeeBanksByIdPath = z.object({
-    id: zGuid
+export const zEmployeeBankCreateBankBody = zEmployeeCreateBankModel;
+
+/**
+ * OK
+ */
+export const zEmployeeBankCreateBankResponse = z.uuid();
+
+export const zEmployeeBankDeleteBankPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeBanksByIdBody = zEmployeeUpdateBankModel;
-
-export const zPutEmployeeBanksByIdPath = z.object({
-    id: zGuid
+export const zEmployeeBankGetBankByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeBrandsQuery = z.object({
-    FullNameQuery: zString.optional(),
-    TitleQuery: zString.optional(),
-    RoleNameQuery: zString.optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+/**
+ * OK
+ */
+export const zEmployeeBankGetBankByIdResponse = zEmployeeGetBankByIdViewModel;
+
+export const zEmployeeBankUpdateBankBody = zEmployeeUpdateBankModel;
+
+export const zEmployeeBankUpdateBankPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeBrandGetBrandsQuery = z.object({
+    FullNameQuery: z.string().optional(),
+    TitleQuery: z.string().optional(),
+    RoleNameQuery: z.string().optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeBrandsBody = zEmployeeCreateBrandModel;
-
-export const zDeleteEmployeeBrandsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeBrandGetBrandsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetBrandsViewModel)
 });
 
-export const zGetEmployeeBrandsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeBrandCreateBrandBody = zEmployeeCreateBrandModel;
+
+/**
+ * OK
+ */
+export const zEmployeeBrandCreateBrandResponse = z.uuid();
+
+export const zEmployeeBrandDeleteBrandPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeBrandsByIdBody = zEmployeeUpdateBrandModel;
-
-export const zPutEmployeeBrandsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeBrandGetBrandByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zPostEmployeeCallsStartQuery = z.object({
-    userId: zGuid.optional()
+/**
+ * OK
+ */
+export const zEmployeeBrandGetBrandByIdResponse = zEmployeeGetBrandByIdViewModel;
+
+export const zEmployeeBrandUpdateBrandBody = zEmployeeUpdateBrandModel;
+
+export const zEmployeeBrandUpdateBrandPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeCallRequestsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeCallStartCallQuery = z.object({
+    userId: z.uuid().optional()
 });
 
-export const zPutEmployeeCallRequestsByIdBody = zEmployeeUpdateCallRequestModel;
-
-export const zPutEmployeeCallRequestsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeCallRequestGetCallRequestByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeCallRequestsQuery = z.object({
-    FullNameQuery: zString.optional(),
-    PhoneQuery: zString.optional(),
+/**
+ * OK
+ */
+export const zEmployeeCallRequestGetCallRequestByIdResponse = zEmployeeGetCallRequestByIdViewModel;
+
+export const zEmployeeCallRequestCallRequestsBody = zEmployeeUpdateCallRequestModel;
+
+export const zEmployeeCallRequestCallRequestsPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeCallRequestGetCallRequestsQuery = z.object({
+    FullNameQuery: z.string().optional(),
+    PhoneQuery: z.string().optional(),
     StartCreateDate: z.iso.datetime().optional(),
     EndCreateDate: z.iso.datetime().optional(),
     StartUpdateDate: z.iso.datetime().optional(),
     EndUpdateDate: z.iso.datetime().optional(),
-    CallRequestStatus: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    CallRequestStatus: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetEmployeeCardsQuery = z.object({
-    UserId: zGuid.optional(),
+/**
+ * OK
+ */
+export const zEmployeeCallRequestGetCallRequestsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetCallRequestsViewModel)
+});
+
+/**
+ * OK
+ */
+export const zEmployeeCallRequestGetNewCallRequestCountResponse = z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' });
+
+export const zEmployeeCardGetCardsQuery = z.object({
+    UserId: z.uuid().optional(),
     AccountType: zAccountType.optional(),
     AccountId: z.uuid().optional(),
-    NameQuery: zString.optional(),
+    NameQuery: z.string().optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetEmployeeCardTypesQuery = z.object({
-    NameQuery: zString.optional(),
-    ProductCodeQuery: zString.optional(),
+/**
+ * OK
+ */
+export const zEmployeeCardGetCardsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetCardsViewModel)
+});
+
+export const zEmployeeCardTypeGetCardTypesQuery = z.object({
+    NameQuery: z.string().optional(),
+    ProductCodeQuery: z.string().optional(),
     IsVirtual: z.boolean().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeCardTypesBody = zEmployeeCreateCardTypeModel;
-
-export const zDeleteEmployeeCardTypesByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeCardTypeGetCardTypesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetCardTypesViewModel)
 });
 
-export const zGetEmployeeCardTypesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeCardTypeCreateCardTypeBody = zEmployeeCreateCardTypeModel;
+
+/**
+ * OK
+ */
+export const zEmployeeCardTypeCreateCardTypeResponse = z.uuid();
+
+export const zEmployeeCardTypeDeleteCardTypePath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeCardTypesByIdBody = zEmployeeUpdateCardTypeModel;
-
-export const zPutEmployeeCardTypesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeCardTypeGetCardTypeByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeCashbacksQuery = z.object({
-    TitleQuery: zString.optional(),
+/**
+ * OK
+ */
+export const zEmployeeCardTypeGetCardTypeByIdResponse = zEmployeeGetCardTypeByIdViewModel;
+
+export const zEmployeeCardTypeUpdateCardTypeBody = zEmployeeUpdateCardTypeModel;
+
+export const zEmployeeCardTypeUpdateCardTypePath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeCashbackGetCashbacksQuery = z.object({
+    TitleQuery: z.string().optional(),
     StartBeginDate: z.iso.datetime().optional(),
     EndBeginDate: z.iso.datetime().optional(),
     StartFinishDate: z.iso.datetime().optional(),
     EndFinishDate: z.iso.datetime().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeCashbacksBody = zEmployeeCreateCashbackModel;
-
-export const zDeleteEmployeeCashbacksByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeCashbackGetCashbacksResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetCashbacksViewModel)
 });
 
-export const zGetEmployeeCashbacksByIdPath = z.object({
-    id: zGuid
+export const zEmployeeCashbackCreateCashbackBody = zEmployeeCreateCashbackModel;
+
+/**
+ * OK
+ */
+export const zEmployeeCashbackCreateCashbackResponse = z.uuid();
+
+export const zEmployeeCashbackDeleteCashbackPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeCashbacksByIdBody = zEmployeeUpdateCashbackModel;
-
-export const zPutEmployeeCashbacksByIdPath = z.object({
-    id: zGuid
+export const zEmployeeCashbackGetCashbackByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeChangelogStoriesQuery = z.object({
-    NameQuery: zString.optional(),
+/**
+ * OK
+ */
+export const zEmployeeCashbackGetCashbackByIdResponse = zEmployeeGetCashbackByIdViewModel;
+
+export const zEmployeeCashbackUpdateCashbackBody = zEmployeeUpdateCashbackModel;
+
+export const zEmployeeCashbackUpdateCashbackPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeChangelogStoryGetChangelogStoriesQuery = z.object({
+    NameQuery: z.string().optional(),
     Sequence: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeChangelogStoriesBody = zEmployeeCreateChangelogStoryModel;
-
-export const zDeleteEmployeeChangelogStoriesByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeChangelogStoryGetChangelogStoriesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetChangelogStoriesViewModel)
 });
 
-export const zGetEmployeeChangelogStoriesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeChangelogStoryCreateChangelogStoryBody = zEmployeeCreateChangelogStoryModel;
+
+/**
+ * OK
+ */
+export const zEmployeeChangelogStoryCreateChangelogStoryResponse = z.uuid();
+
+export const zEmployeeChangelogStoryDeleteChangelogStoryPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeChangelogStoriesByIdBody = zEmployeeUpdateChangelogStoryModel;
-
-export const zPutEmployeeChangelogStoriesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeChangelogStoryGetChangelogStoryByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeCommunicationCampaignsQuery = z.object({
-    TitleQuery: zString.optional(),
-    Channel: z.int().optional(),
+/**
+ * OK
+ */
+export const zEmployeeChangelogStoryGetChangelogStoryByIdResponse = zEmployeeGetByIdChangelogStoryViewModel;
+
+export const zEmployeeChangelogStoryUpdateChangelogStoryBody = zEmployeeUpdateChangelogStoryModel;
+
+export const zEmployeeChangelogStoryUpdateChangelogStoryPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeCommunicationCampaignGetCommunicationCampaignsQuery = z.object({
+    TitleQuery: z.string().optional(),
+    Channel: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeCommunicationCampaignsBody = zEmployeeCreateCommunicationCampaignModel;
-
-export const zGetEmployeeCommunicationCampaignsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeCommunicationCampaignGetCommunicationCampaignsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetCommunicationCampaignsViewModel)
 });
 
-export const zGetEmployeeCommunicationCampaignsDownloadQuery = z.object({
-    TitleQuery: zString.optional(),
-    Channel: z.int().optional(),
+export const zEmployeeCommunicationCampaignCreateCommunicationCampaignBody = zEmployeeCreateCommunicationCampaignModel;
+
+/**
+ * OK
+ */
+export const zEmployeeCommunicationCampaignCreateCommunicationCampaignResponse = z.uuid();
+
+export const zEmployeeCommunicationCampaignGetCommunicationCampaignByIdPath = z.object({
+    id: z.uuid()
+});
+
+/**
+ * OK
+ */
+export const zEmployeeCommunicationCampaignGetCommunicationCampaignByIdResponse = zEmployeeGetCommunicationCampaignByIdViewModel;
+
+export const zEmployeeCommunicationCampaignGetCommunicationCampaignsDownloadQuery = z.object({
+    TitleQuery: z.string().optional(),
+    Channel: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional()
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional()
 });
 
-export const zGetEmployeeContactsQuery = z.object({
-    FullNameQuery: zString.optional(),
-    EmailQuery: zString.optional(),
-    PhoneQuery: zString.optional(),
-    SubjectQuery: zString.optional(),
-    MessageQuery: zString.optional(),
+/**
+ * Any other error status, with the same body.
+ */
+export const zEmployeeCommunicationCampaignGetCommunicationCampaignsDownloadResponse = zErrorResponse;
+
+export const zEmployeeContactGetContactsQuery = z.object({
+    FullNameQuery: z.string().optional(),
+    EmailQuery: z.string().optional(),
+    PhoneQuery: z.string().optional(),
+    SubjectQuery: z.string().optional(),
+    MessageQuery: z.string().optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetEmployeeContactsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeContactGetContactsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetContactsViewModel)
 });
 
-export const zGetEmployeeContractedBankAccountsQuery = z.object({
-    BankNameQuery: zString.optional(),
-    AccountHolderQuery: zString.optional(),
-    IbanQuery: zString.optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+export const zEmployeeContactGetContactByIdPath = z.object({
+    id: z.uuid()
+});
+
+/**
+ * OK
+ */
+export const zEmployeeContactGetContactByIdResponse = zEmployeeGetContactByIdViewModel;
+
+export const zEmployeeContractedBankAccountGetContractedBankAccountsQuery = z.object({
+    BankNameQuery: z.string().optional(),
+    AccountHolderQuery: z.string().optional(),
+    IbanQuery: z.string().optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeContractedBankAccountsBody = zEmployeeCreateContractedBankAccountModel;
-
-export const zDeleteEmployeeContractedBankAccountsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeContractedBankAccountGetContractedBankAccountsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetContractedBankAccountsViewModel)
 });
 
-export const zGetEmployeeContractedBankAccountsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeContractedBankAccountCreateContractedBankAccountBody = zEmployeeCreateContractedBankAccountModel;
+
+/**
+ * OK
+ */
+export const zEmployeeContractedBankAccountCreateContractedBankAccountResponse = z.uuid();
+
+export const zEmployeeContractedBankAccountDeleteContractedBankAccountPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeContractedBankAccountsByIdBody = zEmployeeUpdateContractedBankAccountModel;
-
-export const zPutEmployeeContractedBankAccountsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeContractedBankAccountGetContractedBankAccountByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeCorporatesQuery = z.object({
-    AccountCodeQuery: zString.optional(),
-    NameQuery: zString.optional(),
-    DisplayNameQuery: zString.optional(),
-    RoleNameQuery: zString.optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+/**
+ * OK
+ */
+export const zEmployeeContractedBankAccountGetContractedBankAccountByIdResponse = zEmployeeGetContractedBankAccountByIdViewModel;
+
+export const zEmployeeContractedBankAccountUpdateContractedBankAccountBody = zEmployeeUpdateContractedBankAccountModel;
+
+export const zEmployeeContractedBankAccountUpdateContractedBankAccountPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeCorporateGetCorporatesQuery = z.object({
+    AccountCodeQuery: z.string().optional(),
+    NameQuery: z.string().optional(),
+    DisplayNameQuery: z.string().optional(),
+    RoleNameQuery: z.string().optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeCorporatesBody = zEmployeeCreateCorporateModel;
-
-export const zDeleteEmployeeCorporatesByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeCorporateGetCorporatesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetCorporatesViewModel)
 });
 
-export const zGetEmployeeCorporatesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeCorporateCreateCorporateBody = zEmployeeCreateCorporateModel;
+
+/**
+ * OK
+ */
+export const zEmployeeCorporateCreateCorporateResponse = z.uuid();
+
+export const zEmployeeCorporateDeleteCorporatePath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeCorporatesByIdBody = zEmployeeUpdateCorporateModel;
-
-export const zPutEmployeeCorporatesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeCorporateGetCorporateByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeCurrenciesQuery = z.object({
-    CodeQuery: zString.optional(),
-    TitleQuery: zString.optional(),
-    SymbolQuery: zString.optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+/**
+ * OK
+ */
+export const zEmployeeCorporateGetCorporateByIdResponse = zEmployeeGetCorporateByIdViewModel;
+
+export const zEmployeeCorporateUpdateCorporateBody = zEmployeeUpdateCorporateModel;
+
+export const zEmployeeCorporateUpdateCorporatePath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeCurrencyGetCurrenciesQuery = z.object({
+    CodeQuery: z.string().optional(),
+    TitleQuery: z.string().optional(),
+    SymbolQuery: z.string().optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeCurrenciesBody = zEmployeeCreateCurrencyModel;
-
-export const zDeleteEmployeeCurrenciesByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeCurrencyGetCurrenciesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetCurrenciesViewModel)
 });
 
-export const zGetEmployeeCurrenciesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeCurrencyCreateCurrencyBody = zEmployeeCreateCurrencyModel;
+
+export const zEmployeeCurrencyDeleteCurrencyPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeCurrenciesByIdBody = zEmployeeUpdateCurrencyModel;
-
-export const zPutEmployeeCurrenciesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeCurrencyGetCurrencyByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeCustomersQuery = z.object({
-    FullNameQuery: zString.optional(),
-    AccountCodeQuery: zString.optional(),
-    PhoneQuery: zString.optional(),
-    EmailQuery: zString.optional(),
-    IdentityNumberQuery: zString.optional(),
+/**
+ * OK
+ */
+export const zEmployeeCurrencyGetCurrencyByIdResponse = zEmployeeGetCurrencyByIdViewModel;
+
+export const zEmployeeCurrencyUpdateCurrencyBody = zEmployeeUpdateCurrencyModel;
+
+export const zEmployeeCurrencyUpdateCurrencyPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeCustomerGetCustomersQuery = z.object({
+    FullNameQuery: z.string().optional(),
+    AccountCodeQuery: z.string().optional(),
+    PhoneQuery: z.string().optional(),
+    EmailQuery: z.string().optional(),
+    IdentityNumberQuery: z.string().optional(),
     StartRegisterDate: z.iso.datetime().optional(),
     EndRegisterDate: z.iso.datetime().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetEmployeeCustomersUnCompletedQuery = z.object({
-    FullNameQuery: zString.optional(),
-    PhoneQuery: zString.optional(),
-    EmailQuery: zString.optional(),
+/**
+ * OK
+ */
+export const zEmployeeCustomerGetCustomersResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetCustomersViewModel)
+});
+
+export const zEmployeeCustomerGetUnCompletedCustomersQuery = z.object({
+    FullNameQuery: z.string().optional(),
+    PhoneQuery: z.string().optional(),
+    EmailQuery: z.string().optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetEmployeeCustomersUnCompletedDownloadQuery = z.object({
-    FullNameQuery: zString.optional(),
-    PhoneQuery: zString.optional(),
-    EmailQuery: zString.optional(),
+/**
+ * OK
+ */
+export const zEmployeeCustomerGetUnCompletedCustomersResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetUnCompletedCustomersViewModel)
+});
+
+export const zEmployeeCustomerGetUnCompletedCustomersDownloadQuery = z.object({
+    FullNameQuery: z.string().optional(),
+    PhoneQuery: z.string().optional(),
+    EmailQuery: z.string().optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional()
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional()
 });
 
-export const zGetEmployeeCustomersByIdPath = z.object({
-    id: zGuid
+/**
+ * Any other error status, with the same body.
+ */
+export const zEmployeeCustomerGetUnCompletedCustomersDownloadResponse = zErrorResponse;
+
+export const zEmployeeCustomerGetCustomerByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeCustomersByIdBody = zEmployeeUpdateCustomerModel;
+/**
+ * OK
+ */
+export const zEmployeeCustomerGetCustomerByIdResponse = zEmployeeGetCustomerByIdViewModel;
 
-export const zPutEmployeeCustomersByIdPath = z.object({
-    id: zGuid
+export const zEmployeeCustomerUpdateCustomerBody = zEmployeeUpdateCustomerModel;
+
+export const zEmployeeCustomerUpdateCustomerPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeCustomersUnCompletedByIdPath = z.object({
-    id: zGuid
+export const zEmployeeCustomerGetUnCompletedCustomerByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeCustomersAuthorizationAttemptsQuery = z.object({
-    UserId: zGuid.optional(),
+/**
+ * OK
+ */
+export const zEmployeeCustomerGetUnCompletedCustomerByIdResponse = zEmployeeGetUnCompletedCustomerByIdViewModel;
+
+/**
+ * OK
+ */
+export const zEmployeeCustomerGetPermissionsResponse = z.array(zEmployeeGetPermissionGroupsViewModel);
+
+export const zEmployeeCustomerGetCustomerAuthorizationAttemptsQuery = z.object({
+    UserId: z.uuid().optional(),
     UserType: zUserType.optional(),
-    AppInformationQuery: zString.optional(),
-    DeviceNameQuery: zString.optional(),
-    OperatingSystemQuery: zString.optional(),
-    IpAddressQuery: zString.optional(),
+    AppInformationQuery: z.string().optional(),
+    DeviceNameQuery: z.string().optional(),
+    OperatingSystemQuery: z.string().optional(),
+    IpAddressQuery: z.string().optional(),
     IsSuccess: z.boolean().optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetEmployeeEmployeesQuery = z.object({
-    FullNameQuery: zString.optional(),
-    RoleNameQuery: zString.optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+/**
+ * OK
+ */
+export const zEmployeeCustomerGetCustomerAuthorizationAttemptsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetCustomerAuthorizationAttemptsViewModel)
+});
+
+export const zEmployeeEmployeeGetEmployeesQuery = z.object({
+    FullNameQuery: z.string().optional(),
+    RoleNameQuery: z.string().optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeEmployeesBody = zEmployeeCreateEmployeeModel;
-
-export const zDeleteEmployeeEmployeesByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeEmployeeGetEmployeesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetEmployeesViewModel)
 });
 
-export const zGetEmployeeEmployeesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeEmployeeCreateEmployeeBody = zEmployeeCreateEmployeeModel;
+
+/**
+ * OK
+ */
+export const zEmployeeEmployeeCreateEmployeeResponse = z.uuid();
+
+export const zEmployeeEmployeeDeleteEmployeePath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeEmployeesByIdBody = zEmployeeUpdateEmployeeModel;
-
-export const zPutEmployeeEmployeesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeEmployeeGetEmployeeByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeFaqsQuery = z.object({
-    QuestionQuery: zString.optional(),
+/**
+ * OK
+ */
+export const zEmployeeEmployeeGetEmployeeByIdResponse = zEmployeeGetEmployeeByIdViewModel;
+
+export const zEmployeeEmployeeUpdateEmployeeBody = zEmployeeUpdateEmployeeModel;
+
+export const zEmployeeEmployeeUpdateEmployeePath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeFaqGetFaqsQuery = z.object({
+    QuestionQuery: z.string().optional(),
     Sequence: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
-    PlatformType: z.int().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    PlatformType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeFaqsBody = zEmployeeCreateFaqModel;
-
-export const zDeleteEmployeeFaqsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeFaqGetFaqsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetFaqsViewModel)
 });
 
-export const zGetEmployeeFaqsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeFaqCreateFaqBody = zEmployeeCreateFaqModel;
+
+/**
+ * OK
+ */
+export const zEmployeeFaqCreateFaqResponse = z.uuid();
+
+export const zEmployeeFaqDeleteFaqPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeFaqsByIdBody = zEmployeeUpdateFaqModel;
-
-export const zPutEmployeeFaqsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeFaqGetFaqByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeFeedbacksQuery = z.object({
+/**
+ * OK
+ */
+export const zEmployeeFaqGetFaqByIdResponse = zEmployeeGetFaqByIdViewModel;
+
+export const zEmployeeFaqUpdateFaqBody = zEmployeeUpdateFaqModel;
+
+export const zEmployeeFaqUpdateFaqPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeFeedbackGetFeedbacksQuery = z.object({
     CustomerId: z.uuid().optional(),
-    FullNameQuery: zString.optional(),
-    AccountCodeQuery: zString.optional(),
+    FullNameQuery: z.string().optional(),
+    AccountCodeQuery: z.string().optional(),
     StartCreateDate: z.iso.datetime().optional(),
     EndCreateDate: z.iso.datetime().optional(),
     StartUpdateDate: z.iso.datetime().optional(),
     EndUpdateDate: z.iso.datetime().optional(),
-    FeedbackStatus: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    FeedbackStatus: z.union([z.literal(0), z.literal(1)]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zDeleteEmployeeFeedbacksByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeFeedbackGetFeedbacksResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetFeedbacksViewModel)
 });
 
-export const zGetEmployeeFeedbacksByIdPath = z.object({
-    id: zGuid
+export const zEmployeeFeedbackDeleteFeedbackPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeFeedbacksByIdBody = zEmployeeUpdateFeedbackModel;
-
-export const zPutEmployeeFeedbacksByIdPath = z.object({
-    id: zGuid
+export const zEmployeeFeedbackGetFeedbackByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeFeedbackTemplatesQuery = z.object({
-    TitleQuery: zString.optional(),
-    MessageQuery: zString.optional(),
+/**
+ * OK
+ */
+export const zEmployeeFeedbackGetFeedbackByIdResponse = zEmployeeGetFeedbackByIdViewModel;
+
+export const zEmployeeFeedbackUpdateFeedbackBody = zEmployeeUpdateFeedbackModel;
+
+export const zEmployeeFeedbackUpdateFeedbackPath = z.object({
+    id: z.uuid()
+});
+
+/**
+ * OK
+ */
+export const zEmployeeFeedbackGetUnresolvedFeedbackCountResponse = z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' });
+
+export const zEmployeeFeedbackTemplateGetFeedbackTemplatesQuery = z.object({
+    TitleQuery: z.string().optional(),
+    MessageQuery: z.string().optional(),
     Sequence: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
-    Type: z.int().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    Type: z.union([z.literal(0), z.literal(1)]).optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeFeedbackTemplatesBody = zEmployeeCreateFeedbackTemplateModel;
-
-export const zDeleteEmployeeFeedbackTemplatesByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeFeedbackTemplateGetFeedbackTemplatesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetFeedbackTemplatesViewModel)
 });
 
-export const zGetEmployeeFeedbackTemplatesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeFeedbackTemplateCreateFeedbackTemplateBody = zEmployeeCreateFeedbackTemplateModel;
+
+/**
+ * OK
+ */
+export const zEmployeeFeedbackTemplateCreateFeedbackTemplateResponse = z.uuid();
+
+export const zEmployeeFeedbackTemplateDeleteFeedbackTemplatePath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeFeedbackTemplatesByIdBody = zEmployeeUpdateFeedbackTemplateModel;
-
-export const zPutEmployeeFeedbackTemplatesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeFeedbackTemplateGetFeedbackTemplateByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeFortuneWheelsQuery = z.object({
-    Amount: z.union([
-        z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
-        z.string().regex(/^-?(?:0|[1-9]\d*)$/)
-    ]).optional(),
-    Probability: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/)
-    ]).optional(),
+/**
+ * OK
+ */
+export const zEmployeeFeedbackTemplateGetFeedbackTemplateByIdResponse = zEmployeeGetFeedbackTemplateByIdViewModel;
+
+export const zEmployeeFeedbackTemplateUpdateFeedbackTemplateBody = zEmployeeUpdateFeedbackTemplateModel;
+
+export const zEmployeeFeedbackTemplateUpdateFeedbackTemplatePath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeFortuneWheelGetFortuneWheelsQuery = z.object({
+    Amount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).nullish(),
+    Probability: z.number().nullish(),
     Sequence: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeFortuneWheelsBody = zEmployeeCreateFortuneWheelModel;
-
-export const zDeleteEmployeeFortuneWheelsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeFortuneWheelGetFortuneWheelsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetFortuneWheelsViewModel)
 });
 
-export const zGetEmployeeFortuneWheelsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeFortuneWheelCreateFortuneWheelBody = zEmployeeCreateFortuneWheelModel;
+
+/**
+ * OK
+ */
+export const zEmployeeFortuneWheelCreateFortuneWheelResponse = z.uuid();
+
+export const zEmployeeFortuneWheelDeleteFortuneWheelPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeFortuneWheelsByIdBody = zEmployeeUpdateFortuneWheelModel;
-
-export const zPutEmployeeFortuneWheelsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeFortuneWheelGetFortuneWheelByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeLogsQuery = z.object({
-    UserIdQuery: zString.optional(),
-    RequestIdQuery: zString.optional(),
-    IpAddressQuery: zString.optional(),
-    UserAgentQuery: zString.optional(),
-    DeviceNameQuery: zString.optional(),
-    OperatingSystemQuery: zString.optional(),
-    MethodQuery: zString.optional(),
-    PathQuery: zString.optional(),
-    StatusCodeQuery: z.union([
-        z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
-        z.string().regex(/^-?(?:0|[1-9]\d*)$/)
+/**
+ * OK
+ */
+export const zEmployeeFortuneWheelGetFortuneWheelByIdResponse = zEmployeeGetFortuneWheelByIdViewModel;
+
+export const zEmployeeFortuneWheelUpdateFortuneWheelBody = zEmployeeUpdateFortuneWheelModel;
+
+export const zEmployeeFortuneWheelUpdateFortuneWheelPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeLogGetLogsQuery = z.object({
+    UserIdQuery: z.string().optional(),
+    RequestIdQuery: z.string().optional(),
+    IpAddressQuery: z.string().optional(),
+    UserAgentQuery: z.string().optional(),
+    DeviceNameQuery: z.string().optional(),
+    OperatingSystemQuery: z.string().optional(),
+    MethodQuery: z.string().optional(),
+    PathQuery: z.string().optional(),
+    StatusCodeQuery: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).nullish(),
+    TokenType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5)
     ]).optional(),
-    TokenType: z.int().optional(),
-    PlatformType: z.int().optional(),
-    UserType: z.int().optional(),
-    LogType: z.int().optional(),
+    PlatformType: z.union([z.literal(0), z.literal(1)]).optional(),
+    UserType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).optional(),
+    LogType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4)
+    ]).optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetEmployeeLogsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeLogGetLogsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetLogsViewModel)
 });
 
-export const zGetEmployeeNotificationTemplateConfigsQuery = z.object({
-    TitleQuery: zString.optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+export const zEmployeeLogGetLogByIdPath = z.object({
+    id: z.uuid()
+});
+
+/**
+ * OK
+ */
+export const zEmployeeLogGetLogByIdResponse = zEmployeeGetLogByIdViewModel;
+
+export const zEmployeeNotificationTemplateConfigGetNotificationTemplateConfigsQuery = z.object({
+    TitleQuery: z.string().optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeNotificationTemplateConfigsBody = zEmployeeCreateNotificationTemplateConfigModel;
-
-export const zDeleteEmployeeNotificationTemplateConfigsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeNotificationTemplateConfigGetNotificationTemplateConfigsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetNotificationTemplateConfigsViewModel)
 });
 
-export const zGetEmployeeNotificationTemplateConfigsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeNotificationTemplateConfigCreateNotificationTemplateConfigBody = zEmployeeCreateNotificationTemplateConfigModel;
+
+/**
+ * OK
+ */
+export const zEmployeeNotificationTemplateConfigCreateNotificationTemplateConfigResponse = z.uuid();
+
+export const zEmployeeNotificationTemplateConfigDeleteNotificationTemplateConfigPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeNotificationTemplateConfigsByIdBody = zEmployeeUpdateNotificationTemplateConfigModel;
-
-export const zPutEmployeeNotificationTemplateConfigsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeNotificationTemplateConfigGetNotificationTemplateConfigByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeNotificationsQuery = z.object({
-    UserType: z.int().optional(),
+/**
+ * OK
+ */
+export const zEmployeeNotificationTemplateConfigGetNotificationTemplateConfigByIdResponse = zEmployeeGetNotificationTemplateConfigByIdViewModel;
+
+export const zEmployeeNotificationTemplateConfigUpdateNotificationTemplateConfigBody = zEmployeeUpdateNotificationTemplateConfigModel;
+
+export const zEmployeeNotificationTemplateConfigUpdateNotificationTemplateConfigPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeNotificationGetNotificationsQuery = z.object({
+    UserType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).optional(),
     UserId: z.uuid().optional(),
-    TitleQuery: zString.optional(),
-    ContentQuery: zString.optional(),
+    TitleQuery: z.string().optional(),
+    ContentQuery: z.string().optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
     CommunicationCampaignId: z.uuid().optional(),
     IsRead: z.boolean().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeNotificationsBody = zEmployeeCreateNotificationModel;
+/**
+ * OK
+ */
+export const zEmployeeNotificationGetNotificationsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetNotificationsForEmployeeViewModel)
+});
 
-export const zGetEmployeeNotificationsRequestsQuery = z.object({
+export const zEmployeeNotificationCreateNotificationBody = zEmployeeCreateNotificationModel;
+
+export const zEmployeeNotificationGetNotificationRequestsQuery = z.object({
     UserId: z.uuid().optional(),
-    FullNameQuery: zString.optional(),
-    KeyQuery: zString.optional(),
-    ValueQuery: zString.optional(),
+    FullNameQuery: z.string().optional(),
+    KeyQuery: z.string().optional(),
+    ValueQuery: z.string().optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetEmployeeNotificationsDownloadQuery = z.object({
-    UserType: z.int().optional(),
+/**
+ * OK
+ */
+export const zEmployeeNotificationGetNotificationRequestsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zCommonGetNotificationRequestsViewModel)
+});
+
+export const zEmployeeNotificationGetNotificationsDownloadQuery = z.object({
+    UserType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).optional(),
     UserId: z.uuid().optional(),
     CommunicationCampaignId: z.uuid().optional(),
     IsRead: z.boolean().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional()
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional()
 });
 
-export const zGetEmployeeNotificationTemplatesQuery = z.object({
-    TitleQuery: zString.optional(),
-    Type: z.int().optional(),
-    UserType: z.int().optional(),
-    PlatformType: z.int().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
-    PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
-    PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
-});
+/**
+ * Any other error status, with the same body.
+ */
+export const zEmployeeNotificationGetNotificationsDownloadResponse = zErrorResponse;
 
-export const zPostEmployeeNotificationTemplatesBody = zEmployeeCreateNotificationTemplateModel;
-
-export const zGetEmployeeNotificationTemplatesParametersQuery = z.object({
-    TitleQuery: zString.optional(),
-    Type: z.int().optional(),
-    UserType: z.int().optional(),
-    PlatformType: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
-    PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
-    PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
-});
-
-export const zDeleteEmployeeNotificationTemplatesByIdPath = z.object({
-    id: zGuid
-});
-
-export const zGetEmployeeNotificationTemplatesByIdPath = z.object({
-    id: zGuid
-});
-
-export const zPutEmployeeNotificationTemplatesByIdBody = zEmployeeUpdateNotificationTemplateModel;
-
-export const zPutEmployeeNotificationTemplatesByIdPath = z.object({
-    id: zGuid
-});
-
-export const zGetEmployeeOrganizationCategoriesQuery = z.object({
-    TitleQuery: zString.optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
-    PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
-    PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
-});
-
-export const zPostEmployeeOrganizationCategoriesBody = zEmployeeCreateOrganizationCategoryModel;
-
-export const zDeleteEmployeeOrganizationCategoriesByIdPath = z.object({
-    id: zGuid
-});
-
-export const zGetEmployeeOrganizationCategoriesByIdPath = z.object({
-    id: zGuid
-});
-
-export const zPutEmployeeOrganizationCategoriesByIdBody = zEmployeeUpdateOrganizationCategoryModel;
-
-export const zPutEmployeeOrganizationCategoriesByIdPath = z.object({
-    id: zGuid
-});
-
-export const zGetEmployeeOrganizationsQuery = z.object({
-    NameQuery: zString.optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
-    PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
-    PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
-});
-
-export const zPostEmployeeOrganizationsBody = zEmployeeCreateOrganizationModel;
-
-export const zDeleteEmployeeOrganizationsByIdPath = z.object({
-    id: zGuid
-});
-
-export const zGetEmployeeOrganizationsByIdPath = z.object({
-    id: zGuid
-});
-
-export const zPutEmployeeOrganizationsByIdBody = zEmployeeUpdateOrganizationModel;
-
-export const zPutEmployeeOrganizationsByIdPath = z.object({
-    id: zGuid
-});
-
-export const zGetEmployeeProductsQuery = z.object({
-    NameQuery: zString.optional(),
-    DescriptionQuery: zString.optional(),
-    ProductType: z.int().optional(),
-    CodeQuery: zString.optional(),
-    Amount: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
+export const zEmployeeNotificationTemplateGetNotificationTemplatesQuery = z.object({
+    TitleQuery: z.string().optional(),
+    Type: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5),
+        z.literal(6),
+        z.literal(7),
+        z.literal(8)
     ]).optional(),
-    Status: z.int().optional(),
+    UserType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).optional(),
+    PlatformType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeProductsBody = zEmployeeCreateProductModel;
-
-export const zDeleteEmployeeProductsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeNotificationTemplateGetNotificationTemplatesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetNotificationTemplatesViewModel)
 });
 
-export const zGetEmployeeProductsByIdPath = z.object({
-    id: zGuid
+export const zEmployeeNotificationTemplateCreateNotificationTemplateBody = zEmployeeCreateNotificationTemplateModel;
+
+/**
+ * OK
+ */
+export const zEmployeeNotificationTemplateCreateNotificationTemplateResponse = z.uuid();
+
+export const zEmployeeNotificationTemplateGetNotificationTemplatesWithParametersQuery = z.object({
+    TitleQuery: z.string().optional(),
+    Type: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5),
+        z.literal(6),
+        z.literal(7),
+        z.literal(8)
+    ]).optional(),
+    UserType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).optional(),
+    PlatformType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
+    PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPutEmployeeProductsByIdBody = zEmployeeUpdateProductModel;
-
-export const zPutEmployeeProductsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeNotificationTemplateGetNotificationTemplatesWithParametersResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetNotificationTemplatesWithParametersViewModel)
 });
 
-export const zGetEmployeeProductsPurchaseHistoriesQuery = z.object({
+export const zEmployeeNotificationTemplateDeleteNotificationTemplatePath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeNotificationTemplateGetNotificationTemplateByIdPath = z.object({
+    id: z.uuid()
+});
+
+/**
+ * OK
+ */
+export const zEmployeeNotificationTemplateGetNotificationTemplateByIdResponse = zEmployeeGetNotificationTemplateByIdViewModel;
+
+export const zEmployeeNotificationTemplateUpdateNotificationTemplateBody = zEmployeeUpdateNotificationTemplateModel;
+
+export const zEmployeeNotificationTemplateUpdateNotificationTemplatePath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeOrganizationCategoryGetOrganizationCategoriesQuery = z.object({
+    TitleQuery: z.string().optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
+    PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
+});
+
+/**
+ * OK
+ */
+export const zEmployeeOrganizationCategoryGetOrganizationCategoriesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetOrganizationCategoriesViewModel)
+});
+
+export const zEmployeeOrganizationCategoryCreateOrganizationCategoryBody = zEmployeeCreateOrganizationCategoryModel;
+
+/**
+ * OK
+ */
+export const zEmployeeOrganizationCategoryCreateOrganizationCategoryResponse = z.uuid();
+
+export const zEmployeeOrganizationCategoryDeleteOrganizationCategoryPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeOrganizationCategoryGetOrganizationCategoryByIdPath = z.object({
+    id: z.uuid()
+});
+
+/**
+ * OK
+ */
+export const zEmployeeOrganizationCategoryGetOrganizationCategoryByIdResponse = zEmployeeGetOrganizationCategoryByIdViewModel;
+
+export const zEmployeeOrganizationCategoryUpdateOrganizationCategoryBody = zEmployeeUpdateOrganizationCategoryModel;
+
+export const zEmployeeOrganizationCategoryUpdateOrganizationCategoryPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeOrganizationGetOrganizationsQuery = z.object({
+    NameQuery: z.string().optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
+    PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
+});
+
+/**
+ * OK
+ */
+export const zEmployeeOrganizationGetOrganizationsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetOrganizationsViewModel)
+});
+
+export const zEmployeeOrganizationCreateOrganizationBody = zEmployeeCreateOrganizationModel;
+
+/**
+ * OK
+ */
+export const zEmployeeOrganizationCreateOrganizationResponse = z.uuid();
+
+export const zEmployeeOrganizationDeleteOrganizationPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeOrganizationGetOrganizationByIdPath = z.object({
+    id: z.uuid()
+});
+
+/**
+ * OK
+ */
+export const zEmployeeOrganizationGetOrganizationByIdResponse = zEmployeeGetOrganizationByIdViewModel;
+
+export const zEmployeeOrganizationUpdateOrganizationBody = zEmployeeUpdateOrganizationModel;
+
+export const zEmployeeOrganizationUpdateOrganizationPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeProductGetProductsQuery = z.object({
+    NameQuery: z.string().optional(),
+    DescriptionQuery: z.string().optional(),
+    ProductType: z.union([z.literal(0), z.literal(1)]).optional(),
+    CodeQuery: z.string().optional(),
+    Amount: z.number().nullish(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
+    PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
+});
+
+/**
+ * OK
+ */
+export const zEmployeeProductGetProductsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetProductsViewModel)
+});
+
+export const zEmployeeProductCreateProductBody = zEmployeeCreateProductModel;
+
+/**
+ * OK
+ */
+export const zEmployeeProductCreateProductResponse = z.uuid();
+
+export const zEmployeeProductDeleteProductPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeProductGetProductByIdPath = z.object({
+    id: z.uuid()
+});
+
+/**
+ * OK
+ */
+export const zEmployeeProductGetProductByIdResponse = zEmployeeGetProductByIdViewModel;
+
+export const zEmployeeProductUpdateProductBody = zEmployeeUpdateProductModel;
+
+export const zEmployeeProductUpdateProductPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeProductGetProductPurchaseHistoriesQuery = z.object({
     CustomerId: z.uuid().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetEmployeeProductStocksQuery = z.object({
-    ProductNameQuery: zString.optional(),
-    ProductCodeQuery: zString.optional(),
-    ValueQuery: zString.optional(),
-    DeliveryStatus: z.int().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+/**
+ * OK
+ */
+export const zEmployeeProductGetProductPurchaseHistoriesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetProductPurchaseHistoriesViewModel)
+});
+
+export const zEmployeeProductStockGetProductStocksQuery = z.object({
+    ProductNameQuery: z.string().optional(),
+    ProductCodeQuery: z.string().optional(),
+    ValueQuery: z.string().optional(),
+    DeliveryStatus: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5),
+        z.literal(6),
+        z.literal(7),
+        z.literal(8),
+        z.literal(9)
+    ]).optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeProductStocksBody = zEmployeeCreateProductStockModel;
-
-export const zDeleteEmployeeProductStocksByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeProductStockGetProductStocksResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetProductStocksViewModel)
 });
 
-export const zGetEmployeeProductStocksByIdPath = z.object({
-    id: zGuid
+export const zEmployeeProductStockCreateProductStockBody = zEmployeeCreateProductStockModel;
+
+export const zEmployeeProductStockDeleteProductStockEmployeeProductStocksByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeProductStocksByIdBody = zEmployeeUpdateProductStockModel;
-
-export const zPutEmployeeProductStocksByIdPath = z.object({
-    id: zGuid
+export const zEmployeeProductStockGetProductStockByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zPostEmployeeProductStocksExcelBody = z.object({
+/**
+ * OK
+ */
+export const zEmployeeProductStockGetProductStockByIdResponse = zEmployeeGetProductStockByIdViewModel;
+
+export const zEmployeeProductStockUpdateProductStockBody = zEmployeeUpdateProductStockModel;
+
+export const zEmployeeProductStockUpdateProductStockPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeProductStockCreateProductStockByExcelBody = z.object({
     file: zIFormFile.optional()
 });
 
-export const zDeleteEmployeeProductStocksProductQuery = z.object({
+export const zEmployeeProductStockDeleteProductStockEmployeeProductStocksProductQuery = z.object({
     ProductId: z.uuid().optional(),
-    CodeQuery: zString.optional()
+    CodeQuery: z.string().optional()
 });
 
-export const zGetEmployeeReferenceCodesQuery = z.object({
-    UserId: zGuid.optional(),
+export const zEmployeeReferenceCodeGetReferenceCodesQuery = z.object({
+    UserId: z.uuid().optional(),
     UserType: zUserType.optional(),
-    CodeQuery: zString.optional(),
+    CodeQuery: z.string().optional(),
     StartBeginDate: z.iso.datetime().optional(),
     StartFinishDate: z.iso.datetime().optional(),
     EndBeginDate: z.iso.datetime().optional(),
     EndFinishDate: z.iso.datetime().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeReferenceCodesBody = zEmployeeCreateReferenceCodeModel;
-
-export const zDeleteEmployeeReferenceCodesByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeReferenceCodeGetReferenceCodesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetReferenceCodesViewModel)
 });
 
-export const zGetEmployeeReferenceCodesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeReferenceCodeCreateReferenceCodeBody = zEmployeeCreateReferenceCodeModel;
+
+/**
+ * OK
+ */
+export const zEmployeeReferenceCodeCreateReferenceCodeResponse = z.uuid();
+
+export const zEmployeeReferenceCodeDeleteReferenceCodePath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeReferenceCodesByIdBody = zEmployeeUpdateReferenceCodeModel;
-
-export const zPutEmployeeReferenceCodesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeReferenceCodeGetReferenceCodeByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeReportsCustomerQuery = z.object({
+/**
+ * OK
+ */
+export const zEmployeeReferenceCodeGetReferenceCodeByIdResponse = zEmployeeGetReferenceCodeByIdViewModel;
+
+export const zEmployeeReferenceCodeUpdateReferenceCodeBody = zEmployeeUpdateReferenceCodeModel;
+
+export const zEmployeeReferenceCodeUpdateReferenceCodePath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeReportGetCustomersQuery = z.object({
     CashbackId: z.uuid().optional(),
     CardTypeId: z.uuid().optional(),
     StartCreateDate: z.iso.datetime().optional(),
     EndCreateDate: z.iso.datetime().optional(),
-    MinAccountBalance: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).optional(),
-    MaxAccountBalance: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).optional(),
+    MinAccountBalance: z.number().nullish(),
+    MaxAccountBalance: z.number().nullish(),
     CurrencyId: z.uuid().optional(),
     IsFirstDepositCompleted: z.boolean().optional(),
     IsEmailVerified: z.boolean().optional(),
-    TransactionType: z.int().optional(),
+    TransactionType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5),
+        z.literal(6),
+        z.literal(7),
+        z.literal(8),
+        z.literal(9),
+        z.literal(10),
+        z.literal(11)
+    ]).optional(),
     TransactionStartDate: z.iso.datetime().optional(),
     TransactionEndDate: z.iso.datetime().optional(),
-    MinTransactionVolume: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).optional(),
-    MaxTransactionVolume: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).optional(),
+    MinTransactionVolume: z.number().nullish(),
+    MaxTransactionVolume: z.number().nullish(),
     HasSmsPermission: z.boolean().optional(),
     HasCard: z.boolean().optional(),
-    OperatingSystem: z.int().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    OperatingSystem: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5),
+        z.literal(6),
+        z.literal(7)
+    ]).optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetEmployeeReportsCustomerDownloadQuery = z.object({
+/**
+ * OK
+ */
+export const zEmployeeReportGetCustomersResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetCustomerReportsViewModel)
+});
+
+export const zEmployeeReportGetCustomersDownloadQuery = z.object({
     CashbackId: z.uuid().optional(),
     CardTypeId: z.uuid().optional(),
     StartCreateDate: z.iso.datetime().optional(),
     EndCreateDate: z.iso.datetime().optional(),
-    MinAccountBalance: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).optional(),
-    MaxAccountBalance: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).optional(),
+    MinAccountBalance: z.number().nullish(),
+    MaxAccountBalance: z.number().nullish(),
     CurrencyId: z.uuid().optional(),
     IsFirstDepositCompleted: z.boolean().optional(),
     IsEmailVerified: z.boolean().optional(),
-    TransactionType: z.int().optional(),
+    TransactionType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5),
+        z.literal(6),
+        z.literal(7),
+        z.literal(8),
+        z.literal(9),
+        z.literal(10),
+        z.literal(11)
+    ]).optional(),
     TransactionStartDate: z.iso.datetime().optional(),
     TransactionEndDate: z.iso.datetime().optional(),
-    MinTransactionVolume: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).optional(),
-    MaxTransactionVolume: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).optional(),
+    MinTransactionVolume: z.number().nullish(),
+    MaxTransactionVolume: z.number().nullish(),
     HasSmsPermission: z.boolean().optional(),
     HasCard: z.boolean().optional(),
-    OperatingSystem: z.int().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional()
+    OperatingSystem: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5),
+        z.literal(6),
+        z.literal(7)
+    ]).optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional()
 });
 
-export const zGetEmployeeReportsCustomerEventsQuery = z.object({
+/**
+ * Any other error status, with the same body.
+ */
+export const zEmployeeReportGetCustomersDownloadResponse = zErrorResponse;
+
+export const zEmployeeReportGetCustomerEventsQuery = z.object({
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
     Type: zEmployeeCustomerEventType.optional(),
@@ -2326,766 +5610,1590 @@ export const zGetEmployeeReportsCustomerEventsQuery = z.object({
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetEmployeeReportsCustomerEventsDownloadQuery = z.object({
+/**
+ * OK
+ */
+export const zEmployeeReportGetCustomerEventsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetCustomerEventReportsViewModel)
+});
+
+export const zEmployeeReportGetCustomerEventsDownloadQuery = z.object({
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
     Type: zEmployeeCustomerEventType.optional(),
     TransactionType: zTransactionType.optional()
 });
 
-export const zGetEmployeeRolesQuery = z.object({
-    NameQuery: zString.optional(),
-    UserType: z.int().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+/**
+ * OK
+ */
+export const zEmployeeReportGetDashboardInfoResponse = zEmployeeGetDashboardInfoViewModel;
+
+export const zEmployeeRoleGetRolesQuery = z.object({
+    NameQuery: z.string().optional(),
+    UserType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeRolesBody = zEmployeeCreateRoleModel;
-
-export const zDeleteEmployeeRolesByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeRoleGetRolesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetRolesViewModel)
 });
 
-export const zGetEmployeeRolesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeRoleCreateRoleBody = zEmployeeCreateRoleModel;
+
+/**
+ * OK
+ */
+export const zEmployeeRoleCreateRoleResponse = z.uuid();
+
+export const zEmployeeRoleDeleteRolePath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeRolesByIdBody = zEmployeeUpdateRoleModel;
-
-export const zPutEmployeeRolesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeRoleGetRoleByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeRolesPermissionsQuery = z.object({
+/**
+ * OK
+ */
+export const zEmployeeRoleGetRoleByIdResponse = zEmployeeGetRoleByIdViewModel;
+
+export const zEmployeeRoleUpdateRoleBody = zEmployeeUpdateRoleModel;
+
+export const zEmployeeRoleUpdateRolePath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeRoleGetPermissionsQuery = z.object({
     userType: zUserType.optional()
 });
 
-export const zGetEmployeeSmsQuery = z.object({
-    FullNameQuery: zString.optional(),
-    PhoneQuery: zString.optional(),
-    EmailQuery: zString.optional(),
-    UserType: z.int().optional(),
+/**
+ * OK
+ */
+export const zEmployeeRoleGetPermissionsResponse = z.array(zEmployeeGetPermissionGroupsViewModel);
+
+export const zEmployeeSmsGetSmsQuery = z.object({
+    FullNameQuery: z.string().optional(),
+    PhoneQuery: z.string().optional(),
+    EmailQuery: z.string().optional(),
+    UserType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).optional(),
     UserId: z.uuid().optional(),
     CommunicationCampaignId: z.uuid().optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
-    ContentQuery: zString.optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    ContentQuery: z.string().optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeSmsBody = zEmployeeCreateSmsModel;
+/**
+ * OK
+ */
+export const zEmployeeSmsGetSmsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetSmsViewModel)
+});
 
-export const zGetEmployeeSmsDownloadQuery = z.object({
-    UserType: z.int().optional(),
+export const zEmployeeSmsCreateSmsBody = zEmployeeCreateSmsModel;
+
+export const zEmployeeSmsGetSmsDownloadQuery = z.object({
+    UserType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).optional(),
     UserId: z.uuid().optional(),
     CommunicationCampaignId: z.uuid().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional()
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional()
 });
 
-export const zGetEmployeeSmsTemplatesQuery = z.object({
-    SearchQuery: zString.optional(),
-    UserType: z.int().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+/**
+ * Any other error status, with the same body.
+ */
+export const zEmployeeSmsGetSmsDownloadResponse = zErrorResponse;
+
+export const zEmployeeSmsTemplateGetSmsTemplatesQuery = z.object({
+    SearchQuery: z.string().optional(),
+    UserType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeSmsTemplatesBody = zEmployeeCreateSmsTemplateModel;
+/**
+ * OK
+ */
+export const zEmployeeSmsTemplateGetSmsTemplatesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetSmsTemplatesViewModel)
+});
 
-export const zGetEmployeeSmsTemplatesParametersQuery = z.object({
-    SearchQuery: zString.optional(),
-    UserType: z.int().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+export const zEmployeeSmsTemplateCreateSmsTemplateBody = zEmployeeCreateSmsTemplateModel;
+
+/**
+ * OK
+ */
+export const zEmployeeSmsTemplateCreateSmsTemplateResponse = z.uuid();
+
+export const zEmployeeSmsTemplateGetSmsTemplatesWithParametersQuery = z.object({
+    SearchQuery: z.string().optional(),
+    UserType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zDeleteEmployeeSmsTemplatesByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeSmsTemplateGetSmsTemplatesWithParametersResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetSmsTemplatesWithParametersViewModel)
 });
 
-export const zGetEmployeeSmsTemplatesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeSmsTemplateDeleteSmsTemplatePath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeSmsTemplatesByIdBody = zEmployeeUpdateSmsTemplateModel;
-
-export const zPutEmployeeSmsTemplatesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeSmsTemplateGetSmsTemplateByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeSplashesQuery = z.object({
-    NameQuery: zString.optional(),
+/**
+ * OK
+ */
+export const zEmployeeSmsTemplateGetSmsTemplateByIdResponse = zEmployeeGetSmsTemplateByIdViewModel;
+
+export const zEmployeeSmsTemplateUpdateSmsTemplateBody = zEmployeeUpdateSmsTemplateModel;
+
+export const zEmployeeSmsTemplateUpdateSmsTemplatePath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeSplashGetSplashesQuery = z.object({
+    NameQuery: z.string().optional(),
     StartBeginDate: z.iso.datetime().optional(),
     EndBeginDate: z.iso.datetime().optional(),
     StartFinishDate: z.iso.datetime().optional(),
     EndFinishDate: z.iso.datetime().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeSplashesBody = zEmployeeCreateSplashModel;
-
-export const zDeleteEmployeeSplashesByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeSplashGetSplashesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetSplashesViewModel)
 });
 
-export const zGetEmployeeSplashesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeSplashCreateSplashBody = zEmployeeCreateSplashModel;
+
+/**
+ * OK
+ */
+export const zEmployeeSplashCreateSplashResponse = z.uuid();
+
+export const zEmployeeSplashDeleteSplashPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeSplashesByIdBody = zEmployeeUpdateSplashModel;
-
-export const zPutEmployeeSplashesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeSplashGetSplashByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeStoryCategoriesQuery = z.object({
-    TitleQuery: zString.optional(),
+/**
+ * OK
+ */
+export const zEmployeeSplashGetSplashByIdResponse = zEmployeeGetSplashByIdViewModel;
+
+export const zEmployeeSplashUpdateSplashBody = zEmployeeUpdateSplashModel;
+
+export const zEmployeeSplashUpdateSplashPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeStoryCategoryGetStoryCategoriesQuery = z.object({
+    TitleQuery: z.string().optional(),
     Sequence: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeStoryCategoriesBody = zEmployeeCreateStoryCategoryModel;
-
-export const zDeleteEmployeeStoryCategoriesByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeStoryCategoryGetStoryCategoriesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetStoryCategoriesViewModel)
 });
 
-export const zGetEmployeeStoryCategoriesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeStoryCategoryCreateStoryCategoryBody = zEmployeeCreateStoryCategoryModel;
+
+/**
+ * OK
+ */
+export const zEmployeeStoryCategoryCreateStoryCategoryResponse = z.uuid();
+
+export const zEmployeeStoryCategoryDeleteStoryCategoryPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeStoryCategoriesByIdBody = zEmployeeUpdateStoryCategoryModel;
-
-export const zPutEmployeeStoryCategoriesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeStoryCategoryGetStoryCategoryByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeStoriesQuery = z.object({
-    ContentQuery: zString.optional(),
-    EntityPlatformType: z.int().optional(),
+/**
+ * OK
+ */
+export const zEmployeeStoryCategoryGetStoryCategoryByIdResponse = zEmployeeGetStoryCategoryByIdViewModel;
+
+export const zEmployeeStoryCategoryUpdateStoryCategoryBody = zEmployeeUpdateStoryCategoryModel;
+
+export const zEmployeeStoryCategoryUpdateStoryCategoryPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeStoryGetStoriesQuery = z.object({
+    ContentQuery: z.string().optional(),
+    EntityPlatformType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeStoriesBody = zEmployeeCreateStoryModel;
-
-export const zDeleteEmployeeStoriesByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeStoryGetStoriesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetStoriesViewModel)
 });
 
-export const zGetEmployeeStoriesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeStoryCreateStoryBody = zEmployeeCreateStoryModel;
+
+/**
+ * OK
+ */
+export const zEmployeeStoryCreateStoryResponse = z.uuid();
+
+export const zEmployeeStoryDeleteStoryPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeStoriesByIdBody = zEmployeeUpdateStoryModel;
-
-export const zPutEmployeeStoriesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeStoryGetStoryByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeTemplateParametersQuery = z.object({
-    TagQuery: zString.optional(),
-    NameQuery: zString.optional(),
+/**
+ * OK
+ */
+export const zEmployeeStoryGetStoryByIdResponse = zEmployeeGetStoryByIdViewModel;
+
+export const zEmployeeStoryUpdateStoryBody = zEmployeeUpdateStoryModel;
+
+export const zEmployeeStoryUpdateStoryPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeTemplateParameterGetTemplateParametersQuery = z.object({
+    TagQuery: z.string().optional(),
+    NameQuery: z.string().optional(),
     IsAutomated: z.boolean().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeTemplateParametersBody = zEmployeeCreateTemplateParameterModel;
-
-export const zDeleteEmployeeTemplateParametersByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeTemplateParameterGetTemplateParametersResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetTemplateParametersViewModel)
 });
 
-export const zGetEmployeeTemplateParametersByIdPath = z.object({
-    id: zGuid
+export const zEmployeeTemplateParameterCreateTemplateParameterBody = zEmployeeCreateTemplateParameterModel;
+
+/**
+ * OK
+ */
+export const zEmployeeTemplateParameterCreateTemplateParameterResponse = z.uuid();
+
+export const zEmployeeTemplateParameterDeleteTemplateParameterPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutEmployeeTemplateParametersByIdBody = zEmployeeUpdateTemplateParameterModel;
-
-export const zPutEmployeeTemplateParametersByIdPath = z.object({
-    id: zGuid
+export const zEmployeeTemplateParameterGetTemplateParameterByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeTransactionsQuery = z.object({
-    AccountId: zGuid.optional(),
-    SearchQuery: zString.optional(),
-    TransactionType: z.int().optional(),
+/**
+ * OK
+ */
+export const zEmployeeTemplateParameterGetTemplateParameterByIdResponse = zEmployeeGetTemplateParameterByIdViewModel;
+
+export const zEmployeeTemplateParameterUpdateTemplateParameterBody = zEmployeeUpdateTemplateParameterModel;
+
+export const zEmployeeTemplateParameterUpdateTemplateParameterPath = z.object({
+    id: z.uuid()
+});
+
+export const zEmployeeTransactionGetTransactionsQuery = z.object({
+    AccountId: z.uuid().optional(),
+    SearchQuery: z.string().optional(),
+    TransactionType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5),
+        z.literal(6),
+        z.literal(7),
+        z.literal(8),
+        z.literal(9),
+        z.literal(10),
+        z.literal(11)
+    ]).optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
-    Sign: zString.optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    Sign: z.string().optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetEmployeeTransactionsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeTransactionGetTransactionsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetTransactionsViewModel)
 });
 
-export const zPostEmployeeTransactionsNotifyBody = z.record(z.string(), z.unknown());
+export const zEmployeeTransactionGetTransactionByIdPath = z.object({
+    id: z.uuid()
+});
 
-export const zGetEmployeeUsersQuery = z.object({
-    FullNameQuery: zString.optional(),
-    PhoneQuery: zString.optional(),
-    EmailQuery: zString.optional(),
+/**
+ * OK
+ */
+export const zEmployeeTransactionGetTransactionByIdResponse = zEmployeeGetTransactionByIdViewModel;
+
+export const zEmployeeUserGetUsersQuery = z.object({
+    FullNameQuery: z.string().optional(),
+    PhoneQuery: z.string().optional(),
+    EmailQuery: z.string().optional(),
     StartRegisterDate: z.iso.datetime().optional(),
     EndRegisterDate: z.iso.datetime().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetEmployeeUserFortuneWheelsQuery = z.object({
+/**
+ * OK
+ */
+export const zEmployeeUserGetUsersResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetUsersViewModel)
+});
+
+/**
+ * OK
+ */
+export const zEmployeeUserGetUserProfileResponse = zEmployeeGetEmployeeUserByTokenViewModel;
+
+export const zEmployeeUserFortuneWheelGetUserFortuneWheelsQuery = z.object({
     UserId: z.uuid().optional(),
-    FullNameQuery: zString.optional(),
-    StartAmount: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).optional(),
-    EndAmount: z.union([
-        z.number(),
-        z.string().regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/)
-    ]).optional(),
+    FullNameQuery: z.string().optional(),
+    StartAmount: z.number().nullish(),
+    EndAmount: z.number().nullish(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
-    FortuneWheelType: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    FortuneWheelType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeUserFortuneWheelsSpinTryAgainByUseridPath = z.object({
-    userid: zGuid
+/**
+ * OK
+ */
+export const zEmployeeUserFortuneWheelGetUserFortuneWheelsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetUserFortuneWheelsViewModel)
 });
 
-export const zGetEmployeeUserNotesQuery = z.object({
-    UserId: zGuid.optional(),
+export const zEmployeeUserFortuneWheelCreateSpinTyrAgainPath = z.object({
+    userid: z.uuid()
+});
+
+/**
+ * OK
+ */
+export const zEmployeeUserFortuneWheelCreateSpinTyrAgainResponse = z.uuid();
+
+export const zEmployeeUserNoteGetUserNotesQuery = z.object({
+    UserId: z.uuid().optional(),
     UserType: zUserType.optional(),
-    Type: z.int().optional(),
-    ContentQuery: zString.optional(),
+    Type: z.union([z.literal(0), z.literal(1)]).optional(),
+    ContentQuery: z.string().optional(),
     CreatedBy: z.uuid().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostEmployeeUserNotesBody = zEmployeeCreateUserNoteModel;
-
-export const zDeleteEmployeeUserNotesByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeUserNoteGetUserNotesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetUserNotesViewModel)
 });
 
-export const zGetEmployeeUserNotesByIdPath = z.object({
-    id: zGuid
+export const zEmployeeUserNoteCreateUserNoteBody = zEmployeeCreateUserNoteModel;
+
+/**
+ * OK
+ */
+export const zEmployeeUserNoteCreateUserNoteResponse = z.uuid();
+
+export const zEmployeeUserNoteDeleteUserNotePath = z.object({
+    id: z.uuid()
 });
 
-export const zGetEmployeeVposAppliesQuery = z.object({
-    CompanyNameQuery: zString.optional(),
-    FullNameQuery: zString.optional(),
+export const zEmployeeUserNoteGetUserNoteByIdPath = z.object({
+    id: z.uuid()
+});
+
+/**
+ * OK
+ */
+export const zEmployeeUserNoteGetUserNoteByIdResponse = zEmployeeGetUserNoteByIdViewModel;
+
+export const zEmployeeVposApplyGetVposAppliesQuery = z.object({
+    CompanyNameQuery: z.string().optional(),
+    FullNameQuery: z.string().optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetEmployeeVposAppliesByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zEmployeeVposApplyGetVposAppliesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zEmployeeGetVposAppliesViewModel)
 });
 
-export const zPostCommonTransactionsMintedNotifyBody = zCommonNotifyTransactionsModel;
+export const zEmployeeVposApplyGetVposApplyByIdPath = z.object({
+    id: z.uuid()
+});
 
-export const zPutCommonCommunicationSettingsBody = zCommonUpdateCommunicationSettingsModel;
+/**
+ * OK
+ */
+export const zEmployeeVposApplyGetVposApplyByIdResponse = zEmployeeGetVposApplyByIdViewModel;
 
-export const zPutCommonCommunicationSettingsUnsubscribeEmailBody = zCommonUnsubscribeEmailModel;
+/**
+ * OK
+ */
+export const zCommonCommunicationSettingGetCommunicationSettingResponse = zCommonGetCommunicationSettingViewModel;
 
-export const zGetCommonNotificationsQuery = z.object({
-    TitleQuery: zString.optional(),
-    ContentQuery: zString.optional(),
+export const zCommonCommunicationSettingUpdateCommunicationSettingsBody = zCommonUpdateCommunicationSettingsModel;
+
+export const zCommonCommunicationSettingUnsubscribeEmailBody = zCommonUnsubscribeEmailModel;
+
+export const zCommonNotificationGetNotificationsQuery = z.object({
+    TitleQuery: z.string().optional(),
+    ContentQuery: z.string().optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
-    Status: z.int().optional(),
-    SortBy: zString.optional(),
-    IsDescending: zBoolean.optional(),
+    Status: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2)
+    ]).optional(),
+    SortBy: z.string().optional(),
+    IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostCommonNotificationsRequestBody = zCommonCreateNotificationRequestModel;
-
-export const zPutCommonNotificationsUpdateAsReadBody = z.array(zGuid);
-
-export const zDeleteCommonNotificationsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zCommonNotificationGetNotificationsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zCommonGetNotificationsViewModel)
 });
 
-export const zGetCustomerAccountsQuery = z.object({
-    SearchQuery: zString.optional(),
-    CurrencyType: z.int().optional(),
+/**
+ * OK
+ */
+export const zCommonNotificationGetUnreadNotificationCountResponse = z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' });
+
+export const zCommonNotificationCreateNotificationRequestBody = zCommonCreateNotificationRequestModel;
+
+export const zCommonNotificationUpdateNotificationsAsReadBody = z.array(z.uuid());
+
+export const zCommonNotificationDeleteNotificationPath = z.object({
+    id: z.uuid()
+});
+
+export const zCustomerAccountGetAccountsQuery = z.object({
+    SearchQuery: z.string().optional(),
+    CurrencyType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3)
+    ]).optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostCustomerAccountsByCurrencyIdPath = z.object({
-    currencyId: zGuid
+/**
+ * OK
+ */
+export const zCustomerAccountGetAccountsResponse = z.array(zCustomerGetAccountsForCustomerViewModel);
+
+/**
+ * OK
+ */
+export const zCustomerAccountGetAccountDetailsResponse = z.array(zCustomerGetAccountDetailsForCustomerViewModel);
+
+export const zCustomerAccountCreateAccountPath = z.object({
+    currencyId: z.uuid()
 });
 
-export const zDeleteCustomerAccountsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zCustomerAccountCreateAccountResponse = zCustomerGetAccountsForCustomerViewModel;
+
+export const zCustomerAccountDeleteAccountPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetCustomerAccountsSummaryQuery = z.object({
-    date: zDateTime.optional()
+/**
+ * OK
+ */
+export const zCustomerAccountGetAccountTypeResponse = z.array(z.string());
+
+export const zCustomerAccountGetAccountSummaryQuery = z.object({
+    date: z.iso.datetime().optional()
 });
 
-export const zGetCustomerBankAccountsQuery = z.object({
-    searchQuery: zString.optional(),
-    pageIndex: zInt32.optional(),
-    pageSize: zInt32.optional()
+/**
+ * OK
+ */
+export const zCustomerAccountGetAccountSummaryResponse = zCustomerGetAccountSummaryForCustomerViewModel;
+
+export const zCustomerBankAccountGetBankAccountsQuery = z.object({
+    searchQuery: z.string().optional(),
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(1),
+    pageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(20)
 });
 
-export const zPostCustomerBankAccountsBody = zCustomerCreateBankAccountForCustomerModel;
-
-export const zDeleteCustomerBankAccountsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zCustomerBankAccountGetBankAccountsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zCustomerGetBankAccountsForCustomerViewModel)
 });
 
-export const zGetCustomerBankAccountsByIdPath = z.object({
-    id: zGuid
+export const zCustomerBankAccountCreateBankAccountBody = zCustomerCreateBankAccountForCustomerModel;
+
+/**
+ * OK
+ */
+export const zCustomerBankAccountCreateBankAccountResponse = z.uuid();
+
+export const zCustomerBankAccountDeleteBankAccountPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutCustomerBankAccountsByIdBody = zCustomerUpdateBankAccountForCustomerModel;
-
-export const zPutCustomerBankAccountsByIdPath = z.object({
-    id: zGuid
+export const zCustomerBankAccountGetBankAccountByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetCustomerBankCardsQuery = z.object({
-    searchQuery: zString.optional(),
-    pageIndex: zInt32.optional(),
-    pageSize: zInt32.optional()
+/**
+ * OK
+ */
+export const zCustomerBankAccountGetBankAccountByIdResponse = zCustomerGetBankAccountByIdForCustomerViewModel;
+
+export const zCustomerBankAccountUpdateBankAccountBody = zCustomerUpdateBankAccountForCustomerModel;
+
+export const zCustomerBankAccountUpdateBankAccountPath = z.object({
+    id: z.uuid()
 });
 
-export const zPostCustomerBankCardsBody = zCustomerCreateBankCardForCustomerModel;
-
-export const zDeleteCustomerBankCardsByIdPath = z.object({
-    id: zGuid
+export const zCustomerBankCardGetBankCardsQuery = z.object({
+    searchQuery: z.string().optional(),
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(1),
+    pageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(20)
 });
 
-export const zGetCustomerBankCardsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zCustomerBankCardGetBankCardsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zCustomerGetBankCardsViewModel)
 });
 
-export const zPutCustomerBankCardsByIdBody = zCustomerUpdateBankCardForCustomerModel;
+export const zCustomerBankCardCreateBankCardBody = zCustomerCreateBankCardForCustomerModel;
 
-export const zPutCustomerBankCardsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zCustomerBankCardCreateBankCardResponse = z.uuid();
+
+export const zCustomerBankCardDeleteBankCardPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetCustomerBanksIbanByIbanPath = z.object({
-    iban: zString
+export const zCustomerBankCardGetBankCardByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetCustomerBanksCardNumberByCardNumberPath = z.object({
-    cardNumber: zString
+/**
+ * OK
+ */
+export const zCustomerBankCardGetBankCardByIdResponse = zCustomerGetBankCardByIdForCustomerViewModel;
+
+export const zCustomerBankCardUpdateBankCardBody = zCustomerUpdateBankCardForCustomerModel;
+
+export const zCustomerBankCardUpdateBankCardPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetCustomerCardsQuery = z.object({
-    pageIndex: zInt32.optional(),
-    pageSize: zInt32.optional()
+export const zCustomerBankGetBankByIbanPath = z.object({
+    iban: z.string()
 });
 
-export const zPostCustomerCardsBody = zCustomerCreateCardForCustomerModel;
+/**
+ * OK
+ */
+export const zCustomerBankGetBankByIbanResponse = zCustomerGetBankByIbanViewModel;
 
-export const zGetCustomerCardsByIdPath = z.object({
-    id: zGuid
+export const zCustomerBankGetBankByCardNumberPath = z.object({
+    cardNumber: z.string()
 });
 
-export const zPutCustomerCardsAuthSettingsByCardIdBody = zCustomerUpdateCardAuthSettingsForCustomerModel;
+/**
+ * OK
+ */
+export const zCustomerBankGetBankByCardNumberResponse = zCustomerGetBankByCardNumberViewModel;
 
-export const zPutCustomerCardsAuthSettingsByCardIdPath = z.object({
-    cardId: zGuid
+export const zCustomerCardGetCardsQuery = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(1),
+    pageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(20)
 });
 
-export const zPutCustomerCardsStatusByCardIdPath = z.object({
-    cardId: zGuid
+export const zCustomerCardCreateCardBody = zCustomerCreateCardForCustomerModel;
+
+/**
+ * OK
+ */
+export const zCustomerCardCreateCardResponse = z.uuid();
+
+export const zCustomerCardGetCardByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutCustomerCardsStatusByCardIdQuery = z.object({
-    status: zBoolean.optional()
+/**
+ * OK
+ */
+export const zCustomerCardGetCardByIdResponse = zCustomerGetCardByIdForCustomerViewModel;
+
+export const zCustomerCardUpdateCardAuthSettingsBody = zCustomerUpdateCardAuthSettingsForCustomerModel;
+
+export const zCustomerCardUpdateCardAuthSettingsPath = z.object({
+    cardId: z.uuid()
 });
 
-export const zPostCustomerCardsActivationBody = zCustomerCardActivationModel;
-
-export const zPutCustomerCardsReportLostOrStolenByIdPath = z.object({
-    id: zGuid
+export const zCustomerCardUpdateCardStatusPath = z.object({
+    cardId: z.uuid()
 });
 
-export const zGetCustomerCardTypesQuery = z.object({
-    searchQuery: zString.optional(),
-    pageIndex: zInt32.optional(),
-    pageSize: zInt32.optional()
+export const zCustomerCardUpdateCardStatusQuery = z.object({
+    status: z.boolean().optional()
 });
 
-export const zGetCustomerCashbacksQuery = z.object({
-    searchQuery: zString.optional(),
-    pageIndex: zInt32.optional(),
-    pageSize: zInt32.optional()
+export const zCustomerCardCardActivationBody = zCustomerCardActivationModel;
+
+export const zCustomerCardCardLostOrStolenReportPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutCustomerChangelogStoriesViewedByIdPath = z.object({
-    id: zGuid
+export const zCustomerCardTypeGetCardTypesQuery = z.object({
+    searchQuery: z.string().optional(),
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(1),
+    pageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(20)
 });
 
-export const zDeleteCustomerCustomerBlocksBody = z.array(zGuid);
+/**
+ * OK
+ */
+export const zCustomerCardTypeGetCardTypesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zCustomerGetCardTypesForCustomerViewModel)
+});
 
-export const zGetCustomerCustomerBlocksQuery = z.object({
-    NameQuery: zString.optional(),
+export const zCustomerCashbackGetCashbacksQuery = z.object({
+    searchQuery: z.string().optional(),
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(1),
+    pageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(20)
+});
+
+/**
+ * OK
+ */
+export const zCustomerCashbackGetCashbacksResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zCustomerGetCashbacksForCustomerViewModel)
+});
+
+export const zCustomerChangelogStoryGetChangelogStoriesHeaders = z.object({
+    'X-User-Agent': z.string().optional(),
+    'Operating-System': z.string().optional()
+});
+
+/**
+ * OK
+ */
+export const zCustomerChangelogStoryGetChangelogStoriesResponse = z.array(zCustomerGetChangeLogStoriesForCustomerViewModel);
+
+export const zCustomerChangelogStoryUpdateChangelogStoryAsViewedPath = z.object({
+    id: z.uuid()
+});
+
+/**
+ * OK
+ */
+export const zCustomerConfigGetAppConfigResponse = z.record(z.string(), z.string());
+
+/**
+ * OK
+ */
+export const zCustomerContractedBankAccountGetContractedBankAccountsforCustomerResponse = z.array(zCustomerGetContractedBankAccountsForCustomerViewModel);
+
+export const zCustomerCustomerBlockDeleteBlockActionsBody = z.array(z.uuid());
+
+export const zCustomerCustomerBlockGetBlocksCustomerCustomerBlocksQuery = z.object({
+    NameQuery: z.string().optional(),
     ActionId: z.uuid().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostCustomerCustomerBlocksBody = zCustomerCreateBlockForCustomerModel;
-
-export const zGetCustomerCustomerBlocksByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zCustomerCustomerBlockGetBlocksCustomerCustomerBlocksResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zCustomerGetBlocksForCustomerViewModel)
 });
 
-export const zDeleteCustomerCustomerBlocksByBlockedCustomerIdPath = z.object({
-    blockedCustomerId: zGuid
+export const zCustomerCustomerBlockCreateBlockListBody = zCustomerCreateBlockForCustomerModel;
+
+/**
+ * OK
+ */
+export const zCustomerCustomerBlockCreateBlockListResponse = z.array(z.uuid());
+
+export const zCustomerCustomerBlockGetBlocksCustomerCustomerBlocksByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetCustomerFeedbacksQuery = z.object({
-    searchQuery: zString.optional(),
-    pageIndex: zInt32.optional(),
-    pageSize: zInt32.optional(),
+/**
+ * OK
+ */
+export const zCustomerCustomerBlockGetBlocksCustomerCustomerBlocksByIdResponse = zCustomerGetBlockByIdForCustomerViewModel;
+
+export const zCustomerCustomerBlockDeleteBlockedCustomerPath = z.object({
+    blockedCustomerId: z.uuid()
+});
+
+export const zCustomerFaqGetFaqsForCustomerHeaders = z.object({
+    'Platform-Type': z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).default(0)
+});
+
+/**
+ * OK
+ */
+export const zCustomerFaqGetFaqsForCustomerResponse = z.array(zCustomerGetFaqsForCustomerViewModel);
+
+/**
+ * OK
+ */
+export const zCustomerFeedbackGetActiveFeedbackCountResponse = z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' });
+
+export const zCustomerFeedbackGetFeedbacksQuery = z.object({
+    searchQuery: z.string().optional(),
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(1),
+    pageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(20),
     type: zFeedbackTemplateType.optional()
 });
 
-export const zPostCustomerFeedbacksBody = zCustomerCreateFeedbackForCustomerModel;
-
-export const zGetCustomerFeedbacksByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zCustomerFeedbackGetFeedbacksResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zCustomerGetFeedbacksForCustomerViewModel)
 });
 
-export const zGetCustomerFeedbackTemplatesQuery = z.object({
+export const zCustomerFeedbackCreateFeedbackBody = zCustomerCreateFeedbackForCustomerModel;
+
+/**
+ * OK
+ */
+export const zCustomerFeedbackCreateFeedbackResponse = z.uuid();
+
+export const zCustomerFeedbackGetFeedbackByIdPath = z.object({
+    id: z.uuid()
+});
+
+/**
+ * OK
+ */
+export const zCustomerFeedbackGetFeedbackByIdResponse = zEmployeeGetFeedbackByIdForCustomerViewModel;
+
+export const zCustomerFeedbackTemplateGetFeedbackTemplatesQuery = z.object({
     type: zFeedbackTemplateType.optional()
 });
 
-export const zGetCustomerFriendsQuery = z.object({
-    searchQuery: zString.optional(),
-    pageIndex: zInt32.optional(),
-    pageSize: zInt32.optional()
+/**
+ * OK
+ */
+export const zCustomerFeedbackTemplateGetFeedbackTemplatesResponse = z.array(zCustomerGetFeedbackTemplatesForCustomerViewModel);
+
+/**
+ * OK
+ */
+export const zCustomerFortuneWheelGetFortuneWheelsResponse = z.array(zCustomerGetFortuneWheelsForCustomerViewModel);
+
+export const zCustomerFriendGetFriendsQuery = z.object({
+    searchQuery: z.string().optional(),
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(1),
+    pageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(20)
 });
 
-export const zPostCustomerFriendsBody = zCustomerCreateFriendForCustomerModel;
-
-export const zPostCustomerFriendsInviteListBody = z.array(zString);
-
-export const zDeleteCustomerFriendsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zCustomerFriendGetFriendsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zCustomerGetFriendsViewModel)
 });
 
-export const zGetCustomerOrganizationCategoriesQuery = z.object({
-    searchQuery: zString.optional(),
-    pageIndex: zInt32.optional(),
-    pageSize: zInt32.optional()
+export const zCustomerFriendCreateFriendBody = zCustomerCreateFriendForCustomerModel;
+
+/**
+ * OK
+ */
+export const zCustomerFriendCreateFriendResponse = z.uuid();
+
+export const zCustomerFriendCreateInviteListBody = z.array(z.string());
+
+/**
+ * OK
+ */
+export const zCustomerFriendCreateInviteListResponse = z.array(zCustomerCreateInviteListForCustomerViewModel);
+
+export const zCustomerFriendDeleteFriendPath = z.object({
+    id: z.uuid()
 });
 
-export const zGetCustomerOrganizationsByOrganizationCategoryIdPath = z.object({
-    organizationCategoryId: zGuid
+export const zCustomerOrganizationCategoryGetOrganizationCategoriesForCustomerQuery = z.object({
+    searchQuery: z.string().optional(),
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(1),
+    pageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(20)
 });
 
-export const zGetCustomerOrganizationsByOrganizationCategoryIdQuery = z.object({
-    searchQuery: zString.optional(),
-    pageIndex: zInt32.optional(),
-    pageSize: zInt32.optional()
+/**
+ * OK
+ */
+export const zCustomerOrganizationCategoryGetOrganizationCategoriesForCustomerResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zCustomerGetOrganizationCategoriesForCustomerViewModel)
 });
 
-export const zGetCustomerProductsQuery = z.object({
-    NameQuery: zString.optional(),
-    DescriptionQuery: zString.optional(),
-    ProductType: z.int().optional(),
+export const zCustomerOrganizationGetOrganizationsPath = z.object({
+    organizationCategoryId: z.uuid()
+});
+
+export const zCustomerOrganizationGetOrganizationsQuery = z.object({
+    searchQuery: z.string().optional(),
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(1),
+    pageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional().default(20)
+});
+
+/**
+ * OK
+ */
+export const zCustomerOrganizationGetOrganizationsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zCustomerGetOrganizationsByCategoryIdViewModel)
+});
+
+export const zCustomerProductGetProductsQuery = z.object({
+    NameQuery: z.string().optional(),
+    DescriptionQuery: z.string().optional(),
+    ProductType: z.union([z.literal(0), z.literal(1)]).optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetCustomerProductsPurchaseHistoriesQuery = z.object({
+/**
+ * OK
+ */
+export const zCustomerProductGetProductsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zCustomerGetProductsForCustomerViewModel)
+});
+
+export const zCustomerProductGetProductPurchaseHistoriesQuery = z.object({
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetCustomerProductsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zCustomerProductGetProductPurchaseHistoriesResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zCustomerGetProductPurchaseHistoriesForCustomerViewModel)
 });
 
-export const zPostCustomerProductsBuyBody = zCustomerBuyProductModel;
-
-export const zGetCustomerStoriesHeaders = z.object({
-    'Platform-Type': z.string().default('0')
+export const zCustomerProductGetProductByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutCustomerStoriesViewedByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zCustomerProductGetProductByIdResponse = zCustomerGetProductByIdForCustomerViewModel;
+
+export const zCustomerProductBuyProductBody = zCustomerBuyProductModel;
+
+/**
+ * OK
+ */
+export const zCustomerSplashGetSplashForCustomerResponse = zImageSchema;
+
+export const zCustomerStoryGetStoriesHeaders = z.object({
+    'Platform-Type': z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).default(0)
 });
 
-export const zGetCustomerTransactionsQuery = z.object({
+/**
+ * OK
+ */
+export const zCustomerStoryGetStoriesResponse = z.array(zCustomerGetStoryCategoriesForCustomerViewModel);
+
+export const zCustomerStoryUpdateStoryAsViewedPath = z.object({
+    id: z.uuid()
+});
+
+export const zCustomerTransactionGetTransactionsQuery = z.object({
     AccountId: z.uuid().optional(),
     CardId: z.uuid().optional(),
-    SearchQuery: zString.optional(),
-    TransactionType: z.int().optional(),
+    SearchQuery: z.string().optional(),
+    TransactionType: z.union([
+        z.literal(0),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5),
+        z.literal(6),
+        z.literal(7),
+        z.literal(8),
+        z.literal(9),
+        z.literal(10),
+        z.literal(11)
+    ]).optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
-    Sign: zString.optional(),
+    Sign: z.string().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetCustomerTransactionsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zCustomerTransactionGetTransactionsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zCustomerGetTransactionsForCustomerViewModel)
 });
 
-export const zGetCustomerTransactionsReceiptByIdPath = z.object({
-    id: zString
+export const zCustomerTransactionGetTransactionByIdPath = z.object({
+    id: z.uuid()
 });
 
-export const zPostCustomerTransfersQuery = z.object({
-    AccountId: zGuid.optional(),
+/**
+ * OK
+ */
+export const zCustomerTransactionGetTransactionByIdResponse = zEmployeeGetTransactionByIdForCustomerViewModel;
+
+export const zCustomerTransactionGetReceiptByIdPath = z.object({
+    id: z.string()
+});
+
+/**
+ * OK
+ */
+export const zCustomerTransactionGetReceiptByIdResponse = zCustomerGetTransactionReceiptByIdForCustomerViewModel;
+
+export const zCustomerTransferCreateFiatTransferQuery = z.object({
+    AccountId: z.uuid().optional(),
     FriendId: z.uuid().optional(),
-    IbanHolder: zString.optional(),
-    Iban: zString.optional(),
-    AccountCode: zString.optional(),
-    Email: zString.optional(),
-    PhoneNumber: zString.optional()
+    IbanHolder: z.string().optional(),
+    Iban: z.string().optional(),
+    AccountCode: z.string().optional(),
+    Email: z.string().optional(),
+    PhoneNumber: z.string().optional()
 });
 
-export const zPostCustomerTransfersTransferRequestQuery = z.object({
-    TransferRequestId: zGuid.optional(),
-    Description: zString.optional()
+/**
+ * OK
+ */
+export const zCustomerTransferCreateFiatTransferResponse = zCustomerCreateFiatTransferViewModel;
+
+export const zCustomerTransferCreateFiatTransferWithTransferRequestQuery = z.object({
+    TransferRequestId: z.uuid().optional(),
+    Description: z.string().optional()
 });
 
-export const zPostCustomerTransfersWithdrawQuery = z.object({
-    accountId: zGuid.optional(),
-    bankAccountId: zGuid.optional()
+/**
+ * OK
+ */
+export const zCustomerTransferCreateFiatTransferWithTransferRequestResponse = zCustomerCreateFiatTransferWithTransferRequestViewModel;
+
+export const zCustomerTransferCreateFiatWithdrawQuery = z.object({
+    accountId: z.uuid().optional(),
+    bankAccountId: z.uuid().optional()
 });
 
-export const zPostCustomerTransfersWithdrawQrQuery = z.object({
-    accountId: zGuid.optional()
+/**
+ * OK
+ */
+export const zCustomerTransferCreateFiatWithdrawResponse = zCustomerCreateFiatWithdrawViewModel;
+
+export const zCustomerTransferCreateFiatWithdrawWithQrQuery = z.object({
+    accountId: z.uuid().optional()
 });
 
-export const zPostCustomerTransfersDepositQuery = z.object({
-    accountId: zGuid.optional(),
-    bankCardId: zGuid.optional()
+/**
+ * OK
+ */
+export const zCustomerTransferCreateFiatWithdrawWithQrResponse = zCustomerCreateFiatWithdrawWithQrViewModel;
+
+export const zCustomerTransferCreateFiatDepositQuery = z.object({
+    accountId: z.uuid().optional(),
+    bankCardId: z.uuid().optional()
 });
 
-export const zPostCustomerTransfersPreciousMetalBuyQuery = z.object({
-    senderAccountId: zGuid.optional(),
-    preciousMetalAccountId: zGuid.optional()
+/**
+ * OK
+ */
+export const zCustomerTransferCreateFiatDepositResponse = zCustomerCreateFiatDepositViewModel;
+
+export const zCustomerTransferCreatePreciousMetalBuyQuery = z.object({
+    senderAccountId: z.uuid().optional(),
+    preciousMetalAccountId: z.uuid().optional()
 });
 
-export const zPostCustomerTransfersPreciousMetalSellQuery = z.object({
-    receiverAccountId: zGuid.optional(),
-    preciousMetalAccountId: zGuid.optional()
+/**
+ * OK
+ */
+export const zCustomerTransferCreatePreciousMetalBuyResponse = zCustomerCreatePreciousMetalBuyViewModel;
+
+export const zCustomerTransferCreatePreciousMetalSellQuery = z.object({
+    receiverAccountId: z.uuid().optional(),
+    preciousMetalAccountId: z.uuid().optional()
 });
 
-export const zPutCustomerTransfersAmountBody = zCustomerUpdateFiatTransferAmountModel;
+/**
+ * OK
+ */
+export const zCustomerTransferCreatePreciousMetalSellResponse = zCustomerCreatePreciousMetalSellViewModel;
 
-export const zPutCustomerTransfersAmountQuery = z.object({
-    token: zString.optional()
+export const zCustomerTransferUpdateFiatTransferAmountBody = zCustomerUpdateFiatTransferAmountModel;
+
+export const zCustomerTransferUpdateFiatTransferAmountQuery = z.object({
+    token: z.string().optional()
 });
 
-export const zPutCustomerTransfersWithdrawAmountBody = zCustomerUpdateFiatWithdrawAmountModel;
+/**
+ * OK
+ */
+export const zCustomerTransferUpdateFiatTransferAmountResponse = zCustomerUpdateFiatTransferAmountViewModel;
 
-export const zPutCustomerTransfersWithdrawAmountQuery = z.object({
-    token: zString.optional()
+export const zCustomerTransferUpdateFiatWithdrawAmountBody = zCustomerUpdateFiatWithdrawAmountModel;
+
+export const zCustomerTransferUpdateFiatWithdrawAmountQuery = z.object({
+    token: z.string().optional()
 });
 
-export const zPutCustomerTransfersWithdrawQrAmountBody = zCustomerUpdateFiatWithdrawWithQrAmountModel;
+/**
+ * OK
+ */
+export const zCustomerTransferUpdateFiatWithdrawAmountResponse = zCustomerUpdateFiatWithdrawAmountViewModel;
 
-export const zPutCustomerTransfersWithdrawQrAmountQuery = z.object({
-    token: zString.optional()
+export const zCustomerTransferUpdateFiatWithdrawWithQrAmountBody = zCustomerUpdateFiatWithdrawWithQrAmountModel;
+
+export const zCustomerTransferUpdateFiatWithdrawWithQrAmountQuery = z.object({
+    token: z.string().optional()
 });
 
-export const zPutCustomerTransfersDepositAmountBody = zCustomerUpdateFiatDepositAmountModel;
+/**
+ * OK
+ */
+export const zCustomerTransferUpdateFiatWithdrawWithQrAmountResponse = zCustomerUpdateFiatWithdrawWithQrAmountViewModel;
 
-export const zPutCustomerTransfersDepositAmountQuery = z.object({
-    token: zString.optional()
+export const zCustomerTransferUpdateFiatDepositAmountBody = zCustomerUpdateFiatDepositAmountModel;
+
+export const zCustomerTransferUpdateFiatDepositAmountQuery = z.object({
+    token: z.string().optional()
 });
 
-export const zPutCustomerTransfersPreciousMetalBuyAmountBody = zCustomerUpdatePreciousMetalBuyAmountModel;
+/**
+ * OK
+ */
+export const zCustomerTransferUpdateFiatDepositAmountResponse = zCustomerUpdateFiatDepositAmountViewModel;
 
-export const zPutCustomerTransfersPreciousMetalBuyAmountQuery = z.object({
-    token: zString.optional()
+export const zCustomerTransferUpdatePreciousMetalBuyAmountBody = zCustomerUpdatePreciousMetalBuyAmountModel;
+
+export const zCustomerTransferUpdatePreciousMetalBuyAmountQuery = z.object({
+    token: z.string().optional()
 });
 
-export const zPutCustomerTransfersPreciousMetalSellAmountBody = zCustomerUpdatePreciousMetalSellAmountModel;
+/**
+ * OK
+ */
+export const zCustomerTransferUpdatePreciousMetalBuyAmountResponse = zCustomerUpdatePreciousMetalBuyAmountViewModel;
 
-export const zPutCustomerTransfersPreciousMetalSellAmountQuery = z.object({
-    token: zString.optional()
+export const zCustomerTransferUpdatePreciousMetalSellAmountBody = zCustomerUpdatePreciousMetalSellAmountModel;
+
+export const zCustomerTransferUpdatePreciousMetalSellAmountQuery = z.object({
+    token: z.string().optional()
 });
 
-export const zPutCustomerTransfersCompleteQuery = z.object({
-    token: zString.optional(),
-    addAsFriend: zBoolean.optional()
+/**
+ * OK
+ */
+export const zCustomerTransferUpdatePreciousMetalSellAmountResponse = zCustomerUpdatePreciousMetalSellAmountViewModel;
+
+export const zCustomerTransferCompleteFiatTransferQuery = z.object({
+    token: z.string().optional(),
+    addAsFriend: z.boolean().optional().default(false)
 });
 
-export const zPutCustomerTransfersWithdrawCompleteQuery = z.object({
-    token: zString.optional()
+export const zCustomerTransferCompleteFiatWithdrawQuery = z.object({
+    token: z.string().optional()
 });
 
-export const zPutCustomerTransfersWithdrawQrCompleteQuery = z.object({
-    token: zString.optional(),
-    qrCode: zString.optional()
+export const zCustomerTransferCompleteFiatWithdrawWithQrQuery = z.object({
+    token: z.string().optional(),
+    qrCode: z.string().optional()
 });
 
-export const zPutCustomerTransfersDepositCompleteQuery = z.object({
-    token: zString.optional()
+export const zCustomerTransferCompleteFiatDepositQuery = z.object({
+    token: z.string().optional()
 });
 
-export const zPutCustomerTransfersPreciousMetalBuyCompleteQuery = z.object({
-    token: zString.optional()
+/**
+ * OK
+ */
+export const zCustomerTransferCompleteFiatDepositResponse = z.string();
+
+export const zCustomerTransferCompletePreciousMetalBuyQuery = z.object({
+    token: z.string().optional()
 });
 
-export const zPutCustomerTransfersPreciousMetalSellCompleteQuery = z.object({
-    token: zString.optional()
+export const zCustomerTransferCompletePreciousMetalSellQuery = z.object({
+    token: z.string().optional()
 });
 
-export const zPutCustomerTransfersCancelQuery = z.object({
-    token: zString.optional()
+export const zCustomerTransferCancelFiatTransferQuery = z.object({
+    token: z.string().optional()
 });
 
-export const zPutCustomerTransfersWithdrawCancelQuery = z.object({
-    token: zString.optional()
+export const zCustomerTransferCancelFiatWithdrawQuery = z.object({
+    token: z.string().optional()
 });
 
-export const zPutCustomerTransfersWithdrawQrCancelQuery = z.object({
-    token: zString.optional()
+export const zCustomerTransferCancelFiatWithdrawWithQrQuery = z.object({
+    token: z.string().optional()
 });
 
-export const zPutCustomerTransfersDepositCancelQuery = z.object({
-    token: zString.optional()
+export const zCustomerTransferCancelFiatDepositQuery = z.object({
+    token: z.string().optional()
 });
 
-export const zPutCustomerTransfersPreciousMetalBuyCancelQuery = z.object({
-    token: zString.optional()
+export const zCustomerTransferCancelPreciousMetalBuyQuery = z.object({
+    token: z.string().optional()
 });
 
-export const zPutCustomerTransfersPreciousMetalSellCancelQuery = z.object({
-    token: zString.optional()
+export const zCustomerTransferCancelPreciousMetalSellQuery = z.object({
+    token: z.string().optional()
 });
 
-export const zPutCustomerTransfersPaymentQrQuery = z.object({
-    qrCode: zString.optional()
+export const zCustomerTransferPaymentWithQrQuery = z.object({
+    qrCode: z.string().optional()
 });
 
-export const zGetCustomerTransferRequestsQuery = z.object({
-    SearchQuery: zString.optional(),
+export const zCustomerTransferRequestGetTransferRequestsCustomerTransferRequestsQuery = z.object({
+    SearchQuery: z.string().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetCustomerTransferRequestsIncomingQuery = z.object({
-    SearchQuery: zString.optional(),
+/**
+ * OK
+ */
+export const zCustomerTransferRequestGetTransferRequestsCustomerTransferRequestsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zCustomerGetTransferRequestsViewModel)
+});
+
+export const zCustomerTransferRequestGetIncomingTransferRequestsQuery = z.object({
+    SearchQuery: z.string().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zGetCustomerTransferRequestsByIdPath = z.object({
-    id: zGuid
+/**
+ * OK
+ */
+export const zCustomerTransferRequestGetIncomingTransferRequestsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zCustomerGetIncomingTransferRequestsViewModel)
 });
 
-export const zPostCustomerTransferRequestsRequestQuery = z.object({
-    AccountId: zGuid.optional(),
+export const zCustomerTransferRequestGetTransferRequestsCustomerTransferRequestsByIdPath = z.object({
+    id: z.uuid()
+});
+
+/**
+ * OK
+ */
+export const zCustomerTransferRequestGetTransferRequestsCustomerTransferRequestsByIdResponse = zCustomerGetTransferRequestByIdViewModel;
+
+export const zCustomerTransferRequestCreateTransferRequestQuery = z.object({
+    AccountId: z.uuid().optional(),
     FriendId: z.uuid().optional(),
-    AccountCode: zString.optional(),
-    Email: zString.optional(),
-    PhoneNumber: zString.optional()
+    AccountCode: z.string().optional(),
+    Email: z.string().optional(),
+    PhoneNumber: z.string().optional()
 });
 
-export const zPutCustomerTransferRequestsAmountBody = zCustomerUpdateTransferRequestAmountModel;
+/**
+ * OK
+ */
+export const zCustomerTransferRequestCreateTransferRequestResponse = zCustomerCreateTransferRequestViewModel;
 
-export const zPutCustomerTransferRequestsAmountQuery = z.object({
-    token: zString.optional()
+export const zCustomerTransferRequestUpdateTransferRequestAmountBody = zCustomerUpdateTransferRequestAmountModel;
+
+export const zCustomerTransferRequestUpdateTransferRequestAmountQuery = z.object({
+    token: z.string().optional()
 });
 
-export const zPutCustomerTransferRequestsCompleteQuery = z.object({
-    token: zString.optional(),
-    addAsFriend: zBoolean.optional()
+/**
+ * OK
+ */
+export const zCustomerTransferRequestUpdateTransferRequestAmountResponse = zCustomerUpdateTransferRequestAmountViewModel;
+
+export const zCustomerTransferRequestCompleteTransferRequestQuery = z.object({
+    token: z.string().optional(),
+    addAsFriend: z.boolean().optional().default(false)
 });
 
-export const zPutCustomerTransferRequestsCancelByIdPath = z.object({
-    id: zGuid
+export const zCustomerTransferRequestCancelTransferRequestPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutCustomerTransferRequestsDenyByIdBody = zCustomerDenyTransferRequestModel;
+export const zCustomerTransferRequestDenyTransferRequestBody = zCustomerDenyTransferRequestModel;
 
-export const zPutCustomerTransferRequestsDenyByIdPath = z.object({
-    id: zGuid
+export const zCustomerTransferRequestDenyTransferRequestPath = z.object({
+    id: z.uuid()
 });
 
-export const zPutCustomerUsersPhoneNumberBody = zCustomerChangePhoneNumberModel;
+/**
+ * OK
+ */
+export const zCustomerUserGetUserProfileResponse = zCustomerGetCustomerUserByTokenViewModel;
 
-export const zPostCustomerUsersPhoneNumberVerifyBody = zCustomerChangePhoneNumberVerifyModel;
+export const zCustomerUserChangePhoneNumberBody = zCustomerChangePhoneNumberModel;
 
-export const zPutCustomerUsersEmailBody = zCustomerChangeEmailModel;
+/**
+ * OK
+ */
+export const zCustomerUserChangePhoneNumberResponse = zCustomerChangePhoneNumberViewModel;
 
-export const zPostCustomerUsersEmailVerifyBody = zCustomerChangeEmailVerifyModel;
+export const zCustomerUserChangePhoneNumberVerifyBody = zCustomerChangePhoneNumberVerifyModel;
 
-export const zGetCustomerUserFortuneWheelsQuery = z.object({
+export const zCustomerUserChangeEmailBody = zCustomerChangeEmailModel;
+
+/**
+ * OK
+ */
+export const zCustomerUserChangeEmailResponse = zCustomerChangeEmailViewModel;
+
+export const zCustomerUserChangeEmailVerifyBody = zCustomerChangeEmailVerifyModel;
+
+export const zCustomerUserFortuneWheelGetUserFortuneWheelsQuery = z.object({
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
 
-export const zPostCustomerVerificationsAddressBody = zCustomerAddressVerificationModel;
+/**
+ * OK
+ */
+export const zCustomerUserFortuneWheelGetUserFortuneWheelsResponse = z.object({
+    pageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    hasNextPage: z.boolean(),
+    itemCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    maxPageCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    items: z.array(zCustomerGetUserFortuneWheelForCustomerViewModel)
+});
 
-export const zPostCustomerUsersAddressVerificationBody = zCustomerAddressVerificationModel;
+/**
+ * OK
+ */
+export const zCustomerUserFortuneWheelSpinFortuneWheelResponse = z.uuid();
 
-export const zPostCustomerVerificationsEmailCompleteBody = zCustomerEmailVerificationCompleteModel;
+export const zCustomerVerificationAddressVerificationCustomerVerificationsAddressBody = zCustomerAddressVerificationModel;
 
-export const zPostCustomerUsersEmailVerificationCompleteBody = zCustomerEmailVerificationCompleteModel;
+export const zCustomerVerificationAddressVerificationCustomerUsersAddressVerificationBody = zCustomerAddressVerificationModel;
 
-export const zPostCustomerVerificationsIdentityFrontSideBody = zCustomerIdCardFrontSideVerificationModel;
+/**
+ * OK
+ */
+export const zCustomerVerificationEmailVerificationCustomerVerificationsEmailResponse = zCustomerEmailVerificationViewModel;
 
-export const zPostCustomerVerificationsIdentityBackSideBody = zCustomerIdCardBackSideVerificationModel;
+/**
+ * OK
+ */
+export const zCustomerVerificationEmailVerificationCustomerUsersEmailVerificationResponse = zCustomerEmailVerificationViewModel;
 
-export const zPostCustomerVerificationsIdentityNfcBody = zCustomerIdCardNfcVerificationModel;
+export const zCustomerVerificationEmailVerificationVerifyCustomerVerificationsEmailCompleteBody = zCustomerEmailVerificationCompleteModel;
 
-export const zPostCustomerVerificationsIdentitySelfieBody = zCustomerSelfieVerificationModel;
+export const zCustomerVerificationEmailVerificationVerifyCustomerUsersEmailVerificationCompleteBody = zCustomerEmailVerificationCompleteModel;
 
-export const zPostBrandBrandExcelsBody = zBrandPaymentFileHandlingModel;
+export const zCustomerVerificationIdCardFrontSideVerificationBody = zCustomerIdCardFrontSideVerificationModel;
+
+export const zCustomerVerificationIdCardBackSideVerificationBody = zCustomerIdCardBackSideVerificationModel;
+
+/**
+ * OK
+ */
+export const zCustomerVerificationIdCardBackSideVerificationResponse = zCustomerIdCardBackSideVerificationViewModel;
+
+export const zCustomerVerificationIdCardNfcVerificationBody = zCustomerIdCardNfcVerificationModel;
+
+export const zCustomerVerificationSelfieVerificationBody = zCustomerSelfieVerificationModel;
+
+export const zBrandBrandExcelImportBrandByExcelBody = zBrandPaymentFileHandlingModel;
+
+/**
+ * OK
+ */
+export const zBrandUserGetUserProfileResponse = zBrandGetBrandUserByTokenViewModel;

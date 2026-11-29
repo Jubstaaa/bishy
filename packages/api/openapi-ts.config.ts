@@ -5,8 +5,12 @@ export default defineConfig({
     output: { path: './src/generated' },
     plugins: [
         '@hey-api/typescript',
-        '@hey-api/client-fetch',
-        { name: '@hey-api/sdk', operations: { strategy: 'flat' } },
+        { baseUrl: false, name: '@hey-api/client-fetch' },
+        {
+            name: '@hey-api/sdk',
+            operations: { strategy: 'flat' },
+            validator: true,
+        },
         { compatibilityVersion: 4, name: 'zod' },
         '@tanstack/react-query',
     ],

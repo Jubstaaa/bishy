@@ -1,66 +1,77 @@
 import type { z } from 'zod'
 
 import {
-    getCommonAccountsLimits,
-    getCustomerCardTypes,
-    getCustomerCashbacks,
-    getCustomerFaqs,
+    commonAccountGetAccountLimits,
+    customerCardTypeGetCardTypes,
+    customerCashbackGetCashbacks,
+    customerFaqGetFaqsForCustomer,
+    type CustomerGetCardTypesForCustomerViewModel,
+    type CustomerGetCashbacksForCustomerViewModel,
+    type CustomerGetFaqsForCustomerViewModel,
 } from './generated'
-import {
-    cardTypesResponseSchema,
-    cashbacksResponseSchema,
-    faqsResponseSchema,
-    limitsResponseSchema,
-} from './pendingBackendTyping'
+import { limitsResponseSchema } from './pendingBackendTyping'
 
+export type CardType = CustomerGetCardTypesForCustomerViewModel
+export type Cashback = CustomerGetCashbacksForCustomerViewModel
+export type Faq = CustomerGetFaqsForCustomerViewModel
 export interface LandingOptions {
     baseUrl: string
     fetch?: typeof fetch
 }
 
-const PAGE = { pageIndex: 1, pageSize: 20 } as const
-const WEB_PLATFORM = '1'
-
-export type CardType = z.infer<typeof cardTypesResponseSchema>['items'][number]
-
-export type Cashback = z.infer<typeof cashbacksResponseSchema>['items'][number]
-
-export type Faq = z.infer<typeof faqsResponseSchema>[number]
-
 export type Limits = z.infer<typeof limitsResponseSchema>
+
+const PAGE = { pageIndex: 1, pageSize: 20 } as const
+const WEB_PLATFORM = 1
 
 export async function fetchCardTypes(
     options: LandingOptions
 ): Promise<CardType[]> {
-    const { data } = await getCustomerCardTypes({
+    const { data } = await customerCardTypeGetCardTypes({
         ...requestOptions(options),
         query: PAGE,
     })
-    return cardTypesResponseSchema.parse(data).items
+    return data.items
 }
 
 export async function fetchCashbacks(
     options: LandingOptions
 ): Promise<Cashback[]> {
-    const { data } = await getCustomerCashbacks({
+    const { data } = await customerCashbackGetCashbacks({
         ...requestOptions(options),
         query: PAGE,
     })
-    return cashbacksResponseSchema.parse(data).items
+    return data.items
 }
+
 export async function fetchFaqs(options: LandingOptions): Promise<Faq[]> {
-    const { data } = await getCustomerFaqs(requestOptions(options))
-    return faqsResponseSchema.parse(data)
+    const { data } = await customerFaqGetFaqsForCustomer({
+        ...requestOptions(options),
+        headers: { 'Accept-Language': 'tr', 'Platform-Type': WEB_PLATFORM },
+    })
+    return data
 }
+
 export async function fetchLimits(options: LandingOptions): Promise<Limits> {
-    const { data } = await getCommonAccountsLimits(requestOptions(options))
+    const { data } = await commonAccountGetAccountLimits(
+        requestOptions(options)
+    )
     return limitsResponseSchema.parse(data)
 }
-function requestOptions({ baseUrl, fetch }: LandingOptions) {
+
+function requestOptions({ baseUrl, fetch }: LandingOptions): {
+    baseUrl: string
+    fetch?: typeof fetch
+    headers: Record<string, string>
+    throwOnError: true
+} {
     return {
         baseUrl,
-        headers: { 'Accept-Language': 'tr', 'Platform-Type': WEB_PLATFORM },
+        headers: {
+            'Accept-Language': 'tr',
+            'Platform-Type': String(WEB_PLATFORM),
+        },
         throwOnError: true,
         ...(fetch ? { fetch } : {}),
-    } as const
+    }
 }
