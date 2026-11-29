@@ -17,6 +17,10 @@ export function analyticsAllowed(
     )
 }
 
+export function beaconConfig(token: string): string {
+    return JSON.stringify({ spa: false, token })
+}
+
 export function parseConsent(cookieHeader: string): Consent {
     const match = new RegExp(
         `(?:^|;\\s*)${CONSENT_COOKIE}=(accepted|declined)(?:;|$)`

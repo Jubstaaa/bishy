@@ -9,6 +9,7 @@ import { type ReactElement, useSyncExternalStore } from 'react'
 import { primaryAction, secondaryButton } from '@/components/styles'
 import {
     analyticsAllowed,
+    beaconConfig,
     type Consent,
     parseConsent,
     serializeConsent,
@@ -72,7 +73,7 @@ export function ConsentBanner({
             {analyticsToken !== undefined &&
             analyticsAllowed(consent, analyticsToken, pathname) ? (
                 <Script
-                    data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+                    data-cf-beacon={beaconConfig(analyticsToken)}
                     defer
                     src={BEACON}
                     strategy="afterInteractive"
