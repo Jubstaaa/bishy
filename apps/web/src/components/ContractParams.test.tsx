@@ -30,7 +30,6 @@ afterEach(() => {
 function stubEnv(): void {
     vi.stubEnv('API_URL', 'https://api.example.com')
     vi.stubEnv('DEPLOY_ENV', 'dev')
-    vi.stubEnv('NEXT_PUBLIC_TURNSTILE_SITE_KEY', 'site')
     vi.stubEnv('SITE_URL', 'https://testwww.bishy.com.tr')
 }
 

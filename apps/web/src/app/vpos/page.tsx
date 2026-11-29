@@ -94,7 +94,7 @@ export default function VposPage(): ReactElement {
                 })}
                 title={t('vpos.communication.title')}
             />
-            <LazyVposForm siteKey={env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} />
+            <LazyVposForm apiUrl={env.API_URL} />
             <Band
                 heading={t.rich('vpos.cost.title', { span: accentOnNewLine })}
                 icon={<Percent aria-hidden className="size-10" />}

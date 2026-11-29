@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import { parseEnv, parseServerEnv } from './env'
+import { parseEnv } from './env'
 
 const base = {
     API_URL: 'https://api.example.com',
     DEPLOY_ENV: 'production',
-    NEXT_PUBLIC_TURNSTILE_SITE_KEY: 'site',
     SITE_URL: 'https://bishy.com.tr/',
 }
 
@@ -37,13 +36,5 @@ describe('parseEnv', () => {
     it('rejects a missing or malformed value', () => {
         expect(() => parseEnv({ ...base, API_URL: 'nope' })).toThrow()
         expect(() => parseEnv({ ...base, DEPLOY_ENV: 'staging' })).toThrow()
-    })
-
-    it('requires the Turnstile secret on the server only', () => {
-        expect(() => parseServerEnv({})).toThrow()
-        expect(
-            parseServerEnv({ TURNSTILE_SECRET_KEY: 'secret' })
-                .TURNSTILE_SECRET_KEY
-        ).toBe('secret')
     })
 })

@@ -12,7 +12,6 @@
         "API_URL": "https://api.bishy.com.tr",
         "SITE_URL": "https://bishy.com.tr",
         "DEPLOY_ENV": "production",
-        "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAGYzu8Goe3WXhCS-",
     },
     "services": [
         { "binding": "WORKER_SELF_REFERENCE", "service": "bishy-web" },
@@ -21,13 +20,6 @@
         {
             "binding": "NEXT_INC_CACHE_KV",
             "id": "8db6803237474b4a829c87a80ba9ffce",
-        },
-    ],
-    "ratelimits": [
-        {
-            "name": "FORM_LIMITER",
-            "namespace_id": "1001",
-            "simple": { "limit": 5, "period": 60 },
         },
     ],
     "routes": [
@@ -43,7 +35,6 @@
                 "API_URL": "https://api.bishy.com.tr",
                 "SITE_URL": "https://testwww.bishy.com.tr",
                 "DEPLOY_ENV": "dev",
-                "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAGYzufhjxWiNdDic",
             },
             "services": [
                 {
@@ -55,13 +46,6 @@
                 {
                     "binding": "NEXT_INC_CACHE_KV",
                     "id": "2d9f057e7e6249c6b37de29e5161ff31",
-                },
-            ],
-            "ratelimits": [
-                {
-                    "name": "FORM_LIMITER",
-                    "namespace_id": "1002",
-                    "simple": { "limit": 5, "period": 60 },
                 },
             ],
             "routes": [

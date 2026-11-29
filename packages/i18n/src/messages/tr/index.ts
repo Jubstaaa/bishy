@@ -33,6 +33,8 @@ export const tr = {
         fullName: 'Tam Ad',
         message: 'Mesaj',
         phone: 'Telefon',
+        rejected:
+            'Mesajınız kabul edilmedi. Lütfen bilgilerinizi kontrol edip tekrar deneyin.',
         sent: 'Mesajınız bize ulaştı. Teşekkür ederiz.',
         subject: 'Konu',
         submit: 'Gönder',
@@ -40,7 +42,6 @@ export const tr = {
         tooMany: 'Çok fazla deneme yaptınız. Lütfen biraz bekleyin.',
         unavailable:
             'Mesaj şu anda gönderilemiyor. Lütfen daha sonra tekrar deneyin.',
-        verifyFailed: 'Doğrulama başarısız oldu. Lütfen tekrar deneyin.',
     },
     contract: {
         notice: 'Bu belge, bağlantıdaki bilgilerle doldurulmuş bir bilgilendirme örneğidir; bağlayıcı sipariş sözleşmesi uygulama içinde size sunulandır.',

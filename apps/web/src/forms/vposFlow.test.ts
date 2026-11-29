@@ -1,6 +1,5 @@
+import { zCommonCreateVposApplyModel } from '@bishy/api/schemas'
 import { describe, expect, it } from 'vitest'
-
-import { vposSchema } from '@/server/definitions'
 
 import { vposFormSchema } from './vposFields'
 import {
@@ -57,8 +56,11 @@ describe('toPayload', () => {
         })
     })
 
-    it('produces a payload the server schema accepts', () => {
-        expect(vposSchema.safeParse(toPayload(filled)).success).toBe(true)
+    it('produces a payload the backend model and the form schema accept', () => {
+        expect(
+            zCommonCreateVposApplyModel.safeParse(toPayload(filled)).success
+        ).toBe(true)
+        expect(vposFormSchema.safeParse(toPayload(filled)).success).toBe(true)
     })
 })
 

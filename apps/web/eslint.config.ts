@@ -2,7 +2,7 @@ import { next } from '@jubstaa/config/eslint/next'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-    globalIgnores(['.open-next', 'cloudflare-env.d.ts']),
+    globalIgnores(['.open-next']),
     ...next({
         tailwindEntry: 'src/app/globals.css',
         tsconfigRootDir: import.meta.dirname,

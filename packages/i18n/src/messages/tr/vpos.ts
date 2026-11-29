@@ -60,6 +60,8 @@ export const vpos = {
         invalid: 'Geçerli bir değer girin.',
         no: 'Hayır',
         progress: 'Başvuru adımları',
+        rejected:
+            'Başvurunuz kabul edilmedi. Lütfen bilgilerinizi kontrol edip tekrar deneyin.',
         required: 'Bu alan zorunludur.',
         select: 'Seçiniz',
         sent: 'Başvurunuz bize ulaştı. En kısa sürede sizinle iletişime geçeceğiz.',
@@ -82,7 +84,6 @@ export const vpos = {
         tooMany: 'Çok fazla deneme yaptınız. Lütfen biraz bekleyin.',
         unavailable:
             'Başvuru şu anda gönderilemiyor. Lütfen daha sonra tekrar deneyin.',
-        verifyFailed: 'Doğrulama başarısız oldu. Lütfen tekrar deneyin.',
         yes: 'Evet',
     },
     hero: {

@@ -27,11 +27,9 @@ Validated with Zod when the build starts (`apps/web/src/env.ts`); only public id
 
 | Variable                         | Purpose                                                       | Example                    |
 | -------------------------------- | ------------------------------------------------------------- | -------------------------- |
-| `API_URL`                        | Backend base URL; never taken from the OpenAPI spec           | `https://api.bishy.com.tr` |
+| `API_URL`                        | Backend base URL; also the origin the browser forms post to   | `https://api.bishy.com.tr` |
 | `SITE_URL`                       | Canonical origin of this deployment                           | `https://bishy.com.tr`     |
 | `DEPLOY_ENV`                     | `production` is indexable, `dev` sends `noindex` everywhere   | `dev`                      |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile site key                                 | `1x00000000000000000000AA` |
-| `TURNSTILE_SECRET_KEY`           | Turnstile secret, server only, a Worker secret in deployments | empty                      |
 | `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` | Optional Cloudflare Web Analytics token                       | empty                      |
 | `NEXT_PUBLIC_APP_STORE_URL`      | Optional; enables the MobileApplication structured data       | empty                      |
 | `NEXT_PUBLIC_PLAY_STORE_URL`     | Optional; same                                                | empty                      |
@@ -93,9 +91,18 @@ The home page and every data page (`/cashback`, `/bishy-card`, `/fees-and-limits
 - `www` redirects to the apex in production; legacy `/tr` and `/en` URLs redirect through a typed map; dev is `noindex` through `X-Robots-Tag` and `robots.txt`.
 - Headers (`src/config/headers.ts`): an enforced CSP, a Report-Only CSP, HSTS without preload, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP, CORP, `X-Frame-Options`. The enforced policy still allows inline scripts because Next's inline flight payload cannot be hashed on cached pages; the Report-Only policy removes them so violations can be measured before tightening `script-src`.
 - `/.well-known/security.txt` expires on 2027-11-29; a test fails after that date so it is renewed.
-- Forms: `/api/contact` and `/api/vpos` are the only route handlers. Each checks the origin, a Workers rate limit per IP, size and content type, a honeypot, the payload (generated Zod schema plus stricter constraints) and Cloudflare Turnstile, then forwards to the backend.
+- Forms: the contact and Sanal POS application forms contain no server code of their own. The browser validates with Zod and react-hook-form and posts straight to the backend through `packages/api` (`commonContactCreateContact`, `commonVposApplyCreateVposApply`, `Accept-Language: tr`); `apps/web/src/forms/submit.ts` turns the answer into a Turkish success or error state and never throws. The API origin is added to `connect-src` at build time from `API_URL`.
 - Analytics: Cloudflare Web Analytics, loaded only after the visitor accepts in the consent banner and only when a token is set.
 - Pipeline: Lighthouse CI asserts performance at least 0.9, accessibility and best practices at least 0.95 and SEO 1.0. Component tests run axe in happy-dom, which does not cover colour contrast; Lighthouse does.
+
+## Backend requirements
+
+The web app has no server code, so the backend project has to do what the removed Worker routes did:
+
+- CORS: allow the origins `https://testwww.bishy.com.tr`, `https://bishy.com.tr` and `https://www.bishy.com.tr` on `POST /Common/Contacts` and `POST /Common/VposApplies`, including the preflight (`Content-Type` and `Accept-Language` request headers). This is backend configuration, not code of this repository.
+- Turnstile: verify a token on the contact and Sanal POS endpoints through Cloudflare siteverify. The widgets `bishy-web-dev` and `bishy-web` exist in the bishy Cloudflare account and their site keys are in the Cloudflare dashboard. The web app adds the widget back, with a `turnstileToken` in the request body, once the backend accepts it.
+- Rate limiting: limit requests per IP on those two endpoints and answer `429` when the limit is hit; the forms show a "too many attempts" message for it.
+- Errors: `400` and `422` make the forms ask the visitor to check their details (the generated `ErrorResponse` carries a single `error` string, so no field level errors are mapped); any other failure shows a "try again later" message.
 
 ## Deployment
 
@@ -108,9 +115,7 @@ One time setup:
 1. Repository variable `CLOUDFLARE_DEPLOY` set to `true`; repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts and Workers KV Storage edit) and `CLOUDFLARE_ACCOUNT_ID`.
 2. Repository variable `APP_ID` and secret `APP_PRIVATE_KEY` of the GitHub App used by release-please.
 3. The two KV namespaces already exist in the account and are bound in `wrangler.jsonc`: `bishy-web-isr` (production) and `bishy-web-isr-dev` (dev). Enable Cloudflare image transformations on the zone, otherwise `/cdn-cgi/image` URLs return 404. The API token needs Workers Scripts edit and Workers KV Storage edit.
-4. Worker secret `TURNSTILE_SECRET_KEY` for both Workers (`bunx wrangler secret put TURNSTILE_SECRET_KEY` with and without `--env dev`), and real Turnstile site keys in `.env.*` and `wrangler.jsonc`.
-5. The Workers Rate Limiting namespaces `1001` and `1002` in `wrangler.jsonc` must be unique in the account.
-6. A zone rule that lets the Worker reach `API_URL`: the API zone currently answers non-browser clients with a Cloudflare challenge, which makes the landing sections render empty.
+4. A zone rule that lets the Worker reach `API_URL`: the API zone currently answers non-browser clients with a Cloudflare challenge, which makes the landing sections render empty.
 
 ### ISR cache (KV)
 

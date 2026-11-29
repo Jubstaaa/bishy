@@ -6,18 +6,12 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { type ReactElement, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
-import {
-    CaptchaSlot,
-    FormStatus,
-    HoneypotField,
-    type Outcome,
-    postForm,
-    TextControl,
-} from '@/components/form/shared'
+import { FormStatus, TextControl } from '@/components/form/shared'
 import {
     contactFormSchema,
     type ContactFormValues,
 } from '@/forms/contactFields'
+import { type Outcome, submitContact } from '@/forms/submit'
 
 const FIELDS = [
     { name: 'fullName', type: 'text' },
@@ -26,38 +20,34 @@ const FIELDS = [
     { name: 'subject', type: 'text' },
 ] as const
 
-export function ContactForm({ siteKey }: { siteKey: string }): ReactElement {
+export function ContactForm({ apiUrl }: { apiUrl: string }): ReactElement {
     const t = getTranslator()
-    const [token, setToken] = useState<string>()
-    const [armed, setArmed] = useState(false)
     const [outcome, setOutcome] = useState<Outcome>('idle')
-    const { control, handleSubmit } = useForm<ContactFormValues>({
-        defaultValues: {
-            email: '',
-            fullName: '',
-            message: '',
-            phone: '',
-            subject: '',
-        },
-        resolver: zodResolver(contactFormSchema),
-    })
+    const { control, formState, handleSubmit, reset } =
+        useForm<ContactFormValues>({
+            defaultValues: {
+                email: '',
+                fullName: '',
+                message: '',
+                phone: '',
+                subject: '',
+            },
+            resolver: zodResolver(contactFormSchema),
+        })
 
     const submit = handleSubmit(async values => {
-        setOutcome(
-            await postForm('/api/contact', {
-                ...values,
-                turnstileToken: token,
-            })
-        )
+        setOutcome('idle')
+        const result = await submitContact(apiUrl, values)
+        setOutcome(result)
+        if (result === 'sent') {
+            reset()
+        }
     })
 
     return (
         <form
             className="flex max-w-xl flex-col gap-4"
             noValidate
-            onFocusCapture={() => {
-                setArmed(true)
-            }}
             onSubmit={event => void submit(event)}>
             {FIELDS.map(({ name, type }) => (
                 <TextControl
@@ -74,17 +64,15 @@ export function ContactForm({ siteKey }: { siteKey: string }): ReactElement {
                 name="message"
                 rows={5}
             />
-            <HoneypotField />
-            <CaptchaSlot armed={armed} onToken={setToken} siteKey={siteKey} />
-            <Button isDisabled={token === undefined} type="submit">
+            <Button isDisabled={formState.isSubmitting} type="submit">
                 {t('contact.submit')}
             </Button>
             <FormStatus
                 messages={{
                     'rate-limited': t('contact.tooMany'),
+                    'rejected': t('contact.rejected'),
                     'sent': t('contact.sent'),
                     'unavailable': t('contact.unavailable'),
-                    'verify-failed': t('contact.verifyFailed'),
                 }}
                 outcome={outcome}
             />

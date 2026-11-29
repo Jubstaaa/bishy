@@ -4,11 +4,13 @@ export interface Header {
 }
 
 export interface HeaderOptions {
+    apiOrigin?: string
     deployEnv: 'dev' | 'production'
     development: boolean
 }
 
-const TURNSTILE = 'https://challenges.cloudflare.com'
+type PolicyOptions = Pick<HeaderOptions, 'apiOrigin' | 'development'>
+
 const BEACON = 'https://static.cloudflareinsights.com'
 
 const COMMON_DIRECTIVES = [
@@ -17,12 +19,16 @@ const COMMON_DIRECTIVES = [
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
-    `frame-src ${TURNSTILE}`,
     "font-src 'self'",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
-    "connect-src 'self' https://cloudflareinsights.com",
 ]
+
+function connectSrc(apiOrigin: string | undefined): string {
+    return ["connect-src 'self'", 'https://cloudflareinsights.com', apiOrigin]
+        .filter(source => source !== undefined)
+        .join(' ')
+}
 
 const PERMISSIONS = [
     'accelerometer',
@@ -39,14 +45,16 @@ const PERMISSIONS = [
 ].map(feature => `${feature}=()`)
 
 export function contentSecurityPolicy({
+    apiOrigin,
     development,
-}: Pick<HeaderOptions, 'development'>): string {
-    const script = ["'self'", "'unsafe-inline'", TURNSTILE, BEACON]
+}: PolicyOptions): string {
+    const script = ["'self'", "'unsafe-inline'", BEACON]
     if (development) {
         script.push("'unsafe-eval'")
     }
     return [
         ...COMMON_DIRECTIVES,
+        connectSrc(apiOrigin),
         `script-src ${script.join(' ')}`,
         ...(development ? [] : ['upgrade-insecure-requests']),
     ].join('; ')
@@ -73,7 +81,7 @@ export function securityHeaders(options: HeaderOptions): Header[] {
         },
         {
             key: 'Content-Security-Policy-Report-Only',
-            value: strictScriptPolicy(),
+            value: strictScriptPolicy(options.apiOrigin),
         },
         {
             key: 'Strict-Transport-Security',
@@ -91,9 +99,10 @@ export function securityHeaders(options: HeaderOptions): Header[] {
     ]
 }
 
-export function strictScriptPolicy(): string {
+export function strictScriptPolicy(apiOrigin?: string): string {
     return [
         ...COMMON_DIRECTIVES,
-        `script-src 'self' ${TURNSTILE} ${BEACON}`,
+        connectSrc(apiOrigin),
+        `script-src 'self' ${BEACON}`,
     ].join('; ')
 }
