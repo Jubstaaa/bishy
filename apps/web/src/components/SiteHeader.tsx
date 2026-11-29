@@ -12,7 +12,7 @@ export function SiteHeader(): ReactElement {
     return (
         <header className="border-separator border-b">
             <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
-                <Link href="/">
+                <Link className="shrink-0" href="/">
                     <Image
                         alt={t('common.appName')}
                         className="h-8 w-auto"
