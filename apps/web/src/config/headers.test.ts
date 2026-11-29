@@ -68,7 +68,7 @@ describe('content security policy', () => {
         expect(script).toMatch(/^script-src 'self' https:/)
     })
 
-    it('allows only the analytics beacon as a third-party script', () => {
+    it('allows only the Meta pixel loader as a third-party script', () => {
         const script =
             contentSecurityPolicy()
                 .split('; ')
@@ -76,7 +76,7 @@ describe('content security policy', () => {
         const hosts = script
             .split(' ')
             .filter(token => token.startsWith('https:'))
-        expect(hosts).toEqual(['https://static.cloudflareinsights.com'])
+        expect(hosts).toEqual(['https://connect.facebook.net'])
     })
 
     it('no longer mentions Turnstile and sets no frame-src', () => {
@@ -86,19 +86,23 @@ describe('content security policy', () => {
         }
     })
 
-    it('lets the browser reach only itself, the beacon and the API origin', () => {
+    it('lets the browser reach only itself, the Meta pixel and the API origin', () => {
         const connect = (policy: string) =>
             policy.split('; ').find(part => part.startsWith('connect-src'))
-        expect(connect(contentSecurityPolicy())).toBe(
-            "connect-src 'self' https://cloudflareinsights.com"
-        )
+        const pixel =
+            "connect-src 'self' https://connect.facebook.net https://www.facebook.com"
+        expect(connect(contentSecurityPolicy())).toBe(pixel)
         const api = 'https://api.bishy.com.tr'
-        expect(connect(contentSecurityPolicy(api))).toBe(
-            `connect-src 'self' https://cloudflareinsights.com ${api}`
-        )
-        expect(connect(strictScriptPolicy(api))).toBe(
-            `connect-src 'self' https://cloudflareinsights.com ${api}`
-        )
+        expect(connect(contentSecurityPolicy(api))).toBe(`${pixel} ${api}`)
+        expect(connect(strictScriptPolicy(api))).toBe(`${pixel} ${api}`)
+    })
+
+    it('lets the pixel load its tracking image and carries no analytics host', () => {
+        for (const policy of [contentSecurityPolicy(), strictScriptPolicy()]) {
+            expect(policy).toContain('img-src')
+            expect(policy).toContain('https://www.facebook.com')
+            expect(policy).not.toContain('cloudflareinsights')
+        }
     })
 
     it('puts the API origin in the policy that securityHeaders sends', () => {

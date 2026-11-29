@@ -25,15 +25,11 @@ bun run dev
 
 Validated with Zod when the build starts (`apps/web/src/env.ts`); only public identifiers use `NEXT_PUBLIC_`.
 
-| Variable                         | Purpose                                                       | Example                    |
-| -------------------------------- | ------------------------------------------------------------- | -------------------------- |
-| `API_URL`                        | Backend base URL; also the origin the browser forms post to   | `https://api.bishy.com.tr` |
-| `SITE_URL`                       | Canonical origin of this deployment                           | `https://bishy.com.tr`     |
-| `DEPLOY_ENV`                     | `production` is indexable, `dev` sends `noindex` everywhere   | `dev`                      |
-| `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` | Optional Cloudflare Web Analytics token                       | empty                      |
-| `NEXT_PUBLIC_APP_STORE_URL`      | Optional; enables the MobileApplication structured data       | empty                      |
-| `NEXT_PUBLIC_PLAY_STORE_URL`     | Optional; same                                                | empty                      |
-| `NEXT_PUBLIC_SAME_AS`            | Optional comma separated social profile URLs for Organization | empty                      |
+| Variable     | Purpose                                                     | Example                    |
+| ------------ | ----------------------------------------------------------- | -------------------------- |
+| `API_URL`    | Backend base URL; also the origin the browser forms post to | `https://api.bishy.com.tr` |
+| `SITE_URL`   | Canonical origin of this deployment                         | `https://bishy.com.tr`     |
+| `DEPLOY_ENV` | `production` is indexable, `dev` sends `noindex` everywhere | `dev`                      |
 
 `apps/web/.env.production` and `apps/web/.env.dev` hold the non-secret values of each deployment and are committed; they are read at build time only, because the deployed site has no runtime.
 
@@ -83,7 +79,7 @@ The old hero scrolled through 158 desktop and 153 mobile JPEG frames (27 MB and 
 
 `next build` writes the whole site to `apps/web/out`. The home page and every data page (`/cashback`, `/bishy-card`, `/fees-and-limits`, `/faq`) load their own endpoint through `packages/api` (`loadCashbacks`, `loadCardTypes`, `loadLimits`, `loadFaqs`) while the build prerenders them, so a page fetches only what it shows: the home page two endpoints, each other page one. FAQ structured data is emitted only on the pages that show the questions (`/faq` and `/cashback`). When the API is unreachable, answers an error or answers a challenge page instead of JSON, the build does not fail: it logs `Build warning: <section> could not be loaded from the API` and renders that section in its empty state. Check the build log of every deploy for that warning, because the deployed pages keep the empty state until the next successful build.
 
-The sales contract (`/docs/mesafeli-satis-sozlesmesi`) is prerendered with empty placeholders. The mobile app opens it with query parameters; a small client component reads them with `useSearchParams` inside `Suspense`, renders them as text only (trimmed, at most 200 characters) and shows the Turkish notice when any parameter is present. The page is `noindex`, absent from the sitemap, sent with `Cache-Control: no-store` and never loads the analytics beacon.
+The sales contract (`/docs/mesafeli-satis-sozlesmesi`) is prerendered with empty placeholders. The mobile app opens it with query parameters; a small client component reads them with `useSearchParams` inside `Suspense`, renders them as text only (trimmed, at most 200 characters) and shows the Turkish notice when any parameter is present. The page is `noindex`, absent from the sitemap, sent with `Cache-Control: no-store` and never loads the Meta pixel.
 
 Blog, press and project posts have index pages but no detail route: a static export needs at least one generated path per dynamic route, and no post exists yet. Add the `[slug]` route together with the first post.
 
@@ -95,7 +91,8 @@ Blog, press and project posts have index pages but no detail route: a static exp
 - Headers (`src/config/headers.ts`, written to `out/_headers` by `scripts/edge-files.ts` after every build, with `out/_redirects` from `src/config/redirects.ts`): an enforced CSP, a Report-Only CSP, HSTS without preload, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP, CORP, `X-Frame-Options`, immutable caching for `/_next/static/*` and `/media/*`, and `no-store` plus `noindex` for the contract path. A test asserts the generated files and the Cloudflare limits (100 header rules, 2,000 characters per header line, 2,000 static and 100 dynamic redirects, 1,000 characters per redirect line). The enforced policy still allows inline scripts because Next's inline flight payload cannot be hashed on static pages; the Report-Only policy removes them so violations can be measured before tightening `script-src`.
 - `/.well-known/security.txt` expires on 2027-11-29; a test fails after that date so it is renewed.
 - Forms: the contact and Sanal POS application forms contain no server code of their own. The browser validates with Zod and react-hook-form and posts straight to the backend through `packages/api` (`commonContactCreateContact`, `commonVposApplyCreateVposApply`, `Accept-Language: tr`); `apps/web/src/forms/submit.ts` turns the answer into a Turkish success or error state and never throws. The API origin is added to `connect-src` at build time from `API_URL`.
-- Analytics: Cloudflare Web Analytics, loaded only after the visitor accepts in the consent banner and only when a token is set.
+- Site settings: the store links, the social profiles and the Meta pixel id are constants in `apps/web/src/config/siteSettings.ts`, the single source for the footer, the contact page, the store badges and the JSON-LD (`sameAs`, MobileApplication). They are identical in dev and production and are not secrets, so they are not environment variables.
+- Meta pixel and consent: there is no analytics. The Facebook pixel (ads) loads through `next/script` with Meta's official snippet only after the visitor accepts in the consent banner; declining or not choosing never loads it. The choice is stored in `localStorage` (`bishy_marketing_consent`). `PageView` is sent on load and on every client-side navigation (`usePathname`), and `VPosApplyCompleted` after a successful Sanal POS application, without any personal data. `/docs/mesafeli-satis-sozlesmesi` never loads the pixel because its query string carries personal data. The CSP allows `connect.facebook.net` and `www.facebook.com` for it.
 - Pipeline: Lighthouse CI asserts performance at least 0.9, accessibility and best practices at least 0.95 and SEO 1.0. Component tests run axe in happy-dom, which does not cover colour contrast; Lighthouse does.
 
 ## Backend requirements

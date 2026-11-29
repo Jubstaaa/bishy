@@ -4,14 +4,12 @@ import { getTranslator } from '@bishy/i18n'
 import Image from 'next/image'
 import { preload } from 'react-dom'
 
-import type { Stores } from '@/lib/stores'
-
 import { HeroSequence } from '@/components/landing/HeroSequence'
 import { StoreBadges } from '@/components/StoreBadges'
 import { DESKTOP_QUERY, MOBILE_QUERY } from '@/config/heroMedia'
 import { posterSrc } from '@/lib/sequence'
 
-export function Hero({ stores }: { stores: Stores }): ReactElement {
+export function Hero(): ReactElement {
     const t = getTranslator()
     preload(posterSrc('desktop'), {
         as: 'image',
@@ -37,7 +35,7 @@ export function Hero({ stores }: { stores: Stores }): ReactElement {
                     </p>
                     <p className="mt-8 font-semibold">{t('home.cta')}</p>
                     <div className="mt-3">
-                        <StoreBadges stores={stores} />
+                        <StoreBadges />
                     </div>
                 </div>
                 <Image

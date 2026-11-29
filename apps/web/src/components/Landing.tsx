@@ -3,8 +3,6 @@ import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 
-import type { Stores } from '@/lib/stores'
-
 import { CashbackStrip } from '@/components/landing/CashbackStrip'
 import { Faqs } from '@/components/landing/Faqs'
 import { Features } from '@/components/landing/Features'
@@ -19,21 +17,15 @@ export interface LandingData {
 
 const HOME_FAQS = 5
 
-export function Landing({
-    data,
-    stores,
-}: {
-    data: LandingData
-    stores: Stores
-}): ReactElement {
+export function Landing({ data }: { data: LandingData }): ReactElement {
     const t = getTranslator()
     return (
         <>
-            <Hero stores={stores} />
+            <Hero />
             <CashbackStrip cashbacks={data.cashbacks} />
             <Features />
             <PaymentSolutions />
-            <Showcase stores={stores} />
+            <Showcase />
             {data.faqs.length > 0 && (
                 <section aria-labelledby="sss" className="py-8">
                     <h2 className="mb-6 text-2xl font-semibold" id="sss">

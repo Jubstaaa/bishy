@@ -4,50 +4,28 @@ import { describe, expect, it } from 'vitest'
 
 import { CONTRACT_PATH, CONTRACT_SLUG } from '@/config/contract'
 
-import {
-    analyticsAllowed,
-    beaconConfig,
-    parseConsent,
-    serializeConsent,
-} from './consent'
+import { parseConsent, pixelAllowed } from './consent'
 
 describe('consent', () => {
     it('is unset until the visitor chooses', () => {
+        expect(parseConsent(null)).toBe('unset')
         expect(parseConsent('')).toBe('unset')
-        expect(parseConsent('a=b; bishy_consent=maybe')).toBe('unset')
+        expect(parseConsent('maybe')).toBe('unset')
     })
 
-    it('reads the stored choice among other cookies', () => {
-        expect(parseConsent('a=b; bishy_consent=accepted; c=d')).toBe(
-            'accepted'
-        )
-        expect(parseConsent('bishy_consent=declined')).toBe('declined')
+    it('reads the stored choice', () => {
+        expect(parseConsent('accepted')).toBe('accepted')
+        expect(parseConsent('declined')).toBe('declined')
     })
 
-    it('stores the choice for six months, site wide and secure', () => {
-        const cookie = serializeConsent('accepted')
-        expect(cookie).toContain('bishy_consent=accepted')
-        expect(cookie).toContain('Max-Age=15552000')
-        expect(cookie).toContain('Secure')
-        expect(cookie).toContain('SameSite=Lax')
+    it('allows the pixel only after the visitor accepts', () => {
+        expect(pixelAllowed('unset', '/')).toBe(false)
+        expect(pixelAllowed('declined', '/')).toBe(false)
+        expect(pixelAllowed('accepted', '/')).toBe(true)
     })
 
-    it('allows analytics only after an opt-in and with a configured token', () => {
-        expect(analyticsAllowed('unset', 'tok', '/')).toBe(false)
-        expect(analyticsAllowed('declined', 'tok', '/')).toBe(false)
-        expect(analyticsAllowed('accepted', undefined, '/')).toBe(false)
-        expect(analyticsAllowed('accepted', 'tok', '/')).toBe(true)
-    })
-
-    it('never sends analytics from the query-filled contract page', () => {
-        expect(analyticsAllowed('accepted', 'tok', CONTRACT_PATH)).toBe(false)
-    })
-
-    it('turns off single-page-app tracking so a client-side navigation to the contract page is never reported', () => {
-        expect(JSON.parse(beaconConfig('tok'))).toEqual({
-            spa: false,
-            token: 'tok',
-        })
+    it('never allows the pixel on the query-filled contract page', () => {
+        expect(pixelAllowed('accepted', CONTRACT_PATH)).toBe(false)
     })
 
     it('has no in-app link to the contract page', () => {

@@ -15,7 +15,6 @@ import { getEnv } from '@/env'
 import { breadcrumbJsonLd, faqPageJsonLd } from '@/lib/jsonld'
 import { loadCashbacks } from '@/lib/landing'
 import { pageMetadata } from '@/lib/metadata'
-import { storesFromEnv } from '@/lib/stores'
 
 const t = getTranslator()
 
@@ -67,7 +66,7 @@ export default async function CashbackPage(): Promise<ReactElement> {
                     <p className="text-muted mb-8 text-lg">
                         {t('cashback.hero.description')}
                     </p>
-                    <StoreBadges stores={storesFromEnv(env)} />
+                    <StoreBadges />
                 </div>
                 <Image
                     alt={t('cashback.hero.imageAlt')}

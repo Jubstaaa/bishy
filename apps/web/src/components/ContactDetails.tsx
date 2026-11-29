@@ -3,6 +3,7 @@ import type { ReactElement } from 'react'
 import { getTranslator } from '@bishy/i18n'
 import { Mail, MapPin, Phone } from 'lucide-react'
 
+import { SocialLinks } from '@/components/SocialLinks'
 import { card } from '@/components/styles'
 
 const t = getTranslator()
@@ -50,6 +51,9 @@ export function ContactDetails(): ReactElement {
                     ))}
                 </ul>
             </address>
+            <div className="mt-6">
+                <SocialLinks />
+            </div>
         </section>
     )
 }
