@@ -57,11 +57,10 @@ describe('worker names', () => {
         expect(wrangler.env.dev.name).toBe('bishy-web-dev')
         expect(wrangler.name).toBe('bishy-web')
         expect(wrangler.env.dev.routes.map(route => route.pattern)).toEqual([
-            'testwww.bishy.com.tr',
+            'test.bishy.com.tr',
         ])
         expect(wrangler.routes.map(route => route.pattern)).toEqual([
             'bishy.com.tr',
-            'www.bishy.com.tr',
         ])
     })
 })

@@ -29,7 +29,7 @@ function renderPage(query: string) {
     search = query
     vi.stubEnv('API_URL', 'https://api.example.com')
     vi.stubEnv('DEPLOY_ENV', 'dev')
-    vi.stubEnv('SITE_URL', 'https://testwww.bishy.com.tr')
+    vi.stubEnv('SITE_URL', 'https://test.bishy.com.tr')
     return render(
         <DocumentPage
             components={{ Param: ContractParam }}
