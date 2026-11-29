@@ -7,7 +7,7 @@ export interface LoaderArgs {
 }
 
 export default function imageUrl({ quality, src, width }: LoaderArgs): string {
-    if (process.env.CF_IMAGE_DELIVERY !== 'true') {
+    if (process.env.CF_IMAGE_DELIVERY !== 'true' || !src.startsWith('/')) {
         return src
     }
     const options = `width=${String(width)},quality=${String(quality ?? QUALITY)},format=auto`
