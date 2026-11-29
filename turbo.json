@@ -1,0 +1,44 @@
+{
+    "$schema": "https://turbo.build/schema.json",
+    "tasks": {
+        "build": {
+            "dependsOn": ["^build"],
+            "env": ["API_URL", "SITE_URL"],
+            "outputs": ["out/**", "dist/**"]
+        },
+        "dev": {
+            "cache": false,
+            "persistent": true
+        },
+        "transit": {
+            "dependsOn": ["^transit"]
+        },
+        "lint": {
+            "dependsOn": ["transit"],
+            "inputs": [
+                "$TURBO_DEFAULT$",
+                "$TURBO_ROOT$/eslint.config.ts",
+                "$TURBO_ROOT$/tsconfig.json"
+            ]
+        },
+        "//#lint:root": {
+            "inputs": [
+                "eslint.config.ts",
+                "prettier.config.ts",
+                ".dependency-cruiser.ts",
+                "tsconfig.json"
+            ]
+        },
+        "typecheck": {
+            "dependsOn": ["transit"],
+            "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tsconfig.json"]
+        },
+        "//#typecheck:root": {
+            "inputs": ["*.ts", "tsconfig.json"]
+        },
+        "test": {
+            "dependsOn": ["transit"],
+            "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tsconfig.json"]
+        }
+    }
+}

@@ -1,0 +1,4 @@
+bun.lock
+.claude
+packages/api/openapi.json
+packages/api/src/generated

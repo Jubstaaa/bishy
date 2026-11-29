@@ -1,0 +1,16 @@
+{
+    "minTokens": 60,
+    "threshold": 3,
+    "format": ["typescript", "tsx", "javascript", "css"],
+    "ignore": [
+        "**/node_modules/**",
+        "**/out/**",
+        "**/dist/**",
+        "**/.next/**",
+        "**/generated/**",
+        "**/*.test.ts",
+        "**/*.test.tsx"
+    ],
+    "gitignore": true,
+    "reporters": ["console"]
+}

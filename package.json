@@ -1,0 +1,47 @@
+{
+    "name": "bishy",
+    "version": "0.0.0",
+    "private": true,
+    "homepage": "https://bishy.com.tr",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Jubstaaa/bishy.git"
+    },
+    "license": "MIT",
+    "type": "module",
+    "workspaces": [
+        "apps/*",
+        "packages/*"
+    ],
+    "scripts": {
+        "audit": "bun audit --audit-level=high",
+        "build": "turbo run build",
+        "depcruise": "depcruise --config .dependency-cruiser.ts --output-type err .",
+        "dev": "turbo run dev",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "jscpd": "jscpd .",
+        "knip": "knip",
+        "lint": "turbo run lint //#lint:root --continue",
+        "lint:root": "eslint --max-warnings 0 eslint.config.ts prettier.config.ts .dependency-cruiser.ts",
+        "test": "turbo run test",
+        "typecheck": "turbo run typecheck //#typecheck:root --continue",
+        "typecheck:root": "tsc --noEmit"
+    },
+    "devDependencies": {
+        "@jubstaa/config": "^3.11.0",
+        "@types/node": "^26",
+        "@typescript/native": "npm:typescript@^7.0.2",
+        "dependency-cruiser": "^18.8.0",
+        "eslint": "^10.15.0",
+        "jscpd": "^5.4.3",
+        "knip": "^6.49.0",
+        "prettier": "^3.10.1",
+        "turbo": "^2.11.13",
+        "typescript": "npm:@typescript/typescript6@^6.0.2"
+    },
+    "packageManager": "bun@1.4.4",
+    "engines": {
+        "node": ">=26"
+    }
+}

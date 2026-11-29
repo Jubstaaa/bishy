@@ -1,0 +1,10 @@
+{
+    "extends": "@jubstaa/config/tsconfig/node",
+    "compilerOptions": {
+        "allowImportingTsExtensions": true,
+        "moduleDetection": "force",
+        "target": "ESNext",
+        "types": ["node"]
+    },
+    "include": ["*.ts", ".dependency-cruiser.ts"]
+}
