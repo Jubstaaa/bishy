@@ -14,8 +14,7 @@
         "packages/*"
     ],
     "scripts": {
-        "api:check": "bun run --cwd packages/api generate && test -z \"$(git status --porcelain -- packages/api)\"",
-        "api:sync": "bun packages/api/scripts/sync.ts",
+        "api:sync": "cd packages/api && bun --env-file=../../.env run generate",
         "assets:hero": "bun apps/web/scripts/hero.ts",
         "assets:sync": "bun apps/web/scripts/assets.ts sync",
         "audit": "bun audit --audit-level=high",

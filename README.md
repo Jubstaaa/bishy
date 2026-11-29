@@ -49,9 +49,8 @@ Validated with Zod when the build starts (`apps/web/src/env.ts`); only public id
 | `bun run knip`                        | Unused files, exports and dependencies                           |
 | `bun run jscpd`                       | Duplicate code, at most 3 percent                                |
 | `bun run depcruise`                   | Layering rules                                                   |
-| `bun run api:sync <openapi.json>`     | Replace the API snapshot and regenerate the client               |
+| `bun run api:sync`                    | Fetch the backend spec and regenerate the client (needs secrets) |
 | `bun run content:manifest`            | Rewrite `content.manifest.json` after a deliberate content edit  |
-| `bun run api:check`                   | Regenerate the client and fail on any difference (runs in CI)    |
 | `bun run --cwd apps/web build:worker` | OpenNext build, then print the compressed Worker size            |
 | `bun run --cwd apps/web lighthouse`   | Lighthouse CI with budgets (needs a production build and Chrome) |
 
@@ -70,7 +69,7 @@ The prose of the archived Next.js site was moved byte for byte into `packages/co
 
 ### API client
 
-`packages/api/openapi.json` is a committed snapshot and the generated code in `packages/api/src/generated` is committed too, exactly as written by `@hey-api/openapi-ts`, so no step has to generate before typecheck. Pull requests fail when the committed output differs from a fresh generation. Responses and requests are validated with the generated Zod schemas. The few operations whose response is still untyped in the spec (today `/Common/Accounts/Limits`) are read through `packages/api/src/pendingBackendTyping.ts`; a test fails once the spec types them, which is the signal to delete the stub. See `packages/api/README.md`.
+The client in `packages/api/src/generated` is committed, exactly as written by `@hey-api/openapi-ts`, so build, lint and tests need no secrets and spec changes show up as reviewable diffs. The spec itself is not stored: `bun run api:sync` lets the generator read `https://api.bishy.com.tr/openapi/v1.json` with HTTP Basic auth, taking `OPENAPI_BASIC_USER` and `OPENAPI_BASIC_PASSWORD` from the environment or a gitignored `.env` at the repository root. The `API sync` workflow runs on demand (`gh workflow run api-sync.yml`) and opens or updates a pull request when the output changed; set both names as repository secrets (it skips with a notice until then). Responses and requests are validated with the generated Zod schemas. The few operations whose response is still untyped in the spec (today `/Common/Accounts/Limits`) are read through `packages/api/src/pendingBackendTyping.ts`; typecheck fails once the spec types them, which is the signal to delete the stub. See `packages/api/README.md`.
 
 ### Assets
 

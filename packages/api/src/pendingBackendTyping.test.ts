@@ -1,16 +1,14 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, expectTypeOf, it } from 'vitest'
 
-import spec from '../openapi.json' with { type: 'json' }
+import type { CommonAccountGetAccountLimitsResponses } from './generated'
+
 import { limitsResponseSchema } from './pendingBackendTyping'
 
 describe('pendingBackendTyping', () => {
-    it('stays only while /Common/Accounts/Limits has no typed 200 response; delete the stub once this fails', () => {
-        const ok = spec.paths['/Common/Accounts/Limits'].get.responses[
-            '200'
-        ] as {
-            content?: unknown
-        }
-        expect(ok.content).toBeUndefined()
+    it('stays only while /Common/Accounts/Limits has no typed 200 response; typecheck fails once it is typed, then delete the stub', () => {
+        expectTypeOf<
+            CommonAccountGetAccountLimitsResponses[200]
+        >().toBeUnknown()
     })
 
     it('coerces decimal strings and keeps limits and fees apart', () => {

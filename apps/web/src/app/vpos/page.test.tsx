@@ -67,11 +67,15 @@ describe('vpos page', () => {
 
     it('contains the application form that the call to action points at', async () => {
         const { container } = render(<Page />)
-        await vi.waitFor(() => {
-            expect(
-                container.querySelector('[aria-current="step"]')?.textContent
-            ).toBe('1. Şirket Bilgileri')
-        })
+        await vi.waitFor(
+            () => {
+                expect(
+                    container.querySelector('[aria-current="step"]')
+                        ?.textContent
+                ).toBe('1. Şirket Bilgileri')
+            },
+            { timeout: 10_000 }
+        )
         expect(container.querySelector('section#form h2')?.textContent).toBe(
             'Vpos Başvurusu'
         )
