@@ -24,5 +24,3 @@ export const vposFields = {
 }
 
 export const vposFormSchema = z.object(vposFields)
-
-export type VposPayload = z.infer<typeof vposFormSchema>

@@ -6,19 +6,6 @@ import { getTranslator } from '@bishy/i18n'
 import { card } from '@/components/styles'
 import { formatAmount } from '@/lib/format'
 
-export function amountLabel(
-    amount: null | number | undefined,
-    symbol: string
-): string {
-    const t = getTranslator()
-    if (amount === 0) {
-        return t('fees.free')
-    }
-    return amount === null || amount === undefined
-        ? t('fees.unlimited')
-        : formatAmount(amount, symbol)
-}
-
 export function FeesAndLimits({ data }: { data: Limits }): ReactElement {
     const t = getTranslator()
     if (data.fees.length === 0 && data.limits.length === 0) {
@@ -97,6 +84,19 @@ export function FeesAndLimits({ data }: { data: Limits }): ReactElement {
             )}
         </>
     )
+}
+
+function amountLabel(
+    amount: null | number | undefined,
+    symbol: string
+): string {
+    const t = getTranslator()
+    if (amount === 0) {
+        return t('fees.free')
+    }
+    return amount === null || amount === undefined
+        ? t('fees.unlimited')
+        : formatAmount(amount, symbol)
 }
 
 function Row({ label, value }: { label: string; value: string }): ReactElement {
