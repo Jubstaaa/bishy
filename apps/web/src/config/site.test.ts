@@ -11,9 +11,16 @@ const legalPaths = new Set(legalDocuments.map(doc => `/${doc.slug}`))
 describe('ROUTES', () => {
     it('lists only paths that have a page', () => {
         for (const route of ROUTES) {
+            const segments = route.path.split('/').filter(Boolean)
             const file = legalPaths.has(route.path)
                 ? join(APP, '[slug]', 'page.tsx')
-                : join(APP, route.path === '/' ? '' : route.path, 'page.tsx')
+                : join(
+                      APP,
+                      ...(segments.length > 1
+                          ? [segments[0] ?? '', '[slug]']
+                          : segments),
+                      'page.tsx'
+                  )
             expect(existsSync(file), route.path).toBe(true)
         }
     })

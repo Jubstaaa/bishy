@@ -20,6 +20,7 @@
         "assets:sync": "bun apps/web/scripts/assets.ts sync",
         "audit": "bun audit --audit-level=high",
         "build": "turbo run build",
+        "content:manifest": "bun packages/content/scripts/manifest.ts",
         "depcruise": "bun run depcruise:root && bun run depcruise:packages && bun run depcruise:web",
         "depcruise:packages": "depcruise --config .dependency-cruiser.ts --output-type err packages",
         "depcruise:root": "depcruise --config .dependency-cruiser.ts --output-type err *.ts",

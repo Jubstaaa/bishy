@@ -3,11 +3,9 @@ import type { ReactElement } from 'react'
 
 import { legalLoaders } from '@bishy/content'
 import { legalDocuments, type LegalSlug } from '@bishy/content/slugs'
-import { notFound } from 'next/navigation'
 
-import { JsonLd } from '@/components/JsonLd'
-import { getEnv } from '@/env'
-import { breadcrumbJsonLd } from '@/lib/jsonld'
+import { DocumentPage } from '@/components/DocumentPage'
+import { loadDocument } from '@/lib/documents'
 import { pageMetadata } from '@/lib/metadata'
 
 interface Props {
@@ -17,10 +15,13 @@ interface Props {
 export const dynamicParams = false
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const document = findDocument((await params).slug)
-    return document
-        ? pageMetadata({ path: `/${document.slug}`, title: document.title })
-        : {}
+    const { slug } = await params
+    const { frontmatter } = await loadDocument(legalLoaders, slug)
+    return pageMetadata({
+        description: frontmatter.description,
+        path: `/${slug}`,
+        title: frontmatter.title,
+    })
 }
 
 export function generateStaticParams(): { slug: LegalSlug }[] {
@@ -30,26 +31,16 @@ export function generateStaticParams(): { slug: LegalSlug }[] {
 export default async function LegalPage({
     params,
 }: Props): Promise<ReactElement> {
-    const document = findDocument((await params).slug)
-    if (!document) {
-        notFound()
-    }
-    const { default: Content } = await legalLoaders[document.slug]()
-    return (
-        <article>
-            <Content />
-            <JsonLd
-                data={breadcrumbJsonLd(getEnv(), [
-                    { name: 'Ana sayfa', path: '/' },
-                    { name: document.title, path: `/${document.slug}` },
-                ])}
-            />
-        </article>
+    const { slug } = await params
+    const { default: Content, frontmatter } = await loadDocument(
+        legalLoaders,
+        slug
     )
-}
-
-function findDocument(
-    slug: string
-): (typeof legalDocuments)[number] | undefined {
-    return legalDocuments.find(document => document.slug === slug)
+    return (
+        <DocumentPage
+            Content={Content}
+            crumbs={[{ name: frontmatter.title, path: `/${slug}` }]}
+            title={frontmatter.title}
+        />
+    )
 }

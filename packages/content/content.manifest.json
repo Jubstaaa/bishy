@@ -1,0 +1,58 @@
+{
+    "docs/bishy-market-kullanim-kosullari": {
+        "sha256": "1fbd097bbf7520fa1389f4a38050c6ab5ce4eb4a3a1624a9e22459da7de250ad",
+        "source": "app/[locale]/(docs)/docs/bishy-market-kullanim-kosullari/page.js"
+    },
+    "docs/bishy-puanlar-ve-kazanma-sartlari": {
+        "sha256": "80a5c2e6de59c4e956e860087d91a6c4ad3c134ce308a7eeee048aa139dd6106",
+        "source": "app/[locale]/(docs)/docs/bishy-puanlar-ve-kazanma-sartlari/page.js"
+    },
+    "docs/cark-genel-kosullar": {
+        "sha256": "97f33e25412d5cbdc15e529afeda2146e48c191a1c71d93196918394c5518032",
+        "source": "app/[locale]/(docs)/docs/cark-genel-kosullar/page.js"
+    },
+    "docs/gizlilik-ve-cerez-politikasi": {
+        "sha256": "b9b4ba0eba5da78b9b47f8c0d4614774305f05da55f001bad3a1bbbe44793f9a",
+        "source": "app/[locale]/(docs)/minted-docs/gizlilik-ve-cerez-politikasi/page.js"
+    },
+    "docs/mesafeli-satis-sozlesmesi": {
+        "sha256": "c376414b0ca7af9719582346f770fd54f0cb2e0ab96e652e15ef677e33c33702",
+        "source": "app/[locale]/(docs)/minted-docs/mesafeli-satis-sozlesmesi/Contract.js"
+    },
+    "docs/uyelik-sozlesmesi": {
+        "sha256": "ae3f95d8341085f4a73bdcdd1789c5b7dc9cf42fa44a368a797085da46b37285",
+        "source": "app/[locale]/(docs)/minted-docs/uyelik-sozlesmesi/page.js"
+    },
+    "legal/aydinlatma-metni": {
+        "sha256": "0be601aa1700ebd14d2f5a2cf0df607a0a98e9bb1be43e0b6838117499778073",
+        "source": "app/[locale]/(front)/(with-promo)/(terms)/privacy-policy/page.js"
+    },
+    "legal/cerez-politikasi": {
+        "sha256": "8a3862a336f96b4893e5eb1a357158598bf95821c39c7743ae6e32fe4d3661b6",
+        "source": "app/[locale]/(front)/(with-promo)/(terms)/cookie-policy/page.js"
+    },
+    "legal/complaint-and-satisfaction-policy": {
+        "sha256": "2fdbeac02a83374bb07682f3735cfbcae8ecc8713b91dcd70df4cfc9de41c885",
+        "source": "app/[locale]/(front)/(with-promo)/(terms)/complaint-and-satisfaction-policy/page.js"
+    },
+    "legal/information-security": {
+        "sha256": "43d5f691b786679dbb9b9589472c1cd35b59668c3d59eed22d0d0cdd79b9911e",
+        "source": "app/[locale]/(front)/(with-promo)/(terms)/information-security/page.js"
+    },
+    "legal/kullanim-sozlesmesi": {
+        "sha256": "8abadc6c11e4b7ae3b30c9caef09d355f1b596da780b311d496f431fd1a3d04c",
+        "source": "app/[locale]/(front)/(with-promo)/(terms)/usage-agreement/page.js"
+    },
+    "legal/kvkk": {
+        "sha256": "bb7bcbd8fa4b8c4f5c19c611fbeca9e433ca7a98784fd70b3a979512a268c693",
+        "source": "app/[locale]/(front)/(with-promo)/(terms)/kvkk/page.js"
+    },
+    "pages/about-us": {
+        "sha256": "01671ccdce706ceab5b1333874364a53a0cb797adad4fa16a8624a40c50fbdc4",
+        "source": "messages/tr/aboutUsPage.json"
+    },
+    "pages/contact": {
+        "sha256": "bfcef1223f526ec9936a00b1e15abe46e09c2f29689754aa56b0854ddd88ec46",
+        "source": "app/[locale]/(front)/(with-promo)/contact/page.js"
+    }
+}
