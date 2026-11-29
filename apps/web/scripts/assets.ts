@@ -25,6 +25,7 @@ const CONTENT_TYPES: Record<string, string> = {
     '.mp3': 'audio/mpeg',
     '.pdf': 'application/pdf',
     '.png': 'image/png',
+    '.svg': 'image/svg+xml',
     '.wav': 'audio/wav',
     '.webp': 'image/webp',
 }

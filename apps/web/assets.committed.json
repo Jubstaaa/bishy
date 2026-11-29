@@ -36,6 +36,12 @@
         "size": 8763
     },
     {
+        "contentType": "image/png",
+        "key": "images/bishy-etbis-kaydi.png",
+        "sha256": "8538000eac912b27e70362ddf29e5659849d2efc2dd3560161f567b7d33278a2",
+        "size": 34307
+    },
+    {
         "contentType": "image/webp",
         "key": "images/card.webp",
         "sha256": "5b328ce7b6c867fe02cd43db7058fe54fb6c8befb303410f9548f7dd7f2900bc",
@@ -78,6 +84,18 @@
         "size": 262718
     },
     {
+        "contentType": "image/svg+xml",
+        "key": "images/icons/bar-chart-square-down.svg",
+        "sha256": "0d0ebe19e237583a09aa195bc729127fe8803a877a47fd0ac62ed6d1cd2f7ee9",
+        "size": 456
+    },
+    {
+        "contentType": "image/svg+xml",
+        "key": "images/icons/digital.svg",
+        "sha256": "1e589529b40990e39010b58496581c5b0cda43acd151a955d6c4acc8fcb915e3",
+        "size": 4429
+    },
+    {
         "contentType": "image/webp",
         "key": "images/landing_accounts.webp",
         "sha256": "c0b54b4bbfb36a5e98fa2462255aba637ee3cfdc4a463e81de23fca4926a17f2",
@@ -100,6 +118,12 @@
         "key": "images/lock.png",
         "sha256": "68309197c466f9435b498510edb93268e9797db330c9d3a8c73dcfe139a551c5",
         "size": 71912
+    },
+    {
+        "contentType": "image/png",
+        "key": "images/mastercard.png",
+        "sha256": "f0cb601de44cf4697cc738bdaf3e841248fcbc2a1ac88e9ed2e729d4a9f7e013",
+        "size": 16613
     },
     {
         "contentType": "image/webp",
