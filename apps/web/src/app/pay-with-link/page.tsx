@@ -2,19 +2,18 @@ import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
-import { Banknote, Link2, Share2, Wallet } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
 
-import { InfoCards } from '@/components/InfoCards'
+import { AnimatedCard } from '@/components/AnimatedCard'
 import { JsonLd } from '@/components/JsonLd'
-import {
-    accent,
-    accentOnNewLine,
-    Band,
-    PosHero,
-    SupportBand,
-} from '@/components/pos/Bands'
-import { primaryAction } from '@/components/styles'
+import { BadgeCard } from '@/components/pos/BadgeCard'
+import { MaskIcon } from '@/components/pos/MaskIcon'
+import { LARGE_ACTION, PosHero } from '@/components/pos/PosHero'
+import { ReasonsCard } from '@/components/pos/ReasonsCard'
+import { accent, accentOnNewLine } from '@/components/pos/rich'
+import { StepsCarousel } from '@/components/pos/StepsCarousel'
+import { SupportCard } from '@/components/pos/SupportCard'
 import { getEnv } from '@/env'
 import { breadcrumbJsonLd } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/metadata'
@@ -22,11 +21,12 @@ import { pageMetadata } from '@/lib/metadata'
 const t = getTranslator()
 
 const STEPS = [
-    { icon: Link2, key: 'create' },
-    { icon: Share2, key: 'share' },
-    { icon: Banknote, key: 'collect' },
+    { icon: 'icon-[solar--link-circle-linear]', key: 'create' },
+    { icon: 'icon-[gridicons--share-ios]', key: 'share' },
+    { icon: 'icon-[ph--money-wavy]', key: 'collect' },
 ] as const
 const REASONS = ['fast', 'safe', 'flexible', 'price'] as const
+const FORM = '/vpos#form'
 
 export const metadata: Metadata = pageMetadata({
     description: t('meta.payLinkDescription'),
@@ -37,89 +37,84 @@ export const metadata: Metadata = pageMetadata({
 export default function PayWithLinkPage(): ReactElement {
     const env = getEnv()
     return (
-        <>
+        <div className="container mx-auto flex flex-col gap-8 px-4 lg:gap-20 lg:px-0">
             <PosHero
                 button={t('payLink.hero.button')}
                 description={t('payLink.hero.description')}
-                image={{
-                    alt: t('payLink.hero.imageAlt'),
-                    height: 1560,
-                    src: '/images/pay_with_link_hero.webp',
-                    width: 1438,
-                }}
-                title={t.rich('payLink.hero.title', {
-                    span: accentOnNewLine,
-                })}
+                href={FORM}
+                imageAlt={t('payLink.hero.imageAlt')}
+                imageSrc="/images/pay_with_link_hero.webp"
+                title={t.rich('payLink.hero.title', { span: accentOnNewLine })}
             />
-            <InfoCards
-                heading={t('payLink.steps.heading')}
-                hideHeading
-                id="steps"
-                items={STEPS.map(({ icon, key }) => ({
+            <StepsCarousel
+                breakpoints={{ 1024: { slidesPerView: 3, spaceBetween: 20 } }}
+                slidesPerView={1.5}
+                steps={STEPS.map(({ icon, key }) => ({
                     description: t(`payLink.steps.items.${key}.description`),
                     icon,
                     title: t(`payLink.steps.items.${key}.title`),
                 }))}
+                stretch
             />
-            <Band
-                heading={t.rich('payLink.reasons.title', { span: accent })}
-                id="reasons"
-                soft>
-                <ul className="flex list-disc flex-col gap-4 ps-5">
-                    {REASONS.map(key => (
-                        <li key={key}>
-                            <span className="font-bold">
-                                {t(`payLink.reasons.items.${key}.title`)}
-                            </span>{' '}
-                            → {t(`payLink.reasons.items.${key}.description`)}
-                        </li>
-                    ))}
-                </ul>
-            </Band>
-            <Band
-                heading={t.rich('payLink.safePayment.title', { span: accent })}
-                icon={<Wallet aria-hidden className="size-10" />}
-                id="safe-payment">
-                <p className="text-muted text-lg">
-                    {t('payLink.safePayment.description')}
-                </p>
-            </Band>
-            <Band
-                heading={t.rich('payLink.cost.title', {
-                    span: accentOnNewLine,
-                })}
-                icon={<Link2 aria-hidden className="size-10" />}
-                id="cost"
-                image={{
-                    alt: t('payLink.cost.imageAlt'),
-                    height: 800,
-                    src: '/images/pay_with_link-2.webp',
-                    width: 1468,
-                }}>
-                <p className="text-muted text-lg">
-                    {t('payLink.cost.description')}
-                </p>
-                <Link
-                    className={`${primaryAction} self-start`}
-                    href="/vpos#form">
-                    {t('payLink.cost.button')}
-                </Link>
-            </Band>
-            <SupportBand
+            <div className="flex h-auto flex-col gap-12 lg:h-[346px] lg:flex-row">
+                <ReasonsCard
+                    items={REASONS.map(key => ({
+                        description: t(
+                            `payLink.reasons.items.${key}.description`
+                        ),
+                        title: t(`payLink.reasons.items.${key}.title`),
+                    }))}
+                    title={t.rich('payLink.reasons.title', { span: accent })}
+                />
+                <BadgeCard
+                    badge={<MaskIcon name="digital" size="size-[70px]" />}
+                    className="aspect-auto h-full w-auto lg:aspect-square"
+                    description={t('payLink.safePayment.description')}
+                    title={t.rich('payLink.safePayment.title', {
+                        span: accent,
+                    })}
+                    titleClassName="text-2xl lg:text-[30px]"
+                />
+            </div>
+            <div className="flex h-auto flex-col gap-3 lg:h-[400px] lg:flex-row lg:gap-12">
+                <BadgeCard
+                    badge={
+                        <span
+                            aria-hidden
+                            className="icon-[solar--link-circle-linear] size-12 text-white"
+                        />
+                    }
+                    button={
+                        <Link className={LARGE_ACTION} href={FORM}>
+                            {t('payLink.cost.button')}
+                        </Link>
+                    }
+                    className="aspect-auto h-full w-auto lg:aspect-square"
+                    description={t('payLink.cost.description')}
+                    descriptionClassName="text-lg leading-relaxed"
+                    reverse={false}
+                    title={t.rich('payLink.cost.title', {
+                        span: accentOnNewLine,
+                    })}
+                    titleClassName="text-[30px] leading-tight"
+                />
+                <AnimatedCard cardClassName="w-full p-0" className="w-full">
+                    <Image
+                        alt={t('payLink.cost.imageAlt')}
+                        className="aspect-square h-full w-full object-cover object-center lg:aspect-auto"
+                        height={1920}
+                        src="/images/pay_with_link-2.webp"
+                        width={1920}
+                    />
+                </AnimatedCard>
+            </div>
+            <SupportCard
                 description={t('payLink.communication.description')}
-                id="support"
-                image={{
-                    alt: t('payLink.communication.imageAlt'),
-                    height: 1529,
-                    src: '/images/vpos-3.webp',
-                    width: 894,
-                }}
+                imageAlt={t('payLink.communication.imageAlt')}
                 subTitle={t.rich('payLink.communication.subTitle', {
                     span: accent,
                 })}
-                title={t.rich('payLink.communication.title', {
-                    span: accent,
-                })}
+                title={t.rich('payLink.communication.title', { span: accent })}
             />
             <JsonLd
                 data={breadcrumbJsonLd(env, [
@@ -127,6 +122,6 @@ export default function PayWithLinkPage(): ReactElement {
                     { name: t('nav.payLink'), path: '/pay-with-link' },
                 ])}
             />
-        </>
+        </div>
     )
 }

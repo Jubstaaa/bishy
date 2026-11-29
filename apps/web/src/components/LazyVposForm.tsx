@@ -37,8 +37,8 @@ export function LazyVposForm({ apiUrl }: { apiUrl: string }): ReactElement {
     }, [])
 
     return (
-        <section aria-labelledby="form-title" className="py-12" id="form">
-            <h2 className="mb-6 text-3xl font-bold" id="form-title">
+        <section aria-labelledby="form-title" className="w-full" id="form">
+            <h2 className="mb-6 text-xl leading-7 font-medium" id="form-title">
                 {t('vpos.form.title')}
             </h2>
             <div className="min-h-[640px]" ref={anchor}>
