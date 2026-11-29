@@ -24,6 +24,7 @@ export default async function HomePage(): Promise<ReactElement> {
                 data={data}
                 stores={{
                     appStore: env.NEXT_PUBLIC_APP_STORE_URL,
+                    huawei: env.NEXT_PUBLIC_HUAWEI_URL,
                     playStore: env.NEXT_PUBLIC_PLAY_STORE_URL,
                 }}
             />

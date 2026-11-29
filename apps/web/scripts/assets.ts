@@ -20,12 +20,8 @@ import {
 
 const ROOT = resolve(import.meta.dirname, '..')
 const PUBLIC = join(ROOT, 'public')
-const SKIPPED = new Set([
-    '_headers',
-    'OneSignalSDKWorker.js',
-    'site.webmanifest',
-])
-const SKIPPED_DIRECTORIES = ['fonts/']
+const CODE_ROOTS = ['src', 'next.config.ts', '../../packages/content/src']
+const SEQUENCE_LOCALE = '/tr/'
 const BUCKETS = { dev: 'bishy-assets-dev', production: 'bishy-assets' } as const
 const CONTENT_TYPES: Record<string, string> = {
     '.docx':
@@ -36,6 +32,20 @@ const CONTENT_TYPES: Record<string, string> = {
     '.png': 'image/png',
     '.wav': 'audio/wav',
     '.webp': 'image/webp',
+}
+
+function codeText(): string {
+    const roots = CODE_ROOTS.map(root => join(ROOT, root))
+    return roots
+        .flatMap(root => (statSync(root).isDirectory() ? list(root) : [root]))
+        .filter(
+            path =>
+                /\.(?:css|mdx?|tsx?)$/.test(path) &&
+                !path.endsWith('.test.ts') &&
+                !path.endsWith('.test.tsx')
+        )
+        .map(path => readFileSync(path, 'utf8'))
+        .join('\n')
 }
 
 function describe(path: string, key: string): AssetEntry {
@@ -55,15 +65,20 @@ function list(directory: string): string[] {
     })
 }
 
+function referenced(key: string, code: string): boolean {
+    if (key.startsWith(SEQUENCE_PREFIX)) {
+        return key.includes(SEQUENCE_LOCALE) && code.includes('sequenceKey')
+    }
+    return code.includes(`/${key}`) || code.includes(`'${key}'`)
+}
+
 function sync(source: string): void {
+    const code = codeText()
     const committed: AssetEntry[] = []
     const remote: AssetEntry[] = []
     for (const path of list(source)) {
         const key = relative(source, path).replaceAll('\\', '/')
-        if (
-            SKIPPED.has(key) ||
-            SKIPPED_DIRECTORIES.some(prefix => key.startsWith(prefix))
-        ) {
+        if (!referenced(key, code)) {
             continue
         }
         const entry = describe(path, key)

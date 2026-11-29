@@ -7,6 +7,7 @@ import { HeroSequence } from '@/components/landing/HeroSequence'
 
 export interface Stores {
     appStore: string | undefined
+    huawei: string | undefined
     playStore: string | undefined
 }
 
@@ -15,15 +16,22 @@ const BADGES = [
         height: 167,
         key: 'appStore',
         name: 'App Store',
-        src: '/images/apple-logo-tr.png',
+        src: '/images/apple-logo-en.png',
         width: 631,
     },
     {
         height: 80,
         key: 'playStore',
         name: 'Google Play',
-        src: '/images/google-logo-tr.png',
+        src: '/images/google-logo-en.png',
         width: 270,
+    },
+    {
+        height: 1064,
+        key: 'huawei',
+        name: 'AppGallery',
+        src: '/images/huawei-logo-en.png',
+        width: 3545,
     },
 ] as const
 

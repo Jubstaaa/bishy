@@ -86,6 +86,7 @@ function page(data: LandingData) {
                     data={data}
                     stores={{
                         appStore: 'https://apps.apple.com/app/bishy',
+                        huawei: undefined,
                         playStore: undefined,
                     }}
                 />

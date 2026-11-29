@@ -18,6 +18,7 @@ const env: Env = {
     DEPLOY_ENV: 'production',
     NEXT_PUBLIC_APP_STORE_URL: undefined,
     NEXT_PUBLIC_CF_ANALYTICS_TOKEN: undefined,
+    NEXT_PUBLIC_HUAWEI_URL: undefined,
     NEXT_PUBLIC_PLAY_STORE_URL: undefined,
     NEXT_PUBLIC_SAME_AS: undefined,
     NEXT_PUBLIC_TURNSTILE_SITE_KEY: 'site',

@@ -16,6 +16,7 @@ const t = getTranslator()
 export const SITE_NAME = t('meta.title')
 export const SITE_DESCRIPTION = t('meta.description')
 export const LOGO_PATH = '/images/company-logo.png'
+export const HEADER_LOGO_PATH = '/images/company-logo.webp'
 export const LOGO_SIZE = { height: 486, width: 1216 } as const
 
 export const ROUTES: readonly SiteRoute[] = [

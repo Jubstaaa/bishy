@@ -61,8 +61,8 @@ describe('committed assets', () => {
         for (const key of [
             'images/company-logo.png',
             'images/hero.webp',
-            'images/apple-logo-tr.png',
-            'images/google-logo-tr.png',
+            'images/apple-logo-en.png',
+            'images/google-logo-en.png',
             'apple-touch-icon.png',
             'favicon-96x96.png',
             'web-app-manifest-192x192.png',
@@ -73,11 +73,35 @@ describe('committed assets', () => {
     })
 })
 
+describe('committed assets in use', () => {
+    const code = [
+        join(ROOT, 'src'),
+        join(ROOT, 'next.config.ts'),
+        join(ROOT, '..', '..', 'packages', 'content', 'src'),
+    ]
+        .flatMap(path => (statSync(path).isDirectory() ? files(path) : [path]))
+        .filter(
+            path =>
+                /\.(?:css|mdx?|tsx?)$/.test(path) && !/\.test\.tsx?$/.test(path)
+        )
+        .map(path => readFileSync(path, 'utf8'))
+        .join('\n')
+
+    it('are all referenced by a page, a component or the metadata', () => {
+        const unused = committed
+            .map(entry => entry.key)
+            .filter(
+                key => !code.includes(`/${key}`) && !code.includes(`'${key}'`)
+            )
+        expect(unused).toEqual([])
+    })
+})
+
 describe('remote assets', () => {
     const keys = new Set(remote.map(entry => entry.key))
 
-    it('keep every hero frame of both devices and both locales', () => {
-        for (const locale of ['en', 'tr']) {
+    it('keep every Turkish hero frame of both devices and none of the dropped English ones', () => {
+        for (const locale of ['tr']) {
             for (const device of ['desktop', 'mobile'] as const) {
                 for (
                     let index = 0;
@@ -105,6 +129,10 @@ describe('remote assets', () => {
                 .filter(entry => !entry.key.startsWith(SEQUENCE_PREFIX))
                 .every(entry => entry.size > MAX_COMMITTED_BYTES)
         ).toBe(true)
+    })
+
+    it('leave out the English frames the Turkish-only site never requests', () => {
+        expect(remote.some(entry => entry.key.includes('/en/'))).toBe(false)
     })
 
     it('builds urls on the configured asset host', () => {

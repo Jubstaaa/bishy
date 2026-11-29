@@ -9,6 +9,7 @@ const schema = z.object({
     DEPLOY_ENV: z.enum(['dev', 'production']),
     NEXT_PUBLIC_APP_STORE_URL: optional(z.url()),
     NEXT_PUBLIC_CF_ANALYTICS_TOKEN: optional(z.string().min(1)),
+    NEXT_PUBLIC_HUAWEI_URL: optional(z.url()),
     NEXT_PUBLIC_PLAY_STORE_URL: optional(z.url()),
     NEXT_PUBLIC_SAME_AS: optional(
         z

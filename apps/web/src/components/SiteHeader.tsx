@@ -4,7 +4,7 @@ import { getTranslator } from '@bishy/i18n'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { LOGO_PATH, LOGO_SIZE } from '@/config/site'
+import { HEADER_LOGO_PATH, LOGO_SIZE } from '@/config/site'
 
 export function SiteHeader(): ReactElement {
     const t = getTranslator()
@@ -17,7 +17,7 @@ export function SiteHeader(): ReactElement {
                         className="h-8 w-auto"
                         height={LOGO_SIZE.height}
                         priority
-                        src={LOGO_PATH}
+                        src={HEADER_LOGO_PATH}
                         width={LOGO_SIZE.width}
                     />
                 </Link>
