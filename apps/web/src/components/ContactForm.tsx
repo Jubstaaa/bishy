@@ -32,6 +32,7 @@ const FIELDS = [
 export function ContactForm({ siteKey }: { siteKey: string }): ReactElement {
     const t = getTranslator()
     const [token, setToken] = useState<string>()
+    const [armed, setArmed] = useState(false)
     const [outcome, setOutcome] = useState<Outcome>('idle')
     const { control, handleSubmit } = useForm<ContactFormValues>({
         defaultValues: {
@@ -68,6 +69,9 @@ export function ContactForm({ siteKey }: { siteKey: string }): ReactElement {
         <form
             className="flex max-w-xl flex-col gap-4"
             noValidate
+            onFocusCapture={() => {
+                setArmed(true)
+            }}
             onSubmit={event => void submit(event)}>
             {FIELDS.map(({ name, type }) => (
                 <Controller
@@ -105,22 +109,8 @@ export function ContactForm({ siteKey }: { siteKey: string }): ReactElement {
                     </TextField>
                 )}
             />
-            <div aria-hidden className="absolute -start-[9999px]">
-                <label>
-                    Website
-                    <input
-                        autoComplete="off"
-                        name="website"
-                        tabIndex={-1}
-                        type="text"
-                    />
-                </label>
-            </div>
-            <Turnstile
-                onSuccess={setToken}
-                options={{ language: 'tr' }}
-                siteKey={siteKey}
-            />
+            <HoneypotField />
+            <CaptchaSlot armed={armed} onToken={setToken} siteKey={siteKey} />
             <Button isDisabled={token === undefined} type="submit">
                 {t('contact.submit')}
             </Button>
@@ -130,6 +120,44 @@ export function ContactForm({ siteKey }: { siteKey: string }): ReactElement {
                 </p>
             )}
         </form>
+    )
+}
+
+function CaptchaSlot({
+    armed,
+    onToken,
+    siteKey,
+}: {
+    armed: boolean
+    onToken: (token: string) => void
+    siteKey: string
+}): ReactElement {
+    return (
+        <div className="min-h-[65px]">
+            {armed ? (
+                <Turnstile
+                    onSuccess={onToken}
+                    options={{ language: 'tr' }}
+                    siteKey={siteKey}
+                />
+            ) : null}
+        </div>
+    )
+}
+
+function HoneypotField(): ReactElement {
+    return (
+        <div aria-hidden className="absolute -start-[9999px]">
+            <label>
+                Website
+                <input
+                    autoComplete="off"
+                    name="website"
+                    tabIndex={-1}
+                    type="text"
+                />
+            </label>
+        </div>
     )
 }
 

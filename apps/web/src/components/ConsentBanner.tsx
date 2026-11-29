@@ -1,11 +1,11 @@
 'use client'
 
 import { getTranslator } from '@bishy/i18n'
-import { Button } from '@heroui/react'
 import Link from 'next/link'
 import Script from 'next/script'
 import { type ReactElement, useSyncExternalStore } from 'react'
 
+import { primaryButton, secondaryButton } from '@/components/styles'
 import {
     analyticsAllowed,
     type Consent,
@@ -48,19 +48,22 @@ export function ConsentBanner({
                                 </Link>
                             </p>
                         </div>
-                        <Button
-                            onPress={() => {
+                        <button
+                            className={secondaryButton}
+                            onClick={() => {
                                 store('declined')
                             }}
-                            variant="secondary">
+                            type="button">
                             {t('consent.decline')}
-                        </Button>
-                        <Button
-                            onPress={() => {
+                        </button>
+                        <button
+                            className={primaryButton}
+                            onClick={() => {
                                 store('accepted')
-                            }}>
+                            }}
+                            type="button">
                             {t('consent.accept')}
-                        </Button>
+                        </button>
                     </div>
                 </section>
             ) : null}
