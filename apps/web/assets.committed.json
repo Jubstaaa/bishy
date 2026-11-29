@@ -1,0 +1,74 @@
+[
+    {
+        "contentType": "image/png",
+        "key": "apple-touch-icon.png",
+        "sha256": "4edc43956d48d9954dcae9052550a84129b1e9e90621801c7501ad0370c707cb",
+        "size": 6445
+    },
+    {
+        "contentType": "image/png",
+        "key": "favicon-96x96.png",
+        "sha256": "131a6efb391997dd4e268848f74747f76f2ace29d890fc9a337ae4fd393c03e5",
+        "size": 3355
+    },
+    {
+        "contentType": "image/png",
+        "key": "images/apple-logo-en.png",
+        "sha256": "3baefbae3cabf9521a03af506beff264f4df68a00ff7d52aa2640f801b65db25",
+        "size": 8763
+    },
+    {
+        "contentType": "image/png",
+        "key": "images/company-logo.png",
+        "sha256": "66c975cf9e4fb5f0656d9c6a0e84ca3b11aab97dc2c781faedf1200d36b2be50",
+        "size": 93306
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/company-logo.webp",
+        "sha256": "be0cd66e68ad34d61ee079a0b8e2e9bfbcde074d26abda3992ffe8e3642ac866",
+        "size": 14196
+    },
+    {
+        "contentType": "image/png",
+        "key": "images/google-logo-en.png",
+        "sha256": "faa29e49e7d6df027fde006b0e7ba588bc55028f44a81a699f8e2c53dd26b2f7",
+        "size": 4698
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/hero.webp",
+        "sha256": "3a504bd7f7744d8ebc4cfd52ce0b488ec2bdc3e1ff4b80775240109d48a89181",
+        "size": 262718
+    },
+    {
+        "contentType": "image/png",
+        "key": "images/huawei-logo-en.png",
+        "sha256": "01c4ba8ece9a2f76c7feba116979430baf27f3b8cbc63aae003b608277a02a00",
+        "size": 58364
+    },
+    {
+        "contentType": "image/jpeg",
+        "key": "images/sequence/desktop/tr/frame_0.jpg",
+        "sha256": "93e6620160af7318b72600b603d32218c1296dee64b09c84d611bcd00d4fe148",
+        "size": 88207
+    },
+    {
+        "contentType": "image/jpeg",
+        "key": "images/sequence/mobile/tr/frame_0.jpg",
+        "sha256": "8a76e2fbe613c4c91f0eba875c55c4552e8405ad889ee8a0a0abc38ef49cfee9",
+        "size": 80590
+    },
+    {
+        "contentType": "image/png",
+        "key": "web-app-manifest-192x192.png",
+        "sha256": "ef1248b95f277b3a3cc8c239241a48b01235f86ebcb8930ef792d9274b70641d",
+        "size": 6875
+    },
+    {
+        "contentType": "image/png",
+        "key": "web-app-manifest-512x512.png",
+        "sha256": "d6fe3df48c740f4d455379d629c51297d1e31cb1819bad7035b39a3a7519d024",
+        "size": 23463
+    }
+]

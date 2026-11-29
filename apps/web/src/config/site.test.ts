@@ -1,0 +1,29 @@
+import { legalDocuments } from '@bishy/content/slugs'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+import { ROUTES } from './site'
+
+const APP = join(import.meta.dirname, '..', 'app')
+const legalPaths = new Set(legalDocuments.map(doc => `/${doc.slug}`))
+
+describe('ROUTES', () => {
+    it('lists only paths that have a page', () => {
+        for (const route of ROUTES) {
+            const file = legalPaths.has(route.path)
+                ? join(APP, '[slug]', 'page.tsx')
+                : join(APP, route.path === '/' ? '' : route.path, 'page.tsx')
+            expect(existsSync(file), route.path).toBe(true)
+        }
+    })
+
+    it('has unique paths starting with a slash and no trailing slash', () => {
+        const paths = ROUTES.map(route => route.path)
+        expect(new Set(paths).size).toBe(paths.length)
+        for (const path of paths) {
+            expect(path.startsWith('/')).toBe(true)
+            expect(path === '/' || !path.endsWith('/')).toBe(true)
+        }
+    })
+})

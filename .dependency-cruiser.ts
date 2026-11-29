@@ -4,6 +4,25 @@ const config: IConfiguration = {
     extends: '@jubstaa/config/dependency-cruiser',
     forbidden: [
         {
+            from: {
+                orphan: true,
+                pathNot: [
+                    '[.]d[.]ts$',
+                    '(^|/)tsconfig[.]json$',
+                    '(^|/)[.][^/]+[.](?:js|cjs|mjs|ts|cts|mts|json)$',
+                    '[.]config[.](?:js|cjs|mjs|ts|cts|mts)$',
+                    '[.](?:test|spec)[.]tsx?$',
+                    '^apps/[^/]+/src/app/.*(?:page|layout|not-found|route|sitemap|robots|manifest)[.]tsx?$',
+                    '^apps/[^/]+/src/mdx-components[.]tsx$',
+                    '^apps/[^/]+/scripts/',
+                    '^packages/[^/]+/scripts/',
+                ],
+            },
+            name: 'no-orphans',
+            severity: 'error',
+            to: {},
+        },
+        {
             from: { path: '^apps/([^/]+)/' },
             name: 'app-not-to-other-app',
             severity: 'error',
@@ -23,7 +42,18 @@ const config: IConfiguration = {
         },
     ],
     options: {
-        exclude: { path: ['node_modules', '[.]next', '[.]turbo', '/out/'] },
+        exclude: {
+            path: [
+                'node_modules',
+                '[.]next',
+                '[.]turbo',
+                '/out/',
+                '/generated/',
+            ],
+        },
+        tsConfig: {
+            fileName: process.env.DEPCRUISE_TS_CONFIG ?? 'tsconfig.json',
+        },
     },
 }
 

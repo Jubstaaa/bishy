@@ -1,6 +1,15 @@
 # Bishy
 
-Web front end of Bishy, a Turkish multi-currency wallet: the marketing site and, later, the customer, back-office and merchant apps. It is a Bun and Turborepo monorepo that only holds user interfaces and the API client; the .NET backend and the mobile app live elsewhere.
+Web front end of Bishy, a Turkish multi-currency wallet: the marketing site and, later, the customer, back-office and merchant apps. It is a Bun and Turborepo monorepo that holds user interfaces and the API client only; the .NET backend and the mobile app live elsewhere.
+
+## Features
+
+- `apps/web`: the marketing site, Next.js 16 deployed to a Cloudflare Worker with OpenNext. Landing data (campaigns, card types, limits, FAQ) is fetched in Server Components and refreshed by ISR every 5 minutes, so editing it in the back-office needs no rebuild.
+- `packages/ui`: HeroUI v3 theme with the brand tokens (blue `#008CFF`, light primary `#088CFF`, dark primary `#006FEE`) and the Maven Pro font setup.
+- `packages/i18n`: Turkish message catalog with typed keys on `use-intl`. There is no locale path prefix; adding a locale means adding a catalog and a negotiation step.
+- `packages/api`: typed client, Zod schemas and TanStack Query options generated from the committed OpenAPI snapshot.
+- `packages/content`: legal pages as MDX.
+- `apps/customer`, `apps/backoffice`, `apps/merchant` are planned as Vite, React 19 and TanStack Router SPAs served as static assets by a Worker. They authenticate through HttpOnly cookies set by the backend, so no app touches tokens.
 
 ## Getting started
 
@@ -8,37 +17,103 @@ Requirements: Node 26 (see `.node-version`) and Bun 1.4.
 
 ```sh
 bun install
-cp .env.example .env
+cp apps/web/.env.example apps/web/.env.local
 bun run dev
 ```
 
+### Environment
+
+Validated with Zod when the build starts (`apps/web/src/env.ts`); only public identifiers use `NEXT_PUBLIC_`.
+
+| Variable                         | Purpose                                                       | Example                    |
+| -------------------------------- | ------------------------------------------------------------- | -------------------------- |
+| `API_URL`                        | Backend base URL; never taken from the OpenAPI spec           | `https://api.bishy.com.tr` |
+| `SITE_URL`                       | Canonical origin of this deployment                           | `https://bishy.com.tr`     |
+| `DEPLOY_ENV`                     | `production` is indexable, `dev` sends `noindex` everywhere   | `dev`                      |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile site key                                 | `1x00000000000000000000AA` |
+| `TURNSTILE_SECRET_KEY`           | Turnstile secret, server only, a Worker secret in deployments | empty                      |
+| `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` | Optional Cloudflare Web Analytics token                       | empty                      |
+| `NEXT_PUBLIC_APP_STORE_URL`      | Optional; enables the MobileApplication structured data       | empty                      |
+| `NEXT_PUBLIC_PLAY_STORE_URL`     | Optional; same                                                | empty                      |
+| `NEXT_PUBLIC_SAME_AS`            | Optional comma separated social profile URLs for Organization | empty                      |
+
+`apps/web/.env.production` and `apps/web/.env.dev` hold the non-secret values of each deployment and are committed; `wrangler.jsonc` repeats the runtime ones, and a test keeps both in step.
+
 ## Usage
 
-| Command             | What it does                                |
-| ------------------- | ------------------------------------------- |
-| `bun run dev`       | Start every app in watch mode               |
-| `bun run build`     | Build every workspace                       |
-| `bun run lint`      | ESLint with type information, zero warnings |
-| `bun run typecheck` | TypeScript in every workspace               |
-| `bun run test`      | Vitest in every workspace                   |
-| `bun run knip`      | Unused files, exports and dependencies      |
-| `bun run jscpd`     | Duplicate code, at most 3 percent           |
-| `bun run depcruise` | Layering rules                              |
+| Command                               | What it does                                                     |
+| ------------------------------------- | ---------------------------------------------------------------- |
+| `bun run dev`                         | Start every app in watch mode                                    |
+| `bun run build`                       | Build every workspace                                            |
+| `bun run lint`                        | ESLint with type information, zero warnings                      |
+| `bun run typecheck`                   | TypeScript in every workspace                                    |
+| `bun run test`                        | Vitest in every workspace, including axe checks                  |
+| `bun run knip`                        | Unused files, exports and dependencies                           |
+| `bun run jscpd`                       | Duplicate code, at most 3 percent                                |
+| `bun run depcruise`                   | Layering rules                                                   |
+| `bun run api:sync <openapi.json>`     | Replace the API snapshot and regenerate the client               |
+| `bun run api:check`                   | Regenerate the client and fail on any difference (runs in CI)    |
+| `bun run --cwd apps/web build:worker` | OpenNext build, then print the compressed Worker size            |
+| `bun run --cwd apps/web lighthouse`   | Lighthouse CI with budgets (needs a production build and Chrome) |
 
 ## Development
 
 ```
 apps/        deployable applications; an app never imports another app
-packages/    shared libraries; a package imports only lower packages
+packages/    shared libraries; ui, i18n, api and content are all leaves for now
 ```
 
-Apps import packages by their workspace name and reach their own code through the `@/` alias; imports that climb two folders are forbidden. Tooling comes from `@jubstaa/config`: ESLint presets, Prettier, TypeScript bases, the dependency-cruiser preset and the repository policy checked by `alint`.
+Apps import packages by workspace name and reach their own code through the `@/` alias; imports that climb two folders are forbidden. Dependency-cruiser enforces the layering (apps import packages only, packages never import apps, leaf packages import no other package). Tooling comes from `@jubstaa/config`. Commits and pull request titles follow Conventional Commits.
 
-Commits and pull request titles follow Conventional Commits. Releases are cut by release-please in manifest mode with one version for the whole repository.
+### API client
+
+`packages/api/openapi.json` is a committed snapshot and the generated code in `packages/api/src/generated` is committed too, exactly as written by `@hey-api/openapi-ts`, so no step has to generate before typecheck. Pull requests fail when the committed output differs from a fresh generation. Responses and requests are validated with the generated Zod schemas. The few operations whose response is still untyped in the spec (today `/Common/Accounts/Limits`) are read through `packages/api/src/pendingBackendTyping.ts`; a test fails once the spec types them, which is the signal to delete the stub. See `packages/api/README.md`.
+
+### Assets
+
+The original artwork of the old site is kept untouched, and only what the implemented pages reference is carried over. Twelve files under 1 MiB (0.5 MB: the logo, the store badges, the hero mockup, the two hero poster frames and the icons) are committed under `apps/web/public`, and `assets.committed.json` records the sha256 of each; a test fails when a committed file differs from it or when no code references it. `bun run assets:sync <old public dir>` copies the files the code references from the old project's `public` folder and rewrites the manifest; everything else in the old folder (dashboard-only art, the English frames, files no page used) stays in the archived repository until a page needs it. Maven Pro comes from `@fontsource-variable/maven-pro`: its advance widths match the old project's TTF files for all six weights, so the old font files are not copied. The old site showed the English store badges (`*-en.png`) on its Turkish pages, and the new one does the same.
+
+### Hero video
+
+The old hero scrolled through 158 desktop and 153 mobile JPEG frames (27 MB and 24 MB). It is now one H.264 video per device, built from the original Turkish frames with every frame a keyframe (`-g 1`), so seeking is instant: 5.8 MB desktop at 1920x1080 and 5.0 MB mobile at 1080x1920, committed as `apps/web/public/media/hero-<device>.<hash>.mp4` and served with `Cache-Control: public, max-age=31536000, immutable`. The encode measured 45.4 dB (desktop) and 46.2 dB (mobile) PSNR against the source frames. `bun run assets:hero --source <old public/images/sequence>` checks every source frame against `hero.frames.json` (sha256, 311 frames) and runs the same two ffmpeg commands, then renames the outputs after their hash and rewrites `src/config/hero-media.json`; rebuilding on the same ffmpeg gives identical bytes. The page shows the first frame as a poster (original JPEG in development, AVIF or WebP through Cloudflare image transformations in production, preloaded for the matching viewport), so the video is never the LCP element and starts downloading only after the page has loaded. A `<video muted playsinline preload="auto">` replaces the poster once its first frame has loaded, and `currentTime` follows scroll progress through `requestAnimationFrame`. Only the video of the matching breakpoint is requested; `prefers-reduced-motion` and any load error keep the static poster; the container keeps the old heights (700vh mobile, 300vh desktop) and its aspect ratio is fixed, so nothing shifts.
+
+### Pages and data
+
+The home page sets `revalidate = 3600` and loads data through `packages/api`. At build time an unreachable API renders the section empty; while serving, a failed revalidation throws so Next keeps the last good page. A cold cache with an unreachable API therefore answers 500 instead of an empty page.
+
+### SEO and security
+
+- Metadata API with `metadataBase`, title template, canonical per page, Open Graph and Twitter cards, icons, manifest and theme color; `sitemap.ts` is generated from `src/config/site.ts`, and a test fails if a listed route has no page.
+- JSON-LD (Organization, WebSite, MobileApplication, FAQPage, BreadcrumbList, Article) goes through one escaping helper.
+- `www` redirects to the apex in production; legacy `/tr` and `/en` URLs redirect through a typed map; dev is `noindex` through `X-Robots-Tag` and `robots.txt`.
+- Headers (`src/config/headers.ts`): an enforced CSP, a Report-Only CSP, HSTS without preload, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP, CORP, `X-Frame-Options`. The enforced policy still allows inline scripts because Next's inline flight payload cannot be hashed on cached pages; the Report-Only policy removes them so violations can be measured before tightening `script-src`.
+- `/.well-known/security.txt` expires on 2027-11-29; a test fails after that date so it is renewed.
+- Forms: `/api/contact` and `/api/vpos` are the only route handlers. Each checks the origin, a Workers rate limit per IP, size and content type, a honeypot, the payload (generated Zod schema plus stricter constraints) and Cloudflare Turnstile, then forwards to the backend.
+- Analytics: Cloudflare Web Analytics, loaded only after the visitor accepts in the consent banner and only when a token is set.
+- Pipeline: Lighthouse CI asserts performance at least 0.9, accessibility and best practices at least 0.95 and SEO 1.0. Component tests run axe in happy-dom, which does not cover colour contrast; Lighthouse does.
 
 ## Deployment
 
-No application is deployed yet; the first one is `apps/web`.
+Environments run on Cloudflare (zone `bishy.com.tr`). A merge to `main` deploys the dev Worker `bishy-web-dev` on `testwww.bishy.com.tr`. A release tag (cut by release-please, one version for the repository, manifest mode) uploads a version of the production Worker `bishy-web` on `bishy.com.tr` and `www.bishy.com.tr`, then promotes it to 100 percent in a job on the `production` GitHub environment, where required reviewers can be added. The Rollback workflow serves the previous production version or a given version id.
+
+Deploy jobs are skipped until `CLOUDFLARE_DEPLOY` is `true`.
+
+One time setup:
+
+1. Repository variable `CLOUDFLARE_DEPLOY` set to `true`; repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts and Workers KV Storage edit) and `CLOUDFLARE_ACCOUNT_ID`.
+2. Repository variable `APP_ID` and secret `APP_PRIVATE_KEY` of the GitHub App used by release-please.
+3. The two KV namespaces already exist in the account and are bound in `wrangler.jsonc`: `bishy-web-isr` (production) and `bishy-web-isr-dev` (dev). Enable Cloudflare image transformations on the zone, otherwise `/cdn-cgi/image` URLs return 404. The API token needs Workers Scripts edit and Workers KV Storage edit.
+4. Worker secret `TURNSTILE_SECRET_KEY` for both Workers (`bunx wrangler secret put TURNSTILE_SECRET_KEY` with and without `--env dev`), and real Turnstile site keys in `.env.*` and `wrangler.jsonc`.
+5. The Workers Rate Limiting namespaces `1001` and `1002` in `wrangler.jsonc` must be unique in the account.
+6. A zone rule that lets the Worker reach `API_URL`: the API zone currently answers non-browser clients with a Cloudflare challenge, which makes the landing sections render empty.
+
+### ISR cache (KV)
+
+OpenNext's incremental cache is the KV namespace bound as `NEXT_INC_CACHE_KV` (`kvIncrementalCache` in `open-next.config.ts`). There is no R2, D1 or Durable Object. Deploys write the prerendered pages into it (`populateCache`), and a revalidation writes the refreshed page and its four fetch results back. The KV free plan allows 1,000 writes and 100,000 reads per day per account. A revalidation happens at most once per 3600 seconds and only when someone visits, and it writes one page entry plus four fetch entries: at most 24 revalidations and 120 writes a day, far below the free write limit, and reads are far below the read limit. If the write limit is ever hit, writes fail while stale pages keep being served; the option is the Workers Paid plan. The dev Worker shares the account quota.
+
+### Worker size
+
+Cloudflare limits a Worker to 3 MiB compressed on the Workers Free plan and 10 MiB on the Paid plan. `build:worker` prints the compressed size of the bundle (currently about 1.4 MiB) and warns above 3 MiB; it fails above 10 MiB.
 
 ## License
 

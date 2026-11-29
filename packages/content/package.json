@@ -1,0 +1,22 @@
+{
+    "name": "@bishy/content",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts",
+        "./slugs": "./src/slugs.ts"
+    },
+    "scripts": {
+        "lint": "eslint --max-warnings 0 .",
+        "test": "vitest run",
+        "typecheck": "tsc --noEmit"
+    },
+    "devDependencies": {
+        "@types/react": "^19.3.0",
+        "vitest": "^5.1.2"
+    },
+    "peerDependencies": {
+        "react": "^19"
+    }
+}
