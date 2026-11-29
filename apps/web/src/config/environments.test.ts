@@ -10,13 +10,13 @@ const ROOT = join(import.meta.dirname, '..', '..')
 
 interface Binding {
     binding?: string
-    bucket_name?: string
+    id?: string
     service?: string
 }
 
 interface WranglerEnv {
+    kv_namespaces: Binding[]
     name?: string
-    r2_buckets: Binding[]
     routes: { custom_domain: boolean; pattern: string }[]
     services: Binding[]
     vars: Record<string, string>
@@ -51,9 +51,9 @@ describe.each([
         }
     })
 
-    it('binds its own cache bucket and calls itself', () => {
+    it('binds its own ISR cache namespace and calls itself', () => {
         expect(worker.services[0]?.service).toBe(worker.name)
-        expect(worker.r2_buckets[0]?.binding).toBe('NEXT_INC_CACHE_R2_BUCKET')
+        expect(worker.kv_namespaces[0]?.binding).toBe('NEXT_INC_CACHE_KV')
     })
 
     it('is served on custom domains only', () => {
@@ -63,10 +63,10 @@ describe.each([
 })
 
 describe('worker names', () => {
-    it('keeps the dev worker, bucket and hostname apart from production', () => {
+    it('keeps the dev worker, ISR namespace and hostname apart from production', () => {
         expect(wrangler.env.dev.name).not.toBe(wrangler.name)
-        expect(wrangler.env.dev.r2_buckets[0]?.bucket_name).not.toBe(
-            wrangler.r2_buckets[0]?.bucket_name
+        expect(wrangler.env.dev.kv_namespaces[0]?.id).not.toBe(
+            wrangler.kv_namespaces[0]?.id
         )
         expect(wrangler.env.dev.routes.map(route => route.pattern)).toEqual([
             'testwww.bishy.com.tr',

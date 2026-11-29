@@ -2,8 +2,11 @@ import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 import Image from 'next/image'
+import { preload } from 'react-dom'
 
 import { HeroSequence } from '@/components/landing/HeroSequence'
+import { DESKTOP_QUERY, MOBILE_QUERY } from '@/config/heroMedia'
+import { posterSrc } from '@/lib/sequence'
 
 export interface Stores {
     appStore: string | undefined
@@ -13,36 +16,40 @@ export interface Stores {
 
 const BADGES = [
     {
-        height: 167,
+        height: 48,
         key: 'appStore',
         name: 'App Store',
         src: '/images/apple-logo-en.png',
-        width: 631,
+        width: 181,
     },
     {
-        height: 80,
+        height: 48,
         key: 'playStore',
         name: 'Google Play',
         src: '/images/google-logo-en.png',
-        width: 270,
+        width: 162,
     },
     {
-        height: 1064,
+        height: 48,
         key: 'huawei',
         name: 'AppGallery',
         src: '/images/huawei-logo-en.png',
-        width: 3545,
+        width: 160,
     },
 ] as const
 
-export function Hero({
-    assetBase,
-    stores,
-}: {
-    assetBase: string
-    stores: Stores
-}): ReactElement {
+export function Hero({ stores }: { stores: Stores }): ReactElement {
     const t = getTranslator()
+    preload(posterSrc('desktop'), {
+        as: 'image',
+        fetchPriority: 'high',
+        media: DESKTOP_QUERY,
+    })
+    preload(posterSrc('mobile'), {
+        as: 'image',
+        fetchPriority: 'high',
+        media: MOBILE_QUERY,
+    })
     return (
         <>
             <section className="grid items-center gap-8 py-16 lg:grid-cols-2">
@@ -85,7 +92,7 @@ export function Hero({
                     width={1293}
                 />
             </section>
-            <HeroSequence assetBase={assetBase} />
+            <HeroSequence />
         </>
     )
 }

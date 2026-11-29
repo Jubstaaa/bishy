@@ -14,7 +14,6 @@ import {
 
 const env: Env = {
     API_URL: 'https://api.example.com',
-    ASSET_BASE_URL: 'https://assets.example.com',
     DEPLOY_ENV: 'production',
     NEXT_PUBLIC_APP_STORE_URL: undefined,
     NEXT_PUBLIC_CF_ANALYTICS_TOKEN: undefined,

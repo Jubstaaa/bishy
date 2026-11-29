@@ -10,18 +10,16 @@ import { Limits } from '@/components/landing/Limits'
 import { Tiles } from '@/components/landing/Tiles'
 
 export function Landing({
-    assetBase,
     data,
     stores,
 }: {
-    assetBase: string
     data: LandingData
     stores: Stores
 }): ReactElement {
     const t = getTranslator()
     return (
         <>
-            <Hero assetBase={assetBase} stores={stores} />
+            <Hero stores={stores} />
             <Tiles
                 heading={t('landing.cashbacks')}
                 id="kampanyalar"

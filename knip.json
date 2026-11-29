@@ -10,7 +10,8 @@
             "ignoreDependencies": [
                 "eslint-config-next",
                 "@fontsource-variable/maven-pro"
-            ]
+            ],
+            "ignoreBinaries": ["ffmpeg"]
         },
         "packages/*": {
             "ignore": ["src/generated/**"],

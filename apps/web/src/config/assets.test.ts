@@ -5,21 +5,19 @@ import { describe, expect, it } from 'vitest'
 
 import {
     type AssetEntry,
-    assetUrl,
     COMMITTED_MANIFEST,
     MAX_COMMITTED_BYTES,
-    REMOTE_MANIFEST,
-    SEQUENCE_FRAMES,
-    SEQUENCE_PREFIX,
-    sequenceKey,
 } from './assets'
+import heroMedia from './hero-media.json'
+import { DEVICES, MEDIA_DIRECTORY } from './heroMedia'
 
 const ROOT = join(import.meta.dirname, '..', '..')
 const PUBLIC = join(ROOT, 'public')
-const read = (name: string) =>
-    JSON.parse(readFileSync(join(ROOT, name), 'utf8')) as AssetEntry[]
-const committed = read(COMMITTED_MANIFEST)
-const remote = read(REMOTE_MANIFEST)
+const committed = JSON.parse(
+    readFileSync(join(ROOT, COMMITTED_MANIFEST), 'utf8')
+) as AssetEntry[]
+const sha256 = (path: string) =>
+    createHash('sha256').update(readFileSync(path)).digest('hex')
 
 function files(directory: string): string[] {
     return readdirSync(directory).flatMap(name => {
@@ -33,36 +31,50 @@ describe('committed assets', () => {
         for (const entry of committed) {
             const bytes = readFileSync(join(PUBLIC, entry.key))
             expect(bytes.byteLength, entry.key).toBe(entry.size)
-            expect(
-                createHash('sha256').update(bytes).digest('hex'),
-                entry.key
-            ).toBe(entry.sha256)
+            expect(sha256(join(PUBLIC, entry.key)), entry.key).toBe(
+                entry.sha256
+            )
         }
     })
 
-    it('are the only assets under public apart from the well-known files', () => {
+    it('are the only files under public apart from the well-known files and the hero videos', () => {
         const known = new Set(committed.map(entry => entry.key))
         const stray = files(PUBLIC)
             .map(path => relative(PUBLIC, path))
-            .filter(key => !known.has(key) && !key.startsWith('.well-known/'))
+            .filter(
+                key =>
+                    !known.has(key) &&
+                    !key.startsWith('.well-known/') &&
+                    key !== '_headers' &&
+                    !key.startsWith(`${MEDIA_DIRECTORY}/`)
+            )
         expect(stray).toEqual([])
     })
 
-    it('stay below the size that belongs in R2', () => {
+    it('ship long immutable caching for the hero videos through the static assets headers', () => {
+        expect(readFileSync(join(PUBLIC, '_headers'), 'utf8')).toBe(
+            '/media/*\n  Cache-Control: public, max-age=31536000, immutable\n'
+        )
+    })
+
+    it('stay below one MiB', () => {
         for (const entry of committed) {
             expect(entry.size, entry.key).toBeLessThanOrEqual(
                 MAX_COMMITTED_BYTES
             )
-            expect(entry.key.startsWith(SEQUENCE_PREFIX)).toBe(false)
         }
     })
 
-    it('include the logos, store badges and icons the pages use', () => {
+    it('include the logos, store badges, hero posters and icons the pages use', () => {
         for (const key of [
             'images/company-logo.png',
+            'images/company-logo.webp',
             'images/hero.webp',
             'images/apple-logo-en.png',
             'images/google-logo-en.png',
+            'images/huawei-logo-en.png',
+            'images/sequence/desktop/tr/frame_0.jpg',
+            'images/sequence/mobile/tr/frame_0.jpg',
             'apple-touch-icon.png',
             'favicon-96x96.png',
             'web-app-manifest-192x192.png',
@@ -71,23 +83,23 @@ describe('committed assets', () => {
             expect(existsSync(join(PUBLIC, key)), key).toBe(true)
         }
     })
-})
-
-describe('committed assets in use', () => {
-    const code = [
-        join(ROOT, 'src'),
-        join(ROOT, 'next.config.ts'),
-        join(ROOT, '..', '..', 'packages', 'content', 'src'),
-    ]
-        .flatMap(path => (statSync(path).isDirectory() ? files(path) : [path]))
-        .filter(
-            path =>
-                /\.(?:css|mdx?|tsx?)$/.test(path) && !/\.test\.tsx?$/.test(path)
-        )
-        .map(path => readFileSync(path, 'utf8'))
-        .join('\n')
 
     it('are all referenced by a page, a component or the metadata', () => {
+        const code = [
+            join(ROOT, 'src'),
+            join(ROOT, 'next.config.ts'),
+            join(ROOT, '..', '..', 'packages', 'content', 'src'),
+        ]
+            .flatMap(path =>
+                statSync(path).isDirectory() ? files(path) : [path]
+            )
+            .filter(
+                path =>
+                    /\.(?:css|mdx?|tsx?)$/.test(path) &&
+                    !/\.test\.tsx?$/.test(path)
+            )
+            .map(path => readFileSync(path, 'utf8'))
+            .join('\n')
         const unused = committed
             .map(entry => entry.key)
             .filter(
@@ -97,47 +109,40 @@ describe('committed assets in use', () => {
     })
 })
 
-describe('remote assets', () => {
-    const keys = new Set(remote.map(entry => entry.key))
-
-    it('keep every Turkish hero frame of both devices and none of the dropped English ones', () => {
-        for (const locale of ['tr']) {
-            for (const device of ['desktop', 'mobile'] as const) {
-                for (
-                    let index = 0;
-                    index < SEQUENCE_FRAMES[device];
-                    index += 1
-                ) {
-                    const key = sequenceKey(device, index).replace(
-                        '/tr/',
-                        `/${locale}/`
-                    )
-                    expect(keys.has(key), key).toBe(true)
-                }
-            }
+describe('hero videos', () => {
+    it.each(DEVICES)(
+        '%s video matches its recorded hash, is content-addressed and is small',
+        device => {
+            const entry = heroMedia[device]
+            const path = join(PUBLIC, MEDIA_DIRECTORY, entry.file)
+            expect(sha256(path)).toBe(entry.sha256)
+            expect(entry.file).toContain(entry.sha256.slice(0, 12))
+            expect(statSync(path).size).toBe(entry.size)
+            expect(entry.size).toBeLessThan(8 * 1024 * 1024)
         }
-    })
+    )
 
-    it('hold every file over the limit and none that is already committed', () => {
-        const local = new Set(committed.map(entry => entry.key))
-        for (const entry of remote) {
-            expect(local.has(entry.key), entry.key).toBe(false)
-            expect(entry.sha256).toMatch(/^[0-9a-f]{64}$/)
-        }
+    it('keeps no stale video next to the current ones', () => {
+        const current = new Set(DEVICES.map(device => heroMedia[device].file))
         expect(
-            remote
-                .filter(entry => !entry.key.startsWith(SEQUENCE_PREFIX))
-                .every(entry => entry.size > MAX_COMMITTED_BYTES)
-        ).toBe(true)
+            readdirSync(join(PUBLIC, MEDIA_DIRECTORY)).filter(
+                name => !current.has(name)
+            )
+        ).toEqual([])
     })
 
-    it('leave out the English frames the Turkish-only site never requests', () => {
-        expect(remote.some(entry => entry.key.includes('/en/'))).toBe(false)
-    })
-
-    it('builds urls on the configured asset host', () => {
-        expect(assetUrl('https://assets.bishy.com.tr/', 'images/a.jpg')).toBe(
-            'https://assets.bishy.com.tr/images/a.jpg'
+    it('are built from the frames recorded in the source manifest', () => {
+        const frames = JSON.parse(
+            readFileSync(join(ROOT, 'hero.frames.json'), 'utf8')
+        ) as { key: string; sha256: string }[]
+        expect(
+            frames.filter(frame => frame.key.startsWith('desktop/tr/'))
+        ).toHaveLength(158)
+        expect(
+            frames.filter(frame => frame.key.startsWith('mobile/tr/'))
+        ).toHaveLength(153)
+        expect(frames.every(frame => /^[0-9a-f]{64}$/.test(frame.sha256))).toBe(
+            true
         )
     })
 })

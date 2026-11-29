@@ -14,7 +14,6 @@ async function load(phase: string) {
 
 function stubEnv(deploy: 'dev' | 'production', site: string): void {
     vi.stubEnv('API_URL', 'https://api.example.com')
-    vi.stubEnv('ASSET_BASE_URL', 'https://assets.example.com')
     vi.stubEnv('DEPLOY_ENV', deploy)
     vi.stubEnv('NEXT_PUBLIC_TURNSTILE_SITE_KEY', 'site')
     vi.stubEnv('SITE_URL', site)
@@ -53,6 +52,25 @@ describe('next config', () => {
         )
         expect(keys).toContain('X-Robots-Tag')
         expect(keys).toContain('Content-Security-Policy')
+    })
+
+    it('caches the content-hashed hero videos for a year', async () => {
+        stubEnv('production', 'https://bishy.com.tr')
+        const { headers } = await load(BUILD)
+        const media = headers.find(rule => rule.source === '/media/:path*')
+        expect(media?.headers).toEqual([
+            {
+                key: 'Cache-Control',
+                value: 'public, max-age=31536000, immutable',
+            },
+        ])
+    })
+
+    it('turns Cloudflare image delivery on only for https deployments', () => {
+        stubEnv('production', 'https://bishy.com.tr')
+        expect(config(BUILD).env).toEqual({ CF_IMAGE_DELIVERY: 'true' })
+        stubEnv('production', 'http://localhost:3000')
+        expect(config(BUILD).env).toEqual({ CF_IMAGE_DELIVERY: 'false' })
     })
 
     it('fails the build when the environment is incomplete', () => {

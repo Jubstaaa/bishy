@@ -82,7 +82,6 @@ function page(data: LandingData) {
             <SiteHeader />
             <main id="main">
                 <Landing
-                    assetBase="https://assets.example.com"
                     data={data}
                     stores={{
                         appStore: 'https://apps.apple.com/app/bishy',

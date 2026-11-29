@@ -7,13 +7,13 @@ afterEach(() => {
 })
 
 describe('cloudflareImageLoader', () => {
-    it('returns the source untouched outside production', () => {
-        vi.stubEnv('NODE_ENV', 'development')
+    it('returns the source untouched when Cloudflare image delivery is off', () => {
+        vi.stubEnv('CF_IMAGE_DELIVERY', 'false')
         expect(loader({ src: '/a.png', width: 640 })).toBe('/a.png')
     })
 
     it('asks Cloudflare for an automatic format at the requested width', () => {
-        vi.stubEnv('NODE_ENV', 'production')
+        vi.stubEnv('CF_IMAGE_DELIVERY', 'true')
         expect(loader({ src: '/a.png', width: 640 })).toBe(
             '/cdn-cgi/image/width=640,quality=75,format=auto/a.png'
         )

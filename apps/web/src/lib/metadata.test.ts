@@ -7,7 +7,6 @@ import { indexable, pageMetadata, rootMetadata } from './metadata'
 const env = (deploy: string) =>
     parseEnv({
         API_URL: 'https://api.example.com',
-        ASSET_BASE_URL: 'https://assets.example.com',
         DEPLOY_ENV: deploy,
         NEXT_PUBLIC_TURNSTILE_SITE_KEY: 'site',
         SITE_URL:

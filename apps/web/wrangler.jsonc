@@ -10,7 +10,6 @@
     "preview_urls": false,
     "vars": {
         "API_URL": "https://api.bishy.com.tr",
-        "ASSET_BASE_URL": "https://assets.bishy.com.tr",
         "SITE_URL": "https://bishy.com.tr",
         "DEPLOY_ENV": "production",
         "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
@@ -18,10 +17,10 @@
     "services": [
         { "binding": "WORKER_SELF_REFERENCE", "service": "bishy-web" },
     ],
-    "r2_buckets": [
+    "kv_namespaces": [
         {
-            "binding": "NEXT_INC_CACHE_R2_BUCKET",
-            "bucket_name": "bishy-web-opennext-cache",
+            "binding": "NEXT_INC_CACHE_KV",
+            "id": "8db6803237474b4a829c87a80ba9ffce",
         },
     ],
     "ratelimits": [
@@ -42,7 +41,6 @@
             "preview_urls": false,
             "vars": {
                 "API_URL": "https://testapi.bishy.com.tr",
-                "ASSET_BASE_URL": "https://testassets.bishy.com.tr",
                 "SITE_URL": "https://testwww.bishy.com.tr",
                 "DEPLOY_ENV": "dev",
                 "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
@@ -53,10 +51,10 @@
                     "service": "bishy-web-dev",
                 },
             ],
-            "r2_buckets": [
+            "kv_namespaces": [
                 {
-                    "binding": "NEXT_INC_CACHE_R2_BUCKET",
-                    "bucket_name": "bishy-web-opennext-cache-dev",
+                    "binding": "NEXT_INC_CACHE_KV",
+                    "id": "2d9f057e7e6249c6b37de29e5161ff31",
                 },
             ],
             "ratelimits": [

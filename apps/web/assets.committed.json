@@ -48,6 +48,18 @@
         "size": 58364
     },
     {
+        "contentType": "image/jpeg",
+        "key": "images/sequence/desktop/tr/frame_0.jpg",
+        "sha256": "93e6620160af7318b72600b603d32218c1296dee64b09c84d611bcd00d4fe148",
+        "size": 88207
+    },
+    {
+        "contentType": "image/jpeg",
+        "key": "images/sequence/mobile/tr/frame_0.jpg",
+        "sha256": "8a76e2fbe613c4c91f0eba875c55c4552e8405ad889ee8a0a0abc38ef49cfee9",
+        "size": 80590
+    },
+    {
         "contentType": "image/png",
         "key": "web-app-manifest-192x192.png",
         "sha256": "ef1248b95f277b3a3cc8c239241a48b01235f86ebcb8930ef792d9274b70641d",

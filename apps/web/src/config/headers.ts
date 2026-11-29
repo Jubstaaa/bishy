@@ -52,6 +52,12 @@ export function contentSecurityPolicy({
     ].join('; ')
 }
 
+export function mediaCacheHeaders(): Header[] {
+    return [
+        { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+    ]
+}
+
 export function securityHeaders(options: HeaderOptions): Header[] {
     return [
         {

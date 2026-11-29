@@ -2,118 +2,111 @@
 
 import { type ReactElement, useEffect, useRef } from 'react'
 
-import type { SequenceDevice } from '@/config/assets'
-
 import {
-    frameCount,
+    DESKTOP_QUERY,
+    HERO_FRAME_COUNT,
+    HERO_SIZE,
+    type HeroDevice,
+} from '@/config/heroMedia'
+import {
     frameIndex,
-    frameSrc,
-    nearestLoaded,
-    preloadFrames,
+    frameTime,
+    posterSrc,
     scrollProgress,
-    SEQUENCE_SIZE,
+    videoSrc,
 } from '@/lib/sequence'
 
-const DESKTOP_QUERY = '(min-width: 1024px)'
+const IDLE_DELAY_MS = 500
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+const STAGE = 'sticky top-0 h-dvh w-dvw object-cover lg:object-contain'
 
-export function HeroSequence({
-    assetBase,
-}: {
-    assetBase: string
-}): ReactElement {
+export function HeroSequence(): ReactElement {
     const container = useRef<HTMLDivElement>(null)
     const poster = useRef<HTMLPictureElement>(null)
-    const frames = useRef<HTMLImageElement>(null)
+    const video = useRef<HTMLVideoElement>(null)
 
     useEffect(() => {
         const root = container.current
-        const display = frames.current
-        if (!root || !display) {
+        const player = video.current
+        if (
+            !root ||
+            !player ||
+            window.matchMedia(REDUCED_MOTION_QUERY).matches
+        ) {
             return
         }
-        const device: SequenceDevice = window.matchMedia(DESKTOP_QUERY).matches
+        const device: HeroDevice = window.matchMedia(DESKTOP_QUERY).matches
             ? 'desktop'
             : 'mobile'
-        const urls = Array.from({ length: frameCount(device) }, (_, index) =>
-            frameSrc(assetBase, device, index)
-        )
-        const loaded = new Set<number>()
-        let cancelled = false
         let pending = 0
-
-        const show = (): void => {
-            const target = frameIndex(
+        const seek = (): void => {
+            const index = frameIndex(
                 scrollProgress(
                     root.getBoundingClientRect(),
                     window.innerHeight
                 ),
-                urls.length
+                HERO_FRAME_COUNT[device]
             )
-            const index = nearestLoaded(target, loaded)
-            if (loaded.size > 0) {
-                display.src = urls[index] ?? display.src
-                display.hidden = false
-                if (poster.current) {
-                    poster.current.hidden = true
-                }
-            }
+            player.currentTime = frameTime(index)
         }
         const onScroll = (): void => {
             cancelAnimationFrame(pending)
-            pending = requestAnimationFrame(show)
+            pending = requestAnimationFrame(seek)
         }
-        const observer = new IntersectionObserver(
-            entries => {
-                if (entries.some(entry => entry.isIntersecting)) {
-                    observer.disconnect()
-                    void preloadFrames(
-                        urls,
-                        index => {
-                            loaded.add(index)
-                            show()
-                        },
-                        () => cancelled
-                    )
-                }
-            },
-            { rootMargin: '800px 0px' }
-        )
-        observer.observe(root)
+        const onReady = (): void => {
+            seek()
+            player.hidden = false
+            if (poster.current) {
+                poster.current.hidden = true
+            }
+        }
+        const start = (): void => {
+            player.addEventListener('loadeddata', onReady, { once: true })
+            player.src = videoSrc(device)
+            player.load()
+        }
+        const whenSettled = (): void => {
+            window.setTimeout(start, IDLE_DELAY_MS)
+        }
+        if (document.readyState === 'complete') {
+            whenSettled()
+        } else {
+            window.addEventListener('load', whenSettled, { once: true })
+        }
         window.addEventListener('scroll', onScroll, { passive: true })
         return (): void => {
-            cancelled = true
-            observer.disconnect()
+            window.removeEventListener('load', whenSettled)
             cancelAnimationFrame(pending)
             window.removeEventListener('scroll', onScroll)
+            player.removeEventListener('loadeddata', onReady)
+            player.removeAttribute('src')
+            player.load()
         }
-    }, [assetBase])
-
-    const posterSrc = (device: SequenceDevice): string =>
-        frameSrc(assetBase, device, 0)
-    const stage = 'sticky top-0 h-dvh w-dvw object-cover lg:object-contain'
+    }, [])
 
     return (
         <div
             aria-hidden
-            className="relative h-[700vh] lg:h-[300vh]"
+            className="relative h-[700vh] motion-reduce:!h-dvh lg:h-[300vh]"
             ref={container}>
             <picture ref={poster}>
                 <source media={DESKTOP_QUERY} srcSet={posterSrc('desktop')} />
                 <img
                     alt=""
-                    className={stage}
-                    height={SEQUENCE_SIZE.mobile.height}
-                    loading="lazy"
+                    className={STAGE}
+                    fetchPriority="high"
+                    height={HERO_SIZE.mobile.height}
                     src={posterSrc('mobile')}
-                    width={SEQUENCE_SIZE.mobile.width}
+                    width={HERO_SIZE.mobile.width}
                 />
             </picture>
-            {/* eslint-disable-next-line @next/next/no-img-element -- frames are swapped imperatively on scroll, which next/image would re-render */}
-            <img
-                alt=""
-                className={`${stage} absolute inset-0`}
+            <video
+                className={`${STAGE} absolute inset-0`}
                 hidden
-                ref={frames}
+                muted
+                playsInline
+                preload="auto"
+                ref={video}
             />
         </div>
     )

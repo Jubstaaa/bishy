@@ -20,7 +20,6 @@ export default async function HomePage(): Promise<ReactElement> {
     return (
         <>
             <Landing
-                assetBase={env.ASSET_BASE_URL}
                 data={data}
                 stores={{
                     appStore: env.NEXT_PUBLIC_APP_STORE_URL,

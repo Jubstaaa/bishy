@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
     copyFileSync,
@@ -14,15 +13,11 @@ import {
     type AssetEntry,
     COMMITTED_MANIFEST,
     MAX_COMMITTED_BYTES,
-    REMOTE_MANIFEST,
-    SEQUENCE_PREFIX,
 } from '../src/config/assets'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const PUBLIC = join(ROOT, 'public')
 const CODE_ROOTS = ['src', 'next.config.ts', '../../packages/content/src']
-const SEQUENCE_LOCALE = '/tr/'
-const BUCKETS = { dev: 'bishy-assets-dev', production: 'bishy-assets' } as const
 const CONTENT_TYPES: Record<string, string> = {
     '.docx':
         'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -66,27 +61,21 @@ function list(directory: string): string[] {
 }
 
 function referenced(key: string, code: string): boolean {
-    if (key.startsWith(SEQUENCE_PREFIX)) {
-        return key.includes(SEQUENCE_LOCALE) && code.includes('sequenceKey')
-    }
     return code.includes(`/${key}`) || code.includes(`'${key}'`)
 }
 
 function sync(source: string): void {
     const code = codeText()
     const committed: AssetEntry[] = []
-    const remote: AssetEntry[] = []
+    const skipped: string[] = []
     for (const path of list(source)) {
         const key = relative(source, path).replaceAll('\\', '/')
         if (!referenced(key, code)) {
             continue
         }
         const entry = describe(path, key)
-        if (
-            key.startsWith(SEQUENCE_PREFIX) ||
-            entry.size > MAX_COMMITTED_BYTES
-        ) {
-            remote.push(entry)
+        if (entry.size > MAX_COMMITTED_BYTES) {
+            skipped.push(key)
         } else {
             const target = join(PUBLIC, key)
             mkdirSync(dirname(target), { recursive: true })
@@ -95,45 +84,12 @@ function sync(source: string): void {
         }
     }
     write(join(ROOT, COMMITTED_MANIFEST), committed)
-    write(join(ROOT, REMOTE_MANIFEST), remote)
-    console.log(
-        `${committed.length} files copied, ${remote.length} left for R2`
-    )
-}
-
-function upload(source: string, environment: keyof typeof BUCKETS): void {
-    const remote = JSON.parse(
-        readFileSync(join(ROOT, REMOTE_MANIFEST), 'utf8')
-    ) as AssetEntry[]
-    for (const entry of remote) {
-        const actual = describe(join(source, entry.key), entry.key)
-        if (actual.sha256 !== entry.sha256) {
-            throw new Error(
-                `${entry.key} differs from the manifest; refusing to upload`
-            )
-        }
-    }
-    for (const entry of remote) {
-        execFileSync(
-            'bunx',
-            [
-                'wrangler',
-                'r2',
-                'object',
-                'put',
-                `${BUCKETS[environment]}/${entry.key}`,
-                '--file',
-                join(source, entry.key),
-                '--content-type',
-                entry.contentType,
-                '--cache-control',
-                'public, max-age=31536000',
-                '--remote',
-            ],
-            { stdio: 'inherit' }
+    console.log(`${committed.length} files copied`)
+    if (skipped.length > 0) {
+        throw new Error(
+            `Over ${MAX_COMMITTED_BYTES} bytes, not copied: ${skipped.join(', ')}`
         )
     }
-    console.log(`${remote.length} objects uploaded to ${BUCKETS[environment]}`)
 }
 
 function write(path: string, entries: AssetEntry[]): void {
@@ -141,21 +97,8 @@ function write(path: string, entries: AssetEntry[]): void {
     writeFileSync(path, `${JSON.stringify(entries, null, 4)}\n`)
 }
 
-const [command, source, environment] = process.argv.slice(2)
-if (source === undefined) {
-    throw new Error(
-        'Usage: assets.ts sync <old public dir> | upload <old public dir> <dev|production>'
-    )
+const [command, source] = process.argv.slice(2)
+if (command !== 'sync' || source === undefined) {
+    throw new Error('Usage: assets.ts sync <old public dir>')
 }
-if (command === 'sync') {
-    sync(resolve(source))
-} else if (
-    command === 'upload' &&
-    (environment === 'dev' || environment === 'production')
-) {
-    upload(resolve(source), environment)
-} else {
-    throw new Error(
-        'Usage: assets.ts sync <old public dir> | upload <old public dir> <dev|production>'
-    )
-}
+sync(resolve(source))

@@ -3,7 +3,7 @@ import type { NextConfig } from 'next'
 import createMDX from '@next/mdx'
 import { PHASE_PRODUCTION_BUILD } from 'next/constants.js'
 
-import { securityHeaders } from './src/config/headers'
+import { mediaCacheHeaders, securityHeaders } from './src/config/headers'
 import { redirects } from './src/config/redirects'
 import { parseEnv } from './src/env'
 
@@ -15,9 +15,18 @@ export default function config(phase: string): NextConfig {
     const siteUrl = env?.DEPLOY_ENV === 'production' ? env.SITE_URL : undefined
 
     return withMDX({
+        env: {
+            CF_IMAGE_DELIVERY: String(
+                env?.SITE_URL.startsWith('https://') === true
+            ),
+        },
         experimental: { sri: { algorithm: 'sha256' } },
         headers() {
             return Promise.resolve([
+                {
+                    headers: mediaCacheHeaders(),
+                    source: '/media/:path*',
+                },
                 {
                     headers: securityHeaders({
                         deployEnv: siteUrl === undefined ? 'dev' : 'production',
