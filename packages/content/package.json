@@ -14,12 +14,20 @@
     },
     "devDependencies": {
         "@mdx-js/mdx": "^3.1.1",
+        "@types/html-to-text": "^9.0.4",
+        "@types/mdast": "^4.0.4",
         "@types/mdx": "^2.0.14",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
+        "html-to-text": "^10.0.1",
         "react-dom": "^19.3.1",
+        "remark-frontmatter": "^5.0.0",
+        "remark-parse": "^11.0.0",
+        "unified": "^11.0.5",
+        "vfile": "^6.0.3",
+        "vfile-matter": "^5.0.1",
         "vitest": "^5.1.2",
-        "yaml": "^2.9.1"
+        "zod": "^4.6.7"
     },
     "peerDependencies": {
         "react": "^19"

@@ -1,4 +1,5 @@
 import { evaluate } from '@mdx-js/mdx'
+import { convert } from 'html-to-text'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -11,7 +12,6 @@ import type { ContentFile } from './files'
 
 import { readContentFiles } from './files'
 import { documentKinds } from './slugs'
-import { visibleText } from './visibleText'
 
 type Manifest = Record<string, { sha256: string; source: null | string }>
 
@@ -35,9 +35,33 @@ async function renderedText({ body }: ContentFile): Promise<string> {
         ...runtime,
         development: false,
     })
-    return visibleText(
-        renderToStaticMarkup(createElement(Content, { components: { Param } }))
+    return convert(
+        renderToStaticMarkup(createElement(Content, { components: { Param } })),
+        {
+            selectors: [
+                { options: { ignoreHref: true }, selector: 'a' },
+                { options: { uppercase: false }, selector: 'h1' },
+                { options: { uppercase: false }, selector: 'h2' },
+                { options: { uppercase: false }, selector: 'h3' },
+                { options: { uppercase: false }, selector: 'h4' },
+                { options: { uppercase: false }, selector: 'h5' },
+                { options: { uppercase: false }, selector: 'h6' },
+                { format: 'block', selector: 'ul' },
+                { format: 'block', selector: 'ol' },
+                { format: 'block', selector: 'li' },
+                { format: 'block', selector: 'table' },
+                { format: 'block', selector: 'tr' },
+                { format: 'block', selector: 'td' },
+                { format: 'block', selector: 'th' },
+                { format: 'block', selector: 'details' },
+                { format: 'block', selector: 'summary' },
+                { format: 'skip', selector: 'img' },
+            ],
+            wordwrap: false,
+        }
     )
+        .replaceAll(/\s+/g, ' ')
+        .trim()
 }
 
 describe('content registry', () => {
