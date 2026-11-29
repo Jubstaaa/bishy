@@ -23,7 +23,7 @@ const config: IConfiguration = {
         },
     ],
     options: {
-        exclude: { path: ['node_modules', '[.]next', '[.]turbo', '/out/'] },
+        exclude: { path: ['node_modules', '[.]next', '[.]turbo', '/out/', '/generated/'] },
     },
 }
 

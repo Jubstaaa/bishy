@@ -14,6 +14,7 @@
         "packages/*"
     ],
     "scripts": {
+        "api:check": "bun run --cwd packages/api generate && test -z \"$(git status --porcelain -- packages/api)\"",
         "audit": "bun audit --audit-level=high",
         "build": "turbo run build",
         "depcruise": "depcruise --config .dependency-cruiser.ts --output-type err .",
