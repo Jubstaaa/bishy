@@ -9,13 +9,6 @@ import {
     type Limits,
 } from '@bishy/api'
 
-export interface LandingData {
-    cardTypes: CardType[]
-    cashbacks: Cashback[]
-    faqs: Faq[]
-    limits: Limits
-}
-
 export const REVALIDATE_SECONDS = 3600
 
 const EMPTY_LIMITS: Limits = { fees: [], limits: [] }
@@ -27,19 +20,28 @@ export function isrFetch(
     return fetch(input, { ...init, next: { revalidate: REVALIDATE_SECONDS } })
 }
 
-export async function loadLanding(baseUrl: string): Promise<LandingData> {
-    const options = { baseUrl, fetch: isrFetch }
-    const [cashbacks, cardTypes, faqs, limits] = await Promise.all([
-        section(() => fetchCashbacks(options), []),
-        section(() => fetchCardTypes(options), []),
-        section(() => fetchFaqs(options), []),
-        section(() => fetchLimits(options), EMPTY_LIMITS),
-    ])
-    return { cardTypes, cashbacks, faqs, limits }
+export function loadCardTypes(baseUrl: string): Promise<CardType[]> {
+    return section(() => fetchCardTypes(options(baseUrl)), [])
+}
+
+export function loadCashbacks(baseUrl: string): Promise<Cashback[]> {
+    return section(() => fetchCashbacks(options(baseUrl)), [])
+}
+
+export function loadFaqs(baseUrl: string): Promise<Faq[]> {
+    return section(() => fetchFaqs(options(baseUrl)), [])
+}
+
+export function loadLimits(baseUrl: string): Promise<Limits> {
+    return section(() => fetchLimits(options(baseUrl)), EMPTY_LIMITS)
 }
 
 function isBuilding(): boolean {
     return process.env.NEXT_PHASE === 'phase-production-build'
+}
+
+function options(baseUrl: string): { baseUrl: string; fetch: typeof isrFetch } {
+    return { baseUrl, fetch: isrFetch }
 }
 
 async function section<Value>(

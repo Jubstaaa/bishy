@@ -18,6 +18,12 @@
         "size": 8763
     },
     {
+        "contentType": "image/webp",
+        "key": "images/cashback_mockup.webp",
+        "sha256": "29e07b4ea8125a78a94f0f884a39c4ae9dbd1c36c26bfc634b744f1b433af16e",
+        "size": 413990
+    },
+    {
         "contentType": "image/png",
         "key": "images/company-logo.png",
         "sha256": "66c975cf9e4fb5f0656d9c6a0e84ca3b11aab97dc2c781faedf1200d36b2be50",
@@ -46,6 +52,48 @@
         "key": "images/huawei-logo-en.png",
         "sha256": "01c4ba8ece9a2f76c7feba116979430baf27f3b8cbc63aae003b608277a02a00",
         "size": 58364
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/landing_accounts.webp",
+        "sha256": "c0b54b4bbfb36a5e98fa2462255aba637ee3cfdc4a463e81de23fca4926a17f2",
+        "size": 249502
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/landing_cashback.webp",
+        "sha256": "30cfb7858ca4516f2828144ac83afd1ce3a185be90116e050a041f0678500504",
+        "size": 42586
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/landing_features.webp",
+        "sha256": "8ea5d8df67db6c050a7993fd0f74b78be8810f40e8409329ea83ea2743713c9f",
+        "size": 97898
+    },
+    {
+        "contentType": "image/png",
+        "key": "images/lock.png",
+        "sha256": "68309197c466f9435b498510edb93268e9797db330c9d3a8c73dcfe139a551c5",
+        "size": 71912
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/merchant.webp",
+        "sha256": "05eb6a4f3561a9b3961e82610a8912867264f8339c4d27d09f0b34ed556bad40",
+        "size": 10990
+    },
+    {
+        "contentType": "image/png",
+        "key": "images/qr.png",
+        "sha256": "be255dcce444317ed50013110ca671f1c77eb0f2b9ea538955b2b6cd980a1b82",
+        "size": 1174
+    },
+    {
+        "contentType": "image/png",
+        "key": "images/secure_star.png",
+        "sha256": "c089578ab1c9fb6b6b533537ea71135b54a199a20b0281a1db0421992d91060b",
+        "size": 212201
     },
     {
         "contentType": "image/jpeg",

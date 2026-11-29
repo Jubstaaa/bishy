@@ -20,4 +20,12 @@ describe('brand theme', () => {
     it('puts Maven Pro first in the sans stack', () => {
         expect(css).toMatch(/--font-sans:\s*var\(--font-maven-pro\)/)
     })
+
+    it('exposes the accent colors of the solution cards as Tailwind colors', () => {
+        for (const name of ['green', 'orange', 'pink', 'purple']) {
+            expect(css).toContain(
+                `--color-solution-${name}: var(--solution-${name})`
+            )
+        }
+    })
 })

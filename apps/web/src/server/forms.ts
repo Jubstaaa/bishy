@@ -10,8 +10,8 @@ export interface FormDeps<Payload> {
 export const MAX_BODY_BYTES = 16_384
 
 const envelope = z.object({
-    turnstileToken: z.string().min(1).max(2048),
     faxNumber: z.string().max(200).optional(),
+    turnstileToken: z.string().min(1).max(2048),
 })
 
 type Body = { body: unknown } | { response: Response }

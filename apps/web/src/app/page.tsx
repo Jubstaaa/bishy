@@ -4,9 +4,10 @@ import type { ReactElement } from 'react'
 import { JsonLd } from '@/components/JsonLd'
 import { Landing } from '@/components/Landing'
 import { getEnv } from '@/env'
-import { faqPageJsonLd, mobileApplicationJsonLd } from '@/lib/jsonld'
-import { loadLanding } from '@/lib/landing'
+import { mobileApplicationJsonLd } from '@/lib/jsonld'
+import { loadCashbacks, loadFaqs } from '@/lib/landing'
 import { pageMetadata } from '@/lib/metadata'
+import { storesFromEnv } from '@/lib/stores'
 
 export const revalidate = 3600
 
@@ -14,20 +15,14 @@ export const metadata: Metadata = pageMetadata({ path: '/' })
 
 export default async function HomePage(): Promise<ReactElement> {
     const env = getEnv()
-    const data = await loadLanding(env.API_URL)
-    const faq = faqPageJsonLd(data.faqs)
+    const [cashbacks, faqs] = await Promise.all([
+        loadCashbacks(env.API_URL),
+        loadFaqs(env.API_URL),
+    ])
     const app = mobileApplicationJsonLd(env)
     return (
         <>
-            <Landing
-                data={data}
-                stores={{
-                    appStore: env.NEXT_PUBLIC_APP_STORE_URL,
-                    huawei: env.NEXT_PUBLIC_HUAWEI_URL,
-                    playStore: env.NEXT_PUBLIC_PLAY_STORE_URL,
-                }}
-            />
-            {faq ? <JsonLd data={faq} /> : null}
+            <Landing data={{ cashbacks, faqs }} stores={storesFromEnv(env)} />
             {app ? <JsonLd data={app} /> : null}
         </>
     )

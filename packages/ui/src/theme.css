@@ -4,6 +4,10 @@
 :root,
 [data-theme='light'] {
     --brand: #008cff;
+    --solution-green: #48bc51;
+    --solution-orange: #ff9a72;
+    --solution-pink: #fd72c2;
+    --solution-purple: #b572ff;
     --accent: #088cff;
     --accent-foreground: #ffffff;
     --focus: var(--accent);
@@ -18,6 +22,10 @@
 
 @theme inline {
     --color-brand: var(--brand);
+    --color-solution-green: var(--solution-green);
+    --color-solution-orange: var(--solution-orange);
+    --color-solution-pink: var(--solution-pink);
+    --color-solution-purple: var(--solution-purple);
     --font-sans:
         var(--font-maven-pro), var(--font-maven-pro-ext), ui-sans-serif,
         system-ui, sans-serif;
