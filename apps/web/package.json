@@ -52,5 +52,5 @@
         "vitest-axe": "^0.1.0",
         "wrangler": "^4.169.1"
     },
-    "packageManager": "bun@1.4.4"
+    "packageManager": "bun@1.4.5"
 }
