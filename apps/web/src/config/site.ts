@@ -43,6 +43,8 @@ export const ROUTES: readonly SiteRoute[] = [
     { changeFrequency: 'weekly', path: '/cashback', priority: 0.8 },
     { changeFrequency: 'weekly', path: '/bishy-card', priority: 0.8 },
     { changeFrequency: 'weekly', path: '/fees-and-limits', priority: 0.7 },
+    { changeFrequency: 'weekly', path: '/vpos', priority: 0.8 },
+    { changeFrequency: 'weekly', path: '/pay-with-link', priority: 0.7 },
     { changeFrequency: 'weekly', path: '/faq', priority: 0.7 },
     { changeFrequency: 'yearly', path: '/todeb-hakem-heyeti', priority: 0.3 },
     { changeFrequency: 'weekly', path: '/blogs', priority: 0.5 },

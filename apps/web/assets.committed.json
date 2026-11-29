@@ -114,6 +114,18 @@
         "size": 10990
     },
     {
+        "contentType": "image/webp",
+        "key": "images/pay_with_link_hero.webp",
+        "sha256": "b49213802a13ed5693ba8ac4db782862d28b7c52774e8b19be220d5d17da42dd",
+        "size": 206902
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/pay_with_link-2.webp",
+        "sha256": "4d1ababd3818f1df8d6dcf38756d49275dd914f57ec7492d002ac6f5dbead3e5",
+        "size": 53420
+    },
+    {
         "contentType": "image/png",
         "key": "images/qr.png",
         "sha256": "be255dcce444317ed50013110ca671f1c77eb0f2b9ea538955b2b6cd980a1b82",
@@ -136,6 +148,30 @@
         "key": "images/sequence/mobile/tr/frame_0.jpg",
         "sha256": "8a76e2fbe613c4c91f0eba875c55c4552e8405ad889ee8a0a0abc38ef49cfee9",
         "size": 80590
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/vpos_hero.webp",
+        "sha256": "09450fe086ec3793f3c73ffaa2ec506b3602df8f3b69b205f63c92839bd3003b",
+        "size": 45612
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/vpos-1.webp",
+        "sha256": "631adeed5946b6bb7a724aafe2a7754b8d17577ff157d1b7f7717f68f8f41720",
+        "size": 57050
+    },
+    {
+        "contentType": "image/jpeg",
+        "key": "images/vpos-2.jpg",
+        "sha256": "5b1cd102191c99e4d0eea6b77f8a3c65df7becb972c965bc3be97a241a95dcd7",
+        "size": 67615
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/vpos-3.webp",
+        "sha256": "772fdc713a053b7da496fbfdc3f5d14a37fbf6b0837e6cf3860336b69afdb712",
+        "size": 75562
     },
     {
         "contentType": "image/png",

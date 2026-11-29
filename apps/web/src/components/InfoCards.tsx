@@ -11,16 +11,24 @@ export interface InfoItem {
 
 export function InfoCards({
     heading,
+    hideHeading = false,
     id,
     items,
 }: {
     heading: string
+    hideHeading?: boolean
     id: string
     items: readonly InfoItem[]
 }): ReactElement {
     return (
         <section aria-labelledby={id} className="py-12">
-            <h2 className="mb-10 text-center text-3xl font-bold" id={id}>
+            <h2
+                className={
+                    hideHeading
+                        ? 'sr-only'
+                        : 'mb-10 text-center text-3xl font-bold'
+                }
+                id={id}>
                 {heading}
             </h2>
             <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">

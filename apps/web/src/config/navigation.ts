@@ -9,6 +9,7 @@ export const HEADER_LINKS: readonly NavLink[] = [
     { href: '/', label: 'home' },
     { href: '/cashback', label: 'cashback' },
     { href: '/bishy-card', label: 'card' },
+    { href: '/vpos', label: 'vpos' },
     { href: '/iletisim', label: 'contact' },
 ]
 
@@ -16,6 +17,8 @@ export const PRODUCT_LINKS: readonly NavLink[] = [
     { href: '/cashback', label: 'cashback' },
     { href: '/bishy-card', label: 'card' },
     { href: '/fees-and-limits', label: 'fees' },
+    { href: '/vpos', label: 'vpos' },
+    { href: '/pay-with-link', label: 'payLink' },
     { href: '/faq', label: 'faq' },
 ]
 
