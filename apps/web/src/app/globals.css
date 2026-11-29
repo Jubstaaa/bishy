@@ -1,0 +1,10 @@
+@import '@bishy/ui/theme.css';
+
+:focus-visible {
+    top: 1rem;
+}
+
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}

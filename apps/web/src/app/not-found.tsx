@@ -1,0 +1,19 @@
+import type { ReactElement } from 'react'
+
+import { getTranslator } from '@bishy/i18n'
+import Link from 'next/link'
+
+import { primaryLink } from '@/components/styles'
+
+export default function NotFound(): ReactElement {
+    const t = getTranslator()
+    return (
+        <section className="py-16">
+            <h1 className="text-3xl font-bold">{t('notFound.title')}</h1>
+            <p className="text-muted mt-4">{t('notFound.description')}</p>
+            <Link className={`${primaryLink} mt-8 inline-flex`} href="/">
+                {t('notFound.back')}
+            </Link>
+        </section>
+    )
+}

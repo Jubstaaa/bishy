@@ -9,7 +9,7 @@ describe('i18n', () => {
     })
 
     it('translates a typed key', () => {
-        expect(getTranslator()('home.cta')).toBe('Hemen başlayın')
+        expect(getTranslator()('home.cta')).toBe('Bize ulaşın')
     })
 
     it('exposes the catalog for providers', () => {

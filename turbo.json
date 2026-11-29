@@ -3,8 +3,8 @@
     "tasks": {
         "build": {
             "dependsOn": ["^build"],
-            "env": ["API_URL", "SITE_URL"],
-            "outputs": ["out/**", "dist/**"]
+            "env": ["API_URL", "SITE_URL", "DEPLOY_ENV", "NEXT_PUBLIC_*"],
+            "outputs": [".next/**", "!.next/cache/**", ".open-next/**"]
         },
         "dev": {
             "cache": false,

@@ -1,7 +1,17 @@
 {
     "$schema": "https://unpkg.com/knip@6/schema.json",
-    "ignoreExportsUsedInFile": { "interface": true, "type": true },
+    "ignoreExportsUsedInFile": {
+        "interface": true,
+        "type": true
+    },
     "workspaces": {
+        "apps/web": {
+            "entry": ["open-next.config.ts", "scripts/*.ts"],
+            "ignoreDependencies": [
+                "eslint-config-next",
+                "@fontsource-variable/maven-pro"
+            ]
+        },
         "packages/*": {
             "ignore": ["src/generated/**"],
             "includeEntryExports": true

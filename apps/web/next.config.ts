@@ -1,0 +1,63 @@
+import type { NextConfig } from 'next'
+
+import createMDX from '@next/mdx'
+import { PHASE_PRODUCTION_BUILD } from 'next/constants.js'
+
+import { securityHeaders } from './src/config/headers'
+import { redirects } from './src/config/redirects'
+import { parseEnv } from './src/env'
+
+const withMDX = createMDX({})
+
+export default function config(phase: string): NextConfig {
+    const building = phase === PHASE_PRODUCTION_BUILD
+    const env = building ? parseEnv(process.env) : undefined
+    const siteUrl = env?.DEPLOY_ENV === 'production' ? env.SITE_URL : undefined
+
+    return withMDX({
+        experimental: { sri: { algorithm: 'sha256' } },
+        headers() {
+            return Promise.resolve([
+                {
+                    headers: securityHeaders({
+                        deployEnv: siteUrl === undefined ? 'dev' : 'production',
+                        development: !building,
+                    }),
+                    source: '/:path*',
+                },
+            ])
+        },
+        images: {
+            loader: 'custom',
+            loaderFile: './src/lib/imageLoader.ts',
+        },
+        poweredByHeader: false,
+        reactStrictMode: true,
+        redirects() {
+            const www =
+                siteUrl === undefined
+                    ? []
+                    : [
+                          {
+                              destination: `${siteUrl}/:path*`,
+                              has: [
+                                  {
+                                      type: 'host' as const,
+                                      value: `www.${new URL(siteUrl).hostname}`,
+                                  },
+                              ],
+                              permanent: true,
+                              source: '/:path*',
+                          },
+                      ]
+            return Promise.resolve([...www, ...redirects])
+        },
+        trailingSlash: false,
+        transpilePackages: [
+            '@bishy/api',
+            '@bishy/content',
+            '@bishy/i18n',
+            '@bishy/ui',
+        ],
+    })
+}
