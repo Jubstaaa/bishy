@@ -46,13 +46,5 @@
     "legal/kvkk": {
         "sha256": "bb7bcbd8fa4b8c4f5c19c611fbeca9e433ca7a98784fd70b3a979512a268c693",
         "source": "app/[locale]/(front)/(with-promo)/(terms)/kvkk/page.js"
-    },
-    "pages/about-us": {
-        "sha256": "01671ccdce706ceab5b1333874364a53a0cb797adad4fa16a8624a40c50fbdc4",
-        "source": "messages/tr/aboutUsPage.json"
-    },
-    "pages/contact": {
-        "sha256": "bfcef1223f526ec9936a00b1e15abe46e09c2f29689754aa56b0854ddd88ec46",
-        "source": "app/[locale]/(front)/(with-promo)/contact/page.js"
     }
 }

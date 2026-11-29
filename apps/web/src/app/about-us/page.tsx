@@ -1,27 +1,77 @@
 import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 
-import { pageLoaders } from '@bishy/content'
+import { getTranslator } from '@bishy/i18n'
 
-import { DocumentPage } from '@/components/DocumentPage'
+import { Statement } from '@/components/about/Statement'
+import { InfoCards } from '@/components/InfoCards'
+import { JsonLd } from '@/components/JsonLd'
+import { getEnv } from '@/env'
+import { breadcrumbJsonLd } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/metadata'
 
-export default async function AboutPage(): Promise<ReactElement> {
-    const { default: Content, frontmatter } = await pageLoaders['about-us']()
-    return (
-        <DocumentPage
-            Content={Content}
-            crumbs={[{ name: frontmatter.title, path: '/about-us' }]}
-            title={frontmatter.title}
-        />
-    )
-}
+const t = getTranslator()
 
-export async function generateMetadata(): Promise<Metadata> {
-    const { frontmatter } = await pageLoaders['about-us']()
-    return pageMetadata({
-        description: frontmatter.description,
-        path: '/about-us',
-        title: frontmatter.title,
-    })
+const VALUES = ['reliability', 'innovation', 'userFocus', 'security'] as const
+const GOALS = [
+    'sector',
+    'technology',
+    'expansion',
+    'security',
+    'experience',
+    'partnerships',
+] as const
+
+export const metadata: Metadata = pageMetadata({
+    description: t('about.history.text'),
+    path: '/about-us',
+    title: t('about.title'),
+})
+
+export default function AboutPage(): ReactElement {
+    return (
+        <>
+            <section aria-labelledby="history" className="py-12">
+                <h1 className="mb-8 text-4xl font-bold">{t('about.title')}</h1>
+                <h2 className="mb-3 text-2xl font-semibold" id="history">
+                    {t('about.history.title')}
+                </h2>
+                <p className="text-muted mb-8 leading-7">
+                    {t('about.history.text')}
+                </p>
+                <div className="grid gap-6 md:grid-cols-2">
+                    <Statement
+                        text={t('about.mission.text')}
+                        title={t('about.mission.title')}
+                    />
+                    <Statement
+                        text={t('about.vision.text')}
+                        title={t('about.vision.title')}
+                    />
+                </div>
+            </section>
+            <InfoCards
+                heading={t('about.values.title')}
+                id="values"
+                items={VALUES.map(key => ({
+                    description: t(`about.values.items.${key}.description`),
+                    title: t(`about.values.items.${key}.title`),
+                }))}
+            />
+            <InfoCards
+                heading={t('about.goals.title')}
+                id="goals"
+                items={GOALS.map(key => ({
+                    description: t(`about.goals.items.${key}.description`),
+                    title: t(`about.goals.items.${key}.title`),
+                }))}
+            />
+            <JsonLd
+                data={breadcrumbJsonLd(getEnv(), [
+                    { name: t('nav.home'), path: '/' },
+                    { name: t('about.title'), path: '/about-us' },
+                ])}
+            />
+        </>
+    )
 }
