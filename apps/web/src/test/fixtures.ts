@@ -24,6 +24,5 @@ export function jsonLdTypes(container: HTMLElement): string[] {
 export function stubSiteEnv(): void {
     vi.stubEnv('API_URL', 'https://api.example.com')
     vi.stubEnv('DEPLOY_ENV', 'production')
-    vi.stubEnv('NEXT_PUBLIC_TURNSTILE_SITE_KEY', 'site')
     vi.stubEnv('SITE_URL', 'https://bishy.com.tr')
 }
