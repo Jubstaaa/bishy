@@ -117,6 +117,22 @@ describe('Landing', () => {
         expect(container.querySelector('#sss ~ div a[href="/faq"]')).toBeNull()
     })
 
+    it('shows five FAQs and a link to the full list when there are more', () => {
+        const many = {
+            ...full,
+            faqs: Array.from({ length: 7 }, (_, index) => ({
+                ...full.faqs[0],
+                id: `f${String(index)}`,
+                question: `Soru ${String(index)}?`,
+            })) as LandingData['faqs'],
+        }
+        const { container } = page(many)
+        expect(container.querySelectorAll('#sss ~ div details')).toHaveLength(5)
+        expect(
+            container.querySelector('#sss ~ div a[href="/faq"]')?.textContent
+        ).toBe('Daha Fazla')
+    })
+
     it('links the solutions that have a page', () => {
         const { container } = page(full)
         const hrefs = [...container.querySelectorAll('#solutions ~ ul a')].map(
