@@ -2,13 +2,12 @@ import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
-import { CreditCard, Smartphone, Sparkles, Wallet } from 'lucide-react'
 import Image from 'next/image'
 
 import { Campaigns } from '@/components/cashback/Campaigns'
-import { InfoCards } from '@/components/InfoCards'
+import { InfoBand } from '@/components/cashback/InfoBand'
+import { Faqs } from '@/components/Faqs'
 import { JsonLd } from '@/components/JsonLd'
-import { Faqs } from '@/components/landing/Faqs'
 import { StoreBadges } from '@/components/StoreBadges'
 import { card } from '@/components/styles'
 import { getEnv } from '@/env'
@@ -19,10 +18,10 @@ import { pageMetadata } from '@/lib/metadata'
 const t = getTranslator()
 
 const STEPS = [
-    { icon: Smartphone, key: 'download' },
-    { icon: CreditCard, key: 'card' },
-    { icon: Wallet, key: 'shop' },
-    { icon: Sparkles, key: 'earn' },
+    { emoji: '📱', key: 'download' },
+    { emoji: '💳', key: 'card' },
+    { emoji: '🛍️', key: 'shop' },
+    { emoji: '💰', key: 'earn' },
 ] as const
 const FEATURES = ['noMinimum', 'instant', 'noCap'] as const
 const TERMS = [
@@ -33,7 +32,7 @@ const TERMS = [
     'end',
     'cancel',
 ] as const
-const FAQS = ['what', 'benefit', 'time', 'refund'] as const
+const FAQS = ['what', 'benefit', 'time'] as const
 
 export const metadata: Metadata = pageMetadata({
     description: t('meta.cashbackDescription'),
@@ -51,44 +50,52 @@ export default async function CashbackPage(): Promise<ReactElement> {
     }))
     const faqJsonLd = faqPageJsonLd(faqs)
     return (
-        <>
-            <section className="grid items-center gap-8 py-12 md:grid-cols-2">
-                <div>
-                    <h1 className="mb-4 text-4xl md:text-6xl">
-                        {t.rich('cashback.hero.title', {
-                            span: chunks => (
-                                <span className="text-accent font-bold">
-                                    {chunks}
-                                </span>
-                            ),
-                        })}
-                    </h1>
-                    <p className="text-muted mb-8 text-lg">
-                        {t('cashback.hero.description')}
-                    </p>
-                    <StoreBadges />
+        <div className="flex min-h-screen flex-col">
+            <section className="container mx-auto px-4 pb-16 lg:px-0">
+                <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
+                    <div>
+                        <h1 className="mb-4 text-4xl md:text-6xl">
+                            {t.rich('cashback.hero.title', {
+                                span: chunks => (
+                                    <span className="text-accent font-bold">
+                                        {chunks}
+                                    </span>
+                                ),
+                            })}
+                        </h1>
+                        <p className="text-default-600 mb-8 text-lg">
+                            {t('cashback.hero.description')}
+                        </p>
+                        <StoreBadges
+                            badgeClassName="h-full w-auto object-contain"
+                            className="flex h-9 items-start justify-start gap-2"
+                        />
+                    </div>
+                    <div className="relative">
+                        <Image
+                            alt={t('cashback.hero.imageAlt')}
+                            className="h-auto rounded-3xl"
+                            height={2000}
+                            priority
+                            src="/images/cashback.webp"
+                            width={500}
+                        />
+                    </div>
                 </div>
-                <Image
-                    alt={t('cashback.hero.imageAlt')}
-                    className="mx-auto h-auto max-h-[560px] w-auto rounded-3xl"
-                    height={2000}
-                    priority
-                    sizes="(min-width: 768px) 40vw, 80vw"
-                    src="/images/cashback.webp"
-                    width={1687}
-                />
             </section>
-            <InfoCards
+            <InfoBand
+                columns="md:grid-cols-4"
                 heading={t('cashback.steps.title')}
                 id="steps"
-                items={STEPS.map(({ icon, key }) => ({
+                items={STEPS.map(({ emoji, key }) => ({
                     description: t(`cashback.steps.items.${key}.description`),
-                    icon,
+                    emoji,
                     title: t(`cashback.steps.items.${key}.title`),
                 }))}
             />
             <Campaigns cashbacks={cashbacks} />
-            <InfoCards
+            <InfoBand
+                columns="md:grid-cols-3"
                 heading={t('cashback.features.title')}
                 id="features"
                 items={FEATURES.map(key => ({
@@ -98,26 +105,25 @@ export default async function CashbackPage(): Promise<ReactElement> {
                     title: t(`cashback.features.items.${key}.title`),
                 }))}
             />
-            <section aria-labelledby="terms" className="py-12">
-                <h2 className="mb-10 text-center text-3xl font-bold" id="terms">
+            <section
+                aria-labelledby="terms"
+                className="container mx-auto px-4 py-16 lg:px-0">
+                <h2 className="mb-12 text-center text-3xl font-bold" id="terms">
                     {t('cashback.terms.title')}
                 </h2>
-                <div className={`${card.base()} mx-auto max-w-3xl p-6`}>
-                    <ul className="list-disc space-y-4 ps-6">
+                <div className={card.base({ className: 'mx-auto max-w-3xl' })}>
+                    <ul className="list-disc space-y-4 pl-6">
                         {TERMS.map(key => (
-                            <li className="text-muted" key={key}>
+                            <li className="text-default-600" key={key}>
                                 {t(`cashback.terms.items.${key}`)}
                             </li>
                         ))}
                     </ul>
                 </div>
             </section>
-            <section aria-labelledby="faqs" className="py-12">
-                <h2 className="mb-6 text-3xl font-bold" id="faqs">
-                    {t('landing.faqs')}
-                </h2>
+            <div className="py-16">
                 <Faqs faqs={faqs} />
-            </section>
+            </div>
             {faqJsonLd ? <JsonLd data={faqJsonLd} /> : null}
             <JsonLd
                 data={breadcrumbJsonLd(env, [
@@ -125,6 +131,6 @@ export default async function CashbackPage(): Promise<ReactElement> {
                     { name: t('nav.cashback'), path: '/cashback' },
                 ])}
             />
-        </>
+        </div>
     )
 }

@@ -32,13 +32,15 @@ describe('faq page', () => {
             'Sormak istediğin bishy var mı?'
         )
         expect(
-            [...container.querySelectorAll('summary')].map(
-                node => node.textContent
-            )
+            [
+                ...container.querySelectorAll(
+                    '[data-slot="accordion-trigger"]'
+                ),
+            ].map(node => node.textContent)
         ).toEqual(['a?', 'b?'])
-        expect(container.querySelector('details p')?.className).toContain(
-            'whitespace-pre-line'
-        )
+        expect(
+            container.querySelector('[data-slot="accordion"] > div')?.className
+        ).toContain('whitespace-pre-line')
         expect(metadata.title).toBe('SSS')
         expect(metadata.alternates?.canonical).toBe('/faq')
         expect(jsonLdTypes(container)).toEqual(['FAQPage', 'BreadcrumbList'])
@@ -49,7 +51,7 @@ describe('faq page', () => {
         loadFaqs.mockResolvedValue([])
         const { container } = render(await Page())
         expect(container.querySelector('[role="status"]')).not.toBeNull()
-        expect(container.querySelector('details')).toBeNull()
+        expect(container.querySelector('h1')).toBeNull()
         expect(jsonLdTypes(container)).toEqual(['BreadcrumbList'])
         expect((await axe(container)).violations).toEqual([])
     })

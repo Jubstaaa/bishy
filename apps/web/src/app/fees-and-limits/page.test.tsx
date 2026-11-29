@@ -1,4 +1,4 @@
-import { cleanup, render } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 
@@ -54,15 +54,15 @@ describe('fees-and-limits page', () => {
     it('names free fees and unlimited limits and shows the daily limit only when it differs', async () => {
         loadLimits.mockResolvedValue(data)
         const { container } = render(await Page())
-        const fees = [...container.querySelectorAll('#fees ~ ul li')].map(
-            item => item.querySelector('p:last-child')?.textContent
-        )
+        const fees = [
+            ...container.querySelectorAll('[role="tabpanel"] li'),
+        ].map(item => item.querySelector('p:last-child')?.textContent)
         expect(fees).toEqual(['Ücretsiz', '1,5 ₺'])
-        const limits = [...container.querySelectorAll('#limits ~ ul li')].map(
-            item =>
-                [...item.querySelectorAll('dt, dd')].map(
-                    node => node.textContent
-                )
+        fireEvent.click(screen.getByRole('tab', { name: 'Hesap Limitleri' }))
+        const limits = [
+            ...container.querySelectorAll('[role="tabpanel"] li'),
+        ].map(item =>
+            [...item.querySelectorAll('dt, dd')].map(node => node.textContent)
         )
         expect(limits).toEqual([
             ['Aylık Limit', '20.000 ₺', 'Günlük Limit', '5.000 ₺'],

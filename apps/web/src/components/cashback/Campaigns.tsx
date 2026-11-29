@@ -7,6 +7,8 @@ import Image from 'next/image'
 import { card } from '@/components/styles'
 import { formatDiscount } from '@/lib/format'
 
+const CARD = card.base({ className: 'w-full gap-0 overflow-hidden p-0' })
+
 export function Campaigns({
     cashbacks,
 }: {
@@ -14,8 +16,10 @@ export function Campaigns({
 }): ReactElement {
     const t = getTranslator()
     return (
-        <section aria-labelledby="campaigns" className="py-12">
-            <h2 className="mb-10 text-center text-3xl font-bold" id="campaigns">
+        <section
+            aria-labelledby="campaigns"
+            className="container mx-auto px-4 py-16 lg:px-0">
+            <h2 className="mb-12 text-center text-3xl font-bold" id="campaigns">
                 {t('cashback.campaigns')}
             </h2>
             {cashbacks.length === 0 ? (
@@ -23,43 +27,45 @@ export function Campaigns({
                     {t('cashback.empty')}
                 </p>
             ) : (
-                <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <ul className="grid grid-cols-1 gap-8 md:grid-cols-4">
                     {cashbacks.map(cashback => (
-                        <li
-                            className={`${card.base()} overflow-hidden p-0`}
-                            key={cashback.id}>
+                        <li className={CARD} key={cashback.id}>
                             {cashback.lightImageUrl.large && (
                                 <Image
                                     alt=""
-                                    className="aspect-square w-full object-cover object-top"
+                                    className="h-auto w-full flex-none object-cover object-top"
                                     height={500}
-                                    sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
+                                    sizes="(min-width: 768px) 25vw, 90vw"
                                     src={cashback.lightImageUrl.large}
                                     width={500}
                                 />
                             )}
-                            <div className="relative px-4 pt-9 pb-5">
+                            <div className="relative px-4 py-5">
                                 {cashback.lightImageUrl.thumbnail && (
                                     <Image
                                         alt={cashback.title}
-                                        className="bg-background absolute start-1/2 top-0 size-14 -translate-x-1/2 -translate-y-1/2 rounded-full p-3 rtl:translate-x-1/2"
+                                        className="bg-background absolute top-0 left-1/2 z-10 size-14 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full p-3"
                                         height={100}
                                         src={cashback.lightImageUrl.thumbnail}
                                         width={100}
                                     />
                                 )}
-                                <p className="text-sm">
-                                    {t.rich('cashback.itemDescription', {
-                                        discount: () => (
-                                            <strong>
-                                                {formatDiscount(cashback)}
-                                            </strong>
-                                        ),
-                                        title: () => (
-                                            <strong>{cashback.title}</strong>
-                                        ),
-                                    })}
-                                </p>
+                                <div className="text-foreground flex flex-col gap-3 pt-3.5 text-sm">
+                                    <p>
+                                        {t.rich('cashback.itemDescription', {
+                                            discount: () => (
+                                                <strong>
+                                                    {formatDiscount(cashback)}
+                                                </strong>
+                                            ),
+                                            title: () => (
+                                                <strong>
+                                                    {cashback.title}
+                                                </strong>
+                                            ),
+                                        })}
+                                    </p>
+                                </div>
                             </div>
                         </li>
                     ))}
