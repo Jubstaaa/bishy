@@ -3,7 +3,6 @@
 import type { ReactElement } from 'react'
 
 import { FieldError, Input, Label, TextArea, TextField } from '@heroui/react'
-import { Turnstile } from '@marsidev/react-turnstile'
 import {
     type Control,
     Controller,
@@ -11,32 +10,9 @@ import {
     type FieldValues,
 } from 'react-hook-form'
 
-export type Outcome =
-    'idle' | 'rate-limited' | 'sent' | 'unavailable' | 'verify-failed'
+import type { Outcome } from '@/forms/submit'
 
 export type OutcomeMessages = Record<Exclude<Outcome, 'idle'>, string>
-
-export function CaptchaSlot({
-    armed,
-    onToken,
-    siteKey,
-}: {
-    armed: boolean
-    onToken: (token: string) => void
-    siteKey: string
-}): ReactElement {
-    return (
-        <div className="min-h-[65px]">
-            {armed ? (
-                <Turnstile
-                    onSuccess={onToken}
-                    options={{ language: 'tr' }}
-                    siteKey={siteKey}
-                />
-            ) : null}
-        </div>
-    )
-}
 
 export function FormStatus({
     messages,
@@ -50,38 +26,6 @@ export function FormStatus({
             {messages[outcome]}
         </p>
     )
-}
-
-export function HoneypotField(): ReactElement {
-    return (
-        <div aria-hidden className="absolute -start-[9999px]">
-            <label>
-                Fax
-                <input
-                    autoComplete="off"
-                    name="faxNumber"
-                    tabIndex={-1}
-                    type="text"
-                />
-            </label>
-        </div>
-    )
-}
-
-export async function postForm(
-    url: string,
-    body: Record<string, unknown>
-): Promise<Outcome> {
-    try {
-        const response = await fetch(url, {
-            body: JSON.stringify(body),
-            headers: { 'Content-Type': 'application/json' },
-            method: 'POST',
-        })
-        return outcomeFor(response.status)
-    } catch {
-        return 'unavailable'
-    }
 }
 
 export function TextControl<Values extends FieldValues>({
@@ -122,14 +66,4 @@ export function TextControl<Values extends FieldValues>({
             )}
         />
     )
-}
-
-function outcomeFor(status: number): Outcome {
-    if (status === 200) {
-        return 'sent'
-    }
-    if (status === 429) {
-        return 'rate-limited'
-    }
-    return status === 403 ? 'verify-failed' : 'unavailable'
 }

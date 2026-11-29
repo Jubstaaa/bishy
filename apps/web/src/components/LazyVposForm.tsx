@@ -11,7 +11,7 @@ const VposForm = dynamic(
 
 const PRELOAD_DISTANCE = '600px'
 
-export function LazyVposForm({ siteKey }: { siteKey: string }): ReactElement {
+export function LazyVposForm({ apiUrl }: { apiUrl: string }): ReactElement {
     const t = getTranslator()
     const anchor = useRef<HTMLDivElement>(null)
     const [near, setNear] = useState(false)
@@ -42,7 +42,7 @@ export function LazyVposForm({ siteKey }: { siteKey: string }): ReactElement {
                 {t('vpos.form.title')}
             </h2>
             <div className="min-h-[640px]" ref={anchor}>
-                {near ? <VposForm siteKey={siteKey} /> : null}
+                {near ? <VposForm apiUrl={apiUrl} /> : null}
             </div>
         </section>
     )

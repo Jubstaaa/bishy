@@ -4,7 +4,7 @@ import { PHONE, text } from '@/forms/contactFields'
 
 const TAX_NUMBER = /^\d{10,11}$/
 
-export const vposFields = {
+const vposFields = {
     address: text(5, 500),
     averageSales: text(1, 50),
     balanceTransferDay: z.int().min(1).max(30),

@@ -16,12 +16,7 @@ import { Controller, type useForm, useWatch } from 'react-hook-form'
 
 import type { VposValues } from '@/forms/vposFlow'
 
-import {
-    CaptchaSlot,
-    FormStatus,
-    HoneypotField,
-    TextControl,
-} from '@/components/form/shared'
+import { FormStatus, TextControl } from '@/components/form/shared'
 import { STEPS, useVposForm } from '@/forms/useVposForm'
 
 type TextName = Exclude<
@@ -73,9 +68,9 @@ const VPOS_FIELDS: readonly TextSpec[] = [
     { inputMode: 'decimal', name: 'vposRate' },
 ]
 
-export function VposForm({ siteKey }: { siteKey: string }): ReactElement {
+export function VposForm({ apiUrl }: { apiUrl: string }): ReactElement {
     const t = getTranslator()
-    const form = useVposForm()
+    const form = useVposForm(apiUrl)
     const { control, last, step } = form
     const key = STEPS[step] ?? 'company'
     const using = useWatch({ control, name: 'isUsingVpos' }) === 'yes'
@@ -99,7 +94,6 @@ export function VposForm({ siteKey }: { siteKey: string }): ReactElement {
             <form
                 className="flex max-w-xl flex-col gap-4"
                 noValidate
-                onFocusCapture={form.arm}
                 onSubmit={event => void form.submit(event)}>
                 <h3 className="text-xl font-semibold">
                     {t(`vpos.form.steps.${key}.title`)}
@@ -125,15 +119,6 @@ export function VposForm({ siteKey }: { siteKey: string }): ReactElement {
                     </>
                 )}
                 {last && <Fields control={control} specs={VPOS_FIELDS} />}
-                <HoneypotField />
-                {last && (
-                    <CaptchaSlot
-                        armed={form.armed}
-                        key={form.round}
-                        onToken={form.setToken}
-                        siteKey={siteKey}
-                    />
-                )}
                 <div className="flex gap-3">
                     <Button
                         isDisabled={step === 0}
@@ -143,9 +128,7 @@ export function VposForm({ siteKey }: { siteKey: string }): ReactElement {
                         {t('vpos.form.back')}
                     </Button>
                     {last ? (
-                        <Button
-                            isDisabled={form.token === undefined}
-                            type="submit">
+                        <Button isDisabled={form.submitting} type="submit">
                             {t('vpos.form.submit')}
                         </Button>
                     ) : (
@@ -159,9 +142,9 @@ export function VposForm({ siteKey }: { siteKey: string }): ReactElement {
                 <FormStatus
                     messages={{
                         'rate-limited': t('vpos.form.tooMany'),
+                        'rejected': t('vpos.form.rejected'),
                         'sent': t('vpos.form.sent'),
                         'unavailable': t('vpos.form.unavailable'),
-                        'verify-failed': t('vpos.form.verifyFailed'),
                     }}
                     outcome={form.outcome}
                 />

@@ -24,7 +24,7 @@ export default async function ContactPage(): Promise<ReactElement> {
     return (
         <section className="py-12">
             <h1 className="mb-6 text-3xl font-bold">{t('contact.title')}</h1>
-            <ContactForm siteKey={env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} />
+            <ContactForm apiUrl={env.API_URL} />
             <div className="mt-12">
                 <Contact />
             </div>
