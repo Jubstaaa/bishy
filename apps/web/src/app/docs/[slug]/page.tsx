@@ -26,6 +26,7 @@ export default async function CampaignDocumentPage({
         <DocumentPage
             Content={Content}
             crumbs={[{ name: frontmatter.title, path: `/docs/${slug}` }]}
+            suspense
             title={frontmatter.title}
         />
     )

@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { LOGO_PATH } from '@/config/site'
 import { getEnv } from '@/env'
 import { articleJsonLd, breadcrumbJsonLd } from '@/lib/jsonld'
+import { PROSE } from '@/mdx-components'
 
 interface Props {
     Content: ComponentType
@@ -19,7 +20,7 @@ export function PostPage({ Content, frontmatter, index }: Props): ReactElement {
     const t = getTranslator()
     const path = `${index.path}/${frontmatter.slug}`
     return (
-        <article className="py-12">
+        <article className={`py-12 ${PROSE}`}>
             <h1 className="mb-6 text-3xl font-bold">{frontmatter.title}</h1>
             <Content />
             <JsonLd
