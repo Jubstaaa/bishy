@@ -52,13 +52,26 @@ describe('handleForm', () => {
     it('answers a honeypot hit as a success without forwarding', async () => {
         const d = deps()
         const response = await handleForm(
-            post({ ...valid, website: 'http://spam' }),
+            post({ ...valid, faxNumber: 'http://spam' }),
             schema,
             d
         )
         expect(response.status).toBe(200)
         expect(d.forward).not.toHaveBeenCalled()
         expect(d.verifyTurnstile).not.toHaveBeenCalled()
+    })
+
+    it('forwards a payload whose own website field is filled', async () => {
+        const forward = vi.fn(() =>
+            Promise.resolve(new Response('{}', { status: 200 }))
+        )
+        const response = await handleForm(
+            post({ turnstileToken: 'tok', website: 'https://example.com' }),
+            z.object({ website: z.url() }),
+            { ...deps(), forward }
+        )
+        expect(response.status).toBe(200)
+        expect(forward).toHaveBeenCalledWith({ website: 'https://example.com' })
     })
 
     it('rate limits per ip before reading the body', async () => {

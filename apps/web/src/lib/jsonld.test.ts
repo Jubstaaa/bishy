@@ -73,14 +73,7 @@ describe('builders', () => {
     it('builds the FAQ page from the Faqs data and skips an empty list', () => {
         expect(faqPageJsonLd([])).toBeUndefined()
         const page = faqPageJsonLd([
-            {
-                answer: 'Evet',
-                createDate: '2026-01-01T00:00:00Z',
-                id: '1',
-                question: 'Ücretsiz mi?',
-                sequence: 1,
-                status: 1,
-            },
+            { answer: 'Evet', question: 'Ücretsiz mi?' },
         ])
         expect(page).toMatchObject({
             mainEntity: [

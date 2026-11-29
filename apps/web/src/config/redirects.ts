@@ -8,6 +8,7 @@ const LEGACY_LOCALES = ['tr', 'en'] as const
 
 const LEGACY_PAGES: readonly (readonly [string, string])[] = [
     ['/contact', '/iletisim'],
+    ['/money-transfer', '/'],
     ['/cookie-policy', '/cerez-politikasi'],
     ['/usage-agreement', '/kullanim-sozlesmesi'],
     ['/privacy-policy', '/aydinlatma-metni'],

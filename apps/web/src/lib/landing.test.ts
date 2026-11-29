@@ -1,6 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { isrFetch, loadLanding, REVALIDATE_SECONDS } from './landing'
+import {
+    isrFetch,
+    loadCardTypes,
+    loadCashbacks,
+    loadFaqs,
+    loadLimits,
+    REVALIDATE_SECONDS,
+} from './landing'
 
 const BASE = 'https://api.example.com'
 
@@ -105,17 +112,22 @@ afterEach(() => {
     vi.unstubAllEnvs()
 })
 
-describe('loadLanding', () => {
-    it('returns the four sections and asks Next to revalidate every hour', async () => {
+describe('landing loaders', () => {
+    it('map each endpoint and ask Next to revalidate every hour', async () => {
         const fetchMock = respondWith(payloads)
         vi.stubGlobal('fetch', fetchMock)
 
-        const data = await loadLanding(BASE)
+        const [cashbacks, cardTypes, faqs, limits] = await Promise.all([
+            loadCashbacks(BASE),
+            loadCardTypes(BASE),
+            loadFaqs(BASE),
+            loadLimits(BASE),
+        ])
 
-        expect(data.cashbacks.map(item => item.title)).toEqual(['Kampanya'])
-        expect(data.cardTypes.map(item => item.name)).toEqual(['Sanal'])
-        expect(data.faqs.map(item => item.question)).toEqual(['Soru?'])
-        expect(data.limits.limits[0]?.daily).toBe(5000)
+        expect(cashbacks.map(item => item.title)).toEqual(['Kampanya'])
+        expect(cardTypes.map(item => item.name)).toEqual(['Sanal'])
+        expect(faqs.map(item => item.question)).toEqual(['Soru?'])
+        expect(limits.limits[0]?.daily).toBe(5000)
         expect(fetchMock).toHaveBeenCalledTimes(4)
         for (const call of fetchMock.mock.calls as [Request, RequestInit][]) {
             expect(call[1]).toMatchObject({ next: { revalidate: 3600 } })
@@ -124,12 +136,13 @@ describe('loadLanding', () => {
         }
     })
 
-    it('rejects while serving so the last good page stays cached', async () => {
+    it('reject while serving so the last good page stays cached', async () => {
         vi.stubGlobal('fetch', respondWith({}))
-        await expect(loadLanding(BASE)).rejects.toThrow()
+        await expect(loadCashbacks(BASE)).rejects.toThrow()
+        await expect(loadLimits(BASE)).rejects.toThrow()
     })
 
-    it('renders empty sections at build time when the API is unreachable', async () => {
+    it('return empty data at build time when the API is unreachable', async () => {
         vi.stubEnv('NEXT_PHASE', 'phase-production-build')
         vi.spyOn(console, 'error').mockImplementation(() => undefined)
         vi.stubGlobal(
@@ -137,15 +150,16 @@ describe('loadLanding', () => {
             vi.fn(() => Promise.reject(new Error('offline')))
         )
 
-        await expect(loadLanding(BASE)).resolves.toEqual({
-            cardTypes: [],
-            cashbacks: [],
-            faqs: [],
-            limits: { fees: [], limits: [] },
+        await expect(loadCashbacks(BASE)).resolves.toEqual([])
+        await expect(loadCardTypes(BASE)).resolves.toEqual([])
+        await expect(loadFaqs(BASE)).resolves.toEqual([])
+        await expect(loadLimits(BASE)).resolves.toEqual({
+            fees: [],
+            limits: [],
         })
     })
 
-    it('keeps the good sections when one endpoint fails at build time', async () => {
+    it('keep the good endpoints when one fails at build time', async () => {
         vi.stubEnv('NEXT_PHASE', 'phase-production-build')
         vi.spyOn(console, 'error').mockImplementation(() => undefined)
         vi.stubGlobal(
@@ -153,9 +167,8 @@ describe('loadLanding', () => {
             respondWith({ '/Customer/Faqs': payloads['/Customer/Faqs'] })
         )
 
-        const data = await loadLanding(BASE)
-        expect(data.faqs).toHaveLength(1)
-        expect(data.cashbacks).toEqual([])
+        await expect(loadFaqs(BASE)).resolves.toHaveLength(1)
+        await expect(loadCashbacks(BASE)).resolves.toEqual([])
     })
 })
 

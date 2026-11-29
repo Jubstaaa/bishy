@@ -12,7 +12,7 @@ import { dirname, extname, join, relative, resolve } from 'node:path'
 import {
     type AssetEntry,
     COMMITTED_MANIFEST,
-    MAX_COMMITTED_BYTES,
+    maxBytes,
 } from '../src/config/assets'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -74,7 +74,7 @@ function sync(source: string): void {
             continue
         }
         const entry = describe(path, key)
-        if (entry.size > MAX_COMMITTED_BYTES) {
+        if (entry.size > maxBytes(key)) {
             skipped.push(key)
         } else {
             const target = join(PUBLIC, key)
@@ -87,7 +87,7 @@ function sync(source: string): void {
     console.log(`${committed.length} files copied`)
     if (skipped.length > 0) {
         throw new Error(
-            `Over ${MAX_COMMITTED_BYTES} bytes, not copied: ${skipped.join(', ')}`
+            `Over the size limit, not copied: ${skipped.join(', ')}`
         )
     }
 }

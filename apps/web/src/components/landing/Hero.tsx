@@ -4,39 +4,12 @@ import { getTranslator } from '@bishy/i18n'
 import Image from 'next/image'
 import { preload } from 'react-dom'
 
+import type { Stores } from '@/lib/stores'
+
 import { HeroSequence } from '@/components/landing/HeroSequence'
+import { StoreBadges } from '@/components/StoreBadges'
 import { DESKTOP_QUERY, MOBILE_QUERY } from '@/config/heroMedia'
 import { posterSrc } from '@/lib/sequence'
-
-export interface Stores {
-    appStore: string | undefined
-    huawei: string | undefined
-    playStore: string | undefined
-}
-
-const BADGES = [
-    {
-        height: 48,
-        key: 'appStore',
-        name: 'App Store',
-        src: '/images/apple-logo-en.png',
-        width: 181,
-    },
-    {
-        height: 48,
-        key: 'playStore',
-        name: 'Google Play',
-        src: '/images/google-logo-en.png',
-        width: 162,
-    },
-    {
-        height: 48,
-        key: 'huawei',
-        name: 'AppGallery',
-        src: '/images/huawei-logo-en.png',
-        width: 160,
-    },
-] as const
 
 export function Hero({ stores }: { stores: Stores }): ReactElement {
     const t = getTranslator()
@@ -63,24 +36,9 @@ export function Hero({ stores }: { stores: Stores }): ReactElement {
                         {t('home.subtitle')}
                     </p>
                     <p className="mt-8 font-semibold">{t('home.cta')}</p>
-                    <ul className="mt-3 flex flex-wrap items-center gap-4">
-                        {BADGES.map(badge => {
-                            const href = stores[badge.key]
-                            return href ? (
-                                <li key={badge.key}>
-                                    <a href={href}>
-                                        <Image
-                                            alt={badge.name}
-                                            className="h-12 w-auto"
-                                            height={badge.height}
-                                            src={badge.src}
-                                            width={badge.width}
-                                        />
-                                    </a>
-                                </li>
-                            ) : null
-                        })}
-                    </ul>
+                    <div className="mt-3">
+                        <StoreBadges stores={stores} />
+                    </div>
                 </div>
                 <Image
                     alt=""

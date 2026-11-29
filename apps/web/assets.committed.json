@@ -6,6 +6,24 @@
         "size": 6445
     },
     {
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "key": "docs/birseysel-musteri-hakem-heyetine-iliskin-esas-ve-usulleri-hakkinda-yonetmelik-.docx",
+        "sha256": "8f17340f2aae191795ff1c2047e85745b0c2dbf5a0267d943a94ebc265d0f4b3",
+        "size": 45050
+    },
+    {
+        "contentType": "application/pdf",
+        "key": "docs/hakem-heyeti-brosur.pdf",
+        "sha256": "cf400a1f6d626f099c47c7789f7b38dc002dce1c910289ec9436b408539c1a79",
+        "size": 1119601
+    },
+    {
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "key": "docs/internet-sitesinde-alacak-bilgilendirme-metni-.docx",
+        "sha256": "4771f71b4d2f942bd2cf9f481db0f0e3f8597401d79730824eceb022eeb09d91",
+        "size": 22899
+    },
+    {
         "contentType": "image/png",
         "key": "favicon-96x96.png",
         "sha256": "131a6efb391997dd4e268848f74747f76f2ace29d890fc9a337ae4fd393c03e5",
@@ -16,6 +34,24 @@
         "key": "images/apple-logo-en.png",
         "sha256": "3baefbae3cabf9521a03af506beff264f4df68a00ff7d52aa2640f801b65db25",
         "size": 8763
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/card.webp",
+        "sha256": "5b328ce7b6c867fe02cd43db7058fe54fb6c8befb303410f9548f7dd7f2900bc",
+        "size": 238782
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/cashback_mockup.webp",
+        "sha256": "29e07b4ea8125a78a94f0f884a39c4ae9dbd1c36c26bfc634b744f1b433af16e",
+        "size": 413990
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/cashback.webp",
+        "sha256": "605a61817bb8448100e70cc27d87155affa652958477a008d17374a7c4f19af4",
+        "size": 191186
     },
     {
         "contentType": "image/png",
@@ -48,6 +84,60 @@
         "size": 58364
     },
     {
+        "contentType": "image/webp",
+        "key": "images/landing_accounts.webp",
+        "sha256": "c0b54b4bbfb36a5e98fa2462255aba637ee3cfdc4a463e81de23fca4926a17f2",
+        "size": 249502
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/landing_cashback.webp",
+        "sha256": "30cfb7858ca4516f2828144ac83afd1ce3a185be90116e050a041f0678500504",
+        "size": 42586
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/landing_features.webp",
+        "sha256": "8ea5d8df67db6c050a7993fd0f74b78be8810f40e8409329ea83ea2743713c9f",
+        "size": 97898
+    },
+    {
+        "contentType": "image/png",
+        "key": "images/lock.png",
+        "sha256": "68309197c466f9435b498510edb93268e9797db330c9d3a8c73dcfe139a551c5",
+        "size": 71912
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/merchant.webp",
+        "sha256": "05eb6a4f3561a9b3961e82610a8912867264f8339c4d27d09f0b34ed556bad40",
+        "size": 10990
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/pay_with_link_hero.webp",
+        "sha256": "b49213802a13ed5693ba8ac4db782862d28b7c52774e8b19be220d5d17da42dd",
+        "size": 206902
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/pay_with_link-2.webp",
+        "sha256": "4d1ababd3818f1df8d6dcf38756d49275dd914f57ec7492d002ac6f5dbead3e5",
+        "size": 53420
+    },
+    {
+        "contentType": "image/png",
+        "key": "images/qr.png",
+        "sha256": "be255dcce444317ed50013110ca671f1c77eb0f2b9ea538955b2b6cd980a1b82",
+        "size": 1174
+    },
+    {
+        "contentType": "image/png",
+        "key": "images/secure_star.png",
+        "sha256": "c089578ab1c9fb6b6b533537ea71135b54a199a20b0281a1db0421992d91060b",
+        "size": 212201
+    },
+    {
         "contentType": "image/jpeg",
         "key": "images/sequence/desktop/tr/frame_0.jpg",
         "sha256": "93e6620160af7318b72600b603d32218c1296dee64b09c84d611bcd00d4fe148",
@@ -58,6 +148,30 @@
         "key": "images/sequence/mobile/tr/frame_0.jpg",
         "sha256": "8a76e2fbe613c4c91f0eba875c55c4552e8405ad889ee8a0a0abc38ef49cfee9",
         "size": 80590
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/vpos_hero.webp",
+        "sha256": "09450fe086ec3793f3c73ffaa2ec506b3602df8f3b69b205f63c92839bd3003b",
+        "size": 45612
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/vpos-1.webp",
+        "sha256": "631adeed5946b6bb7a724aafe2a7754b8d17577ff157d1b7f7717f68f8f41720",
+        "size": 57050
+    },
+    {
+        "contentType": "image/jpeg",
+        "key": "images/vpos-2.jpg",
+        "sha256": "5b1cd102191c99e4d0eea6b77f8a3c65df7becb972c965bc3be97a241a95dcd7",
+        "size": 67615
+    },
+    {
+        "contentType": "image/webp",
+        "key": "images/vpos-3.webp",
+        "sha256": "772fdc713a053b7da496fbfdc3f5d14a37fbf6b0837e6cf3860336b69afdb712",
+        "size": 75562
     },
     {
         "contentType": "image/png",

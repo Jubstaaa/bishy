@@ -46,4 +46,26 @@ describe('redirects', () => {
         const catchAll = redirects.findIndex(r => r.source === '/tr/:path*')
         expect(specific).toBeLessThan(catchAll)
     })
+
+    it('keeps the old page URLs working with and without the locale prefix', () => {
+        const map = new Map(redirects.map(r => [r.source, r.destination]))
+        for (const locale of ['tr', 'en']) {
+            expect(map.get(`/${locale}/:path*`)).toBe('/:path*')
+            expect(map.get(`/${locale}/money-transfer`)).toBe('/')
+            expect(map.get(`/${locale}/contact`)).toBe('/iletisim')
+        }
+        expect(map.get('/money-transfer')).toBe('/')
+        for (const path of [
+            '/bishy-card',
+            '/cashback',
+            '/faq',
+            '/fees-and-limits',
+            '/pay-with-link',
+            '/todeb-hakem-heyeti',
+            '/vpos',
+        ]) {
+            expect(ROUTES.map(route => route.path)).toContain(path)
+            expect(map.has(path)).toBe(false)
+        }
+    })
 })

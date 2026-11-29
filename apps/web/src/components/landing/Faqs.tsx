@@ -2,29 +2,37 @@ import type { Faq } from '@bishy/api'
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
+import Link from 'next/link'
 
-import { card } from '@/components/styles'
+import { card, primaryAction } from '@/components/styles'
 
-export function Faqs({ faqs }: { faqs: readonly Faq[] }): null | ReactElement {
+export function Faqs({
+    faqs,
+    limit,
+}: {
+    faqs: readonly Pick<Faq, 'answer' | 'id' | 'question'>[]
+    limit?: number
+}): null | ReactElement {
     const t = getTranslator()
     if (faqs.length === 0) {
         return null
     }
+    const shown = limit === undefined ? faqs : faqs.slice(0, limit)
     return (
-        <section aria-labelledby="sss" className="py-8">
-            <h2 className="mb-6 text-2xl font-semibold" id="sss">
-                {t('landing.faqs')}
-            </h2>
-            <div className="space-y-3">
-                {faqs.map(faq => (
-                    <details className={card.base()} key={faq.id}>
-                        <summary className="cursor-pointer font-medium">
-                            {faq.question}
-                        </summary>
-                        <p className="mt-2">{faq.answer}</p>
-                    </details>
-                ))}
-            </div>
-        </section>
+        <div className="space-y-3">
+            {shown.map(faq => (
+                <details className={card.base()} key={faq.id}>
+                    <summary className="cursor-pointer font-medium">
+                        {faq.question}
+                    </summary>
+                    <p className="mt-2 whitespace-pre-line">{faq.answer}</p>
+                </details>
+            ))}
+            {shown.length < faqs.length && (
+                <Link className={primaryAction} href="/faq">
+                    {t('home.more')}
+                </Link>
+            )}
+        </div>
     )
 }

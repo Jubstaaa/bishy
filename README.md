@@ -4,7 +4,7 @@ Web front end of Bishy, a Turkish multi-currency wallet: the marketing site and,
 
 ## Features
 
-- `apps/web`: the marketing site, Next.js 16 deployed to a Cloudflare Worker with OpenNext. Landing data (campaigns, card types, limits, FAQ) is fetched in Server Components and refreshed by ISR every 5 minutes, so editing it in the back-office needs no rebuild.
+- `apps/web`: the marketing site, Next.js 16 deployed to a Cloudflare Worker with OpenNext. Landing data (campaigns, card types, limits, FAQ) is fetched in Server Components and refreshed by ISR every hour, so editing it in the back-office needs no rebuild. Pages: home, `/cashback`, `/bishy-card`, `/fees-and-limits`, `/faq`, `/todeb-hakem-heyeti`, `/pay-with-link`, `/vpos` (with the application form), `/iletisim`, the legal documents, blog, press and projects; the old URLs are unchanged, and the legacy `/tr` and `/en` prefixes redirect.
 - `packages/ui`: HeroUI v3 theme with the brand tokens (blue `#008CFF`, light primary `#088CFF`, dark primary `#006FEE`) and the Maven Pro font setup.
 - `packages/i18n`: Turkish message catalog with typed keys on `use-intl`. There is no locale path prefix; adding a locale means adding a catalog and a negotiation step.
 - `packages/api`: typed client, Zod schemas and TanStack Query options generated from the committed OpenAPI snapshot.
@@ -76,7 +76,7 @@ The prose of the archived Next.js site was moved byte for byte into `packages/co
 
 ### Assets
 
-The original artwork of the old site is kept untouched, and only what the implemented pages reference is carried over. Twelve files under 1 MiB (0.5 MB: the logo, the store badges, the hero mockup, the two hero poster frames and the icons) are committed under `apps/web/public`, and `assets.committed.json` records the sha256 of each; a test fails when a committed file differs from it or when no code references it. `bun run assets:sync <old public dir>` copies the files the code references from the old project's `public` folder and rewrites the manifest; everything else in the old folder (dashboard-only art, the English frames, files no page used) stays in the archived repository until a page needs it. Maven Pro comes from `@fontsource-variable/maven-pro`: its advance widths match the old project's TTF files for all six weights, so the old font files are not copied. The old site showed the English store badges (`*-en.png`) on its Turkish pages, and the new one does the same.
+The original artwork of the old site is kept untouched, and only what the implemented pages reference is carried over. Thirty-one files (3.9 MB: the logos, store badges, hero mockup and poster frames, icons, the artwork of the home sections, the Bishy Kart, cashback, Sanal POS and Link ile Öde pages, and the three TÖDEB Hakem Heyeti documents under `docs`) are committed under `apps/web/public`, and `assets.committed.json` records the sha256 of each; a test fails when a committed file differs from it or when no code references it. Images stay under 1 MiB; files under `docs/` may reach 2 MiB because the arbitration board brochure is 1.07 MiB. `bun run assets:sync <old public dir>` copies the files the code references from the old project's `public` folder and rewrites the manifest; everything else in the old folder (dashboard-only art, the English frames, `step1.jpg` to `step3.jpg`, which no page of the old site referenced, files no page used) stays in the archived repository until a page needs it. Maven Pro comes from `@fontsource-variable/maven-pro`: its advance widths match the old project's TTF files for all six weights, so the old font files are not copied. The old site showed the English store badges (`*-en.png`) on its Turkish pages, and the new one does the same.
 
 ### Hero video
 
@@ -84,7 +84,7 @@ The old hero scrolled through 158 desktop and 153 mobile JPEG frames (27 MB and 
 
 ### Pages and data
 
-The home page sets `revalidate = 3600` and loads data through `packages/api`. At build time an unreachable API renders the section empty; while serving, a failed revalidation throws so Next keeps the last good page. A cold cache with an unreachable API therefore answers 500 instead of an empty page.
+The home page and every data page (`/cashback`, `/bishy-card`, `/fees-and-limits`, `/faq`) set `revalidate = 3600` and load their own endpoint through `packages/api` (`loadCashbacks`, `loadCardTypes`, `loadLimits`, `loadFaqs`), so a page fetches only what it shows: the home page two endpoints, each other page one. FAQ structured data is emitted only on the pages that show the questions (`/faq` and `/cashback`). At build time an unreachable API renders the section empty; while serving, a failed revalidation throws so Next keeps the last good page. A cold cache with an unreachable API therefore answers 500 instead of an empty page.
 
 ### SEO and security
 
@@ -114,7 +114,7 @@ One time setup:
 
 ### ISR cache (KV)
 
-OpenNext's incremental cache is the KV namespace bound as `NEXT_INC_CACHE_KV` (`kvIncrementalCache` in `open-next.config.ts`). There is no R2, D1 or Durable Object. Deploys write the prerendered pages into it (`populateCache`), and a revalidation writes the refreshed page and its four fetch results back. The KV free plan allows 1,000 writes and 100,000 reads per day per account. A revalidation happens at most once per 3600 seconds and only when someone visits, and it writes one page entry plus four fetch entries: at most 24 revalidations and 120 writes a day, far below the free write limit, and reads are far below the read limit. If the write limit is ever hit, writes fail while stale pages keep being served; the option is the Workers Paid plan. The dev Worker shares the account quota.
+OpenNext's incremental cache is the KV namespace bound as `NEXT_INC_CACHE_KV` (`kvIncrementalCache` in `open-next.config.ts`). There is no R2, D1 or Durable Object. Deploys write the prerendered pages into it (`populateCache`), and a revalidation writes the refreshed page and the fetch results it needs back. The KV free plan allows 1,000 writes and 100,000 reads per day per account. Each of the five data pages (home, cashback, Bishy Kart, fees and limits, FAQ) revalidates at most once per 3600 seconds and only when someone visits, and the four endpoints are cached once each however many pages use them: at most 5 page entries and 4 fetch entries an hour, 216 writes a day, below the free write limit even with the dev Worker sharing it, and reads are far below the read limit. If the write limit is ever hit, writes fail while stale pages keep being served; the option is the Workers Paid plan. The dev Worker shares the account quota.
 
 ### Worker size
 
