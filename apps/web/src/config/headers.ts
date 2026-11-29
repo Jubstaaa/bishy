@@ -1,3 +1,5 @@
+import { CONTRACT_PATH } from './contract'
+
 export interface Header {
     key: string
     value: string
@@ -6,10 +8,12 @@ export interface Header {
 export interface HeaderOptions {
     apiOrigin?: string
     deployEnv: 'dev' | 'production'
-    development: boolean
 }
 
-type PolicyOptions = Pick<HeaderOptions, 'apiOrigin' | 'development'>
+export interface HeaderRule {
+    headers: Header[]
+    source: string
+}
 
 const BEACON = 'https://static.cloudflareinsights.com'
 
@@ -44,19 +48,12 @@ const PERMISSIONS = [
     'usb',
 ].map(feature => `${feature}=()`)
 
-export function contentSecurityPolicy({
-    apiOrigin,
-    development,
-}: PolicyOptions): string {
-    const script = ["'self'", "'unsafe-inline'", BEACON]
-    if (development) {
-        script.push("'unsafe-eval'")
-    }
+export function contentSecurityPolicy(apiOrigin?: string): string {
     return [
         ...COMMON_DIRECTIVES,
         connectSrc(apiOrigin),
-        `script-src ${script.join(' ')}`,
-        ...(development ? [] : ['upgrade-insecure-requests']),
+        `script-src 'self' 'unsafe-inline' ${BEACON}`,
+        'upgrade-insecure-requests',
     ].join('; ')
 }
 
@@ -67,9 +64,12 @@ export function contractHeaders(): Header[] {
     ]
 }
 
-export function mediaCacheHeaders(): Header[] {
+export function headerRules(options: HeaderOptions): HeaderRule[] {
     return [
-        { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        { headers: securityHeaders(options), source: '/*' },
+        { headers: immutableCacheHeaders(), source: '/_next/static/*' },
+        { headers: immutableCacheHeaders(), source: '/media/*' },
+        { headers: contractHeaders(), source: CONTRACT_PATH },
     ]
 }
 
@@ -77,7 +77,7 @@ export function securityHeaders(options: HeaderOptions): Header[] {
     return [
         {
             key: 'Content-Security-Policy',
-            value: contentSecurityPolicy(options),
+            value: contentSecurityPolicy(options.apiOrigin),
         },
         {
             key: 'Content-Security-Policy-Report-Only',
@@ -105,4 +105,10 @@ export function strictScriptPolicy(apiOrigin?: string): string {
         connectSrc(apiOrigin),
         `script-src 'self' ${BEACON}`,
     ].join('; ')
+}
+
+function immutableCacheHeaders(): Header[] {
+    return [
+        { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+    ]
 }

@@ -23,7 +23,3 @@ export async function loadDocument(
     }
     return load()
 }
-
-export function slugParams(loaders: Loaders): { slug: string }[] {
-    return Object.keys(loaders).map(slug => ({ slug }))
-}

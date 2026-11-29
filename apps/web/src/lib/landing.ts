@@ -9,58 +9,40 @@ import {
     type Limits,
 } from '@bishy/api'
 
-export const REVALIDATE_SECONDS = 3600
-
 const EMPTY_LIMITS: Limits = { fees: [], limits: [] }
 
-export function isrFetch(
-    input: Parameters<typeof fetch>[0],
-    init?: Parameters<typeof fetch>[1]
-): Promise<Response> {
-    return fetch(input, { ...init, next: { revalidate: REVALIDATE_SECONDS } })
-}
-
 export function loadCardTypes(baseUrl: string): Promise<CardType[]> {
-    return section(() => fetchCardTypes(options(baseUrl)), [])
+    return section('card types', () => fetchCardTypes({ baseUrl }), [])
 }
 
 export function loadCashbacks(baseUrl: string): Promise<Cashback[]> {
-    return section(() => fetchCashbacks(options(baseUrl)), [])
+    return section('cashbacks', () => fetchCashbacks({ baseUrl }), [])
 }
 
 export function loadFaqs(baseUrl: string): Promise<Faq[]> {
-    return section(() => fetchFaqs(options(baseUrl)), [])
+    return section('FAQs', () => fetchFaqs({ baseUrl }), [])
 }
 
 export function loadLimits(baseUrl: string): Promise<Limits> {
-    return section(() => fetchLimits(options(baseUrl)), EMPTY_LIMITS)
-}
-
-function isBuilding(): boolean {
-    return process.env.NEXT_PHASE === 'phase-production-build'
-}
-
-function options(baseUrl: string): { baseUrl: string; fetch: typeof isrFetch } {
-    return { baseUrl, fetch: isrFetch }
+    return section(
+        'fees and limits',
+        () => fetchLimits({ baseUrl }),
+        EMPTY_LIMITS
+    )
 }
 
 async function section<Value>(
+    name: string,
     load: () => Promise<Value>,
     empty: Value
 ): Promise<Value> {
     try {
         return await load()
     } catch (error) {
-        if (isBuilding()) {
-            console.error(
-                'Landing data unavailable at build time:',
-                String(error instanceof Error ? error.message : error).slice(
-                    0,
-                    200
-                )
-            )
-            return empty
-        }
-        throw error
+        console.warn(
+            `Build warning: ${name} could not be loaded from the API, so the page is built with its empty state:`,
+            String(error instanceof Error ? error.message : error).slice(0, 200)
+        )
+        return empty
     }
 }

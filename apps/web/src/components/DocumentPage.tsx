@@ -1,5 +1,5 @@
 import type { MDXComponents } from 'mdx/types'
-import type { ComponentType, ReactElement } from 'react'
+import type { ComponentType, ReactElement, ReactNode } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 
@@ -12,7 +12,7 @@ interface Props {
     components?: MDXComponents
     Content: ComponentType<{ components?: MDXComponents }>
     crumbs: readonly Crumb[]
-    notice?: string
+    notice?: ReactNode
     title: string
 }
 
@@ -26,13 +26,7 @@ export function DocumentPage({
     const t = getTranslator()
     return (
         <article aria-label={title} className={`py-12 ${PROSE}`}>
-            {notice === undefined ? null : (
-                <p
-                    className="border-separator bg-overlay rounded-lg border px-4 py-3 text-sm"
-                    role="note">
-                    {notice}
-                </p>
-            )}
+            {notice}
             <Content components={components} />
             <JsonLd
                 data={breadcrumbJsonLd(getEnv(), [
