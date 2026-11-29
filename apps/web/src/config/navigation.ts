@@ -7,10 +7,12 @@ export interface NavLink {
 
 export const HEADER_LINKS: readonly NavLink[] = [
     { href: '/', label: 'home' },
+    { href: '/cashback', label: 'cashback' },
     { href: '/bishy-card', label: 'card' },
     { href: '/iletisim', label: 'contact' },
 ]
 
 export const PRODUCT_LINKS: readonly NavLink[] = [
+    { href: '/cashback', label: 'cashback' },
     { href: '/bishy-card', label: 'card' },
 ]

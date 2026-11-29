@@ -74,7 +74,7 @@ export function breadcrumbJsonLd(
 }
 
 export function faqPageJsonLd(
-    faqs: readonly Faq[]
+    faqs: readonly Pick<Faq, 'answer' | 'question'>[]
 ): undefined | WithContext<FAQPage> {
     if (faqs.length === 0) {
         return undefined

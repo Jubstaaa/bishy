@@ -10,7 +10,7 @@ export function Faqs({
     faqs,
     limit,
 }: {
-    faqs: readonly Faq[]
+    faqs: readonly Pick<Faq, 'answer' | 'id' | 'question'>[]
     limit?: number
 }): null | ReactElement {
     const t = getTranslator()

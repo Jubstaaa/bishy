@@ -30,6 +30,12 @@
         "size": 413990
     },
     {
+        "contentType": "image/webp",
+        "key": "images/cashback.webp",
+        "sha256": "605a61817bb8448100e70cc27d87155affa652958477a008d17374a7c4f19af4",
+        "size": 191186
+    },
+    {
         "contentType": "image/png",
         "key": "images/company-logo.png",
         "sha256": "66c975cf9e4fb5f0656d9c6a0e84ca3b11aab97dc2c781faedf1200d36b2be50",

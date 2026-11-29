@@ -40,6 +40,7 @@ export const ROUTES: readonly SiteRoute[] = [
     { changeFrequency: 'daily', path: '/', priority: 1 },
     { changeFrequency: 'yearly', path: '/about-us', priority: 0.6 },
     { changeFrequency: 'yearly', path: '/iletisim', priority: 0.6 },
+    { changeFrequency: 'weekly', path: '/cashback', priority: 0.8 },
     { changeFrequency: 'weekly', path: '/bishy-card', priority: 0.8 },
     { changeFrequency: 'weekly', path: '/blogs', priority: 0.5 },
     { changeFrequency: 'weekly', path: '/press-releases', priority: 0.5 },
