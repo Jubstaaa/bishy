@@ -69,6 +69,10 @@ Apps import packages by workspace name and reach their own code through the `@/`
 
 `packages/api/openapi.json` is a committed snapshot and the generated code in `packages/api/src/generated` is committed too, exactly as written by `@hey-api/openapi-ts`, so no step has to generate before typecheck. Pull requests fail when the committed output differs from a fresh generation. Responses and requests are validated with the generated Zod schemas. The few operations whose response is still untyped in the spec (today `/Common/Accounts/Limits`) are read through `packages/api/src/pendingBackendTyping.ts`; a test fails once the spec types them, which is the signal to delete the stub. See `packages/api/README.md`.
 
+### Assets
+
+The original artwork of the old site is kept untouched. Files under 1 MiB (84 files, 9.7 MB: logos, store badges, mockups, icons, sounds, documents) are committed under `apps/web/public`, and `assets.committed.json` records the sha256 of each; a test fails when a committed file differs from it. The 628 larger files (the hero frame sequences, 158 desktop and 153 mobile frames in `en` and `tr`, and six files over 1 MiB, 134 MB in total) are not in git: `assets.remote.json` records their keys and sha256, and the pages read them from `ASSET_BASE_URL`. `bun run assets:sync <old public dir>` rebuilds both manifests from the old project's `public` folder; `bun run assets:upload <old public dir> <dev|production>` verifies every checksum, then puts the original objects into the R2 bucket `bishy-assets-dev` or `bishy-assets` with `wrangler r2 object put` (needs the Cloudflare token). In production the browser receives AVIF or WebP derivatives of the same artwork through Cloudflare image transformations (`/cdn-cgi/image`), at the original width; the originals stay in R2. The hero poster is the first frame, lazy and below the fold; the other frames start loading when the section nears the viewport and swap on scroll without re-rendering. Maven Pro comes from `@fontsource-variable/maven-pro`: its advance widths match the old project's TTF files for all six weights, so the old font files are not copied.
+
 ### Pages and data
 
 The home page sets `revalidate = 300` and loads data through `packages/api`. At build time an unreachable API renders the section empty; while serving, a failed revalidation throws so Next keeps the last good page. A cold cache with an unreachable API therefore answers 500 instead of an empty page.
@@ -94,7 +98,7 @@ One time setup:
 
 1. Repository variable `CLOUDFLARE_DEPLOY` set to `true`; repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts and R2 edit) and `CLOUDFLARE_ACCOUNT_ID`.
 2. Repository variable `APP_ID` and secret `APP_PRIVATE_KEY` of the GitHub App used by release-please.
-3. R2 buckets `bishy-web-opennext-cache` and `bishy-web-opennext-cache-dev` (OpenNext incremental cache).
+3. R2 buckets `bishy-web-opennext-cache` and `bishy-web-opennext-cache-dev` (OpenNext incremental cache), and `bishy-assets` and `bishy-assets-dev` (hero frames) with custom domains `assets.bishy.com.tr` and `testassets.bishy.com.tr`; then run `bun run assets:upload` once per bucket. Enable Cloudflare image transformations on the zone, otherwise `/cdn-cgi/image` URLs return 404.
 4. Worker secret `TURNSTILE_SECRET_KEY` for both Workers (`bunx wrangler secret put TURNSTILE_SECRET_KEY` with and without `--env dev`), and real Turnstile site keys in `.env.*` and `wrangler.jsonc`.
 5. The Workers Rate Limiting namespaces `1001` and `1002` in `wrangler.jsonc` must be unique in the account.
 6. A zone rule that lets the Worker reach `API_URL`: the API zone currently answers non-browser clients with a Cloudflare challenge, which makes the landing sections render empty.
