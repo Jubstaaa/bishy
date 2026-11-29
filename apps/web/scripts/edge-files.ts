@@ -1,10 +1,14 @@
+import { loadEnvConfig } from '@next/env'
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { edgeFiles } from '../src/config/edgeFiles'
 import { parseEnv } from '../src/env'
 
-const OUT = join(import.meta.dirname, '..', 'out')
+const ROOT = join(import.meta.dirname, '..')
+const OUT = join(ROOT, 'out')
+
+loadEnvConfig(ROOT, false)
 
 const env = parseEnv(process.env)
 const files = edgeFiles({
