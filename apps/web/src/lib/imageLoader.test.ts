@@ -17,14 +17,15 @@ describe('cloudflareImageLoader', () => {
         expect(loader({ src: '/a.png', width: 640 })).toBe(
             '/cdn-cgi/image/width=640,quality=75,format=auto/a.png'
         )
-        expect(
-            loader({
-                quality: 50,
-                src: 'https://cdn.example.com/b.jpg',
-                width: 96,
-            })
-        ).toBe(
-            '/cdn-cgi/image/width=96,quality=50,format=auto/https://cdn.example.com/b.jpg'
+        expect(loader({ quality: 50, src: '/b.jpg', width: 96 })).toBe(
+            '/cdn-cgi/image/width=96,quality=50,format=auto/b.jpg'
         )
+    })
+
+    it('leaves images from other origins untouched', () => {
+        vi.stubEnv('CF_IMAGE_DELIVERY', 'true')
+        expect(
+            loader({ src: 'https://cdn.example.com/b.webp', width: 640 })
+        ).toBe('https://cdn.example.com/b.webp')
     })
 })
