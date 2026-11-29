@@ -81,10 +81,7 @@ export function VposForm({ siteKey }: { siteKey: string }): ReactElement {
     const using = useWatch({ control, name: 'isUsingVpos' }) === 'yes'
 
     return (
-        <section aria-labelledby="form-title" className="py-12" id="form">
-            <h2 className="mb-6 text-3xl font-bold" id="form-title">
-                {t('vpos.form.title')}
-            </h2>
+        <>
             <ol
                 aria-label={t('vpos.form.progress')}
                 className="mb-8 flex flex-wrap gap-x-6 gap-y-2">
@@ -169,7 +166,7 @@ export function VposForm({ siteKey }: { siteKey: string }): ReactElement {
                     outcome={form.outcome}
                 />
             </form>
-        </section>
+        </>
     )
 }
 

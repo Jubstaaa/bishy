@@ -6,6 +6,7 @@ import { Banknote, CreditCard, Percent, ShieldCheck } from 'lucide-react'
 
 import { InfoCards } from '@/components/InfoCards'
 import { JsonLd } from '@/components/JsonLd'
+import { LazyVposForm } from '@/components/LazyVposForm'
 import {
     accent,
     accentOnNewLine,
@@ -13,7 +14,6 @@ import {
     PosHero,
     SupportBand,
 } from '@/components/pos/Bands'
-import { VposForm } from '@/components/VposForm'
 import { getEnv } from '@/env'
 import { breadcrumbJsonLd } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/metadata'
@@ -94,7 +94,7 @@ export default function VposPage(): ReactElement {
                 })}
                 title={t('vpos.communication.title')}
             />
-            <VposForm siteKey={env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} />
+            <LazyVposForm siteKey={env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} />
             <Band
                 heading={t.rich('vpos.cost.title', { span: accentOnNewLine })}
                 icon={<Percent aria-hidden className="size-10" />}
