@@ -1,0 +1,24 @@
+@import 'tailwindcss';
+@import '@heroui/styles';
+
+:root,
+[data-theme='light'] {
+    --brand: #008cff;
+    --accent: #088cff;
+    --accent-foreground: #ffffff;
+    --focus: var(--accent);
+}
+
+.dark,
+[data-theme='dark'] {
+    --accent: #006fee;
+    --accent-foreground: #ffffff;
+    --focus: var(--accent);
+}
+
+@theme inline {
+    --color-brand: var(--brand);
+    --font-sans:
+        var(--font-maven-pro), var(--font-maven-pro-ext), ui-sans-serif,
+        system-ui, sans-serif;
+}
