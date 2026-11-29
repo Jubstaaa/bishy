@@ -4,6 +4,13 @@ export const tr = {
             'En son haberlerimiz, içgörülerimiz ve hikayelerimizle güncel kalın',
         title: 'Bishy Blog',
     },
+    card: {
+        description: 'Çok Yakında',
+        empty: 'Kart türleri şu anda gösterilemiyor. Lütfen daha sonra tekrar deneyin.',
+        title: 'Bishy Kartın\ngüzel günlerde\nharcaman için',
+        types: 'Kart Türleri',
+        virtual: 'Sanal Kart',
+    },
     common: {
         appName: 'Bishy',
         loading: 'Yükleniyor',
@@ -35,6 +42,7 @@ export const tr = {
     footer: {
         copyright: '© 2025 Bishy. Tüm hakları saklıdır.',
         legal: 'Yasal',
+        products: 'Ürünler',
     },
     home: {
         cashbackStrip: 'Cashback ile kazanmak harika <span>bishy</span>',
@@ -152,12 +160,15 @@ export const tr = {
         virtual: 'Sanal Kart',
     },
     meta: {
+        cardDescription:
+            'Bishy Kart ile güzel günlerde harcamanın keyfini çıkar; sanal ve fiziksel kart türlerini incele.',
         contactDescription: 'Sorularınızı yanıtlamak için buradayız',
         description:
             'Her an, her yerde ücretsiz para transferi yap, Bishy Card ile ücretsiz harcama özgürlüğünün tadını çıkar, internette ve dünyada dilediğin gibi harca, anında nakit avantajını yakala.',
         title: 'Bishy',
     },
     nav: {
+        card: 'Bishy Kart',
         contact: 'İletişim',
         home: 'Ana Sayfa',
         label: 'Ana gezinme',

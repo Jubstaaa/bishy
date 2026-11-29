@@ -19,6 +19,12 @@
     },
     {
         "contentType": "image/webp",
+        "key": "images/card.webp",
+        "sha256": "5b328ce7b6c867fe02cd43db7058fe54fb6c8befb303410f9548f7dd7f2900bc",
+        "size": 238782
+    },
+    {
+        "contentType": "image/webp",
         "key": "images/cashback_mockup.webp",
         "sha256": "29e07b4ea8125a78a94f0f884a39c4ae9dbd1c36c26bfc634b744f1b433af16e",
         "size": 413990

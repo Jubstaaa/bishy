@@ -4,6 +4,7 @@ import { getTranslator } from '@bishy/i18n'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { HEADER_LINKS } from '@/config/navigation'
 import { HEADER_LOGO_PATH } from '@/config/site'
 
 export function SiteHeader(): ReactElement {
@@ -22,13 +23,14 @@ export function SiteHeader(): ReactElement {
                     />
                 </Link>
                 <nav aria-label={t('nav.label')}>
-                    <ul className="flex gap-6">
-                        <li>
-                            <Link href="/">{t('nav.home')}</Link>
-                        </li>
-                        <li>
-                            <Link href="/iletisim">{t('nav.contact')}</Link>
-                        </li>
+                    <ul className="flex flex-wrap justify-end gap-x-6 gap-y-2">
+                        {HEADER_LINKS.map(link => (
+                            <li key={link.href}>
+                                <Link href={link.href}>
+                                    {t(`nav.${link.label}`)}
+                                </Link>
+                            </li>
+                        ))}
                     </ul>
                 </nav>
             </div>
