@@ -26,9 +26,9 @@ export const tr = {
     consent: {
         accept: 'Kabul et',
         decline: 'Reddet',
-        description: 'Anonim ölçüme izin verir misiniz?',
+        description: 'Reklam çerezlerine izin verir misiniz?',
         policy: 'Çerez Politikası',
-        title: 'Ölçüm tercihi',
+        title: 'Çerez tercihi',
     },
     contact: {
         address:

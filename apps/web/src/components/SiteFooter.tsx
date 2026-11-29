@@ -4,6 +4,7 @@ import { legalDocuments } from '@bishy/content/slugs'
 import { getTranslator } from '@bishy/i18n'
 import Link from 'next/link'
 
+import { SocialLinks } from '@/components/SocialLinks'
 import { LEGAL_LINKS, PRODUCT_LINKS } from '@/config/navigation'
 
 export function SiteFooter(): ReactElement {
@@ -40,6 +41,9 @@ export function SiteFooter(): ReactElement {
                         ))}
                     </ul>
                 </nav>
+                <div className="mt-4">
+                    <SocialLinks />
+                </div>
                 <p className="text-muted mt-4 text-sm">
                     {t('footer.copyright')}
                 </p>

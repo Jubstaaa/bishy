@@ -7,6 +7,7 @@ import { getTranslator } from '@bishy/i18n'
 
 import { ConsentBanner } from '@/components/ConsentBanner'
 import { JsonLd } from '@/components/JsonLd'
+import { MetaPixel } from '@/components/MetaPixel'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { getEnv } from '@/env'
@@ -45,9 +46,8 @@ export default function RootLayout({
                     {children}
                 </main>
                 <SiteFooter />
-                <ConsentBanner
-                    analyticsToken={env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN}
-                />
+                <ConsentBanner />
+                <MetaPixel />
                 <JsonLd data={organizationJsonLd(env)} />
                 <JsonLd data={websiteJsonLd(env)} />
             </body>

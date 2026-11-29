@@ -78,12 +78,6 @@
         "size": 262718
     },
     {
-        "contentType": "image/png",
-        "key": "images/huawei-logo-en.png",
-        "sha256": "01c4ba8ece9a2f76c7feba116979430baf27f3b8cbc63aae003b608277a02a00",
-        "size": 58364
-    },
-    {
         "contentType": "image/webp",
         "key": "images/landing_accounts.webp",
         "sha256": "c0b54b4bbfb36a5e98fa2462255aba637ee3cfdc4a463e81de23fca4926a17f2",

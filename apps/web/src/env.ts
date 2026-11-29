@@ -1,21 +1,8 @@
 import { z } from 'zod'
 
-const optional = <Schema extends z.ZodType>(schema: Schema) =>
-    z.preprocess(value => (value === '' ? undefined : value), schema.optional())
-
 const schema = z.object({
     API_URL: z.url(),
     DEPLOY_ENV: z.enum(['dev', 'production']),
-    NEXT_PUBLIC_APP_STORE_URL: optional(z.url()),
-    NEXT_PUBLIC_CF_ANALYTICS_TOKEN: optional(z.string().min(1)),
-    NEXT_PUBLIC_HUAWEI_URL: optional(z.url()),
-    NEXT_PUBLIC_PLAY_STORE_URL: optional(z.url()),
-    NEXT_PUBLIC_SAME_AS: optional(
-        z
-            .string()
-            .transform(value => value.split(',').map(item => item.trim()))
-            .pipe(z.array(z.url()))
-    ),
     SITE_URL: z.url().transform(value => value.replace(/\/$/, '')),
 })
 

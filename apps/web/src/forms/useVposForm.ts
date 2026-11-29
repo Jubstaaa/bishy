@@ -9,6 +9,7 @@ import {
     validateStep,
     type VposValues,
 } from '@/forms/vposFlow'
+import { trackVposApplyCompleted } from '@/pixel/metaPixel'
 
 export const STEPS = ['company', 'details', 'vpos'] as const
 
@@ -48,6 +49,7 @@ export function useVposForm(apiUrl: string): {
         const result = await submitVpos(apiUrl, getValues())
         setOutcome(result)
         if (result === 'sent') {
+            trackVposApplyCompleted()
             reset(EMPTY_VPOS)
             setStep(0)
         }

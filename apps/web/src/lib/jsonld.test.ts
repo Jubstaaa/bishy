@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 
 import type { Env } from '@/env'
 
+import { SITE_SETTINGS } from '@/config/siteSettings'
+
 import {
     articleJsonLd,
     breadcrumbJsonLd,
@@ -15,11 +17,6 @@ import {
 const env: Env = {
     API_URL: 'https://api.example.com',
     DEPLOY_ENV: 'production',
-    NEXT_PUBLIC_APP_STORE_URL: undefined,
-    NEXT_PUBLIC_CF_ANALYTICS_TOKEN: undefined,
-    NEXT_PUBLIC_HUAWEI_URL: undefined,
-    NEXT_PUBLIC_PLAY_STORE_URL: undefined,
-    NEXT_PUBLIC_SAME_AS: undefined,
     SITE_URL: 'https://bishy.com.tr',
 }
 
@@ -41,32 +38,25 @@ describe('serializeJsonLd', () => {
 })
 
 describe('builders', () => {
-    it('builds the organization with a logo and optional sameAs', () => {
+    it('builds the organization with a logo and the social profiles of the site settings', () => {
         expect(organizationJsonLd(env)).toMatchObject({
             logo: 'https://bishy.com.tr/images/company-logo.png',
+            sameAs: SITE_SETTINGS.socialProfiles.map(profile => profile.url),
         })
-        expect(organizationJsonLd(env)).not.toHaveProperty('sameAs')
-        expect(
-            organizationJsonLd({
-                ...env,
-                NEXT_PUBLIC_SAME_AS: ['https://x.com/bishy'],
-            })
-        ).toMatchObject({ sameAs: ['https://x.com/bishy'] })
     })
 
     it('builds the website in Turkish', () => {
         expect(websiteJsonLd(env)).toMatchObject({ inLanguage: 'tr-TR' })
     })
 
-    it('emits the mobile application only when a store url is configured', () => {
-        expect(mobileApplicationJsonLd(env)).toBeUndefined()
-        const app = mobileApplicationJsonLd({
-            ...env,
-            NEXT_PUBLIC_APP_STORE_URL: 'https://apps.apple.com/app/bishy',
-            NEXT_PUBLIC_PLAY_STORE_URL:
-                'https://play.google.com/store/apps/details?id=bishy',
+    it('builds the mobile application from the store links of the site settings', () => {
+        expect(mobileApplicationJsonLd()).toMatchObject({
+            downloadUrl: [
+                SITE_SETTINGS.stores.appStore,
+                SITE_SETTINGS.stores.playStore,
+            ],
+            operatingSystem: 'iOS, Android',
         })
-        expect(app).toMatchObject({ operatingSystem: 'iOS, Android' })
     })
 
     it('builds the FAQ page from the Faqs data and skips an empty list', () => {

@@ -3,8 +3,6 @@ import type { ReactElement, ReactNode } from 'react'
 import { getTranslator } from '@bishy/i18n'
 import Image from 'next/image'
 
-import type { Stores } from '@/lib/stores'
-
 import { StoreBadges } from '@/components/StoreBadges'
 import { card } from '@/components/styles'
 
@@ -12,19 +10,19 @@ const span = (chunks: ReactNode): ReactElement => (
     <span className="text-muted font-normal">{chunks}</span>
 )
 
-export function Showcase({ stores }: { stores: Stores }): ReactElement {
+export function Showcase(): ReactElement {
     return (
         <div
             className="bg-background text-foreground my-12 flex flex-col gap-16 rounded-[2rem] px-4 py-16 lg:px-8"
             data-theme="dark">
             <Security />
             <Highlights />
-            <GetApp stores={stores} />
+            <GetApp />
         </div>
     )
 }
 
-function GetApp({ stores }: { stores: Stores }): ReactElement {
+function GetApp(): ReactElement {
     const t = getTranslator()
     return (
         <section
@@ -46,7 +44,7 @@ function GetApp({ stores }: { stores: Stores }): ReactElement {
                 src="/images/qr.png"
                 width={250}
             />
-            <StoreBadges stores={stores} />
+            <StoreBadges />
         </section>
     )
 }

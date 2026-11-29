@@ -8,9 +8,7 @@
     },
     "workers_dev": false,
     "preview_urls": false,
-    "routes": [
-        { "pattern": "bishy.com.tr", "custom_domain": true },
-    ],
+    "routes": [{ "pattern": "bishy.com.tr", "custom_domain": true }],
     "env": {
         "dev": {
             "name": "bishy-web-dev",

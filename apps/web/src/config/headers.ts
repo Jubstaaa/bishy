@@ -15,7 +15,8 @@ export interface HeaderRule {
     source: string
 }
 
-const BEACON = 'https://static.cloudflareinsights.com'
+const PIXEL_SCRIPTS = 'https://connect.facebook.net'
+const PIXEL_EVENTS = 'https://www.facebook.com'
 
 const COMMON_DIRECTIVES = [
     "default-src 'self'",
@@ -25,11 +26,11 @@ const COMMON_DIRECTIVES = [
     "frame-ancestors 'none'",
     "font-src 'self'",
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https:",
+    `img-src 'self' data: blob: https: ${PIXEL_EVENTS}`,
 ]
 
 function connectSrc(apiOrigin: string | undefined): string {
-    return ["connect-src 'self'", 'https://cloudflareinsights.com', apiOrigin]
+    return ["connect-src 'self'", PIXEL_SCRIPTS, PIXEL_EVENTS, apiOrigin]
         .filter(source => source !== undefined)
         .join(' ')
 }
@@ -52,7 +53,7 @@ export function contentSecurityPolicy(apiOrigin?: string): string {
     return [
         ...COMMON_DIRECTIVES,
         connectSrc(apiOrigin),
-        `script-src 'self' 'unsafe-inline' ${BEACON}`,
+        `script-src 'self' 'unsafe-inline' ${PIXEL_SCRIPTS}`,
         'upgrade-insecure-requests',
     ].join('; ')
 }
@@ -103,7 +104,7 @@ export function strictScriptPolicy(apiOrigin?: string): string {
     return [
         ...COMMON_DIRECTIVES,
         connectSrc(apiOrigin),
-        `script-src 'self' ${BEACON}`,
+        `script-src 'self' ${PIXEL_SCRIPTS}`,
     ].join('; ')
 }
 

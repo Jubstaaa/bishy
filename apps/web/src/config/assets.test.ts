@@ -69,7 +69,6 @@ describe('committed assets', () => {
             'images/hero.webp',
             'images/apple-logo-en.png',
             'images/google-logo-en.png',
-            'images/huawei-logo-en.png',
             'images/card.webp',
             'images/cashback.webp',
             'images/cashback_mockup.webp',

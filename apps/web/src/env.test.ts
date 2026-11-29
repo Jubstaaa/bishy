@@ -9,28 +9,8 @@ const base = {
 }
 
 describe('parseEnv', () => {
-    it('normalises the site url and leaves optional ids unset', () => {
-        const env = parseEnv(base)
-        expect(env.SITE_URL).toBe('https://bishy.com.tr')
-        expect(env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN).toBeUndefined()
-        expect(env.NEXT_PUBLIC_SAME_AS).toBeUndefined()
-    })
-
-    it('treats an empty optional value as unset', () => {
-        expect(
-            parseEnv({ ...base, NEXT_PUBLIC_APP_STORE_URL: '' })
-                .NEXT_PUBLIC_APP_STORE_URL
-        ).toBeUndefined()
-    })
-
-    it('splits the sameAs list', () => {
-        expect(
-            parseEnv({
-                ...base,
-                NEXT_PUBLIC_SAME_AS:
-                    'https://x.com/bishy, https://instagram.com/bishy',
-            }).NEXT_PUBLIC_SAME_AS
-        ).toEqual(['https://x.com/bishy', 'https://instagram.com/bishy'])
+    it('normalises the site url', () => {
+        expect(parseEnv(base).SITE_URL).toBe('https://bishy.com.tr')
     })
 
     it('rejects a missing or malformed value', () => {

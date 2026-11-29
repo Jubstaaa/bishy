@@ -12,6 +12,7 @@ import type {
 import type { Env } from '@/env'
 
 import { LOGO_PATH } from '@/config/site'
+import { SITE_SETTINGS } from '@/config/siteSettings'
 
 export interface Crumb {
     name: string
@@ -90,26 +91,17 @@ export function faqPageJsonLd(
     }
 }
 
-export function mobileApplicationJsonLd(
-    env: Env
-): undefined | WithContext<MobileApplication> {
-    const urls = [
-        env.NEXT_PUBLIC_APP_STORE_URL,
-        env.NEXT_PUBLIC_PLAY_STORE_URL,
-    ].filter(url => url !== undefined)
-    if (urls.length === 0) {
-        return undefined
-    }
+export function mobileApplicationJsonLd(): WithContext<MobileApplication> {
     return {
         '@context': 'https://schema.org',
         '@type': 'MobileApplication',
         'applicationCategory': 'FinanceApplication',
-        'downloadUrl': urls,
+        'downloadUrl': [
+            SITE_SETTINGS.stores.appStore,
+            SITE_SETTINGS.stores.playStore,
+        ],
         'name': 'Bishy',
-        'operatingSystem': [
-            ...(env.NEXT_PUBLIC_APP_STORE_URL ? ['iOS'] : []),
-            ...(env.NEXT_PUBLIC_PLAY_STORE_URL ? ['Android'] : []),
-        ].join(', '),
+        'operatingSystem': 'iOS, Android',
     }
 }
 
@@ -119,8 +111,8 @@ export function organizationJsonLd(env: Env): WithContext<Organization> {
         '@type': 'Organization',
         'logo': `${env.SITE_URL}${LOGO_PATH}`,
         'name': 'Bishy',
+        'sameAs': SITE_SETTINGS.socialProfiles.map(profile => profile.url),
         'url': env.SITE_URL,
-        ...(env.NEXT_PUBLIC_SAME_AS ? { sameAs: env.NEXT_PUBLIC_SAME_AS } : {}),
     }
 }
 

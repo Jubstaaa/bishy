@@ -55,14 +55,7 @@ function page(data: LandingData) {
         <>
             <SiteHeader />
             <main id="main">
-                <Landing
-                    data={data}
-                    stores={{
-                        appStore: 'https://apps.apple.com/app/bishy',
-                        huawei: undefined,
-                        playStore: undefined,
-                    }}
-                />
+                <Landing data={data} />
             </main>
             <SiteFooter />
         </>

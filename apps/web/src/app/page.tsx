@@ -7,7 +7,6 @@ import { getEnv } from '@/env'
 import { mobileApplicationJsonLd } from '@/lib/jsonld'
 import { loadCashbacks, loadFaqs } from '@/lib/landing'
 import { pageMetadata } from '@/lib/metadata'
-import { storesFromEnv } from '@/lib/stores'
 
 export const metadata: Metadata = pageMetadata({ path: '/' })
 
@@ -17,11 +16,10 @@ export default async function HomePage(): Promise<ReactElement> {
         loadCashbacks(env.API_URL),
         loadFaqs(env.API_URL),
     ])
-    const app = mobileApplicationJsonLd(env)
     return (
         <>
-            <Landing data={{ cashbacks, faqs }} stores={storesFromEnv(env)} />
-            {app ? <JsonLd data={app} /> : null}
+            <Landing data={{ cashbacks, faqs }} />
+            <JsonLd data={mobileApplicationJsonLd()} />
         </>
     )
 }
