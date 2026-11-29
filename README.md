@@ -8,7 +8,7 @@ Web front end of Bishy, a Turkish multi-currency wallet: the marketing site and,
 - `packages/ui`: HeroUI v3 theme with the brand tokens (blue `#008CFF`, light primary `#088CFF`, dark primary `#006FEE`) and the Maven Pro font setup.
 - `packages/i18n`: Turkish message catalog with typed keys on `use-intl`. There is no locale path prefix; adding a locale means adding a catalog and a negotiation step.
 - `packages/api`: typed client, Zod schemas and TanStack Query options generated from the committed OpenAPI snapshot.
-- `packages/content`: legal pages as MDX.
+- `packages/content`: Turkish legal, campaign and contract documents and the about and contact copy as MDX with front matter (`title`, `slug`, optional `description` and `date`); blog, press and project posts use the same format and none exist yet.
 - `apps/customer`, `apps/backoffice`, `apps/merchant` are planned as Vite, React 19 and TanStack Router SPAs served as static assets by a Worker. They authenticate through HttpOnly cookies set by the backend, so no app touches tokens.
 
 ## Getting started
@@ -52,6 +52,7 @@ Validated with Zod when the build starts (`apps/web/src/env.ts`); only public id
 | `bun run jscpd`                       | Duplicate code, at most 3 percent                                |
 | `bun run depcruise`                   | Layering rules                                                   |
 | `bun run api:sync <openapi.json>`     | Replace the API snapshot and regenerate the client               |
+| `bun run content:manifest`            | Rewrite `content.manifest.json` after a deliberate content edit  |
 | `bun run api:check`                   | Regenerate the client and fail on any difference (runs in CI)    |
 | `bun run --cwd apps/web build:worker` | OpenNext build, then print the compressed Worker size            |
 | `bun run --cwd apps/web lighthouse`   | Lighthouse CI with budgets (needs a production build and Chrome) |
@@ -64,6 +65,10 @@ packages/    shared libraries; ui, i18n, api and content are all leaves for now
 ```
 
 Apps import packages by workspace name and reach their own code through the `@/` alias; imports that climb two folders are forbidden. Dependency-cruiser enforces the layering (apps import packages only, packages never import apps, leaf packages import no other package). Tooling comes from `@jubstaa/config`. Commits and pull request titles follow Conventional Commits.
+
+### Content
+
+The prose of the archived Next.js site was moved byte for byte into `packages/content/src/<kind>/<slug>.mdx` (kinds `legal`, `docs`, `pages`, `blog`, `press`, `projects`); `content.manifest.json` records the sha256 of every body and the old source file, and `content.source-text.json` holds the visible text of each old page, produced once from the old repository. Tests fail when a body differs from its manifest entry or when its rendered text differs from the old text, so edits are deliberate: change the MDX, then run `bun run content:manifest`. Front matter is read by `remark-mdx-frontmatter` inside `@next/mdx`; the plugins are passed by absolute path because the loader resolves them from its own folder. The app-store reviews of the old home page were scraped at build time and no snapshot exists in the old repository, so there is no `reviews.json`.
 
 ### API client
 

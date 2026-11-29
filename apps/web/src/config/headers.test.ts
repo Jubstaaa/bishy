@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
     contentSecurityPolicy,
+    contractHeaders,
     securityHeaders,
     strictScriptPolicy,
 } from './headers'
@@ -90,6 +91,15 @@ describe('content security policy', () => {
         expect(hosts).toEqual([
             'https://challenges.cloudflare.com',
             'https://static.cloudflareinsights.com',
+        ])
+    })
+})
+
+describe('contractHeaders', () => {
+    it('keeps the query-filled contract out of caches and search results', () => {
+        expect(contractHeaders()).toEqual([
+            { key: 'Cache-Control', value: 'no-store' },
+            { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
         ])
     })
 })

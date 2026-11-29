@@ -1,4 +1,9 @@
 export const tr = {
+    blog: {
+        description:
+            'En son haberlerimiz, içgörülerimiz ve hikayelerimizle güncel kalın',
+        title: 'Bishy Blog',
+    },
     common: {
         appName: 'Bishy',
         loading: 'Yükleniyor',
@@ -23,6 +28,9 @@ export const tr = {
         unavailable:
             'Mesaj şu anda gönderilemiyor. Lütfen daha sonra tekrar deneyin.',
         verifyFailed: 'Doğrulama başarısız oldu. Lütfen tekrar deneyin.',
+    },
+    contract: {
+        notice: 'Bu belge, bağlantıdaki bilgilerle doldurulmuş bir bilgilendirme örneğidir; bağlayıcı sipariş sözleşmesi uygulama içinde size sunulandır.',
     },
     footer: {
         copyright: '© 2025 Bishy. Tüm hakları saklıdır.',
@@ -62,5 +70,15 @@ export const tr = {
         description:
             'Aradığınız sayfayı bulamadık. Ana sayfaya dönerek yeniden başlayabilirsiniz.',
         title: 'Sayfa Bulunamadı!',
+    },
+    press: {
+        description: 'Bishy ile ilgili en güncel haberler ve duyurular',
+        empty: 'Henüz yayınlanmış bir basın bülteni bulunmamaktadır.',
+        title: 'Basında Biz',
+    },
+    projects: {
+        description:
+            "Bishy'nin dahil olduğu sosyal sorumluluk projeleri ve topluma katkı çalışmaları",
+        title: 'Sosyal Sorumluluk Projeleri',
     },
 } as const

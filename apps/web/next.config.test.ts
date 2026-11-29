@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import config from './next.config'
+import { CONTRACT_PATH } from './src/config/contract'
 
 const BUILD = 'phase-production-build'
 
@@ -80,5 +81,31 @@ describe('next config', () => {
 
     it('does not require the environment outside a build', () => {
         expect(() => config('phase-development-server')).not.toThrow()
+    })
+
+    it('sends no-store and noindex for the contract route only, after the site-wide rule', async () => {
+        stubEnv('production', 'https://bishy.com.tr')
+        const { headers } = await load(BUILD)
+        const contract = headers.filter(rule => rule.source === CONTRACT_PATH)
+        expect(contract).toHaveLength(1)
+        expect(contract[0]?.headers).toEqual(
+            expect.arrayContaining([
+                { key: 'Cache-Control', value: 'no-store' },
+                { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+            ])
+        )
+        expect(headers.findIndex(rule => rule.source === CONTRACT_PATH)).toBe(
+            headers.length - 1
+        )
+        const others = headers.filter(rule => rule.source !== CONTRACT_PATH)
+        expect(
+            others.every(rule =>
+                rule.headers.every(
+                    header =>
+                        header.key !== 'Cache-Control' ||
+                        header.value !== 'no-store'
+                )
+            )
+        ).toBe(true)
     })
 })

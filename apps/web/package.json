@@ -32,6 +32,8 @@
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "react-hook-form": "^7.92.0",
+        "remark-frontmatter": "^5.0.0",
+        "remark-mdx-frontmatter": "^6.0.0",
         "schema-dts": "^2.1.0",
         "tailwindcss": "^4.3.5",
         "zod": "^4.6.7"

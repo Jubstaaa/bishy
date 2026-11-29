@@ -2,12 +2,27 @@ import type { NextConfig } from 'next'
 
 import createMDX from '@next/mdx'
 import { PHASE_PRODUCTION_BUILD } from 'next/constants.js'
+import { createRequire } from 'node:module'
 
-import { mediaCacheHeaders, securityHeaders } from './src/config/headers'
+import { CONTRACT_PATH } from './src/config/contract'
+import {
+    contractHeaders,
+    mediaCacheHeaders,
+    securityHeaders,
+} from './src/config/headers'
 import { redirects } from './src/config/redirects'
 import { parseEnv } from './src/env'
 
-const withMDX = createMDX({})
+const resolve = createRequire(import.meta.url).resolve
+
+const withMDX = createMDX({
+    options: {
+        remarkPlugins: [
+            resolve('remark-frontmatter'),
+            [resolve('remark-mdx-frontmatter'), { name: 'frontmatter' }],
+        ],
+    },
+})
 
 export default function config(phase: string): NextConfig {
     const building = phase === PHASE_PRODUCTION_BUILD
@@ -33,6 +48,10 @@ export default function config(phase: string): NextConfig {
                         development: !building,
                     }),
                     source: '/:path*',
+                },
+                {
+                    headers: contractHeaders(),
+                    source: CONTRACT_PATH,
                 },
             ])
         },

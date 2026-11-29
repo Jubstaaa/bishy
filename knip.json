@@ -9,7 +9,9 @@
             "entry": ["open-next.config.ts", "scripts/*.ts"],
             "ignoreDependencies": [
                 "eslint-config-next",
-                "@fontsource-variable/maven-pro"
+                "@fontsource-variable/maven-pro",
+                "remark-frontmatter",
+                "remark-mdx-frontmatter"
             ],
             "ignoreBinaries": ["ffmpeg"]
         },

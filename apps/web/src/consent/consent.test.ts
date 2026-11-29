@@ -1,6 +1,15 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-import { analyticsAllowed, parseConsent, serializeConsent } from './consent'
+import { CONTRACT_PATH, CONTRACT_SLUG } from '@/config/contract'
+
+import {
+    analyticsAllowed,
+    beaconConfig,
+    parseConsent,
+    serializeConsent,
+} from './consent'
 
 describe('consent', () => {
     it('is unset until the visitor chooses', () => {
@@ -24,9 +33,43 @@ describe('consent', () => {
     })
 
     it('allows analytics only after an opt-in and with a configured token', () => {
-        expect(analyticsAllowed('unset', 'tok')).toBe(false)
-        expect(analyticsAllowed('declined', 'tok')).toBe(false)
-        expect(analyticsAllowed('accepted', undefined)).toBe(false)
-        expect(analyticsAllowed('accepted', 'tok')).toBe(true)
+        expect(analyticsAllowed('unset', 'tok', '/')).toBe(false)
+        expect(analyticsAllowed('declined', 'tok', '/')).toBe(false)
+        expect(analyticsAllowed('accepted', undefined, '/')).toBe(false)
+        expect(analyticsAllowed('accepted', 'tok', '/')).toBe(true)
+    })
+
+    it('never sends analytics from the query-filled contract page', () => {
+        expect(analyticsAllowed('accepted', 'tok', CONTRACT_PATH)).toBe(false)
+    })
+
+    it('turns off single-page-app tracking so a client-side navigation to the contract page is never reported', () => {
+        expect(JSON.parse(beaconConfig('tok'))).toEqual({
+            spa: false,
+            token: 'tok',
+        })
+    })
+
+    it('has no in-app link to the contract page', () => {
+        const root = join(import.meta.dirname, '..')
+        const sources = readdirSync(root, {
+            recursive: true,
+            withFileTypes: true,
+        })
+            .filter(
+                entry =>
+                    entry.isFile() &&
+                    /\.tsx?$/.test(entry.name) &&
+                    !entry.name.includes('.test.') &&
+                    !entry.parentPath.includes(join(root, 'app', 'docs'))
+            )
+            .filter(entry => !/contract\.ts$|redirects\.ts$/.test(entry.name))
+        for (const entry of sources) {
+            const text = readFileSync(
+                join(entry.parentPath, entry.name),
+                'utf8'
+            )
+            expect(text, entry.name).not.toContain(CONTRACT_SLUG)
+        }
     })
 })
