@@ -130,6 +130,16 @@ export const tr = {
     contract: {
         notice: 'Bu belge, bağlantıdaki bilgilerle doldurulmuş bir bilgilendirme örneğidir; bağlayıcı sipariş sözleşmesi uygulama içinde size sunulandır.',
     },
+    fees: {
+        daily: 'Günlük Limit',
+        empty: 'Ücret ve limit bilgileri şu anda gösterilemiyor. Lütfen daha sonra tekrar deneyin.',
+        free: 'Ücretsiz',
+        limits: 'Hesap Limitleri',
+        monthly: 'Aylık Limit',
+        process: 'İşlem Ücretleri',
+        title: 'Ücretler ve Limitler',
+        unlimited: 'Sınırsız',
+    },
     footer: {
         copyright: '© 2025 Bishy. Tüm hakları saklıdır.',
         legal: 'Yasal',
@@ -241,14 +251,7 @@ export const tr = {
         title2: 'Benim Mağazam',
     },
     landing: {
-        cardTypes: 'Kart Türleri',
-        cashbacks: 'Cashback Kampanyaları',
-        daily: 'Günlük',
         faqs: 'SSS',
-        fees: 'İşlem Ücretleri',
-        limits: 'Hesap Limitleri',
-        monthly: 'Aylık',
-        virtual: 'Sanal Kart',
     },
     meta: {
         cardDescription:
@@ -258,12 +261,15 @@ export const tr = {
         contactDescription: 'Sorularınızı yanıtlamak için buradayız',
         description:
             'Her an, her yerde ücretsiz para transferi yap, Bishy Card ile ücretsiz harcama özgürlüğünün tadını çıkar, internette ve dünyada dilediğin gibi harca, anında nakit avantajını yakala.',
+        feesDescription:
+            'Bishy hesabındaki işlemlerin ücretlerini ve hesap limitlerini buradan inceleyebilirsin.',
         title: 'Bishy',
     },
     nav: {
         card: 'Bishy Kart',
         cashback: 'Cashback',
         contact: 'İletişim',
+        fees: 'Ücretler ve Limitler',
         home: 'Ana Sayfa',
         label: 'Ana gezinme',
         skip: 'Ana içeriğe geç',

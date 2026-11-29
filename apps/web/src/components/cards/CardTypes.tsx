@@ -40,7 +40,7 @@ export function CardTypes({
                             </h3>
                             <p className="text-muted">{cardType.description}</p>
                             {cardType.isVirtual && (
-                                <p className="text-accent text-sm">
+                                <p className="bg-accent/10 w-fit rounded-full px-3 py-1 text-sm font-medium">
                                     {t('card.virtual')}
                                 </p>
                             )}
