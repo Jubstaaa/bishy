@@ -25,14 +25,6 @@ export const customerAccount = {
         phone: 'Telefon numarası',
         pin: 'PIN kodu',
         title: 'Bishy hesabına giriş',
-        unblock: {
-            cancel: 'Vazgeç',
-            confirm: 'Blokeyi kaldır',
-            description:
-                'Telefon hattın bloke görünüyor, bu yüzden SMS kodu gönderemiyoruz. Blokeyi kaldırıp tekrar giriş yapmayı deneyebilirsin.',
-            done: 'Blokeyi kaldırdık, tekrar giriş yapmayı dene.',
-            title: 'Hat blokesini kaldır',
-        },
     },
     profile: {
         details: {
