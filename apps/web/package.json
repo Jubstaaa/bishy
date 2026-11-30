@@ -4,7 +4,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "next build && bun scripts/edge-files.ts",
+        "build": "next build && bun scripts/edgeFiles.ts",
         "dev": "next dev",
         "lighthouse": "lhci autorun",
         "lint": "next typegen && eslint --max-warnings 0 .",

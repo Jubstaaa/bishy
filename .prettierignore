@@ -1,6 +1,5 @@
 .claude
 assets.committed.json
-assets.remote.json
 bun.lock
 hero.frames.json
 packages/api/src/generated
