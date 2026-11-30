@@ -1,0 +1,36 @@
+import { render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import { axe } from 'vitest-axe'
+
+import { AuthLayout } from './AuthLayout'
+
+describe('AuthLayout', () => {
+    it('shows the logo, the content and the legal line with the company name', () => {
+        render(
+            <AuthLayout subtitle="Bishy Yönetim">
+                <h1>Giriş</h1>
+            </AuthLayout>
+        )
+
+        expect(screen.getByRole('img', { name: 'Bishy' })).toBeTruthy()
+        expect(screen.getByRole('heading', { name: 'Giriş' })).toBeTruthy()
+        expect(
+            screen.getByText(
+                `© ${new Date().getFullYear()} Bishy Yazılım Ticaret ve Sanayi Ltd. Tüm hakları saklıdır.`
+            )
+        ).toBeTruthy()
+        expect(
+            screen.getByRole('link', { name: 'KVKK Aydınlatma Metni' })
+        ).toBeTruthy()
+    })
+
+    it('has no axe violations', async () => {
+        const { container } = render(
+            <AuthLayout>
+                <h1>Giriş</h1>
+            </AuthLayout>
+        )
+
+        expect((await axe(container)).violations).toEqual([])
+    })
+})

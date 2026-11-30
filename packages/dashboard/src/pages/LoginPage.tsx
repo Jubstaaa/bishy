@@ -1,11 +1,4 @@
-import { Alert, AlertDescription } from '@bishy/ui/components/alert'
-import { Button } from '@bishy/ui/components/button'
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-} from '@bishy/ui/components/card'
+import { Alert, Button, InputField, PinInputField } from '@bishy/ui/kit'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -14,7 +7,8 @@ import { z } from 'zod'
 import { PendingButton } from '../components/PendingButton'
 import { t } from '../copy'
 import { apiErrorMessage } from '../form/apiErrorMessage'
-import { TextFormField } from '../form/fields'
+import { passwordToggleLabels } from '../kitLabels'
+import { AuthLayout } from './AuthLayout'
 import { EMPLOYEE_LOGIN_FIELDS, type LoginFields } from './loginFields'
 
 interface Credentials {
@@ -43,56 +37,38 @@ export function LoginPage({
     const [credentials, setCredentials] = useState<Credentials>()
     const [error, setError] = useState<string>()
     return (
-        <main className="grid min-h-dvh place-items-center bg-muted/40 p-4 text-foreground">
-            <div className="flex w-full max-w-sm flex-col gap-6">
-                <p className="flex items-center justify-center gap-2 text-lg font-semibold">
-                    <span
-                        aria-hidden="true"
-                        className="grid size-9 place-items-center rounded-xl bg-primary font-bold text-primary-foreground">
-                        {appName.charAt(0)}
-                    </span>
-                    {appName}
-                </p>
-                <Card>
-                    <CardHeader>
-                        <h1 className="text-xl leading-snug font-semibold">
-                            {credentials
-                                ? t('dashboard.login.otpTitle')
-                                : title}
-                        </h1>
-                        <CardDescription>
-                            {credentials ? fields.otp.description : description}
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent className="flex flex-col gap-4">
-                        {error ? (
-                            <Alert variant="destructive">
-                                <AlertDescription>{error}</AlertDescription>
-                            </Alert>
-                        ) : null}
-                        {credentials ? (
-                            <CodeStep
-                                completeLogin={completeLogin}
-                                credentials={credentials}
-                                field={fields.otp}
-                                onBack={() => {
-                                    setCredentials(undefined)
-                                    setError(undefined)
-                                }}
-                                onError={setError}
-                            />
-                        ) : (
-                            <CredentialsStep
-                                fields={fields}
-                                onError={setError}
-                                onVerified={setCredentials}
-                                startLogin={startLogin}
-                            />
-                        )}
-                    </CardContent>
-                </Card>
+        <AuthLayout subtitle={appName}>
+            <div className="flex flex-col gap-5">
+                <div className="flex flex-col gap-1">
+                    <h1 className="text-display-xs font-semibold text-ui-primary">
+                        {credentials ? t('dashboard.login.otpTitle') : title}
+                    </h1>
+                    <p className="text-sm text-tertiary">
+                        {credentials ? fields.otp.description : description}
+                    </p>
+                </div>
+                {error ? <Alert tone="error">{error}</Alert> : null}
+                {credentials ? (
+                    <CodeStep
+                        completeLogin={completeLogin}
+                        credentials={credentials}
+                        field={fields.otp}
+                        onBack={() => {
+                            setCredentials(undefined)
+                            setError(undefined)
+                        }}
+                        onError={setError}
+                    />
+                ) : (
+                    <CredentialsStep
+                        fields={fields}
+                        onError={setError}
+                        onVerified={setCredentials}
+                        startLogin={startLogin}
+                    />
+                )}
             </div>
-        </main>
+        </AuthLayout>
     )
 }
 
@@ -133,18 +109,20 @@ function CodeStep({
                     }
                 })(event)
             }}>
-            <TextFormField
-                autoComplete="one-time-code"
+            <PinInputField
                 control={control}
-                inputMode={field.inputMode}
+                kind="sms"
                 label={field.label}
                 name="otpCode"
             />
-            <div className="flex gap-2">
-                <PendingButton isPending={formState.isSubmitting} type="submit">
+            <div className="flex flex-col gap-2">
+                <PendingButton
+                    isPending={formState.isSubmitting}
+                    size="lg"
+                    type="submit">
                     {t('dashboard.login.verify')}
                 </PendingButton>
-                <Button onClick={onBack} type="button" variant="ghost">
+                <Button color="tertiary" onClick={onBack} type="button">
                     {t('dashboard.login.back')}
                 </Button>
             </div>
@@ -187,24 +165,31 @@ function CredentialsStep({
                     }
                 })(event)
             }}>
-            <TextFormField
+            <InputField
                 autoComplete={fields.username.autoComplete}
                 control={control}
                 inputMode={fields.username.inputMode}
                 label={fields.username.label}
                 name="username"
+                size="lg"
             />
-            <TextFormField
+            <InputField
                 autoComplete={fields.password.autoComplete}
                 control={control}
                 inputMode={fields.password.inputMode}
                 label={fields.password.label}
                 name="password"
+                passwordToggle={passwordToggleLabels}
+                size="lg"
                 type="password"
             />
-            <PendingButton isPending={formState.isSubmitting} type="submit">
+            <PendingButton
+                isPending={formState.isSubmitting}
+                size="lg"
+                type="submit">
                 {t('dashboard.login.submit')}
             </PendingButton>
         </form>
     )
 }
+

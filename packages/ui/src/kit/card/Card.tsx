@@ -19,7 +19,7 @@ export const Card = ({
 }: CardProps): ReactElement => (
     <section
         className={cx(
-            'flex flex-col gap-4 rounded-xl bg-ui-primary p-5 shadow-xs ring-1 ring-secondary',
+            'flex flex-col gap-4 rounded-xl bg-ui-primary p-5 shadow-xs ring-1 ring-ui-secondary',
             className
         )}>
         {(title ?? actions) && (

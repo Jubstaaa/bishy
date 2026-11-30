@@ -24,11 +24,11 @@ const toneStyles: Record<AlertTone, { icon: IconComponent; root: string }> = {
     },
     success: {
         icon: CheckCircle,
-        root: 'bg-success-primary text-success-primary ring-secondary',
+        root: 'bg-success-primary text-success-primary ring-ui-secondary',
     },
     warning: {
         icon: AlertTriangle,
-        root: 'bg-warning-primary text-warning-primary ring-secondary',
+        root: 'bg-warning-primary text-warning-primary ring-ui-secondary',
     },
 }
 

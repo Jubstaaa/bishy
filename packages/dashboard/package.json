@@ -26,11 +26,13 @@
         "@refinedev/react-table": "^6.0.1",
         "@tanstack/react-query": "^5.108.4",
         "@tanstack/react-table": "^8.21.3",
+        "@untitledui/icons": "^0.0.23",
         "card-validator": "^10.0.4",
         "ibantools": "^4.5.4",
         "libphonenumber-js": "^1.13.17",
         "lucide-react": "^1.84.0",
         "react": "^19.3.1",
+        "react-aria-components": "^1.22.1",
         "react-dom": "^19.3.1",
         "react-hook-form": "^7.92.0",
         "react-idle-timer": "^5.7.3",
@@ -50,6 +52,7 @@
         "eslint-plugin-react-refresh": "^0.5.8",
         "happy-dom": "^21.0.4",
         "msw": "^3.0.8",
-        "vitest": "^5.1.2"
+        "vitest": "^5.1.2",
+        "vitest-axe": "^0.1.0"
     }
 }

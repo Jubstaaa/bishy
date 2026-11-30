@@ -3,6 +3,7 @@ import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
+import { axe } from 'vitest-axe'
 
 import { API_URL, useMockedApp } from '@/testing'
 
@@ -40,6 +41,14 @@ describe('login', () => {
 
         expect(await screen.findByText('Toplam kullanıcı')).toBeTruthy()
         expect(screen.getByText('Ayşe Demir')).toBeTruthy()
+    })
+
+    it('has no axe violations on the code step', async () => {
+        app.open('/login')
+        await submitCredentials('secret')
+        await screen.findByLabelText('Doğrulama kodu')
+
+        expect((await axe(document.body)).violations).toEqual([])
     })
 
     it('shows the message of the API when the password is wrong', async () => {

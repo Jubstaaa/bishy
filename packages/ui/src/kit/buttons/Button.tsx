@@ -212,6 +212,9 @@ const ButtonIcon = ({
     return <Icon className={styles.common.icon} data-icon={position} />
 }
 
+const isAnyTrue = (...flags: (boolean | undefined)[]): boolean =>
+    flags.includes(true)
+
 const LINK_COLORS = new Set(['link-color', 'link-destructive', 'link-gray'])
 
 const getLoadingClass = (
@@ -247,7 +250,7 @@ const getButtonClassName = ({
         styles.sizes[size].root,
         styles.colors[color].root,
         isLinkType && styles.sizes[size].linkRoot,
-        loading && 'pointer-events-none',
+        loading && 'pointer-events-none disabled:opacity-100',
         getLoadingClass(loading, showTextWhileLoading),
         className
     )
@@ -314,7 +317,8 @@ export const Button: {
     return (
         <AriaButton
             {...commonProps}
-            isPending={loading}
+            aria-busy={loading}
+            isDisabled={isAnyTrue(disabled, loading)}
             type={commonProps.type ?? 'button'}
         />
     )

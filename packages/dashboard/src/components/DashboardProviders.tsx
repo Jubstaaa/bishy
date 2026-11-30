@@ -1,11 +1,14 @@
-import { Toaster } from '@bishy/ui/components/sonner'
-import { TooltipProvider } from '@bishy/ui/components/tooltip'
+import { Toaster } from '@bishy/ui/kit'
 import { type ReactNode, useLayoutEffect } from 'react'
+import { I18nProvider, RouterProvider } from 'react-aria-components'
+import { useHref, useNavigate } from 'react-router'
 
+import { t } from '../copy'
 import { useTheme } from './theme'
 
 export function DashboardProviders({ children }: { children: ReactNode }) {
     const theme = useTheme()
+    const navigate = useNavigate()
     useLayoutEffect(() => {
         const root = document.documentElement
         root.classList.toggle('dark', theme === 'dark')
@@ -14,9 +17,18 @@ export function DashboardProviders({ children }: { children: ReactNode }) {
         root.style.colorScheme = theme
     }, [theme])
     return (
-        <TooltipProvider>
-            {children}
-            <Toaster closeButton={false} richColors theme={theme} />
-        </TooltipProvider>
+        <I18nProvider locale="tr-TR">
+            <RouterProvider
+                navigate={(to, options) => {
+                    void navigate(to, options)
+                }}
+                useHref={useHref}>
+                {children}
+                <Toaster
+                    label={t('dashboard.kit.notifications')}
+                    theme={theme}
+                />
+            </RouterProvider>
+        </I18nProvider>
     )
 }

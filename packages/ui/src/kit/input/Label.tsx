@@ -36,24 +36,16 @@ export const Label = ({
             data-label="true"
             {...props}
             className={cx(
-                'flex cursor-default items-center gap-0.5 text-sm font-medium text-ui-secondary',
+                'flex cursor-default items-center gap-0.5 text-sm font-medium text-ui-secondary after:text-brand-tertiary',
+                isRequired && "after:content-['*']",
+                isRequired === undefined &&
+                    "group-required:after:content-['*']",
+                isInvalid && 'after:text-error-primary',
+                isInvalid === undefined &&
+                    'group-invalid:after:text-error-primary',
                 className
             )}>
             {props.children}
-
-            <span
-                aria-hidden="true"
-                className={cx(
-                    'hidden text-brand-tertiary',
-                    isRequired && 'block',
-                    isRequired === undefined && 'group-required:block',
-
-                    isInvalid && 'text-error-primary',
-                    isInvalid === undefined &&
-                        'group-invalid:text-error-primary'
-                )}>
-                *
-            </span>
 
             {tooltip && (
                 <Tooltip

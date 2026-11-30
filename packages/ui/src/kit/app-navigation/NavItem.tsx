@@ -4,12 +4,14 @@ import type { MouseEventHandler, ReactElement, ReactNode } from 'react'
 import type { LinkProps as AriaLinkProps } from 'react-aria-components'
 
 import { ChevronDown, Share04 } from '@untitledui/icons'
+import { isValidElement } from 'react'
 import { Link as AriaLink } from 'react-aria-components'
 
 import type { IconComponent } from '../utils/isReactComponent'
 
 import { Badge } from '../badges/Badges'
 import { cx } from '../utils/cx'
+import { isReactComponent } from '../utils/isReactComponent'
 
 const ROOT_CLASS =
     'group relative flex max-h-9 w-full cursor-pointer items-center rounded-md bg-ui-primary outline-focus-ring transition duration-100 ease-linear select-none hover:bg-primary_hover focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2'
@@ -19,7 +21,7 @@ interface NavItemCommonProps {
     badge?: ReactNode
     children?: ReactNode
     current?: boolean
-    icon?: IconComponent
+    icon?: IconComponent | ReactNode
     onClick?: MouseEventHandler
 }
 
@@ -50,20 +52,28 @@ const NavLabel = ({
 
 const NavIcon = ({
     current,
-    icon: Icon,
+    icon,
 }: {
     current?: boolean
-    icon?: IconComponent
-}): null | ReactElement =>
-    Icon ? (
-        <Icon
-            aria-hidden="true"
-            className={cx(
-                'mr-2 size-5 shrink-0 text-fg-quaternary transition-inherit-all group-hover/item:text-fg-quaternary_hover',
-                current && 'text-fg-quaternary_hover'
-            )}
-        />
+    icon?: IconComponent | ReactNode
+}): null | ReactElement => {
+    const className = cx(
+        'mr-2 size-5 shrink-0 text-fg-quaternary transition-inherit-all group-hover/item:text-fg-quaternary_hover [&>svg]:size-5',
+        current && 'text-fg-quaternary_hover'
+    )
+
+    if (isReactComponent(icon)) {
+        const Icon = icon
+
+        return <Icon aria-hidden="true" className={className} />
+    }
+
+    return isValidElement(icon) ? (
+        <span aria-hidden="true" className={className}>
+            {icon}
+        </span>
     ) : null
+}
 
 export const NavGroupSummary = ({
     badge,
