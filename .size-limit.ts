@@ -23,7 +23,14 @@ export default sizeLimit({
         ],
     },
     'merchant': {
-        limit: '490 kB',
+        limit: '365 kB',
+        path: [
+            'apps/merchant/dist/assets/{index,vendor-*,copy,dist,sdk.gen,react-query.gen,label,rolldown-runtime}*.js',
+            'apps/merchant/dist/assets/*.css',
+        ],
+    },
+    'merchant (all chunks)': {
+        limit: '485 kB',
         path: [
             'apps/merchant/dist/assets/*.js',
             'apps/merchant/dist/assets/*.css',
