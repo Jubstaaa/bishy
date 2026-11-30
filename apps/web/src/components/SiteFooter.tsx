@@ -1,53 +1,123 @@
 import type { ReactElement } from 'react'
 
-import { legalDocuments } from '@bishy/content/slugs'
 import { getTranslator } from '@bishy/i18n'
+import Image from 'next/image'
 import Link from 'next/link'
 
-import { SocialLinks } from '@/components/SocialLinks'
-import { LEGAL_LINKS, PRODUCT_LINKS } from '@/config/navigation'
+import type { NavLink } from '@/config/navigation'
+import { StoreBadges } from '@/components/StoreBadges'
+import { link } from '@/components/styles'
+import {
+    FOOTER_COLUMNS,
+    FOOTER_SERVICES,
+    SOCIAL_LINKS,
+} from '@/config/navigation'
+import { HEADER_LOGO_PATH, LOGO_SIZE } from '@/config/site'
+
+const LINK_CLASS = link.base({
+    className: 'text-default-400 text-sm font-normal',
+})
+const HEADING = 'text-default-600 text-sm font-semibold'
+const LOGO_HEIGHT = 51
 
 export function SiteFooter(): ReactElement {
     const t = getTranslator()
     return (
-        <footer className="border-separator mt-16 border-t">
-            <div className="mx-auto max-w-5xl px-4 py-8">
-                <nav aria-label={t('footer.products')} className="mb-6">
-                    <ul className="flex flex-wrap gap-x-6 gap-y-2">
-                        {PRODUCT_LINKS.map(link => (
-                            <li key={link.href}>
-                                <Link href={link.href}>
-                                    {t(`nav.${link.label}`)}
-                                </Link>
-                            </li>
+        <footer className="flex w-full flex-col items-center justify-center">
+            <div className="p-4 pt-0 lg:p-8 lg:pt-0">
+                <div className="flex flex-col items-end gap-5">
+                    <div className="grid w-full grid-cols-1 justify-items-start gap-4 lg:gap-8 xl:grid-cols-5">
+                        <nav aria-label={t('footer.products')}>
+                            <Image
+                                alt={t('common.appName')}
+                                className="h-[51px] w-auto object-cover"
+                                height={LOGO_HEIGHT}
+                                src={HEADER_LOGO_PATH}
+                                width={Math.round(
+                                    (LOGO_HEIGHT * LOGO_SIZE.width) /
+                                        LOGO_SIZE.height
+                                )}
+                            />
+                            <FooterLinks links={FOOTER_SERVICES} />
+                        </nav>
+                        {FOOTER_COLUMNS.map(column => (
+                            <nav
+                                aria-label={t(column.heading)}
+                                className="mt-10 md:mt-0"
+                                key={column.heading}>
+                                <h3 className={HEADING}>{t(column.heading)}</h3>
+                                <FooterLinks links={column.links} />
+                            </nav>
                         ))}
-                    </ul>
-                </nav>
-                <nav aria-label={t('footer.legal')}>
-                    <ul className="flex flex-wrap gap-x-6 gap-y-2">
-                        {legalDocuments.map(document => (
-                            <li key={document.slug}>
-                                <Link href={`/${document.slug}`}>
-                                    {document.title}
-                                </Link>
-                            </li>
-                        ))}
-                        {LEGAL_LINKS.map(link => (
-                            <li key={link.href}>
-                                <Link href={link.href}>
-                                    {t(`nav.${link.label}`)}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                </nav>
-                <div className="mt-4">
-                    <SocialLinks />
+                        <div className="mt-10 flex flex-col gap-6 md:mt-0 lg:justify-self-end">
+                            <h3 className={HEADING}>{t('footer.getItFree')}</h3>
+                            <StoreBadges
+                                badgeClassName="h-auto w-32 object-contain"
+                                className="flex flex-col gap-6"
+                            />
+                        </div>
+                    </div>
                 </div>
-                <p className="text-muted mt-4 text-sm">
-                    {t('footer.copyright')}
-                </p>
+                <FooterBottom />
             </div>
         </footer>
+    )
+}
+
+function FooterBottom(): ReactElement {
+    const t = getTranslator()
+    return (
+        <div className="flex flex-wrap items-center justify-between gap-6 pt-8 lg:gap-2">
+            <ul className="flex space-x-5">
+                {SOCIAL_LINKS.map(item => (
+                    <li key={item.name}>
+                        <a
+                            className="text-default-400"
+                            href={item.href}
+                            rel="noreferrer"
+                            target="_blank">
+                            <span className="sr-only">{item.name}</span>
+                            <span
+                                aria-hidden
+                                className={'frame' in item ? item.frame : ''}>
+                                <span className={`block ${item.footer}`} />
+                            </span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+            <p className="text-sm">{t('footer.copyright')}</p>
+            <div className="flex flex-wrap items-center gap-2">
+                <Image
+                    alt={t('footer.etbis')}
+                    className="h-7 w-auto"
+                    height={28}
+                    src="/images/bishy-etbis-kaydi.png"
+                    width={24}
+                />
+                <Image
+                    alt={t('footer.mastercard')}
+                    className="h-7 w-auto"
+                    height={28}
+                    src="/images/mastercard.png"
+                    width={46}
+                />
+            </div>
+        </div>
+    )
+}
+
+function FooterLinks({ links }: { links: readonly NavLink[] }): ReactElement {
+    const t = getTranslator()
+    return (
+        <ul className="mt-6 space-y-4">
+            {links.map(item => (
+                <li key={item.href}>
+                    <Link className={LINK_CLASS} href={item.href}>
+                        {t(item.label)}
+                    </Link>
+                </li>
+            ))}
+        </ul>
     )
 }

@@ -41,11 +41,17 @@ export default function RootLayout({
                     href="#main">
                     {t('nav.skip')}
                 </a>
-                <SiteHeader />
-                <main className="mx-auto max-w-5xl px-4" id="main">
-                    {children}
-                </main>
-                <SiteFooter />
+                <div className="bg-background relative h-full min-h-dvh w-full">
+                    <SiteHeader />
+                    <div className="flex h-full w-full flex-col gap-20 py-1 md:gap-40">
+                        <main
+                            className="flex flex-col gap-20 md:gap-40"
+                            id="main">
+                            {children}
+                        </main>
+                        <SiteFooter />
+                    </div>
+                </div>
                 <ConsentBanner />
                 <MetaPixel />
                 <JsonLd data={organizationJsonLd(env)} />
