@@ -14,6 +14,7 @@ export function ResourceListPage<T extends BaseRecord>({
     columns,
     creatable = false,
     resource,
+    showable = true,
     title,
 }: {
     basePath: string
@@ -21,6 +22,7 @@ export function ResourceListPage<T extends BaseRecord>({
     columns: ColumnDef<T, any>[]
     creatable?: boolean
     resource: string
+    showable?: boolean
     title: string
 }) {
     const tableProps = useDataTable<T>({ columns, resource })
@@ -43,7 +45,11 @@ export function ResourceListPage<T extends BaseRecord>({
             <DataTable
                 {...tableProps}
                 label={title}
-                rowHref={({ id }) => `${basePath}/show/${String(id)}`}
+                rowHref={
+                    showable
+                        ? ({ id }) => `${basePath}/show/${String(id)}`
+                        : undefined
+                }
             />
         </div>
     )

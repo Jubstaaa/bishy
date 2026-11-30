@@ -7,9 +7,11 @@ import type {
     EmployeeGetContactByIdViewModel,
     EmployeeGetContractedBankAccountByIdViewModel,
     EmployeeGetCorporateByIdViewModel,
+    EmployeeGetCurrencyByIdViewModel,
     EmployeeGetFaqByIdViewModel,
     EmployeeGetFeedbackByIdViewModel,
     EmployeeGetFeedbackTemplateByIdViewModel,
+    EmployeeGetFortuneWheelsViewModel,
     EmployeeGetNotificationTemplateByIdViewModel,
     EmployeeGetNotificationTemplateConfigByIdViewModel,
     EmployeeGetOrganizationByIdViewModel,
@@ -17,7 +19,9 @@ import type {
     EmployeeGetReferenceCodesViewModel,
     EmployeeGetRoleByIdViewModel,
     EmployeeGetSmsTemplateByIdViewModel,
+    EmployeeGetSplashByIdViewModel,
     EmployeeGetTemplateParameterByIdViewModel,
+    EmployeeGetUserFortuneWheelsViewModel,
     EmployeeGetVposApplyByIdViewModel,
 } from '@bishy/api'
 
@@ -36,11 +40,13 @@ export interface MockApiState {
     contacts: EmployeeGetContactByIdViewModel[]
     contractedBankAccounts: EmployeeGetContractedBankAccountByIdViewModel[]
     corporates: EmployeeGetCorporateByIdViewModel[]
+    currencies: EmployeeGetCurrencyByIdViewModel[]
     employees: EmployeeRow[]
     expireDate: string
     faqs: EmployeeGetFaqByIdViewModel[]
     feedbacks: EmployeeGetFeedbackByIdViewModel[]
     feedbackTemplates: EmployeeGetFeedbackTemplateByIdViewModel[]
+    fortuneWheels: EmployeeGetFortuneWheelsViewModel[]
     notifications: CommonGetNotificationsViewModel[]
     notificationTemplateConfigs: EmployeeGetNotificationTemplateConfigByIdViewModel[]
     notificationTemplates: EmployeeGetNotificationTemplateByIdViewModel[]
@@ -55,7 +61,9 @@ export interface MockApiState {
     roles: EmployeeGetRoleByIdViewModel[]
     signedIn: boolean
     smsTemplates: EmployeeGetSmsTemplateByIdViewModel[]
+    splashes: EmployeeGetSplashByIdViewModel[]
     templateParameters: EmployeeGetTemplateParameterByIdViewModel[]
     transactions: TransactionRow[]
+    userFortuneWheels: EmployeeGetUserFortuneWheelsViewModel[]
     vposApplies: EmployeeGetVposApplyByIdViewModel[]
 }

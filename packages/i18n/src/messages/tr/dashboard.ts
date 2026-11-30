@@ -9,6 +9,11 @@ export const dashboard = {
         deleteDescription: 'Bu işlem geri alınamaz.',
         deleteTitle: 'Kaydı silmek istiyor musun?',
     },
+    dateTime: {
+        clear: 'Temizle',
+        placeholder: 'Tarih ve saat seçin',
+        time: 'Saat',
+    },
     forbidden: {
         description: 'Bu sayfayı görüntülemek için gerekli yetkin yok.',
         title: 'Yetkin yok',
@@ -51,6 +56,7 @@ export const dashboard = {
         tckn: { invalid: 'Geçerli bir T.C. kimlik numarası gir.' },
         wizard: { label: 'Adımlar', step: '{current}. adım, toplam {total}' },
     },
+    list: { add: 'Ekle', remove: 'Kaldır' },
     localization: {
         add: '{language} içerik ekle',
         en: 'İngilizce',

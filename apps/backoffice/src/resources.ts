@@ -1,6 +1,7 @@
 import { defineResources } from '@bishy/dashboard'
 
 import { accessResources } from '@/resourceGroups/access'
+import { appContentResources } from '@/resourceGroups/appContent'
 import { contentResources } from '@/resourceGroups/content'
 import { coreResources } from '@/resourceGroups/core'
 import { imagesResources } from '@/resourceGroups/images'
@@ -17,5 +18,6 @@ export const resources = defineResources({
     ...accessResources,
     ...masterResources,
     ...ledgerResources,
+    ...appContentResources,
     ...imagesResources,
 })

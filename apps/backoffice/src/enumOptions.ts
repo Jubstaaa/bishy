@@ -97,3 +97,16 @@ export const TRANSACTION_TYPES = [
     { label: t('backoffice.transactionTypes.buy'), value: 10 },
     { label: t('backoffice.transactionTypes.sell'), value: 11 },
 ]
+
+export const FORTUNE_WHEEL_TYPES = [
+    { label: t('backoffice.fortuneWheels.types.pass'), value: 0 },
+    { label: t('backoffice.fortuneWheels.types.reward'), value: 1 },
+    { label: t('backoffice.fortuneWheels.types.tryAgain'), value: 2 },
+]
+
+export const CURRENCY_TYPES = [
+    { label: t('backoffice.currencies.types.fiat'), value: 0 },
+    { label: t('backoffice.currencies.types.point'), value: 1 },
+    { label: t('backoffice.currencies.types.preciousMetal'), value: 2 },
+    { label: t('backoffice.currencies.types.crypto'), value: 3 },
+]

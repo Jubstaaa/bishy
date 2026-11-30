@@ -1,7 +1,6 @@
 import {
     employeeAccountGetAccountById,
     employeeAccountGetAccounts,
-    employeeCurrencyGetCurrencies,
     employeeCustomerGetCustomerById,
     employeeCustomerGetCustomers,
     employeeCustomerUpdateCustomer,
@@ -27,10 +26,6 @@ export const coreResources = defineResources({
             list: 'DisplayAccount',
             show: 'DisplayAccountDetail',
         },
-    },
-    currencies: {
-        list: { call: employeeCurrencyGetCurrencies },
-        permissions: { list: 'DisplayCurrency' },
     },
     customers: {
         list: {

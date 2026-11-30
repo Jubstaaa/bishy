@@ -1,6 +1,7 @@
 import type { ResourceProps } from '@refinedev/core'
 
 import { accessMenu } from '@/menuGroups/access'
+import { appContentMenu } from '@/menuGroups/appContent'
 import { contentMenu } from '@/menuGroups/content'
 import { coreMenu } from '@/menuGroups/core'
 import { imagesMenu } from '@/menuGroups/images'
@@ -17,5 +18,6 @@ export const refineResources: ResourceProps[] = [
     ...accessMenu,
     ...masterMenu,
     ...ledgerMenu,
+    ...appContentMenu,
     ...imagesMenu,
 ]
