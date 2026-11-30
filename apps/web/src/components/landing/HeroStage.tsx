@@ -2,6 +2,7 @@
 
 import type { ReactElement, ReactNode } from 'react'
 
+import Image from 'next/image'
 import { lazy, Suspense } from 'react'
 
 import { HeroLayout } from '@/components/landing/HeroLayout'
@@ -22,11 +23,13 @@ export function HeroStage(props: {
             {...props}
             phones={
                 <div className="z-20 flex w-full items-center justify-start">
-                    <img
+                    <Image
                         alt=""
                         className="relative h-auto w-full lg:w-1/2"
-                        loading="lazy"
+                        height={2525}
+                        sizes="(min-width: 1024px) 50vw, 100vw"
                         src="/images/hero.webp"
+                        width={1293}
                     />
                 </div>
             }
