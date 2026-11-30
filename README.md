@@ -99,6 +99,8 @@ Code is organised by feature, not by kind: each feature folder (`apps/web/src/fe
 - Route folders keep the public URL segment, so some are Turkish (`iletisim`, `todeb-hakem-heyeti`); everything else is English.
 - E-mail template files in `packages/emails/src/emails` are `kebab-case.tsx` because the file name is the template id in `manifest.json` and in the OneSignal upload.
 
+The shared ESLint preset of `@jubstaa/config` checks these names (`unicorn/filename-case` and `check-file/folder-naming-convention`, as warnings for now). The dashboard folder check is switched off in `packages/app-config/src/eslint.ts` until the camelCase page folders of the back office are renamed.
+
 ### Backoffice
 
 Develop against the real API (`https://api.bishy.com.tr`, a `test-api` host is planned): `bun run --cwd apps/backoffice dev`, port 5174. The auth cookies are host-only and `SameSite=Strict` on the API host, so sign-in works from the deployed test hostnames (`test-employee.bishy.com.tr`); on `localhost` the browser treats the API as cross-site and drops them. MSW handlers in `packages/mocks` are used by the tests only.

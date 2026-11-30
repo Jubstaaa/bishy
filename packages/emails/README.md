@@ -19,7 +19,7 @@ bun run --cwd packages/emails build
 
 writes `dist/<template>.html` and `dist/manifest.json`. The backend sends mail with `template_id` and `custom_data` (`EmailService.cs`), so each HTML file is uploaded once to a OneSignal e-mail template and the backend fills it with `custom_data`.
 
-A template is one file in `src/emails/` with a default component and a Zod `schema` export. The schema is the contract with the backend:
+A template is one file in `src/emails/`, named in `kebab-case` because the file name is the template id in `manifest.json` and in the OneSignal upload, with a default component and a Zod `schema` export. The schema is the contract with the backend:
 
 | Schema field            | Meaning                                    | In the HTML                                                                  |
 | ----------------------- | ------------------------------------------ | ---------------------------------------------------------------------------- |
