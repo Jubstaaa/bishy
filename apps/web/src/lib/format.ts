@@ -1,4 +1,4 @@
-import type { Cashback } from '@bishy/api'
+import type { Cashback } from '@/lib/apiTypes'
 
 const AMOUNT = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 })
 

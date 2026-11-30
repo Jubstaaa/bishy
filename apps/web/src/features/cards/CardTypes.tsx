@@ -1,7 +1,8 @@
-import type { CardType } from '@bishy/api'
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
+
+import type { CardType } from '@/lib/apiTypes'
 
 import { CardCarousel } from '@/features/cards/CardCarousel'
 

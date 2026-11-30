@@ -1,7 +1,8 @@
-import type { Faq } from '@bishy/api'
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
+
+import type { Faq } from '@/lib/apiTypes'
 
 import { FaqList } from '@/features/faq/FaqList'
 

@@ -1,5 +1,6 @@
-import type { Cashback } from '@bishy/api'
 import type { ReactElement } from 'react'
+
+import type { Cashback } from '@/lib/apiTypes'
 
 import { CashbackStrip } from '@/features/landing/CashbackStrip'
 import { Features } from '@/features/landing/Features'

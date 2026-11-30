@@ -1,9 +1,10 @@
 'use client'
 
-import type { Faq } from '@bishy/api'
 import type { ReactElement } from 'react'
 
 import { lazy, Suspense } from 'react'
+
+import type { Faq } from '@/lib/apiTypes'
 
 import { useHydrated } from '@/lib/useHydrated'
 

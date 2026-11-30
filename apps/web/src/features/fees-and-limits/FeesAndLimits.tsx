@@ -1,10 +1,11 @@
 'use client'
 
-import type { Limits } from '@bishy/api'
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 import { Tabs } from '@heroui/react'
+
+import type { Limits } from '@/lib/apiTypes'
 
 import { card } from '@/components/variants'
 import { formatAmount } from '@/lib/format'
