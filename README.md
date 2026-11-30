@@ -174,6 +174,12 @@ Develop against the real API (`https://api.bishy.com.tr`, a `test-api` host is p
 
 The app keeps its screens, routes, nav items and the `customer` copy namespace. It uses React Router 7 directly with the cookie session core of `packages/auth` (`userType: 'customer'`), TanStack Query with the generated `*Options`, and the shared shell, `DataList`, `useQueryTable`, filters, pagination, `PasswordForm` (PIN variant), `KpiGrid`, `PageHeader`, `StateMessage`, `GuestRoute` and `SessionRoute` of `packages/dashboard`. Refine is not used here: the backoffice and merchant shells now take their navigation, user menu and login completion as props, and `RefineShell` feeds them from Refine.
 
+#### Adding a feature to the customer app
+
+- Routes: each feature owns one module in `apps/customer/src/routes/` that exports `RouteObject[]` (`money`, `instruments`, `account`, `support`, `friends`, `rewards`, `guest` before sign in, `core` for the rest); `routes/index.tsx` spreads them and `App.tsx` calls `useRoutes`, so a feature never edits `App.tsx`. Pages that need the session services call `useServices()`.
+- Menu: each feature owns one module in `apps/customer/src/menu/` that exports `MenuEntry[]` (id, label, icon, path, the areas `home`, `menu` and `transfers`, optional `when` on the profile and the currency types of the accounts). The home quick actions, the `/menu` page and the `/transfers` hub read the registry in `menu/registry.ts`; the bottom navigation is fixed (Home, Transfers, Menu, Profile).
+- Copy: each feature owns one file in `packages/i18n/src/messages/tr/` (`customerMoney`, `customerInstruments`, `customerAccount`, `customerSupport`, `customerFriends`, `customerRewards`, shared copy in `customerShared`) that `customer.ts` spreads, so the typed keys stay `customer.<group>.<key>` and a test fails when two files define the same group.
+
 #### What the customer API looks like
 
 - Sign in (`LoginCommand`, `LoginVerifyCommand`): `POST /Auth/Login` with `User-Type: 0`, `username` = dial code and number without separators (`+905551234567`), `password` = six digit PIN; the backend sends an SMS code through VePara; `POST /Auth/Login/Verify` takes the code and the PIN again. The same cookie endpoints refresh and log out. A customer session refreshes without the PIN only during the first minute after the access token expired; later the backend asks for the PIN (`RefreshTokenCommand`), the shared client cannot supply it, so the user is sent to the login page. The refresh keeps the row, so the VePara token survives it.

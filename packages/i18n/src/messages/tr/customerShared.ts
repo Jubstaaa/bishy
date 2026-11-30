@@ -1,0 +1,65 @@
+export const customerShared = {
+    appName: 'Bishy',
+    home: {
+        accounts: 'Hesaplarım',
+        availableBalance: 'Kullanılabilir {amount}',
+        balance: 'Toplam bakiye',
+        cards: 'Kartlarım',
+        cashback: {
+            campaigns: 'Aktif kampanya',
+            earned: 'Bu ay kazanılan cashback',
+            points: 'Bu ay kazanılan puan',
+            title: 'Cashback',
+        },
+        flow: {
+            caption:
+                'Özet yalnızca kayıtlı hareketleri içerir, bakiyenden küçük görünebilir.',
+            incoming: 'Gelen',
+            outgoing: 'Giden',
+            title: 'Bu ayın para akışı',
+        },
+        greeting: 'Merhaba, {name}',
+        quickActions: 'Hızlı işlemler',
+        recent: 'Son işlemler',
+        seeAll: 'Tümünü gör',
+        spending: {
+            bills: 'Fatura ödemesi',
+            physicalCard: 'Fiziksel kart',
+            qr: 'QR ödeme',
+            title: 'Bu ay nereye harcadın',
+            transfer: 'Gönderilen para',
+            virtualCard: 'Sanal kart',
+            withdraw: 'Para çekme',
+        },
+        subtitle: 'Hesabının bugünkü özeti.',
+    },
+    limits: {
+        daily: 'Günlük',
+        description: 'Hesabına uygulanan limitler ve işlem ücretleri.',
+        fees: 'İşlem ücretleri',
+        free: 'Ücretsiz',
+        limits: 'Hesap limitleri',
+        menuDescription:
+            'İşlem ücretlerini ve hesap limitlerini görüntüleyebilirsin.',
+        monthly: 'Aylık',
+        title: 'Ücretler ve limitler',
+        unlimited: 'Sınırsız',
+    },
+    menu: {
+        description: 'Tüm bölümlere buradan ulaşabilirsin.',
+        title: 'Menü',
+    },
+    nav: {
+        cards: 'Kartlar',
+        home: 'Ana sayfa',
+        limits: 'Limitler',
+        menu: 'Menü',
+        profile: 'Profil',
+        transactions: 'İşlemler',
+        transfers: 'Para Aktar',
+    },
+    transfers: {
+        description: 'Para gönder, iste, yatır veya çek.',
+        title: 'Para Aktar',
+    },
+} as const
