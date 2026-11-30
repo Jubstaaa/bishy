@@ -1,15 +1,15 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useLayoutEffect } from 'react'
 
-import { ThemeProvider as NextThemesProvider } from 'next-themes'
+import { useTheme } from './theme'
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-    return (
-        <NextThemesProvider
-            attribute="class"
-            defaultTheme="system"
-            disableTransitionOnChange
-            enableSystem>
-            {children}
-        </NextThemesProvider>
-    )
+    const theme = useTheme()
+    useLayoutEffect(() => {
+        const root = document.documentElement
+        root.classList.toggle('dark', theme === 'dark')
+        root.classList.toggle('light', theme === 'light')
+        root.dataset.theme = theme
+        root.style.colorScheme = theme
+    }, [theme])
+    return children
 }

@@ -1,0 +1,73 @@
+import {
+    employeeAccountGetAccountById,
+    employeeAccountGetAccounts,
+    employeeCurrencyGetCurrencies,
+    employeeCustomerGetCustomerById,
+    employeeCustomerGetCustomers,
+    employeeCustomerUpdateCustomer,
+    employeeReferenceCodeCreateReferenceCode,
+    employeeReferenceCodeDeleteReferenceCode,
+    employeeReferenceCodeGetReferenceCodeById,
+    employeeReferenceCodeGetReferenceCodes,
+    employeeReferenceCodeUpdateReferenceCode,
+} from '@bishy/api'
+import { defineResources } from '@bishy/dashboard'
+
+const CREATED_FIRST = { createDate: 'CreateDate' }
+
+export const resources = defineResources({
+    accounts: {
+        list: {
+            call: employeeAccountGetAccounts,
+            filters: { iban: 'IbanQuery', status: 'Status' },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeAccountGetAccountById,
+        permissions: {
+            list: 'DisplayAccount',
+            show: 'DisplayAccountDetail',
+        },
+    },
+    currencies: {
+        list: { call: employeeCurrencyGetCurrencies },
+        permissions: { list: 'DisplayCurrency' },
+    },
+    customers: {
+        list: {
+            call: employeeCustomerGetCustomers,
+            filters: {
+                email: 'EmailQuery',
+                name: 'FullNameQuery',
+                phone: 'PhoneQuery',
+                status: 'Status',
+            },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeCustomerGetCustomerById,
+        permissions: {
+            edit: 'UpdateCustomer',
+            list: 'DisplayCustomer',
+            show: 'DisplayCustomerDetail',
+        },
+        update: employeeCustomerUpdateCustomer,
+    },
+    dashboard: { permissions: { list: 'DisplayDashboardReports' } },
+    referenceCodes: {
+        create: employeeReferenceCodeCreateReferenceCode,
+        list: {
+            call: employeeReferenceCodeGetReferenceCodes,
+            filters: { code: 'CodeQuery', status: 'Status' },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeReferenceCodeGetReferenceCodeById,
+        permissions: {
+            create: 'CreateReferenceCode',
+            delete: 'DeleteReferenceCode',
+            edit: 'UpdateReferenceCode',
+            list: 'DisplayReferenceCode',
+            show: 'DisplayReferenceCodeDetail',
+        },
+        remove: employeeReferenceCodeDeleteReferenceCode,
+        update: employeeReferenceCodeUpdateReferenceCode,
+    },
+})

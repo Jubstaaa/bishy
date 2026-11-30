@@ -1,4 +1,5 @@
 import { about } from './about'
+import { backoffice } from './backoffice'
 import { cashback } from './cashback'
 import { dashboard } from './dashboard'
 import { home } from './home'
@@ -7,6 +8,7 @@ import { vpos } from './vpos'
 
 export const tr = {
     about,
+    backoffice,
     blog: {
         description:
             'En son haberlerimiz, içgörülerimiz ve hikayelerimizle güncel kalın',

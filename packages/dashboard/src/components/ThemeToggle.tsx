@@ -1,12 +1,11 @@
 import { Button } from '@heroui/react'
 import { Moon, Sun } from 'lucide-react'
-import { useTheme } from 'next-themes'
 
 import { t } from '../copy'
+import { setTheme, useTheme } from './theme'
 
 export function ThemeToggle() {
-    const { resolvedTheme, setTheme } = useTheme()
-    const isDark = resolvedTheme === 'dark'
+    const isDark = useTheme() === 'dark'
     return (
         <Button
             aria-label={t(

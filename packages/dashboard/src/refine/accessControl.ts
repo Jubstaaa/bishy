@@ -4,7 +4,7 @@ import type { Action, ResourceMap } from './resources'
 
 export function createAccessControlProvider(
     resources: ResourceMap,
-    permissions: () => Promise<string[]>
+    getPermissions: () => Promise<unknown>
 ): AccessControlProvider {
     return {
         can: async ({ action, resource }) => {
@@ -12,7 +12,8 @@ export function createAccessControlProvider(
             const required =
                 resources[resource]?.permissions?.[action as Action]
             if (!required) return { can: false }
-            return { can: (await permissions()).includes(required) }
+            const granted = await getPermissions()
+            return { can: Array.isArray(granted) && granted.includes(required) }
         },
     }
 }

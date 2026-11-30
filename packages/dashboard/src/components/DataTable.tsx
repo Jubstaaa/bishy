@@ -113,15 +113,18 @@ export function DataTable<T>({
 }
 
 function skeletonRows(columnCount: number, rowCount: number) {
-    return Array.from({ length: Math.min(rowCount, 10) }, (_, row) => (
-        <HeroTable.Row id={`skeleton-${String(row)}`} key={row}>
-            {Array.from({ length: columnCount }, (_cell, column) => (
-                <HeroTable.Cell key={column}>
-                    <Skeleton className="h-4 w-full rounded" />
-                </HeroTable.Cell>
-            ))}
-        </HeroTable.Row>
-    ))
+    return Array.from({ length: Math.min(rowCount, 10) }, (_, row) => {
+        const id = `skeleton-${String(row)}`
+        return (
+            <HeroTable.Row id={id} key={id}>
+                {Array.from({ length: columnCount }, (_cell, column) => (
+                    <HeroTable.Cell key={column}>
+                        <Skeleton className="h-4 w-full rounded" />
+                    </HeroTable.Cell>
+                ))}
+            </HeroTable.Row>
+        )
+    })
 }
 
 function TableMessage({

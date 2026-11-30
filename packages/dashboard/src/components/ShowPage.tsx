@@ -1,0 +1,41 @@
+import type { ReactNode } from 'react'
+
+import { Skeleton } from '@heroui/react'
+import { type BaseRecord, useShow } from '@refinedev/core'
+
+import { t } from '../copy'
+import { type DescriptionItem, DescriptionList } from './DescriptionList'
+import { PageHeader } from './PageHeader'
+
+export function ShowPage<T extends BaseRecord>({
+    actions,
+    items,
+    title,
+}: {
+    actions?: (record: T) => ReactNode
+    items: (record: T) => DescriptionItem[]
+    title: string
+}) {
+    const { query } = useShow<T>()
+    const record = query.data?.data
+    if (query.isError)
+        return (
+            <PageHeader
+                description={query.error.message}
+                title={t('dashboard.table.error')}
+            />
+        )
+    if (!record)
+        return (
+            <div aria-busy="true" className="flex flex-col gap-4">
+                <PageHeader title={title} />
+                <Skeleton className="h-40 w-full rounded-xl" />
+            </div>
+        )
+    return (
+        <div className="flex flex-col gap-6">
+            <PageHeader actions={actions?.(record)} title={title} />
+            <DescriptionList items={items(record)} />
+        </div>
+    )
+}

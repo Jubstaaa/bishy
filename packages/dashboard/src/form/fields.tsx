@@ -114,7 +114,11 @@ export function TextFormField<T extends FieldValues>({
                     isInvalid={fieldState.invalid}
                     name={field.name}
                     onBlur={field.onBlur}
-                    onChange={field.onChange}
+                    onChange={text => {
+                        field.onChange(
+                            type === 'number' ? toNumber(text) : text
+                        )
+                    }}
                     type={type}
                     value={toText(field.value)}>
                     <Label>{label}</Label>
@@ -127,6 +131,10 @@ export function TextFormField<T extends FieldValues>({
             )}
         />
     )
+}
+
+function toNumber(text: string): number | undefined {
+    return text === '' ? undefined : Number(text)
 }
 
 function toText(value: unknown): string {

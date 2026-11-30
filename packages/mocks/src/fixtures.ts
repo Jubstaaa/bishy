@@ -1,5 +1,6 @@
 import type {
     EmployeeGetAccountsViewModel,
+    EmployeeGetCurrenciesViewModel,
     EmployeeGetCustomerByIdViewModel,
     EmployeeGetCustomersViewModel,
     EmployeeGetDashboardInfoViewModel,
@@ -146,6 +147,19 @@ export const referenceCodes: EmployeeGetReferenceCodesViewModel[] = [
     status: 0,
     userId: uuid('d', index),
 }))
+
+export const currencies: EmployeeGetCurrenciesViewModel[] = [
+    {
+        code: TRY_CURRENCY.code,
+        createDate: '2026-01-01T00:00:00Z',
+        id: TRY_CURRENCY.id,
+        isSymbolOnRight: TRY_CURRENCY.isSymbolOnRight,
+        status: 0,
+        symbol: TRY_CURRENCY.symbol,
+        title: TRY_CURRENCY.title,
+        type: TRY_CURRENCY.type,
+    },
+]
 
 export const dashboardInfo: EmployeeGetDashboardInfoViewModel = {
     dailyCancelAmount: 120,

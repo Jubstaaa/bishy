@@ -5,3 +5,7 @@
     --sidebar-width: 15rem;
     --header-height: 3.5rem;
 }
+
+@theme inline {
+    --font-sans: ui-sans-serif, system-ui, sans-serif;
+}

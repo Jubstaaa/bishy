@@ -4,6 +4,7 @@ import { http, type HttpHandler, HttpResponse } from 'msw'
 
 import {
     accounts,
+    currencies,
     customerDetail,
     customers,
     dashboardInfo,
@@ -127,6 +128,9 @@ function employeeHandlers(
         http.put(
             path('/Employee/Customers/:id'),
             () => new HttpResponse(null, { status: 204 })
+        ),
+        http.get(path('/Employee/Currencies'), ({ request }) =>
+            guarded(() => paginate(currencies, request))
         ),
         http.get(path('/Employee/Accounts'), ({ request }) =>
             guarded(() => paginate(accounts, request))

@@ -1,5 +1,6 @@
 import {
     zEmployeeAccountGetAccountsResponse,
+    zEmployeeCurrencyGetCurrenciesResponse,
     zEmployeeCustomerGetCustomerByIdResponse,
     zEmployeeCustomerGetCustomersResponse,
     zEmployeeReferenceCodeGetReferenceCodesResponse,
@@ -10,6 +11,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
     accounts,
+    currencies,
     customerDetail,
     customers,
     dashboardInfo,
@@ -38,6 +40,11 @@ describe('fixtures against the generated response schemas', () => {
             customerDetail(customers[0]!),
         ],
         ['accounts', zEmployeeAccountGetAccountsResponse, page(accounts)],
+        [
+            'currencies',
+            zEmployeeCurrencyGetCurrenciesResponse,
+            page(currencies),
+        ],
         [
             'reference codes',
             zEmployeeReferenceCodeGetReferenceCodesResponse,

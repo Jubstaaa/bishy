@@ -1,17 +1,27 @@
 import type { AuthLoginVerifyModel } from '@bishy/api'
 import type { AuthProvider } from '@refinedev/core'
-import type { QueryClient, QueryExecuteOptions } from '@tanstack/react-query'
+import type {
+    QueryClient,
+    QueryExecuteOptions,
+    QueryKey,
+} from '@tanstack/react-query'
 
 import type { CookieSession } from './session'
 
 const PROFILE_STALE_MS = 60_000
 
-export interface CookieAuthProviderOptions<TProfile> {
+export interface CookieAuthProviderOptions<TProfile, TKey extends QueryKey> {
     homePath: string
     identityOf: (profile: TProfile) => Identity
     loginPath: string
     permissionsOf: (profile: TProfile) => string[]
-    profileQuery: () => QueryExecuteOptions<TProfile>
+    profileQuery: () => QueryExecuteOptions<
+        TProfile,
+        unknown,
+        TProfile,
+        TProfile,
+        TKey
+    >
     queryClient: QueryClient
     session: CookieSession
 }
@@ -22,7 +32,7 @@ export interface Identity {
     name: string
 }
 
-export function createCookieAuthProvider<TProfile>({
+export function createCookieAuthProvider<TProfile, TKey extends QueryKey>({
     homePath,
     identityOf,
     loginPath,
@@ -30,7 +40,7 @@ export function createCookieAuthProvider<TProfile>({
     profileQuery,
     queryClient,
     session,
-}: CookieAuthProviderOptions<TProfile>): AuthProvider {
+}: CookieAuthProviderOptions<TProfile, TKey>): AuthProvider {
     const profile = () =>
         queryClient.query({
             ...profileQuery(),
