@@ -37,11 +37,7 @@ describe('bank accounts', () => {
         await userEvent.type(screen.getByLabelText('IBAN'), 'TR00')
         await userEvent.click(screen.getByRole('button', { name: 'Kaydet' }))
 
-        expect(
-            await screen.findByText(/IBAN/, {
-                selector: '[data-slot="field-error"]',
-            })
-        ).toBeTruthy()
+        expect(await screen.findByText(/Geçerli bir IBAN/)).toBeTruthy()
         expect(app.mock.state.customerBankAccounts).toHaveLength(1)
     })
 

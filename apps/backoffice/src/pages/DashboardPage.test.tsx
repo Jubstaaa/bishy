@@ -34,7 +34,7 @@ describe('home dashboard', () => {
         expect(within(panel).getByText('QR ödeme tutarı')).toBeTruthy()
         expect(within(panel).getByText('Oluşturulan sanal kart')).toBeTruthy()
         expect(
-            panel.querySelectorAll('[data-slot="card-title"]').length
+            within(panel).getAllByRole('article').length
         ).toBeGreaterThanOrEqual(25)
     })
 

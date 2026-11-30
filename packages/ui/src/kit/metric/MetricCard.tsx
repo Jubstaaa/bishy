@@ -30,7 +30,7 @@ export const MetricCard = ({
     const TrendIcon = trend === 'up' ? ArrowUp : ArrowDown
 
     return (
-        <div
+        <article
             className={cx(
                 'rounded-xl bg-ui-primary p-5 shadow-xs ring-1 ring-ui-secondary',
                 className
@@ -70,6 +70,6 @@ export const MetricCard = ({
                     {hint && <span className="text-tertiary">{hint}</span>}
                 </div>
             )}
-        </div>
+        </article>
     )
 }
