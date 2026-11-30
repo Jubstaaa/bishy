@@ -12,11 +12,10 @@ import {
     TextFormField,
 } from '@bishy/dashboard'
 import { apiErrorMessage, CardNumberField } from '@bishy/dashboard/kit'
-import { Button } from '@bishy/ui/components/button'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Button, Skeleton } from '@bishy/ui/kit'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft } from '@untitledui/icons'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate, useParams } from 'react-router'
@@ -60,7 +59,7 @@ export function BankCardFormPage() {
         <div className="flex max-w-xl flex-col gap-6">
             <PageTitle title={title} />
             <Link
-                className="flex w-fit items-center gap-2 rounded text-sm font-medium text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex w-fit items-center gap-2 rounded text-sm font-medium text-brand-secondary outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 to="/bank-cards">
                 <ArrowLeft aria-hidden="true" size={16} />
                 {t('customer.bankCards.title')}
@@ -150,6 +149,7 @@ function CreateBankCardForm() {
             <PendingButton
                 className="w-fit"
                 isPending={create.isPending}
+                size="lg"
                 type="submit">
                 {t('customer.bankCards.form.save')}
             </PendingButton>
@@ -187,7 +187,7 @@ function EditBankCardForm({
                     await finish(t('customer.bankCards.saved'))
                 })(event).catch(() => undefined)
             }}>
-            <p className="text-sm text-muted-foreground tabular-nums">
+            <p className="text-sm text-tertiary tabular-nums">
                 {t('customer.cardFields.number')}: {maskedNumber(card.lastFour)}
             </p>
             <TextFormField
@@ -200,7 +200,10 @@ function EditBankCardForm({
                 <p role="alert">{apiErrorMessage(failure.error)}</p>
             ) : null}
             <div className="flex flex-wrap gap-3">
-                <PendingButton isPending={update.isPending} type="submit">
+                <PendingButton
+                    isPending={update.isPending}
+                    size="lg"
+                    type="submit">
                     {t('customer.bankCards.form.save')}
                 </PendingButton>
                 <ConfirmDialog
@@ -217,7 +220,7 @@ function EditBankCardForm({
                         )
                     }}
                     title={t('customer.bankCards.delete.title')}>
-                    <Button type="button" variant="outline">
+                    <Button color="secondary" type="button">
                         {t('customer.bankCards.delete.confirm')}
                     </Button>
                 </ConfirmDialog>

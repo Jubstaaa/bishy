@@ -9,10 +9,9 @@ import {
     PageHeader,
     StateMessage,
 } from '@bishy/dashboard'
-import { Button } from '@bishy/ui/components/button'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Button, Skeleton } from '@bishy/ui/kit'
 import { useQuery } from '@tanstack/react-query'
-import { ArrowLeft, Printer } from 'lucide-react'
+import { ArrowLeft, Printer } from '@untitledui/icons'
 import { Link, useParams } from 'react-router'
 
 import { t } from '@/copy'
@@ -34,7 +33,7 @@ export function TransactionDetailPage() {
                 title={transaction?.title ?? t('customer.transactions.title')}
             />
             <Link
-                className="flex w-fit items-center gap-2 rounded text-sm font-medium text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring print:hidden"
+                className="flex w-fit items-center gap-2 rounded text-sm font-medium text-brand-secondary outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring print:hidden"
                 to="/transactions">
                 <ArrowLeft aria-hidden="true" size={16} />
                 {t('customer.transactions.detail.back')}
@@ -146,11 +145,11 @@ function Receipt({ id }: { id: string }) {
             />
             <Button
                 className="self-start print:hidden"
+                color="secondary"
+                iconLeading={Printer}
                 onClick={() => {
                     window.print()
-                }}
-                variant="outline">
-                <Printer aria-hidden="true" />
+                }}>
                 {t('customer.transactions.receipt.print')}
             </Button>
         </Section>

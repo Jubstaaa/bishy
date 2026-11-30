@@ -4,8 +4,7 @@ import {
 } from '@bishy/api'
 import { LinkButton, StateMessage } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Button } from '@bishy/ui/components/button'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Alert, Skeleton } from '@bishy/ui/kit'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 
@@ -13,6 +12,7 @@ import type { FlowSession } from '@/money/types'
 
 import { useAccounts } from '@/accounts'
 import { t } from '@/copy'
+import { ChoiceButton } from '@/money/ChoiceButton'
 
 export function BankAccountStep({
     onStarted,
@@ -57,14 +57,13 @@ export function BankAccountStep({
         )
     return (
         <div className="flex flex-col gap-3">
-            <h2 className="text-sm font-medium">
+            <h2 className="text-sm font-medium text-ui-primary">
                 {t('customer.withdraw.choose')}
             </h2>
             <ul className="flex flex-col gap-3">
                 {data.items.map(bank => (
                     <li key={bank.id}>
-                        <Button
-                            className="h-auto w-full flex-col items-start gap-1 p-4 text-left"
+                        <ChoiceButton
                             disabled={!defaultAccount || create.isPending}
                             onClick={() => {
                                 if (!defaultAccount) return
@@ -87,19 +86,18 @@ export function BankAccountStep({
                                     .catch((failure: unknown) => {
                                         setError(apiErrorMessage(failure))
                                     })
-                            }}
-                            variant="outline">
-                            <span className="font-medium">
+                            }}>
+                            <span className="font-medium text-ui-primary">
                                 {bank.bankName} · {bank.name}
                             </span>
-                            <span className="text-sm text-muted-foreground">
+                            <span className="text-sm text-tertiary">
                                 {bank.iban}
                             </span>
-                        </Button>
+                        </ChoiceButton>
                     </li>
                 ))}
             </ul>
-            {error ? <p role="alert">{error}</p> : null}
+            {error ? <Alert tone="error">{error}</Alert> : null}
             <LinkButton to="/bank-accounts/new">
                 {t('customer.bankAccounts.addFromWithdraw')}
             </LinkButton>

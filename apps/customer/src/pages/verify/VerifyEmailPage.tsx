@@ -5,7 +5,7 @@ import {
 } from '@bishy/api'
 import { PageHeader, PendingButton } from '@bishy/dashboard'
 import { apiErrorMessage, OtpStep } from '@bishy/dashboard/kit'
-import { Alert, AlertDescription } from '@bishy/ui/components/alert'
+import { Alert } from '@bishy/ui/kit'
 import {
     useMutation,
     useQueryClient,
@@ -48,10 +48,8 @@ export function VerifyEmailPage() {
                 title={t('customer.verifyEmail.title')}
             />
             {done || profile.isEmailVerified ? (
-                <Alert>
-                    <AlertDescription>
-                        {t('customer.verifyEmail.success')}
-                    </AlertDescription>
+                <Alert tone="success">
+                    {t('customer.verifyEmail.success')}
                 </Alert>
             ) : challenge ? (
                 <OtpStep
@@ -72,22 +70,19 @@ export function VerifyEmailPage() {
                 />
             ) : (
                 <div className="flex flex-col gap-4">
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-tertiary">
                         {t('customer.verifyEmail.sendDescription', {
                             email: profile.email,
                         })}
                     </p>
-                    {error ? (
-                        <Alert variant="destructive">
-                            <AlertDescription>{error}</AlertDescription>
-                        </Alert>
-                    ) : null}
+                    {error ? <Alert tone="error">{error}</Alert> : null}
                     <PendingButton
                         className="self-start"
                         isPending={send.isPending}
                         onClick={() => {
                             void sendCode()
-                        }}>
+                        }}
+                        size="lg">
                         {t('customer.verifyEmail.send')}
                     </PendingButton>
                 </div>

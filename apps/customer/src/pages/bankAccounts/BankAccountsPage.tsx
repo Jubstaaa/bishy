@@ -1,5 +1,5 @@
 import { LinkButton, PageHeader, StateMessage } from '@bishy/dashboard'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Skeleton } from '@bishy/ui/kit'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
 
@@ -44,12 +44,12 @@ export function BankAccountsPage() {
                     {data.items.map(account => (
                         <li key={account.id}>
                             <Link
-                                className="flex flex-col gap-1 rounded-xl p-4 ring-1 ring-foreground/10 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                className="flex flex-col gap-1 rounded-xl bg-ui-primary p-4 shadow-xs ring-1 ring-secondary outline-none transition-colors hover:bg-primary_hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                                 to={`/bank-accounts/${account.id}`}>
-                                <span className="font-medium">
+                                <span className="font-medium text-ui-primary">
                                     {account.name}
                                 </span>
-                                <span className="text-sm text-muted-foreground">
+                                <span className="text-sm text-tertiary">
                                     {account.bankName}
                                 </span>
                                 <span className="text-sm tabular-nums">

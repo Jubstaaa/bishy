@@ -1,7 +1,6 @@
 import { StateMessage } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Button } from '@bishy/ui/components/button'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Alert, Skeleton } from '@bishy/ui/kit'
 import { useState } from 'react'
 
 import type { FlowSession } from '@/money/types'
@@ -12,6 +11,7 @@ import type {
 
 import { CURRENCY_TYPE, useAccounts } from '@/accounts'
 import { t } from '@/copy'
+import { ChoiceButton } from '@/money/ChoiceButton'
 
 export function MetalAccountStep({
     create,
@@ -69,25 +69,25 @@ export function MetalAccountStep({
     }
     return (
         <div className="flex flex-col gap-3">
-            <h2 className="text-sm font-medium">
+            <h2 className="text-sm font-medium text-ui-primary">
                 {t('customer.metals.choose')}
             </h2>
             <ul className="flex flex-col gap-3">
                 {metals.map(account => (
                     <li key={account.id}>
-                        <Button
-                            className="h-auto w-full items-start p-4 text-left"
+                        <ChoiceButton
                             disabled={!defaultAccount}
                             onClick={() => {
                                 start(account.id, account.title)
-                            }}
-                            variant="outline">
-                            {account.title}
-                        </Button>
+                            }}>
+                            <span className="font-medium text-ui-primary">
+                                {account.title}
+                            </span>
+                        </ChoiceButton>
                     </li>
                 ))}
             </ul>
-            {error ? <p role="alert">{error}</p> : null}
+            {error ? <Alert tone="error">{error}</Alert> : null}
         </div>
     )
 }

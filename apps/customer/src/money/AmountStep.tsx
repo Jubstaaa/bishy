@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 import { PendingButton, TextFormField } from '@bishy/dashboard'
-import { Button } from '@bishy/ui/components/button'
+import { Button } from '@bishy/ui/kit'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 
@@ -54,10 +54,17 @@ export function AmountStep({
                 />
             ) : null}
             <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
-                <Button onClick={onBack} type="button" variant="outline">
+                <Button
+                    color="secondary"
+                    onClick={onBack}
+                    size="lg"
+                    type="button">
                     {t('customer.money.back')}
                 </Button>
-                <PendingButton isPending={formState.isSubmitting} type="submit">
+                <PendingButton
+                    isPending={formState.isSubmitting}
+                    size="lg"
+                    type="submit">
                     {t('customer.money.amount.next')}
                 </PendingButton>
             </div>

@@ -7,8 +7,7 @@ import {
 } from '@bishy/api'
 import { LinkButton, notify, StateMessage } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Button } from '@bishy/ui/components/button'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Button, EmptyState, Skeleton } from '@bishy/ui/kit'
 import {
     type QueryClient,
     useMutation,
@@ -62,11 +61,11 @@ export function SentRequests() {
         <RequestSection
             actions={request => (
                 <Button
-                    disabled={cancel.isPending}
+                    color="secondary"
+                    isDisabled={cancel.isPending}
                     onClick={() => {
                         cancel.mutate({ path: { id: request.id } })
-                    }}
-                    variant="outline">
+                    }}>
                     {t('customer.requests.cancel')}
                 </Button>
             )}
@@ -117,7 +116,7 @@ function RequestSection({
                     className="h-20 w-full rounded-2xl"
                 />
             ) : data.items.length === 0 ? (
-                <p className="text-muted-foreground">{emptyText}</p>
+                <EmptyState title={emptyText} />
             ) : (
                 <ul className="flex flex-col gap-3">
                     {data.items.map(request => (

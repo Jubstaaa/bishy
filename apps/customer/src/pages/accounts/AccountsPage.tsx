@@ -1,5 +1,5 @@
 import { formatAmount, PageHeader, StateMessage } from '@bishy/dashboard'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { EmptyState, Skeleton } from '@bishy/ui/kit'
 
 import { useAccounts } from '@/accounts'
 import { t } from '@/copy'
@@ -31,14 +31,14 @@ export function AccountsPage() {
                 <ul className="flex flex-col gap-3">
                     {data.map(account => (
                         <li
-                            className="flex flex-col gap-3 rounded-2xl bg-surface p-4 ring-1 ring-foreground/10 sm:flex-row sm:items-center"
+                            className="flex flex-col gap-3 rounded-2xl bg-ui-primary p-4 shadow-xs ring-1 ring-secondary sm:flex-row sm:items-center"
                             key={account.id}>
                             <div className="min-w-0 flex-1">
-                                <p className="truncate font-medium">
+                                <p className="truncate font-medium text-ui-primary">
                                     {account.title}
                                 </p>
                                 {account.isCreated ? (
-                                    <p className="text-sm text-muted-foreground">
+                                    <p className="text-sm text-tertiary">
                                         {t('customer.accounts.balance')}:{' '}
                                         {formatAmount(
                                             account.balance,
@@ -54,9 +54,7 @@ export function AccountsPage() {
                     ))}
                 </ul>
             ) : (
-                <p className="text-muted-foreground">
-                    {t('customer.accounts.empty')}
-                </p>
+                <EmptyState title={t('customer.accounts.empty')} />
             )}
         </div>
     )
