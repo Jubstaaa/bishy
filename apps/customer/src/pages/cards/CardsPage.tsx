@@ -1,5 +1,5 @@
 import { PageHeader, StateMessage } from '@bishy/dashboard'
-import { Skeleton } from '@heroui/react'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { Link } from 'react-router'
 
 import { useCards } from '@/cards'
@@ -39,7 +39,7 @@ export function CardsPage() {
                         <li key={card.id}>
                             <Link
                                 aria-label={card.name}
-                                className="block rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                                className="block rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                 to={`/cards/${card.id}`}>
                                 <CardVisual card={card} />
                             </Link>

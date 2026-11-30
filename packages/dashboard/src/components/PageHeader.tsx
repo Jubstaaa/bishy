@@ -16,7 +16,9 @@ export function PageHeader({
                     {title}
                 </h1>
                 {description ? (
-                    <p className="text-sm text-muted">{description}</p>
+                    <p className="text-sm text-muted-foreground">
+                        {description}
+                    </p>
                 ) : null}
             </div>
             {actions ? (

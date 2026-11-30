@@ -1,5 +1,7 @@
 import { employeeReportGetDashboardInfoOptions } from '@bishy/api'
 import {
+    BarBreakdownCard,
+    DonutBreakdownCard,
     formatMoney,
     formatNumber,
     KpiGrid,
@@ -8,6 +10,7 @@ import {
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
+import { amountChart, countChart, userChart } from '@/pages/dashboardCharts'
 
 const COUNT_KPIS = [
     'totalUserCount',
@@ -25,7 +28,15 @@ const MONEY_KPIS = [
 const KPI_COUNT = 8
 
 export function DashboardPage() {
-    const { data, isError } = useQuery(employeeReportGetDashboardInfoOptions())
+    const { data, isError, refetch } = useQuery(
+        employeeReportGetDashboardInfoOptions()
+    )
+    const source = {
+        isError,
+        onRetry: () => {
+            void refetch()
+        },
+    }
     return (
         <div className="flex flex-col gap-6">
             <PageHeader
@@ -55,6 +66,39 @@ export function DashboardPage() {
                 }
                 placeholders={KPI_COUNT}
             />
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                <div className="lg:col-span-2">
+                    <BarBreakdownCard
+                        {...source}
+                        data={data && amountChart(data)}
+                        description={t(
+                            'backoffice.dashboard.charts.amounts.description'
+                        )}
+                        format={formatMoney}
+                        title={t('backoffice.dashboard.charts.amounts.title')}
+                    />
+                </div>
+                <DonutBreakdownCard
+                    {...source}
+                    data={data && userChart(data)}
+                    description={t(
+                        'backoffice.dashboard.charts.users.description'
+                    )}
+                    format={formatNumber}
+                    title={t('backoffice.dashboard.charts.users.title')}
+                />
+                <div className="lg:col-span-3">
+                    <BarBreakdownCard
+                        {...source}
+                        data={data && countChart(data)}
+                        description={t(
+                            'backoffice.dashboard.charts.counts.description'
+                        )}
+                        format={formatNumber}
+                        title={t('backoffice.dashboard.charts.counts.title')}
+                    />
+                </div>
+            </div>
         </div>
     )
 }

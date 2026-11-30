@@ -1,4 +1,8 @@
 export const dashboard = {
+    chart: {
+        empty: 'Henüz veri yok',
+        emptyHint: 'Veri oluştuğunda burada görünecek.',
+    },
     confirm: {
         cancel: 'Vazgeç',
         delete: 'Sil',

@@ -1,6 +1,6 @@
 import { brandUserGetUserProfileOptions } from '@bishy/api'
 import { DescriptionList, PageHeader, PasswordForm } from '@bishy/dashboard'
-import { Skeleton } from '@heroui/react'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'

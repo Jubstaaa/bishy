@@ -5,6 +5,7 @@ import { t } from '@/copy'
 import { BalanceCard } from '@/pages/home/BalanceCard'
 import { CardsSummary } from '@/pages/home/CardsSummary'
 import { CashbackSummary } from '@/pages/home/CashbackSummary'
+import { MonthCharts } from '@/pages/home/MonthCharts'
 import { QuickActions } from '@/pages/home/QuickActions'
 import { RecentTransactions } from '@/pages/home/RecentTransactions'
 import { profileQuery } from '@/profileQuery'
@@ -21,7 +22,7 @@ export function HomePage() {
                     name: profile?.name ?? '',
                 })}
             />
-            <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[3fr_2fr]">
                 <div className="flex flex-col gap-6">
                     <BalanceCard />
                     <QuickActions />
@@ -31,6 +32,9 @@ export function HomePage() {
                     <CardsSummary />
                     <RecentTransactions />
                 </div>
+            </div>
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                <MonthCharts />
             </div>
         </div>
     )

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { Skeleton } from '@heroui/react'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { type BaseRecord, useShow } from '@refinedev/core'
 
 import { t } from '../copy'

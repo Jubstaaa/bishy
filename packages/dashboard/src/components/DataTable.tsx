@@ -1,11 +1,16 @@
-import type { SortDescriptor } from '@heroui/react'
+import {
+    TableHead,
+    TableHeader,
+    TableRow,
+    Table as UiTable,
+} from '@bishy/ui/components/table'
+import { flexRender, type Header, type Table } from '@tanstack/react-table'
 
-import { Table as HeroTable, Skeleton } from '@heroui/react'
-import { flexRender, type Table } from '@tanstack/react-table'
-
+import { DataTableBody } from './DataTableBody'
 import { DataTableColumnMenu } from './DataTableColumnMenu'
 import { DataTableFilters } from './DataTableFilters'
 import { DataTablePagination } from './DataTablePagination'
+import { SortButton } from './SortButton'
 import { StateMessage } from './StateMessage'
 
 export interface DataTableProps<T> {
@@ -18,6 +23,8 @@ export interface DataTableProps<T> {
     total: number
 }
 
+const MAX_SKELETON_ROWS = 10
+
 export function DataTable<T>({
     isError,
     isLoading,
@@ -27,101 +34,60 @@ export function DataTable<T>({
     table,
     total,
 }: DataTableProps<T>) {
-    const [sort] = table.getState().sorting
-    const sortDescriptor: SortDescriptor | undefined = sort
-        ? {
-              column: sort.id,
-              direction: sort.desc ? 'descending' : 'ascending',
-          }
-        : undefined
     const headers = table.getHeaderGroups()[0]?.headers ?? []
-    const pageSize = table.getState().pagination.pageSize
+    const hasRows = table.getRowModel().rows.length > 0
+    const skeletonRows = Math.min(
+        table.getState().pagination.pageSize,
+        MAX_SKELETON_ROWS
+    )
     return (
         <div aria-busy={isLoading} className="flex flex-col gap-4">
-            <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
                 <DataTableFilters table={table} />
                 <DataTableColumnMenu table={table} />
             </div>
-            <HeroTable>
-                <HeroTable.ScrollContainer>
-                    <HeroTable.Content
-                        aria-label={label}
-                        className="min-w-[640px]"
-                        onSortChange={descriptor => {
-                            table.setSorting([
-                                {
-                                    desc: descriptor.direction === 'descending',
-                                    id: String(descriptor.column),
-                                },
-                            ])
-                        }}
-                        {...(sortDescriptor ? { sortDescriptor } : {})}>
-                        <HeroTable.Header>
-                            {headers.map((header, index) => (
-                                <HeroTable.Column
-                                    allowsSorting={header.column.getCanSort()}
-                                    id={header.column.id}
-                                    isRowHeader={index === 0}
+            <div className="rounded-xl bg-card ring-1 ring-foreground/10">
+                <UiTable aria-label={label} className="min-w-[640px]">
+                    <TableHeader>
+                        <TableRow>
+                            {headers.map(header => (
+                                <TableHead
+                                    aria-sort={ariaSort(header)}
                                     key={header.id}>
-                                    {({ sortDirection }) => (
-                                        <HeroTable.SortableColumnHeader
-                                            sortDirection={sortDirection}>
-                                            {flexRender(
-                                                header.column.columnDef.header,
-                                                header.getContext()
-                                            )}
-                                        </HeroTable.SortableColumnHeader>
+                                    {header.column.getCanSort() ? (
+                                        <SortButton column={header.column}>
+                                            {renderHeader(header)}
+                                        </SortButton>
+                                    ) : (
+                                        renderHeader(header)
                                     )}
-                                </HeroTable.Column>
+                                </TableHead>
                             ))}
-                        </HeroTable.Header>
-                        <HeroTable.Body
-                            renderEmptyState={() => (
-                                <StateMessage
-                                    isError={isError}
-                                    onRetry={onRetry}
-                                />
-                            )}>
-                            {isLoading
-                                ? skeletonRows(headers.length, pageSize)
-                                : table.getRowModel().rows.map(row => (
-                                      <HeroTable.Row
-                                          id={row.id}
-                                          key={row.id}
-                                          {...(rowHref
-                                              ? { href: rowHref(row.original) }
-                                              : {})}>
-                                          {row.getVisibleCells().map(cell => (
-                                              <HeroTable.Cell key={cell.id}>
-                                                  {flexRender(
-                                                      cell.column.columnDef
-                                                          .cell,
-                                                      cell.getContext()
-                                                  )}
-                                              </HeroTable.Cell>
-                                          ))}
-                                      </HeroTable.Row>
-                                  ))}
-                        </HeroTable.Body>
-                    </HeroTable.Content>
-                </HeroTable.ScrollContainer>
-            </HeroTable>
+                        </TableRow>
+                    </TableHeader>
+                    <DataTableBody
+                        columnCount={headers.length}
+                        isLoading={isLoading}
+                        rowHref={rowHref}
+                        skeletonRows={skeletonRows}
+                        table={table}
+                    />
+                </UiTable>
+                {!isLoading && !hasRows ? (
+                    <StateMessage isError={isError} onRetry={onRetry} />
+                ) : null}
+            </div>
             <DataTablePagination table={table} total={total} />
         </div>
     )
 }
 
-function skeletonRows(columnCount: number, rowCount: number) {
-    return Array.from({ length: Math.min(rowCount, 10) }, (_, row) => {
-        const id = `skeleton-${String(row)}`
-        return (
-            <HeroTable.Row id={id} key={id}>
-                {Array.from({ length: columnCount }, (_cell, column) => (
-                    <HeroTable.Cell key={column}>
-                        <Skeleton className="h-4 w-full rounded" />
-                    </HeroTable.Cell>
-                ))}
-            </HeroTable.Row>
-        )
-    })
+function ariaSort<T>(header: Header<T, unknown>) {
+    const sorted = header.column.getIsSorted()
+    if (!sorted) return 'none'
+    return sorted === 'asc' ? 'ascending' : 'descending'
+}
+
+function renderHeader<T>(header: Header<T, unknown>) {
+    return flexRender(header.column.columnDef.header, header.getContext())
 }

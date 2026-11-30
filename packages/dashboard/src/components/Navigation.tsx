@@ -1,6 +1,12 @@
 import type { ReactNode } from 'react'
 
-import { NavLink } from 'react-router'
+import {
+    SidebarGroup,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+} from '@bishy/ui/components/sidebar'
+import { NavLink, useMatch } from 'react-router'
 
 import { t } from '../copy'
 
@@ -12,16 +18,8 @@ export interface NavItem {
 
 export type NavVariant = 'bottom' | 'sidebar'
 
-const LINK_CLASSES: Record<NavVariant, string> = {
-    bottom: 'flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl px-1 text-xs font-medium text-muted transition-colors hover:text-foreground aria-[current=page]:text-accent',
-    sidebar:
-        'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-default hover:text-foreground aria-[current=page]:bg-accent-soft aria-[current=page]:text-accent-soft-foreground',
-}
-
-const LIST_CLASSES: Record<NavVariant, string> = {
-    bottom: 'grid auto-cols-fr grid-flow-col gap-1',
-    sidebar: 'flex flex-col gap-1',
-}
+const BOTTOM_LINK =
+    'flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl px-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-primary'
 
 const LABELS: Record<NavVariant, 'bottomNavigation' | 'mainNavigation'> = {
     bottom: 'bottomNavigation',
@@ -51,13 +49,25 @@ export function NavigationLink({
     item: NavItem
     variant?: NavVariant
 }) {
+    const isActive = useMatch({ end: to === '/', path: to }) !== null
+    if (variant === 'bottom')
+        return (
+            <li>
+                <NavLink className={BOTTOM_LINK} end={to === '/'} to={to}>
+                    {icon}
+                    {label}
+                </NavLink>
+            </li>
+        )
     return (
-        <li>
-            <NavLink className={LINK_CLASSES[variant]} end={to === '/'} to={to}>
-                {icon}
-                {label}
-            </NavLink>
-        </li>
+        <SidebarMenuItem>
+            <SidebarMenuButton asChild isActive={isActive}>
+                <NavLink end={to === '/'} to={to}>
+                    {icon}
+                    <span>{label}</span>
+                </NavLink>
+            </SidebarMenuButton>
+        </SidebarMenuItem>
     )
 }
 
@@ -68,9 +78,20 @@ export function NavigationList({
     children: ReactNode
     variant?: NavVariant
 }) {
+    const label = t(`dashboard.shell.${LABELS[variant]}`)
+    if (variant === 'bottom')
+        return (
+            <nav aria-label={label}>
+                <ul className="grid auto-cols-fr grid-flow-col gap-1">
+                    {children}
+                </ul>
+            </nav>
+        )
     return (
-        <nav aria-label={t(`dashboard.shell.${LABELS[variant]}`)}>
-            <ul className={LIST_CLASSES[variant]}>{children}</ul>
+        <nav aria-label={label}>
+            <SidebarGroup>
+                <SidebarMenu>{children}</SidebarMenu>
+            </SidebarGroup>
         </nav>
     )
 }

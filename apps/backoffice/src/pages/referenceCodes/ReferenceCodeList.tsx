@@ -66,7 +66,7 @@ export function ReferenceCodeList() {
                     <CanAccess action="create" resource="referenceCodes">
                         <LinkButton
                             to="/reference-codes/create"
-                            variant="primary">
+                            variant="default">
                             {t('backoffice.common.create')}
                         </LinkButton>
                     </CanAccess>

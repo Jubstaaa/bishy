@@ -5,9 +5,11 @@ import {
     DataTable,
     formatDateTime,
     PageHeader,
+    PendingButton,
+    StatusBadge,
     useDataTable,
 } from '@bishy/dashboard'
-import { Button, Chip } from '@heroui/react'
+import { Button } from '@bishy/ui/components/button'
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { t } from '@/copy'
@@ -43,16 +45,13 @@ const columns = [
     }),
     column.accessor('isRead', {
         cell: info => (
-            <Chip
-                color={info.getValue() ? 'default' : 'accent'}
-                size="sm"
-                variant="soft">
+            <StatusBadge tone={info.getValue() ? 'neutral' : 'info'}>
                 {t(
                     info.getValue()
                         ? 'merchant.notifications.state.read'
                         : 'merchant.notifications.state.unread'
                 )}
-            </Chip>
+            </StatusBadge>
         ),
         header: t('merchant.notifications.columns.state'),
     }),
@@ -83,15 +82,15 @@ export function NotificationList() {
             <PageHeader
                 actions={
                     <>
-                        <Button
-                            isDisabled={unreadOnPage.length === 0}
+                        <PendingButton
+                            disabled={unreadOnPage.length === 0}
                             isPending={actions.isPending}
-                            onPress={() => {
+                            onClick={() => {
                                 actions.markRead(unreadOnPage)
                             }}
-                            variant="secondary">
+                            variant="outline">
                             {t('merchant.notifications.actions.markPageRead')}
-                        </Button>
+                        </PendingButton>
                         <ConfirmDialog
                             confirmLabel={t(
                                 'merchant.notifications.actions.deleteAll'
@@ -99,12 +98,11 @@ export function NotificationList() {
                             description={t(
                                 'merchant.notifications.deleteAll.description'
                             )}
-                            isPending={actions.isPending}
                             onConfirm={actions.removeAll}
                             title={t('merchant.notifications.deleteAll.title')}>
                             <Button
-                                isDisabled={tableProps.total === 0}
-                                variant="danger-soft">
+                                disabled={tableProps.total === 0}
+                                variant="destructive">
                                 {t('merchant.notifications.actions.deleteAll')}
                             </Button>
                         </ConfirmDialog>
@@ -126,11 +124,11 @@ function RowActions({ notification }: { notification: Notification }) {
         <div className="flex gap-2">
             {notification.isRead ? null : (
                 <Button
-                    onPress={() => {
+                    onClick={() => {
                         actions.markRead([notification.id])
                     }}
                     size="sm"
-                    variant="tertiary">
+                    variant="ghost">
                     {t('merchant.notifications.actions.markRead')}
                 </Button>
             )}
@@ -138,7 +136,7 @@ function RowActions({ notification }: { notification: Notification }) {
                 onConfirm={() => {
                     actions.remove(notification.id)
                 }}>
-                <Button size="sm" variant="danger-soft">
+                <Button size="sm" variant="destructive">
                     {t('merchant.notifications.actions.delete')}
                 </Button>
             </ConfirmDialog>

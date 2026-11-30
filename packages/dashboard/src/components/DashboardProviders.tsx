@@ -1,10 +1,8 @@
-import { Toast } from '@heroui/react'
+import { Toaster } from '@bishy/ui/components/sonner'
+import { TooltipProvider } from '@bishy/ui/components/tooltip'
 import { type ReactNode, useLayoutEffect } from 'react'
-import { I18nProvider } from 'react-aria-components'
 
 import { useTheme } from './theme'
-
-const LOCALE = 'tr-TR'
 
 export function DashboardProviders({ children }: { children: ReactNode }) {
     const theme = useTheme()
@@ -16,9 +14,9 @@ export function DashboardProviders({ children }: { children: ReactNode }) {
         root.style.colorScheme = theme
     }, [theme])
     return (
-        <I18nProvider locale={LOCALE}>
+        <TooltipProvider>
             {children}
-            <Toast.Provider />
-        </I18nProvider>
+            <Toaster closeButton={false} richColors theme={theme} />
+        </TooltipProvider>
     )
 }

@@ -15,11 +15,11 @@ export function QuickActions() {
                     .map(({ icon, label, to }) => (
                         <li key={to}>
                             <Link
-                                className="flex min-h-20 flex-col items-center justify-center gap-2 rounded-2xl bg-surface p-3 text-sm font-medium shadow-surface outline-none transition-colors hover:bg-default focus-visible:ring-2 focus-visible:ring-focus"
+                                className="flex min-h-20 flex-col items-center justify-center gap-2 rounded-2xl bg-surface p-3 text-sm font-medium ring-1 ring-foreground/10 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
                                 to={to}>
                                 <span
                                     aria-hidden="true"
-                                    className="text-accent">
+                                    className="text-primary">
                                     {icon}
                                 </span>
                                 {label}

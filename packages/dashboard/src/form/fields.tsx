@@ -1,12 +1,13 @@
+import { Field, FieldError, FieldLabel } from '@bishy/ui/components/field'
+import { Input } from '@bishy/ui/components/input'
 import {
-    FieldError,
-    Input,
-    Label,
-    ListBox,
     Select,
-    Switch,
-    TextField,
-} from '@heroui/react'
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@bishy/ui/components/select'
+import { Switch } from '@bishy/ui/components/switch'
 import {
     type Control,
     Controller,
@@ -47,38 +48,39 @@ export function SelectFormField<T extends FieldValues>({
             control={control}
             name={name}
             render={({ field, fieldState }) => (
-                <Select
-                    isInvalid={fieldState.invalid}
-                    name={field.name}
-                    onChange={key => {
-                        field.onChange(
-                            options.find(
-                                option => String(option.value) === String(key)
-                            )?.value
-                        )
-                    }}
-                    placeholder={t('dashboard.form.selectPlaceholder')}
-                    value={toText(field.value)}>
-                    <Label>{label}</Label>
-                    <Select.Trigger>
-                        <Select.Value />
-                        <Select.Indicator />
-                    </Select.Trigger>
-                    <Select.Popover>
-                        <ListBox>
+                <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
+                    <Select
+                        name={field.name}
+                        onValueChange={key => {
+                            field.onChange(
+                                options.find(
+                                    option => String(option.value) === key
+                                )?.value
+                            )
+                        }}
+                        value={toText(field.value)}>
+                        <SelectTrigger
+                            aria-invalid={fieldState.invalid}
+                            id={field.name}>
+                            <SelectValue
+                                placeholder={t(
+                                    'dashboard.form.selectPlaceholder'
+                                )}
+                            />
+                        </SelectTrigger>
+                        <SelectContent>
                             {options.map(option => (
-                                <ListBox.Item
-                                    id={String(option.value)}
+                                <SelectItem
                                     key={option.value}
-                                    textValue={option.label}>
+                                    value={String(option.value)}>
                                     {option.label}
-                                    <ListBox.ItemIndicator />
-                                </ListBox.Item>
+                                </SelectItem>
                             ))}
-                        </ListBox>
-                    </Select.Popover>
+                        </SelectContent>
+                    </Select>
                     <FieldError>{fieldState.error?.message}</FieldError>
-                </Select>
+                </Field>
             )}
         />
     )
@@ -94,17 +96,15 @@ export function SwitchFormField<T extends FieldValues>({
             control={control}
             name={name}
             render={({ field }) => (
-                <Switch
-                    isSelected={Boolean(field.value)}
-                    name={field.name}
-                    onChange={field.onChange}>
-                    <Switch.Control>
-                        <Switch.Thumb />
-                    </Switch.Control>
-                    <Switch.Content>
-                        <Label>{label}</Label>
-                    </Switch.Content>
-                </Switch>
+                <Field orientation="horizontal">
+                    <Switch
+                        checked={Boolean(field.value)}
+                        id={field.name}
+                        name={field.name}
+                        onCheckedChange={field.onChange}
+                    />
+                    <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
+                </Field>
             )}
         />
     )
@@ -117,38 +117,38 @@ export function TextFormField<T extends FieldValues>({
     label,
     name,
     type = 'text',
-    variant,
 }: FieldProps<T> & {
     autoComplete?: string | undefined
     inputMode?: InputMode
     type?: string
-    variant?: 'primary' | 'secondary'
 }) {
     return (
         <Controller
             control={control}
             name={name}
             render={({ field, fieldState }) => (
-                <TextField
-                    isInvalid={fieldState.invalid}
-                    name={field.name}
-                    onBlur={field.onBlur}
-                    onChange={text => {
-                        field.onChange(
-                            type === 'number' ? toNumber(text) : text
-                        )
-                    }}
-                    type={type}
-                    value={toText(field.value)}>
-                    <Label>{label}</Label>
+                <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
                     <Input
+                        aria-invalid={fieldState.invalid}
+                        id={field.name}
+                        name={field.name}
+                        onBlur={field.onBlur}
+                        onChange={event => {
+                            field.onChange(
+                                type === 'number'
+                                    ? toNumber(event.target.value)
+                                    : event.target.value
+                            )
+                        }}
                         ref={field.ref}
+                        type={type}
+                        value={toText(field.value)}
                         {...(autoComplete ? { autoComplete } : {})}
                         {...(inputMode ? { inputMode } : {})}
-                        {...(variant ? { variant } : {})}
                     />
                     <FieldError>{fieldState.error?.message}</FieldError>
-                </TextField>
+                </Field>
             )}
         />
     )

@@ -1,4 +1,4 @@
-import { Button } from '@heroui/react'
+import { Button } from '@bishy/ui/components/button'
 import { Moon, Sun } from 'lucide-react'
 
 import { t } from '../copy'
@@ -13,12 +13,12 @@ export function ThemeToggle() {
                     ? 'dashboard.shell.theme.light'
                     : 'dashboard.shell.theme.dark'
             )}
-            isIconOnly
-            onPress={() => {
+            onClick={() => {
                 setTheme(isDark ? 'light' : 'dark')
             }}
+            size="icon"
             variant="ghost">
-            {isDark ? <Sun size={18} /> : <Moon size={18} />}
+            {isDark ? <Sun /> : <Moon />}
         </Button>
     )
 }

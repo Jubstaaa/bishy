@@ -1,6 +1,6 @@
 import { customerCardGetCardByIdOptions } from '@bishy/api'
 import { DescriptionList, PageHeader, StateMessage } from '@bishy/dashboard'
-import { Skeleton } from '@heroui/react'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowLeft } from 'lucide-react'
 import { Link, useParams } from 'react-router'
@@ -22,7 +22,7 @@ export function CardDetailPage() {
         <div className="flex max-w-3xl flex-col gap-6">
             <PageTitle title={card?.name ?? t('customer.cards.title')} />
             <Link
-                className="flex w-fit items-center gap-2 rounded text-sm font-medium text-accent outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                className="flex w-fit items-center gap-2 rounded text-sm font-medium text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 to="/cards">
                 <ArrowLeft aria-hidden="true" size={16} />
                 {t('customer.cards.title')}
@@ -87,7 +87,7 @@ export function CardDetailPage() {
                             },
                         ]}
                     />
-                    <p className="text-sm text-muted">
+                    <p className="text-sm text-muted-foreground">
                         {t('customer.cards.secretNote')}
                     </p>
                 </>

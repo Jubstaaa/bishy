@@ -59,7 +59,7 @@ describe('customer list', () => {
         await screen.findByText('Kayıt bulunamadı')
 
         await userEvent.click(
-            screen.getByRole('columnheader', { name: /Kayıt tarihi/ })
+            screen.getByRole('button', { name: /Kayıt tarihi/ })
         )
 
         await screen.findByText('Kayıt bulunamadı')

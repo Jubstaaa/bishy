@@ -8,7 +8,7 @@ import {
     ShowPage,
     StatusChip,
 } from '@bishy/dashboard'
-import { Button } from '@heroui/react'
+import { Button } from '@bishy/ui/components/button'
 import { CanAccess, useDelete, useGo } from '@refinedev/core'
 
 import { t } from '@/copy'
@@ -16,10 +16,7 @@ import { t } from '@/copy'
 const LIST_PATH = '/reference-codes'
 
 export function ReferenceCodeShow() {
-    const {
-        mutate: remove,
-        mutation: { isPending },
-    } = useDelete()
+    const { mutate: remove } = useDelete()
     const go = useGo()
     return (
         <ShowPage<EmployeeGetReferenceCodeByIdViewModel>
@@ -35,7 +32,6 @@ export function ReferenceCodeShow() {
                     </CanAccess>
                     <CanAccess action="delete" resource="referenceCodes">
                         <ConfirmDialog
-                            isPending={isPending}
                             onConfirm={() => {
                                 remove(
                                     { id, resource: 'referenceCodes' },
@@ -49,7 +45,7 @@ export function ReferenceCodeShow() {
                                     }
                                 )
                             }}>
-                            <Button variant="danger">
+                            <Button variant="destructive">
                                 {t('backoffice.common.delete')}
                             </Button>
                         </ConfirmDialog>

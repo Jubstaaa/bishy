@@ -1,6 +1,18 @@
 export const merchant = {
     appName: 'Bishy Marka',
     dashboard: {
+        charts: {
+            notifications: {
+                description: 'Okunan ve okunmayan bildirimlerin dağılımı.',
+                read: 'Okunmuş',
+                title: 'Bildirim durumu',
+                unread: 'Okunmamış',
+            },
+            sales: {
+                description: 'Marka satışları için henüz bir rapor yok.',
+                title: 'Satış özeti',
+            },
+        },
         description: 'Hesabının ve bildirimlerinin özeti.',
         kpis: {
             total: 'Toplam bildirim',

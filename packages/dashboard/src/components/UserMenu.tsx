@@ -1,4 +1,17 @@
-import { Avatar, Dropdown, Label } from '@heroui/react'
+import {
+    Avatar,
+    AvatarFallback,
+    AvatarImage,
+} from '@bishy/ui/components/avatar'
+import { Button } from '@bishy/ui/components/button'
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from '@bishy/ui/components/dropdown-menu'
 import { LogOut } from 'lucide-react'
 
 import { t } from '../copy'
@@ -17,31 +30,34 @@ export function UserMenu({
 }) {
     const name = identity?.name ?? ''
     return (
-        <Dropdown>
-            <Dropdown.Trigger
-                aria-label={t('dashboard.shell.userMenu')}
-                className="flex items-center gap-2 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-focus">
-                <Avatar size="sm">
-                    {identity?.avatar ? (
-                        <Avatar.Image alt={name} src={identity.avatar} />
-                    ) : null}
-                    <Avatar.Fallback>{initials(name)}</Avatar.Fallback>
-                </Avatar>
-                <span className="hidden text-sm font-medium sm:inline">
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button
+                    aria-label={t('dashboard.shell.userMenu')}
+                    className="gap-2 rounded-full px-1 sm:pr-3"
+                    variant="ghost">
+                    <Avatar size="sm">
+                        {identity?.avatar ? (
+                            <AvatarImage alt={name} src={identity.avatar} />
+                        ) : null}
+                        <AvatarFallback>{initials(name)}</AvatarFallback>
+                    </Avatar>
+                    <span className="hidden text-sm font-medium sm:inline">
+                        {name}
+                    </span>
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="min-w-48">
+                <DropdownMenuLabel className="truncate">
                     {name}
-                </span>
-            </Dropdown.Trigger>
-            <Dropdown.Popover placement="bottom end">
-                <Dropdown.Menu onAction={onLogout}>
-                    <Dropdown.Item
-                        id="logout"
-                        textValue={t('dashboard.shell.logout')}>
-                        <LogOut size={16} />
-                        <Label>{t('dashboard.shell.logout')}</Label>
-                    </Dropdown.Item>
-                </Dropdown.Menu>
-            </Dropdown.Popover>
-        </Dropdown>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onSelect={onLogout}>
+                    <LogOut />
+                    {t('dashboard.shell.logout')}
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
     )
 }
 

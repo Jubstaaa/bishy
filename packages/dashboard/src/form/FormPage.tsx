@@ -1,6 +1,7 @@
 import type { ReactNode, SubmitEvent } from 'react'
 
-import { Skeleton } from '@heroui/react'
+import { Card, CardContent } from '@bishy/ui/components/card'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useBack } from '@refinedev/core'
 
 import { PageHeader } from '../components/PageHeader'
@@ -26,15 +27,22 @@ export function FormPage({
             {isLoading ? (
                 <Skeleton aria-busy="true" className="h-64 w-full rounded-xl" />
             ) : (
-                <form
-                    className="flex flex-col gap-4"
-                    noValidate
-                    onSubmit={event => {
-                        onSubmit(event).catch(() => undefined)
-                    }}>
-                    {children}
-                    <FormActions isPending={isPending} onCancel={back} />
-                </form>
+                <Card>
+                    <CardContent>
+                        <form
+                            className="flex flex-col gap-5"
+                            noValidate
+                            onSubmit={event => {
+                                onSubmit(event).catch(() => undefined)
+                            }}>
+                            {children}
+                            <FormActions
+                                isPending={isPending}
+                                onCancel={back}
+                            />
+                        </form>
+                    </CardContent>
+                </Card>
             )}
         </div>
     )

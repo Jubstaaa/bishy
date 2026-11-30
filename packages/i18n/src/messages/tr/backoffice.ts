@@ -68,6 +68,32 @@ export const backoffice = {
         title: 'Müşteriler',
     },
     dashboard: {
+        charts: {
+            amounts: {
+                description: 'Türlerine göre bugünkü işlem tutarları.',
+                title: 'Bugünkü işlem tutarları',
+            },
+            counts: {
+                description: 'Türlerine göre bugünkü işlem adetleri.',
+                title: 'Bugünkü işlem adetleri',
+            },
+            types: {
+                cancel: 'İptal',
+                cashback: 'Cashback',
+                deposit: 'Para yatırma',
+                payment: 'Ödeme',
+                refund: 'İade',
+                transfer: 'Transfer',
+                withdraw: 'Para çekme',
+            },
+            users: {
+                completed: 'Kaydı tamamlanan',
+                description:
+                    'Toplam kullanıcıların kayıt durumuna göre dağılımı.',
+                title: 'Kullanıcı kayıt durumu',
+                uncompleted: 'Kaydı tamamlanmayan',
+            },
+        },
         description: 'Cüzdan ve kullanıcı hareketlerinin günlük özeti.',
         kpis: {
             dailyDepositAmount: 'Bugünkü yatırım',
