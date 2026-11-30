@@ -2,8 +2,12 @@ export const errors = {
     actionFailed: 'İşlem tamamlanamadı',
     actionSucceeded: 'İşlem tamamlandı',
     blocked: 'Hesabın şu an kullanıma kapalı. Destek ekibiyle iletişime geç.',
+    chunk: 'Sayfa yüklenemedi. Yeni bir sürüm yayınlanmış olabilir, sayfayı yenile.',
     conflict: 'Bu kayıt zaten var ya da başka bir işlemle çakışıyor.',
+    crash: 'Uygulama beklenmedik bir hata verdi. Sayfayı yenilemek genellikle çözer.',
+    crashTitle: 'Bir sorun oluştu',
     forbidden: 'Bu işlem için yetkin yok.',
+    home: 'Ana sayfaya dön',
     network: 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.',
     notFound: 'Aradığın kayıt bulunamadı.',
     offline:
@@ -11,6 +15,7 @@ export const errors = {
     rateLimited: 'Çok fazla deneme yaptın. Biraz bekleyip tekrar dene.',
     rateLimitedAfter:
         'Çok fazla deneme yaptın. {seconds} saniye sonra tekrar dene.',
+    reload: 'Sayfayı yenile',
     server: 'Sunucuda bir sorun oluştu. Biraz sonra tekrar dene.',
     succeeded: 'Başarılı',
     supportCode: 'Destek kodu: {code}',

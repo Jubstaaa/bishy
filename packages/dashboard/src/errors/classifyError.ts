@@ -18,6 +18,7 @@ const RETRYABLE_KINDS: ReadonlySet<AppErrorKind> = new Set([
     'server',
     'timeout',
 ])
+const FETCH_FAILURE = /fetch|load failed|network/i
 const UNCERTAIN_STATUSES: ReadonlySet<number> = new Set([502, 504])
 
 export function classifyError(error: unknown): AppError {
@@ -25,7 +26,7 @@ export function classifyError(error: unknown): AppError {
     if (error instanceof UserFacingError)
         return build('validation', 0, { message: error.message })
     if (isTimeout(error)) return build('timeout', 0)
-    if (error instanceof TypeError) return build('network', 0)
+    if (isFetchFailure(error)) return build('network', 0)
     return build('unknown', 0)
 }
 
@@ -70,6 +71,10 @@ function fromApiError(error: ApiError): AppError {
         retryAfterSeconds,
         supportCode: supportCodeOf(error.headers, body.traceId),
     })
+}
+
+function isFetchFailure(error: unknown): boolean {
+    return error instanceof TypeError && FETCH_FAILURE.test(error.message)
 }
 
 function isTimeout(error: unknown): boolean {

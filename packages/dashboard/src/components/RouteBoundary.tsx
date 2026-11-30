@@ -5,6 +5,8 @@ import { useLocation } from 'react-router'
 
 import { isChunkError } from '../app/chunkReload'
 import { t } from '../copy'
+import { UserFacingError } from '../errors/userFacingError'
+import { LinkButton } from './LinkButton'
 import { StateMessage } from './StateMessage'
 
 export function RouteBoundary({ children }: { children: ReactNode }) {
@@ -17,14 +19,25 @@ export function RouteBoundary({ children }: { children: ReactNode }) {
 }
 
 function RouteError({ error, resetErrorBoundary }: FallbackProps) {
+    const chunkFailure = isChunkError(error)
     return (
-        <StateMessage
-            isError
-            onRetry={() => {
-                if (isChunkError(error)) window.location.reload()
-                else resetErrorBoundary()
-            }}
-        />
+        <div className="flex flex-col items-center gap-2">
+            <StateMessage
+                error={
+                    chunkFailure
+                        ? new UserFacingError(t('errors.chunk'))
+                        : error
+                }
+                isError
+                onRetry={() => {
+                    if (chunkFailure) window.location.reload()
+                    else resetErrorBoundary()
+                }}
+            />
+            <LinkButton to="/" variant="ghost">
+                {t('errors.home')}
+            </LinkButton>
+        </div>
     )
 }
 
