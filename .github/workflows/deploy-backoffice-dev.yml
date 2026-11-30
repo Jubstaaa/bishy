@@ -49,11 +49,13 @@ jobs:
         needs: deploy
         permissions:
             contents: read
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@713ae203b23274599a1686564b0898756b57f262 # v2.10.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@a8f6f6d96aec1019064a9bdb6d374fe8d582c6a5 # v2.11.1
         with:
             base-urls: https://test-employee.bishy.com.tr
             wait-for-url: 60
             header-name: x-smoke-token
             ignore-platform-csp-violations: true
+            expected-statuses: |
+                401:/Employee/Users/Profile
         secrets:
             header-value: ${{ secrets.SMOKE_TOKEN }}
