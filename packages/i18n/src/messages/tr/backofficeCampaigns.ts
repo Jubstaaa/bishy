@@ -17,7 +17,6 @@ export const backofficeCampaigns = {
             confirmLabel: 'Gönder',
             confirmTitle: 'Kampanya gönderilsin mi?',
             description: 'Açıklama',
-            manual: 'Elle yaz',
             notificationContent: 'İçerik',
             notificationTitle: 'Başlık',
             platformType: 'Platform',

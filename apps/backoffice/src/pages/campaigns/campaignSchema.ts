@@ -6,6 +6,8 @@ import { t } from '@/copy'
 
 import { NOTIFICATION_CHANNEL } from './campaignChannels'
 
+type ManualField = 'content' | 'templateConfigId' | 'title'
+
 interface Message {
     content?: null | string
     parameters: { value: string }[]
@@ -21,14 +23,19 @@ export const campaignSchema = zEmployeeCreateCommunicationCampaignModel
     .omit({ filter: true })
     .superRefine((campaign, context) => {
         if (campaign.channel === NOTIFICATION_CHANNEL)
-            check(campaign.notification, 'notification', MANUAL_NOTIFICATION, context)
+            check(
+                campaign.notification,
+                'notification',
+                MANUAL_NOTIFICATION,
+                context
+            )
         else check(campaign.sms, 'sms', MANUAL_SMS, context)
     })
 
 function check(
     message: Message | null | undefined,
     group: string,
-    manual: readonly (keyof Message)[],
+    manual: readonly ManualField[],
     context: RefinementCtx
 ) {
     const missing = (field: string) => {
@@ -43,7 +50,7 @@ function check(
             missing('parameters')
         return
     }
-    const empty = manual.filter(field => !String(message?.[field] ?? '').trim())
+    const empty = manual.filter(field => !message?.[field]?.trim())
     if (empty.length > 0) missing('templateId')
     for (const field of empty) missing(field)
 }

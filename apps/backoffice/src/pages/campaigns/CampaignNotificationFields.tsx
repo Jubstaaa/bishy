@@ -1,4 +1,5 @@
 import type { Control } from 'react-hook-form'
+import type { UseFormSetValue } from 'react-hook-form'
 import type { z } from 'zod'
 
 import {
@@ -13,7 +14,6 @@ import {
 } from '@bishy/dashboard'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
-import { type UseFormSetValue } from 'react-hook-form'
 
 import { t } from '@/copy'
 import { NOTIFICATION_TYPES, PLATFORM_TYPES } from '@/enumOptions'
@@ -76,12 +76,16 @@ export function CampaignNotificationFields({
                 <>
                     <TextFormField
                         control={control}
-                        label={t('backoffice.campaigns.create.notificationTitle')}
+                        label={t(
+                            'backoffice.campaigns.create.notificationTitle'
+                        )}
                         name="notification.title"
                     />
                     <TextFormField
                         control={control}
-                        label={t('backoffice.campaigns.create.notificationContent')}
+                        label={t(
+                            'backoffice.campaigns.create.notificationContent'
+                        )}
                         multiline
                         name="notification.content"
                     />

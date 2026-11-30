@@ -4,7 +4,7 @@ import { t } from '@/copy'
 
 import { CAMPAIGN_CHANNELS } from './campaignChannels'
 import { campaignFilterItems } from './campaignFilterItems'
-import { useCampaign } from './CampaignLayout'
+import { useCampaign } from './useCampaign'
 
 export function CampaignGeneral() {
     const campaign = useCampaign()

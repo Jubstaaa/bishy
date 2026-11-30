@@ -2,7 +2,7 @@ import type { EmployeeGetCommunicationCampaignByIdViewModel } from '@bishy/api'
 
 import { LinkButton, PageHeader, TabNav } from '@bishy/dashboard'
 import { useOne } from '@refinedev/core'
-import { Outlet, useOutletContext, useParams } from 'react-router'
+import { Outlet, useParams } from 'react-router'
 
 import { t } from '@/copy'
 
@@ -55,8 +55,4 @@ export function CampaignLayout() {
             <Outlet context={campaign} />
         </div>
     )
-}
-
-export function useCampaign(): Campaign {
-    return useOutletContext<Campaign>()
 }

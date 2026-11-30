@@ -1,3 +1,4 @@
+import type { EmployeeGetCustomerReportsViewModel } from '@bishy/api'
 import type { BaseRecord, HttpError } from '@refinedev/core'
 import type { Resolver } from 'react-hook-form'
 import type { z } from 'zod'
@@ -19,8 +20,8 @@ import { t } from '@/copy'
 import { useCustomerReportColumns } from '@/pages/reports/useCustomerReportColumns'
 import { resources } from '@/resources'
 
-import { campaignFilter } from './campaignFilter'
 import { CAMPAIGN_CHANNELS, NOTIFICATION_CHANNEL } from './campaignChannels'
+import { campaignFilter } from './campaignFilter'
 import { CampaignNotificationFields } from './CampaignNotificationFields'
 import { campaignSchema } from './campaignSchema'
 import { CampaignSmsFields } from './CampaignSmsFields'
@@ -34,7 +35,7 @@ const DEFAULTS: Partial<Values> = {
 }
 
 export function CampaignCreate() {
-    const audience = useDataTable<never>({
+    const audience = useDataTable<EmployeeGetCustomerReportsViewModel>({
         columns: useCustomerReportColumns(),
         resource: 'customerReports',
     })
@@ -44,7 +45,11 @@ export function CampaignCreate() {
         Values
     >({
         defaultValues: DEFAULTS as never,
-        refineCoreProps: { action: 'create', redirect: 'show', resource: 'communicationCampaigns' },
+        refineCoreProps: {
+            action: 'create',
+            redirect: 'show',
+            resource: 'communicationCampaigns',
+        },
         resolver: zodResolver(campaignSchema) as unknown as Resolver<Values>,
     })
     const channel = useWatch({ control, name: 'channel' })
@@ -72,7 +77,7 @@ export function CampaignCreate() {
                     confirmLabel: t('backoffice.campaigns.create.confirmLabel'),
                     description: t(
                         'backoffice.campaigns.create.confirmDescription',
-                        { count: audience.total }
+                        { count: String(audience.total) }
                     ),
                     title: t('backoffice.campaigns.create.confirmTitle'),
                 }}

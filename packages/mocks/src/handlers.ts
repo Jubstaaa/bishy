@@ -8,6 +8,7 @@ import { employees, roles } from './accessFixtures'
 import { accessHandlers } from './accessHandlers'
 import { notifications } from './brandFixtures'
 import { brandHandlers } from './brandHandlers'
+import { campaignHandlers } from './campaignHandlers'
 import {
     cardTypes,
     organizationCategories,
@@ -147,6 +148,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...bankHandlers(path, guarded, state),
             ...partyHandlers(path, guarded, state),
             ...reportHandlers(path, guarded),
+            ...campaignHandlers(path, guarded),
         ],
         reset: () => {
             Object.assign(state, initialState())

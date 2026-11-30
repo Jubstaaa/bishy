@@ -21,9 +21,7 @@ const LABELS: Record<keyof CommunicationCampaignFilter, string> = {
     maxAccountBalance: t('backoffice.campaigns.filterSummary.balanceMax'),
     minAccountBalance: t('backoffice.campaigns.filterSummary.balanceMin'),
     startCreateDate: t('backoffice.campaigns.filterSummary.createFrom'),
-    transactionEndDate: t(
-        'backoffice.campaigns.filterSummary.transactionTo'
-    ),
+    transactionEndDate: t('backoffice.campaigns.filterSummary.transactionTo'),
     transactionStartDate: t(
         'backoffice.campaigns.filterSummary.transactionFrom'
     ),
