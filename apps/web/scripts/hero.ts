@@ -18,7 +18,7 @@ import {
     HERO_FRAMES_MANIFEST,
     HERO_MEDIA_MANIFEST,
     MEDIA_DIRECTORY,
-} from '../src/config/heroMedia'
+} from '../src/features/landing/heroMedia'
 
 interface FrameEntry {
     key: string

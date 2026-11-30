@@ -4,9 +4,9 @@ import type { ReactElement } from 'react'
 import { campaignLoaders } from '@bishy/content'
 import { campaignDocuments, type CampaignSlug } from '@bishy/content/slugs'
 
-import { DocumentPage } from '@/components/DocumentPage'
-import { CONTRACT_SLUG } from '@/config/contract'
-import { loadDocument } from '@/lib/documents'
+import { CONTRACT_SLUG } from '@/features/documents/contract'
+import { DocumentPage } from '@/features/documents/DocumentPage'
+import { loadDocument } from '@/features/documents/documents'
 import { pageMetadata } from '@/lib/metadata'
 
 interface Props {

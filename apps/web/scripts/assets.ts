@@ -13,7 +13,7 @@ import {
     type AssetEntry,
     COMMITTED_MANIFEST,
     maxBytes,
-} from '../src/config/assets'
+} from '../src/hosting/assets'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const PUBLIC = join(ROOT, 'public')

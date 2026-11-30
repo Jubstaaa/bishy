@@ -4,12 +4,12 @@ import type { ReactElement } from 'react'
 import { getTranslator } from '@bishy/i18n'
 import Image from 'next/image'
 
-import { BlurIn } from '@/components/BlurIn'
-import { CardTypes } from '@/components/cards/CardTypes'
-import { JsonLd } from '@/components/JsonLd'
+import { BlurIn } from '@/components/motion/BlurIn'
+import { JsonLd } from '@/components/seo/JsonLd'
 import { getEnv } from '@/env'
+import { CardTypes } from '@/features/cards/CardTypes'
+import { loadCardTypes } from '@/features/landing/loaders'
 import { breadcrumbJsonLd } from '@/lib/jsonld'
-import { loadCardTypes } from '@/lib/landing'
 import { pageMetadata } from '@/lib/metadata'
 
 const t = getTranslator()

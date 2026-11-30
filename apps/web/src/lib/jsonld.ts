@@ -11,8 +11,8 @@ import type {
 
 import type { Env } from '@/env'
 
-import { LOGO_PATH } from '@/config/site'
-import { SITE_SETTINGS } from '@/config/siteSettings'
+import { LOGO_PATH } from '@/site/site'
+import { SITE_SETTINGS } from '@/site/siteSettings'
 
 export interface Crumb {
     name: string

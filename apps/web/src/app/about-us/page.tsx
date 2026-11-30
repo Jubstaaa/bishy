@@ -3,9 +3,9 @@ import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 
-import { IconCards } from '@/components/about/IconCards'
-import { JsonLd } from '@/components/JsonLd'
+import { JsonLd } from '@/components/seo/JsonLd'
 import { getEnv } from '@/env'
+import { IconCards } from '@/features/about/IconCards'
 import { breadcrumbJsonLd } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/metadata'
 

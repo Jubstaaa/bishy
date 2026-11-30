@@ -2,12 +2,7 @@ import type { Metadata } from 'next'
 
 import type { Env } from '@/env'
 
-import {
-    LOGO_PATH,
-    LOGO_SIZE,
-    SITE_DESCRIPTION,
-    SITE_NAME,
-} from '@/config/site'
+import { LOGO_PATH, LOGO_SIZE, SITE_DESCRIPTION, SITE_NAME } from '@/site/site'
 
 export interface PageSeo {
     description?: string

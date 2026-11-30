@@ -6,7 +6,7 @@ import { jsonLdTypes, meta, stubSiteEnv } from '@/test/fixtures'
 
 const loadFaqs = vi.fn()
 
-vi.mock('@/lib/landing', () => ({ loadFaqs }))
+vi.mock('@/features/landing/loaders', () => ({ loadFaqs }))
 
 const { default: Page, metadata } = await import('./page')
 
