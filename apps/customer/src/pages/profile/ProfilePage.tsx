@@ -3,8 +3,8 @@ import {
     DescriptionList,
     LinkButton,
     PageHeader,
-    ProfileAvatarForm,
     PasswordForm,
+    ProfileAvatarForm,
     StatusBadge,
     useSignOut,
 } from '@bishy/dashboard'
