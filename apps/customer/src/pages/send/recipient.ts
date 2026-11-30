@@ -1,0 +1,76 @@
+import type { CustomerTransferCreateFiatTransferData } from '@bishy/api'
+
+import { isValidIBAN } from 'ibantools'
+import { parsePhoneNumberFromString } from 'libphonenumber-js'
+import { z } from 'zod'
+
+import { t } from '@/copy'
+
+export const RECIPIENT_METHODS = [
+    'phone',
+    'email',
+    'accountCode',
+    'iban',
+] as const
+
+type Method = (typeof RECIPIENT_METHODS)[number]
+
+const validators: Record<Method, (value: string) => boolean> = {
+    accountCode: value => value.length > 0,
+    email: value => z.email().safeParse(value).success,
+    iban: value => isValidIBAN(value.replaceAll(' ', '').toUpperCase()),
+    phone: value => parsePhoneNumberFromString(value, 'TR')?.isValid() ?? false,
+}
+
+export const recipientSchema = z
+    .object({
+        holder: z.string().trim(),
+        method: z.enum(RECIPIENT_METHODS),
+        value: z.string().trim(),
+    })
+    .superRefine((recipient, context) => {
+        if (!validators[recipient.method](recipient.value))
+            context.addIssue({
+                code: 'custom',
+                message: t(
+                    `customer.send.recipient.invalid.${recipient.method}`
+                ),
+                path: ['value'],
+            })
+        if (recipient.method === 'iban' && recipient.holder === '')
+            context.addIssue({
+                code: 'custom',
+                message: t('customer.send.recipient.holderRequired'),
+                path: ['holder'],
+            })
+    })
+
+export type RecipientQuery = Omit<
+    NonNullable<CustomerTransferCreateFiatTransferData['query']>,
+    'AccountId'
+>
+
+export type RecipientValues = z.infer<typeof recipientSchema>
+
+export function toRecipientQuery({
+    holder,
+    method,
+    value,
+}: RecipientValues): RecipientQuery {
+    switch (method) {
+        case 'accountCode':
+            return { AccountCode: value }
+        case 'email':
+            return { Email: value }
+        case 'iban':
+            return {
+                Iban: value.replaceAll(' ', '').toUpperCase(),
+                IbanHolder: holder,
+            }
+        case 'phone':
+            return {
+                PhoneNumber:
+                    parsePhoneNumberFromString(value, 'TR')?.number ?? value,
+            }
+    }
+}

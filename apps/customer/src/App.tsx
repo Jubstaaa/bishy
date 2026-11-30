@@ -16,6 +16,7 @@ import { CardsPage } from '@/pages/cards/CardsPage'
 import { HomePage } from '@/pages/home/HomePage'
 import { LimitsPage } from '@/pages/limits/LimitsPage'
 import { ProfilePage } from '@/pages/profile/ProfilePage'
+import { SendMoneyPage } from '@/pages/send/SendMoneyPage'
 import { TransactionsPage } from '@/pages/transactions/TransactionsPage'
 import { profileQuery } from '@/profileQuery'
 import { CustomerLayout } from '@/shell/CustomerLayout'
@@ -53,6 +54,10 @@ export function App({ services }: { services: Services }) {
                                 <Route
                                     element={<TransactionsPage />}
                                     path="/transactions"
+                                />
+                                <Route
+                                    element={<SendMoneyPage />}
+                                    path="/send"
                                 />
                                 <Route
                                     element={<LimitsPage />}
