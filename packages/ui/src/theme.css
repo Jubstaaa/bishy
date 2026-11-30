@@ -12,7 +12,7 @@
     --solution-orange: #ff9a72;
     --solution-pink: #fd72c2;
     --solution-purple: #b572ff;
-    --accent: #088cff;
+    --accent: #0075dc;
     --accent-foreground: #ffffff;
     --focus: var(--accent);
     --surface-shadow:
@@ -21,7 +21,7 @@
     --default-50: #fafafa;
     --default-100: #f4f4f5;
     --default-200: #e4e4e7;
-    --default-400: #a1a1aa;
+    --default-400: #75757e;
     --default-500: #71717a;
     --default-600: #52525b;
 }
