@@ -1,14 +1,15 @@
 export { DashboardApp } from './app/DashboardApp'
+export { mountDashboard } from './app/mount'
 export { createDashboardServices, type DashboardServices } from './app/services'
 export { ConfirmDialog } from './components/ConfirmDialog'
 export { DataTable } from './components/DataTable'
-export { KpiCard } from './components/KpiCard'
+export { DescriptionList } from './components/DescriptionList'
+export { KpiGrid } from './components/KpiGrid'
 export { LinkButton } from './components/LinkButton'
 export { PageHeader } from './components/PageHeader'
 export { ShowPage } from './components/ShowPage'
 export { StatusChip } from './components/StatusChip'
 export { STATUS_OPTIONS, statusFilter } from './components/statusFilter'
-export type { FilterMeta } from './components/tableMeta'
 export {
     CarriedFormField,
     SelectFormField,

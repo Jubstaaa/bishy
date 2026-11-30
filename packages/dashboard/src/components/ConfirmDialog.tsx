@@ -6,12 +6,14 @@ import { t } from '../copy'
 
 export function ConfirmDialog({
     children,
+    confirmLabel = t('dashboard.confirm.delete'),
     description = t('dashboard.confirm.deleteDescription'),
     isPending = false,
     onConfirm,
     title = t('dashboard.confirm.deleteTitle'),
 }: {
     children: ReactNode
+    confirmLabel?: string
     description?: string
     isPending?: boolean
     onConfirm: () => void
@@ -40,7 +42,7 @@ export function ConfirmDialog({
                                 onPress={onConfirm}
                                 slot="close"
                                 variant="danger">
-                                {t('dashboard.confirm.delete')}
+                                {confirmLabel}
                             </Button>
                         </AlertDialog.Footer>
                     </AlertDialog.Dialog>

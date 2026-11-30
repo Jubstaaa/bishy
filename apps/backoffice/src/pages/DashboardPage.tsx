@@ -2,10 +2,9 @@ import { employeeReportGetDashboardInfoOptions } from '@bishy/api'
 import {
     formatMoney,
     formatNumber,
-    KpiCard,
+    KpiGrid,
     PageHeader,
 } from '@bishy/dashboard'
-import { Skeleton } from '@heroui/react'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
@@ -23,59 +22,39 @@ const MONEY_KPIS = [
     'dailyPaymentAmount',
 ] as const
 
+const KPI_COUNT = 8
+
 export function DashboardPage() {
-    const { data, isError, isPending } = useQuery(
-        employeeReportGetDashboardInfoOptions()
-    )
+    const { data, isError } = useQuery(employeeReportGetDashboardInfoOptions())
     return (
         <div className="flex flex-col gap-6">
             <PageHeader
                 description={t('backoffice.dashboard.description')}
                 title={t('backoffice.dashboard.title')}
             />
-            {isError ? (
-                <p role="alert">{t('dashboard.table.error')}</p>
-            ) : (
-                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    {isPending
-                        ? Array.from({ length: 8 }, (_, index) => (
-                              <Skeleton
-                                  className="h-24 rounded-xl"
-                                  key={index}
-                              />
-                          ))
-                        : [
-                              ...MONEY_KPIS.map(key => (
-                                  <KpiCard
-                                      key={key}
-                                      label={t(
-                                          `backoffice.dashboard.kpis.${key}`
-                                      )}
-                                      value={formatMoney(data[key])}
-                                  />
-                              )),
-                              ...COUNT_KPIS.map(key => (
-                                  <KpiCard
-                                      key={key}
-                                      label={t(
-                                          `backoffice.dashboard.kpis.${key}`
-                                      )}
-                                      value={formatNumber(data[key])}
-                                  />
-                              )),
-                              <KpiCard
-                                  key="dailyNewUsers"
-                                  label={t(
-                                      'backoffice.dashboard.kpis.dailyNewUsers'
-                                  )}
-                                  value={formatNumber(
-                                      data.dailyNewCompletedUserCount +
-                                          data.dailyNewUnCompletedUserCount
-                                  )}
-                              />,
-                          ]}
-                </div>
-            )}
+            <KpiGrid
+                isError={isError}
+                items={
+                    data && [
+                        ...MONEY_KPIS.map(key => ({
+                            label: t(`backoffice.dashboard.kpis.${key}`),
+                            value: formatMoney(data[key]),
+                        })),
+                        ...COUNT_KPIS.map(key => ({
+                            label: t(`backoffice.dashboard.kpis.${key}`),
+                            value: formatNumber(data[key]),
+                        })),
+                        {
+                            label: t('backoffice.dashboard.kpis.dailyNewUsers'),
+                            value: formatNumber(
+                                data.dailyNewCompletedUserCount +
+                                    data.dailyNewUnCompletedUserCount
+                            ),
+                        },
+                    ]
+                }
+                placeholders={KPI_COUNT}
+            />
         </div>
     )
 }

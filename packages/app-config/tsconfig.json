@@ -1,6 +1,7 @@
 {
     "extends": "@jubstaa/config/tsconfig/library",
     "compilerOptions": {
+        "allowImportingTsExtensions": true,
         "noEmit": true,
         "declaration": false,
         "declarationMap": false,

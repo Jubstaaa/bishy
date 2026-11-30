@@ -16,7 +16,6 @@
     "dependencies": {
         "@bishy/api": "workspace:*",
         "@bishy/dashboard": "workspace:*",
-        "@bishy/edge": "workspace:*",
         "@bishy/i18n": "workspace:*",
         "@heroui/react": "^3.2.8",
         "@hookform/resolvers": "^7.0.9",
@@ -33,14 +32,13 @@
         "zod": "^4.6.7"
     },
     "devDependencies": {
+        "@bishy/app-config": "workspace:*",
         "@bishy/mocks": "workspace:*",
-        "@tailwindcss/vite": "^4.3.5",
         "@testing-library/react": "^16.3.3",
         "@testing-library/user-event": "^14.6.13",
         "@types/bun": "^1.4.5",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
-        "@vitejs/plugin-react": "^6.3.0",
         "concurrently": "^9.2.1",
         "eslint-plugin-react-hooks": "^7.1.1",
         "eslint-plugin-react-refresh": "^0.5.8",

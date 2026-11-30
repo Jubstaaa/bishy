@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { contentSecurityPolicy, headerRules, renderHeaders } from './index'
+import { contentSecurityPolicy, headerRules, renderHeaders } from './headers.ts'
 
 const API_ORIGIN = 'https://api.example.test'
 
