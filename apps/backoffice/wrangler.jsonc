@@ -13,6 +13,9 @@
             "name": "bishy-backoffice-dev",
             "workers_dev": false,
             "preview_urls": false,
+            "routes": [
+                { "pattern": "testemployee.bishy.com.tr", "custom_domain": true },
+            ],
         },
     },
 }

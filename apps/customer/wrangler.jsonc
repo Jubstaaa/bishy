@@ -13,6 +13,9 @@
             "name": "bishy-customer-dev",
             "workers_dev": false,
             "preview_urls": false,
+            "routes": [
+                { "pattern": "testapp.bishy.com.tr", "custom_domain": true },
+            ],
         },
     },
 }
