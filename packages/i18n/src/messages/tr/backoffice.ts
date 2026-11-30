@@ -83,6 +83,15 @@ export const backoffice = {
         description: 'Çalışan hesabınla devam et.',
         title: 'Yönetim paneline giriş',
     },
+    profile: {
+        details: {
+            email: 'E-posta',
+            name: 'Ad Soyad',
+            phone: 'Telefon',
+            since: 'Kayıt tarihi',
+        },
+        title: 'Profilim',
+    },
     referenceCodes: {
         columns: {
             code: 'Kod',
@@ -127,6 +136,7 @@ export const backoffice = {
         notificationTemplates: 'Bildirim şablonları',
         organizationCategories: 'Kurum kategorileri',
         organizations: 'Kurumlar',
+        profile: 'Profilim',
         referenceCodes: 'Referans kodları',
         roles: 'Roller',
         smsTemplates: 'SMS şablonları',

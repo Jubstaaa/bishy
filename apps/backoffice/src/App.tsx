@@ -13,6 +13,7 @@ export function App({ services }: { services: Services }) {
             homeLabel={t('backoffice.resources.dashboard')}
             loginDescription={t('backoffice.login.description')}
             loginTitle={t('backoffice.login.title')}
+            profilePath="/profile"
             resources={refineResources}
             routes={resourceRoutes}
             services={services}

@@ -13,6 +13,7 @@ export function App({ services }: { services: Services }) {
             homeLabel={t('merchant.resources.dashboard')}
             loginDescription={t('merchant.login.description')}
             loginTitle={t('merchant.login.title')}
+            notificationsPath="/notifications"
             resources={refineResources}
             routes={resourceRoutes}
             services={services}

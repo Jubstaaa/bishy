@@ -32,6 +32,8 @@ export interface DashboardAppProps {
     homeLabel: string
     loginDescription: string
     loginTitle: string
+    notificationsPath?: string
+    profilePath?: string
     resources: ResourceProps[]
     routes: ReactNode
     services: DashboardServices
@@ -42,6 +44,8 @@ export function DashboardApp({
     homeLabel,
     loginDescription,
     loginTitle,
+    notificationsPath,
+    profilePath,
     resources,
     routes,
     services,
@@ -87,7 +91,14 @@ export function DashboardApp({
                                     }
                                     key="protected">
                                     <IdleLogout services={services} />
-                                    <RefineLayout appName={appName}>
+                                    <RefineLayout
+                                        appName={appName}
+                                        {...(notificationsPath
+                                            ? { notificationsPath }
+                                            : {})}
+                                        {...(profilePath
+                                            ? { profilePath }
+                                            : {})}>
                                         <CanAccess fallback={<ForbiddenPage />}>
                                             <Outlet />
                                         </CanAccess>

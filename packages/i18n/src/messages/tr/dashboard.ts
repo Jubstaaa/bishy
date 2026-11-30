@@ -77,6 +77,14 @@ export const dashboard = {
         description: 'Aradığın sayfa bulunamadı.',
         title: 'Sayfa bulunamadı',
     },
+    notifications: {
+        all: 'Tüm bildirimler',
+        bell: 'Bildirimler, {count} okunmamış',
+        empty: 'Henüz bildirimin yok.',
+        error: 'Bildirimler yüklenemedi.',
+        title: 'Bildirimler',
+        unread: 'Okunmamış',
+    },
     password: {
         current: 'Mevcut şifre',
         mismatch: 'Şifreler eşleşmiyor.',
@@ -96,6 +104,18 @@ export const dashboard = {
         success: 'PIN kodun güncellendi.',
         title: 'PIN kodunu değiştir',
         verify: 'Yeni PIN (tekrar)',
+    },
+    profile: {
+        avatar: {
+            error: 'Profil fotoğrafı güncellenemedi.',
+            remove: 'Fotoğrafı kaldır',
+            removed: 'Profil fotoğrafın kaldırıldı.',
+            removeDescription: 'Profil fotoğrafın kalıcı olarak kaldırılır.',
+            removeTitle: 'Profil fotoğrafı kaldırılsın mı?',
+            save: 'Fotoğrafı kaydet',
+            saved: 'Profil fotoğrafın güncellendi.',
+            title: 'Profil fotoğrafı',
+        },
     },
     reauth: {
         password: {
@@ -136,6 +156,7 @@ export const dashboard = {
         logout: 'Çıkış yap',
         mainNavigation: 'Ana gezinme',
         openMenu: 'Menüyü aç',
+        profile: 'Profilim',
         skipToContent: 'İçeriğe geç',
         theme: {
             dark: 'Koyu temaya geç',

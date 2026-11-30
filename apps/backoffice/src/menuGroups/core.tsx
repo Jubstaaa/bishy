@@ -15,6 +15,11 @@ export const coreMenu: ResourceProps[] = [
         name: 'dashboard',
     },
     {
+        list: '/profile',
+        meta: { hide: true, label: t('backoffice.resources.profile') },
+        name: 'profile',
+    },
+    {
         edit: '/customers/edit/:id',
         list: '/customers',
         meta: {

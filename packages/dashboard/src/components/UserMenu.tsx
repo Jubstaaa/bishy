@@ -12,7 +12,8 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@bishy/ui/components/dropdown-menu'
-import { LogOut } from 'lucide-react'
+import { LogOut, UserRound } from 'lucide-react'
+import { Link } from 'react-router'
 
 import { t } from '../copy'
 
@@ -24,9 +25,11 @@ export interface UserIdentity {
 export function UserMenu({
     identity,
     onLogout,
+    profilePath,
 }: {
     identity: undefined | UserIdentity
     onLogout: () => void
+    profilePath?: string
 }) {
     const name = identity?.name ?? ''
     return (
@@ -52,6 +55,14 @@ export function UserMenu({
                     {name}
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
+                {profilePath ? (
+                    <DropdownMenuItem asChild>
+                        <Link to={profilePath}>
+                            <UserRound />
+                            {t('dashboard.shell.profile')}
+                        </Link>
+                    </DropdownMenuItem>
+                ) : null}
                 <DropdownMenuItem onSelect={onLogout}>
                     <LogOut />
                     {t('dashboard.shell.logout')}
