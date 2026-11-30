@@ -1,4 +1,5 @@
 import { backofficeAccess } from './backofficeAccess'
+import { backofficeAppContent } from './backofficeAppContent'
 import { backofficeContent } from './backofficeContent'
 import { backofficeCustomers } from './backofficeCustomers'
 import { backofficeImages } from './backofficeImages'
@@ -9,6 +10,7 @@ import { backofficeSupport } from './backofficeSupport'
 import { backofficeTemplates } from './backofficeTemplates'
 
 export const backoffice = {
+    ...backofficeAppContent,
     ...backofficeImages,
     ...backofficeLedger,
     ...backofficeReports,

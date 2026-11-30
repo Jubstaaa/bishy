@@ -11,9 +11,11 @@ import type {
     EmployeeGetContactByIdViewModel,
     EmployeeGetContractedBankAccountByIdViewModel,
     EmployeeGetCorporateByIdViewModel,
+    EmployeeGetCurrencyByIdViewModel,
     EmployeeGetFaqByIdViewModel,
     EmployeeGetFeedbackByIdViewModel,
     EmployeeGetFeedbackTemplateByIdViewModel,
+    EmployeeGetFortuneWheelsViewModel,
     EmployeeGetNotificationTemplateByIdViewModel,
     EmployeeGetNotificationTemplateConfigByIdViewModel,
     EmployeeGetOrganizationByIdViewModel,
@@ -21,6 +23,7 @@ import type {
     EmployeeGetReferenceCodesViewModel,
     EmployeeGetRoleByIdViewModel,
     EmployeeGetSmsTemplateByIdViewModel,
+    EmployeeGetSplashByIdViewModel,
     EmployeeGetTemplateParameterByIdViewModel,
     EmployeeGetVposApplyByIdViewModel,
 } from '@bishy/api'
@@ -44,11 +47,13 @@ export interface MockApiState {
     customerBankCards: CustomerGetBankCardByIdForCustomerViewModel[]
     customerCards: CustomerGetCardByIdForCustomerViewModel[]
     customerCardTypes: CustomerGetCardTypesForCustomerViewModel[]
+    currencies: EmployeeGetCurrencyByIdViewModel[]
     employees: EmployeeRow[]
     expireDate: string
     faqs: EmployeeGetFaqByIdViewModel[]
     feedbacks: EmployeeGetFeedbackByIdViewModel[]
     feedbackTemplates: EmployeeGetFeedbackTemplateByIdViewModel[]
+    fortuneWheels: EmployeeGetFortuneWheelsViewModel[]
     notifications: CommonGetNotificationsViewModel[]
     notificationTemplateConfigs: EmployeeGetNotificationTemplateConfigByIdViewModel[]
     notificationTemplates: EmployeeGetNotificationTemplateByIdViewModel[]
@@ -63,6 +68,7 @@ export interface MockApiState {
     roles: EmployeeGetRoleByIdViewModel[]
     signedIn: boolean
     smsTemplates: EmployeeGetSmsTemplateByIdViewModel[]
+    splashes: EmployeeGetSplashByIdViewModel[]
     templateParameters: EmployeeGetTemplateParameterByIdViewModel[]
     transactions: TransactionRow[]
     vposApplies: EmployeeGetVposApplyByIdViewModel[]

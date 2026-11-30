@@ -108,3 +108,10 @@ export const USER_NOTE_TYPES = [
     { label: t('backoffice.customerTabs.notes.types.normal'), value: 0 },
     { label: t('backoffice.customerTabs.notes.types.important'), value: 1 },
 ]
+
+export const CURRENCY_TYPES = [
+    { label: t('backoffice.currencies.types.fiat'), value: 0 },
+    { label: t('backoffice.currencies.types.point'), value: 1 },
+    { label: t('backoffice.currencies.types.preciousMetal'), value: 2 },
+    { label: t('backoffice.currencies.types.crypto'), value: 3 },
+]
