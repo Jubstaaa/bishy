@@ -6,6 +6,8 @@ import type { MockApiState } from './state'
 
 import { notifications } from './brandFixtures'
 import { brandHandlers } from './brandHandlers'
+import { faqs, feedbackTemplates, smsTemplates } from './contentFixtures'
+import { contentHandlers } from './contentHandlers'
 import { customerHandlers } from './customerHandlers'
 import {
     accounts,
@@ -45,12 +47,15 @@ export function createMockApi(baseUrl: string): MockApi {
         accessExpired: false,
         callRequests: structuredClone(callRequests),
         contacts: structuredClone(contacts),
+        faqs: structuredClone(faqs),
         feedbacks: structuredClone(feedbacks),
+        feedbackTemplates: structuredClone(feedbackTemplates),
         notifications: [...notifications],
         permissions: [...employeeProfile.permissions],
         referenceCodes: [...referenceCodes],
         refreshable: true,
         signedIn: false,
+        smsTemplates: structuredClone(smsTemplates),
         vposApplies: structuredClone(vposApplies),
     })
     const state = initialState()
@@ -68,6 +73,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...customerHandlers(path, guarded),
             ...referenceCodeHandlers(path, state),
             ...supportHandlers(path, guarded, state),
+            ...contentHandlers(path, guarded, state),
         ],
         reset: () => {
             Object.assign(state, initialState())

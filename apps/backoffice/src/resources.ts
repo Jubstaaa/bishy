@@ -10,15 +10,30 @@ import {
     employeeCustomerGetCustomerById,
     employeeCustomerGetCustomers,
     employeeCustomerUpdateCustomer,
+    employeeFaqCreateFaq,
+    employeeFaqDeleteFaq,
+    employeeFaqGetFaqById,
+    employeeFaqGetFaqs,
+    employeeFaqUpdateFaq,
     employeeFeedbackDeleteFeedback,
     employeeFeedbackGetFeedbackById,
     employeeFeedbackGetFeedbacks,
+    employeeFeedbackTemplateCreateFeedbackTemplate,
+    employeeFeedbackTemplateDeleteFeedbackTemplate,
+    employeeFeedbackTemplateGetFeedbackTemplateById,
+    employeeFeedbackTemplateGetFeedbackTemplates,
+    employeeFeedbackTemplateUpdateFeedbackTemplate,
     employeeFeedbackUpdateFeedback,
     employeeReferenceCodeCreateReferenceCode,
     employeeReferenceCodeDeleteReferenceCode,
     employeeReferenceCodeGetReferenceCodeById,
     employeeReferenceCodeGetReferenceCodes,
     employeeReferenceCodeUpdateReferenceCode,
+    employeeSmsTemplateCreateSmsTemplate,
+    employeeSmsTemplateDeleteSmsTemplate,
+    employeeSmsTemplateGetSmsTemplateById,
+    employeeSmsTemplateGetSmsTemplates,
+    employeeSmsTemplateUpdateSmsTemplate,
     employeeVposApplyGetVposApplies,
     employeeVposApplyGetVposApplyById,
 } from '@bishy/api'
@@ -97,6 +112,28 @@ export const resources = defineResources({
         update: employeeCustomerUpdateCustomer,
     },
     dashboard: { permissions: { list: 'DisplayDashboardReports' } },
+    faqs: {
+        create: employeeFaqCreateFaq,
+        list: {
+            call: employeeFaqGetFaqs,
+            filters: {
+                platformType: 'PlatformType',
+                question: 'QuestionQuery',
+                status: 'Status',
+            },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeFaqGetFaqById,
+        permissions: {
+            create: 'CreateFaq',
+            delete: 'DeleteFaq',
+            edit: 'UpdateFaq',
+            list: 'DisplayFaq',
+            show: 'DisplayFaqDetail',
+        },
+        remove: employeeFaqDeleteFaq,
+        update: employeeFaqUpdateFaq,
+    },
     feedbacks: {
         list: {
             call: employeeFeedbackGetFeedbacks,
@@ -117,6 +154,29 @@ export const resources = defineResources({
         remove: employeeFeedbackDeleteFeedback,
         update: employeeFeedbackUpdateFeedback,
     },
+    feedbackTemplates: {
+        create: employeeFeedbackTemplateCreateFeedbackTemplate,
+        list: {
+            call: employeeFeedbackTemplateGetFeedbackTemplates,
+            filters: {
+                message: 'MessageQuery',
+                status: 'Status',
+                title: 'TitleQuery',
+                type: 'Type',
+            },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeFeedbackTemplateGetFeedbackTemplateById,
+        permissions: {
+            create: 'CreateFeedbackTemplate',
+            delete: 'DeleteFeedbackTemplate',
+            edit: 'UpdateFeedbackTemplate',
+            list: 'DisplayFeedbackTemplate',
+            show: 'DisplayFeedbackTemplateDetail',
+        },
+        remove: employeeFeedbackTemplateDeleteFeedbackTemplate,
+        update: employeeFeedbackTemplateUpdateFeedbackTemplate,
+    },
     referenceCodes: {
         create: employeeReferenceCodeCreateReferenceCode,
         list: {
@@ -134,6 +194,28 @@ export const resources = defineResources({
         },
         remove: employeeReferenceCodeDeleteReferenceCode,
         update: employeeReferenceCodeUpdateReferenceCode,
+    },
+    smsTemplates: {
+        create: employeeSmsTemplateCreateSmsTemplate,
+        list: {
+            call: employeeSmsTemplateGetSmsTemplates,
+            filters: {
+                content: 'SearchQuery',
+                status: 'Status',
+                userType: 'UserType',
+            },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeSmsTemplateGetSmsTemplateById,
+        permissions: {
+            create: 'CreateSmsTemplate',
+            delete: 'DeleteSmsTemplate',
+            edit: 'UpdateSmsTemplate',
+            list: 'DisplaySmsTemplate',
+            show: 'DisplaySmsTemplateDetail',
+        },
+        remove: employeeSmsTemplateDeleteSmsTemplate,
+        update: employeeSmsTemplateUpdateSmsTemplate,
     },
     vposApplies: {
         list: {

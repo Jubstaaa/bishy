@@ -19,6 +19,12 @@ export const dashboard = {
         saving: 'Kaydediliyor',
         selectPlaceholder: 'Seçin',
     },
+    localization: {
+        add: '{language} içerik ekle',
+        en: 'İngilizce',
+        remove: '{language} içeriği kaldır',
+        tr: 'Türkçe',
+    },
     login: {
         back: 'Geri dön',
         otpCode: 'Doğrulama kodu',

@@ -3,12 +3,14 @@ import { http, type HttpHandler, HttpResponse } from 'msw'
 import { type Guarded, notFound, paginate, type Path } from './helpers'
 
 export interface Collection<T extends Row> {
+    build?: (body: never, id: string) => T
     commit: (rows: T[]) => void
     guarded: Guarded
     matches: (row: T, query: URLSearchParams) => boolean
     path: Path
     route: string
     rows: () => T[]
+    toListItem?: (row: T) => Row
 }
 
 interface Row {
@@ -20,7 +22,8 @@ export function collectionHandlers<T extends Row>(
     config: Collection<T>,
     operations: readonly ('create' | 'remove' | 'update')[] = []
 ): HttpHandler[] {
-    const { commit, guarded, matches, path, route, rows } = config
+    const { build, commit, guarded, matches, path, route, rows } = config
+    const toListItem = config.toListItem ?? ((row: T): Row => row)
     const done = () => {
         const answer = guarded(() => null)
         return answer.ok ? new HttpResponse(null, { status: 204 }) : answer
@@ -29,9 +32,11 @@ export function collectionHandlers<T extends Row>(
         http.get(path(route), ({ request }) =>
             guarded(() =>
                 paginate(
-                    rows().filter(row =>
-                        matches(row, new URL(request.url).searchParams)
-                    ),
+                    rows()
+                        .filter(row =>
+                            matches(row, new URL(request.url).searchParams)
+                        )
+                        .map(toListItem),
                     request
                 )
             )
@@ -41,6 +46,14 @@ export function collectionHandlers<T extends Row>(
             return found ? guarded(() => found) : notFound()
         }),
     ]
+    if (build && operations.includes('create'))
+        handlers.push(
+            http.post(path(route), async ({ request }) => {
+                const id = crypto.randomUUID()
+                commit([build((await request.json()) as never, id), ...rows()])
+                return guarded(() => id)
+            })
+        )
     if (operations.includes('update'))
         handlers.push(
             http.put(path(`${route}/:id`), async ({ params, request }) => {
@@ -62,4 +75,8 @@ export function collectionHandlers<T extends Row>(
 
 export function contains(value: string, query: null | string): boolean {
     return value.toLowerCase().includes((query ?? '').toLowerCase())
+}
+
+export function matchesNumber(value: number, query: null | string): boolean {
+    return query === null || value === Number(query)
 }
