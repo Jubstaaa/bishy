@@ -17,6 +17,7 @@ import { catalogHandlers } from './catalogHandlers'
 import { communicationHandlers } from './communicationHandlers'
 import { faqs, feedbackTemplates, smsTemplates } from './contentFixtures'
 import { contentHandlers } from './contentHandlers'
+import { cards } from './customerFixtures'
 import { customerHandlers } from './customerHandlers'
 import { customerTabsHandlers } from './customerTabsHandlers'
 import {
@@ -29,6 +30,7 @@ import {
     OTP_CODE,
     referenceCodes,
 } from './fixtures'
+import { forgotHandlers } from './forgotHandlers'
 import {
     type Guarded,
     isWrongSecret,
@@ -36,6 +38,12 @@ import {
     paginate,
     type Path,
 } from './helpers'
+import {
+    bankAccounts,
+    bankCards,
+    customerCardTypes,
+} from './instrumentFixtures'
+import { instrumentHandlers } from './instrumentHandlers'
 import { transactions } from './ledgerFixtures'
 import { ledgerHandlers } from './ledgerHandlers'
 import {
@@ -83,6 +91,10 @@ export function createMockApi(baseUrl: string): MockApi {
         contacts: structuredClone(contacts),
         contractedBankAccounts: structuredClone(contractedBankAccounts),
         corporates: structuredClone(corporates),
+        customerBankAccounts: structuredClone(bankAccounts),
+        customerBankCards: structuredClone(bankCards),
+        customerCards: structuredClone(cards),
+        customerCardTypes: structuredClone(customerCardTypes),
         employees: structuredClone(employees),
         expireDate: FAR_EXPIRE_DATE,
         faqs: structuredClone(faqs),
@@ -119,8 +131,10 @@ export function createMockApi(baseUrl: string): MockApi {
         handlers: [
             ...authHandlers(path, state),
             ...customerTabsHandlers(path, guarded),
+            ...forgotHandlers(path),
             ...employeeHandlers(path, guarded, state),
             ...brandHandlers(path, guarded, state),
+            ...instrumentHandlers(path, guarded, state),
             ...customerHandlers(path, guarded),
             ...communicationHandlers(path, guarded, state),
             ...referenceCodeHandlers(path, state),

@@ -20,10 +20,11 @@ import { ForbiddenPage } from '../pages/ForbiddenPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { createI18nProvider } from '../refine/i18nProvider'
 import { createNotificationProvider } from '../refine/notificationProvider'
-import { RefineLayout, RefineLoginPage } from '../refine/RefineShell'
+import { RefineLayout } from '../refine/RefineShell'
 import { IdleLogout } from '../session/IdleLogout'
 import { LOGIN_PATH } from '../session/paths'
 import { ReauthDialog } from '../session/ReauthDialog'
+import { guestRoutes } from './guestRoutes'
 
 const notificationProvider = createNotificationProvider()
 
@@ -115,17 +116,12 @@ export function DashboardApp({
                                     <NavigateToResource />
                                 </Authenticated>
                             }>
-                            <Route
-                                element={
-                                    <RefineLoginPage
-                                        appName={appName}
-                                        description={loginDescription}
-                                        startLogin={services.session.startLogin}
-                                        title={loginTitle}
-                                    />
-                                }
-                                path={LOGIN_PATH}
-                            />
+                            {guestRoutes({
+                                appName,
+                                loginDescription,
+                                loginTitle,
+                                services,
+                            })}
                         </Route>
                     </Routes>
                     <ReauthDialog secret="password" services={services} />

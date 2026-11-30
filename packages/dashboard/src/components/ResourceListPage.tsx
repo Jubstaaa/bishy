@@ -2,6 +2,7 @@ import type { BaseRecord } from '@refinedev/core'
 import type { ColumnDef } from '@tanstack/react-table'
 
 import { CanAccess } from '@refinedev/core'
+import { useState } from 'react'
 
 import type { ListOperation } from '../refine/resources'
 
@@ -12,6 +13,7 @@ import { DataTable } from './DataTable'
 import { DownloadButton } from './DownloadButton'
 import { LinkButton } from './LinkButton'
 import { PageHeader } from './PageHeader'
+import { RecordDialog, type RecordDialogContent } from './RecordDialog'
 
 export interface ListScope {
     field: string
@@ -26,6 +28,7 @@ export function ResourceListPage<T extends BaseRecord>({
     filtersCollapsed = false,
     list,
     resource,
+    rowDialog,
     scope,
     title,
 }: {
@@ -37,9 +40,11 @@ export function ResourceListPage<T extends BaseRecord>({
     filtersCollapsed?: boolean
     list?: ListOperation
     resource: string
+    rowDialog?: (row: T) => RecordDialogContent
     scope?: ListScope
     title: string
 }) {
+    const [selected, setSelected] = useState<RecordDialogContent>()
     const tableProps = useDataTable<T>({
         columns,
         resource,
@@ -81,6 +86,19 @@ export function ResourceListPage<T extends BaseRecord>({
                               `${basePath}/show/${String(id)}`,
                       }
                     : {})}
+                {...(rowDialog
+                    ? {
+                          onRowSelect: (row: T) => {
+                              setSelected(rowDialog(row))
+                          },
+                      }
+                    : {})}
+            />
+            <RecordDialog
+                content={selected}
+                onClose={() => {
+                    setSelected(undefined)
+                }}
             />
         </div>
     )

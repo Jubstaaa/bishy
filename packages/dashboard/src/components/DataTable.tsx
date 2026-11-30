@@ -19,6 +19,7 @@ export interface DataTableProps<T> {
     isLoading: boolean
     label: string
     onRetry: () => void
+    onRowSelect?: (row: T) => void
     rowHref?: (row: T) => string
     table: Table<T>
     total: number
@@ -32,6 +33,7 @@ export function DataTable<T>({
     isLoading,
     label,
     onRetry,
+    onRowSelect,
     rowHref,
     table,
     total,
@@ -70,6 +72,7 @@ export function DataTable<T>({
                     <DataTableBody
                         columnCount={headers.length}
                         isLoading={isLoading}
+                        onRowSelect={onRowSelect}
                         rowHref={rowHref}
                         skeletonRows={skeletonRows}
                         table={table}

@@ -1,4 +1,7 @@
-import type { EmployeeGetCustomerReportsViewModel } from '@bishy/api'
+import type {
+    EmployeeGetCustomerEventReportsViewModel,
+    EmployeeGetCustomerReportsViewModel,
+} from '@bishy/api'
 
 import { customers } from './fixtures'
 
@@ -22,3 +25,38 @@ export const customerReports: EmployeeGetCustomerReportsViewModel[] =
         surname: customer.surname,
         userId: customer.userId,
     }))
+
+export const customerEventReports: EmployeeGetCustomerEventReportsViewModel[] =
+    [
+        {
+            accountCode: '1000000001',
+            date: '2026-06-10T09:00:00Z',
+            entityData: {
+                amount: 150,
+                channelType: 4,
+                description: 'Arkadaşa transfer',
+                receiverName: 'Zeynep',
+                senderName: 'Mehmet',
+                type: 6,
+            },
+            type: 1,
+        },
+        {
+            accountCode: '1000000002',
+            date: '2026-06-11T09:00:00Z',
+            entityData: {
+                accountCode: '1000000002',
+                deliveryStatus: 6,
+                name: 'Zeynep',
+                productName: 'Hediye kartı',
+                surname: 'Kaya',
+            },
+            type: 5,
+        },
+        {
+            accountCode: '1000000003',
+            date: '2026-06-12T09:00:00Z',
+            entityData: { name: 'Can', point: 40, surname: 'Aydın' },
+            type: 4,
+        },
+    ]

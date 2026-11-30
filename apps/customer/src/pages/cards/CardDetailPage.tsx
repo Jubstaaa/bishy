@@ -6,6 +6,7 @@ import { Link, useParams } from 'react-router'
 
 import { cardQuery, maskedNumber } from '@/cards'
 import { t } from '@/copy'
+import { CardOptions } from '@/pages/cards/CardOptions'
 import { CardStatus, CardVisual } from '@/pages/cards/CardVisual'
 import { PageTitle } from '@/shell/PageTitle'
 
@@ -36,6 +37,11 @@ export function CardDetailPage() {
             ) : (
                 <>
                     <PageHeader title={card.name} />
+                    {card.isBlocked ? (
+                        <p className="text-sm text-destructive" role="status">
+                            {t('customer.cards.blockedBanner')}
+                        </p>
+                    ) : null}
                     <CardVisual card={card} />
                     <DescriptionList
                         items={[
@@ -63,24 +69,9 @@ export function CardDetailPage() {
                                 label: t('customer.cards.details.status'),
                                 value: <CardStatus card={card} />,
                             },
-                            {
-                                label: t('customer.cards.details.online'),
-                                value: t(
-                                    card.useOnlinePayment
-                                        ? 'customer.cards.enabled'
-                                        : 'customer.cards.disabled'
-                                ),
-                            },
-                            {
-                                label: t('customer.cards.details.contactless'),
-                                value: t(
-                                    card.useContactlessPayment
-                                        ? 'customer.cards.enabled'
-                                        : 'customer.cards.disabled'
-                                ),
-                            },
                         ]}
                     />
+                    <CardOptions card={card} />
                     <p className="text-sm text-muted-foreground">
                         {t('customer.cards.secretNote')}
                     </p>
