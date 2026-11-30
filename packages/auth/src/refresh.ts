@@ -1,39 +1,46 @@
 import { client } from '@bishy/api'
 
+import { isExpired, type TokenExpiry } from './tokenExpiry'
+
 const AUTH_PATH = '/Auth/'
 
-export function retryOnceAfterRefresh(
-    refresh: () => Promise<void>
-): () => void {
-    const clones = new WeakMap<Request, Request>()
-    let inFlight: Promise<void> | undefined
+export function installRefreshInterceptors({
+    expiry,
+    recover,
+}: {
+    expiry: TokenExpiry
+    recover: (sentWith: string | undefined) => Promise<void>
+}): () => void {
+    const sent = new WeakMap<
+        Request,
+        { clone: Request; expireDate: string | undefined }
+    >()
 
-    const refreshOnce = (): Promise<void> => {
-        inFlight ??= refresh().finally(() => {
-            inFlight = undefined
-        })
-        return inFlight
-    }
-
-    const requestInterceptor = client.interceptors.request.use(request => {
-        clones.set(request, request.clone())
-        return request
-    })
+    const requestInterceptor = client.interceptors.request.use(
+        async request => {
+            const clone = request.clone()
+            const expireDate = expiry.get()
+            if (
+                expireDate !== undefined &&
+                isExpired(expireDate) &&
+                !isAuthRequest(request)
+            )
+                await recover(expireDate)
+            sent.set(request, { clone, expireDate: expiry.get() })
+            return request
+        }
+    )
     const responseInterceptor = client.interceptors.response.use(
         async (response, request, options) => {
-            const retry = clones.get(request)
-            if (
-                response.status !== 401 ||
-                !retry ||
-                new URL(request.url).pathname.includes(AUTH_PATH)
-            )
+            const attempt = sent.get(request)
+            if (response.status !== 401 || !attempt || isAuthRequest(request))
                 return response
             try {
-                await refreshOnce()
+                await recover(attempt.expireDate)
             } catch {
                 return response
             }
-            return (options.fetch ?? globalThis.fetch)(retry)
+            return (options.fetch ?? globalThis.fetch)(attempt.clone)
         }
     )
 
@@ -41,4 +48,8 @@ export function retryOnceAfterRefresh(
         client.interceptors.request.eject(requestInterceptor)
         client.interceptors.response.eject(responseInterceptor)
     }
+}
+
+function isAuthRequest(request: Request): boolean {
+    return new URL(request.url).pathname.includes(AUTH_PATH)
 }

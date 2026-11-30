@@ -97,7 +97,14 @@ export function createSessionServices({
             queries: { refetchOnWindowFocus: false, retry: false },
         },
     })
-    const session = createCookieSession({ baseUrl: apiUrl, userType })
+    const session = createCookieSession({
+        baseUrl: apiUrl,
+        onSessionEnded: () => {
+            if (window.location.pathname !== LOGIN_PATH)
+                window.location.assign(LOGIN_PATH)
+        },
+        userType,
+    })
     return {
         dispose: () => {
             session.dispose()

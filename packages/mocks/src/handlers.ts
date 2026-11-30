@@ -40,16 +40,22 @@ export interface MockApi {
     state: MockApiState
 }
 
+const FAR_EXPIRE_DATE = '2030-01-01T00:00:00Z'
+
 export function createMockApi(baseUrl: string): MockApi {
     const initialState = (): MockApiState => ({
         accessExpired: false,
         callRequests: structuredClone(callRequests),
         contacts: structuredClone(contacts),
+        expireDate: FAR_EXPIRE_DATE,
         feedbacks: structuredClone(feedbacks),
         notifications: [...notifications],
+        passwordRequired: false,
         permissions: [...employeeProfile.permissions],
         referenceCodes: [...referenceCodes],
         refreshable: true,
+        refreshCalls: [],
+        refreshStatus: undefined,
         signedIn: false,
         vposApplies: structuredClone(vposApplies),
     })
@@ -78,7 +84,7 @@ export function createMockApi(baseUrl: string): MockApi {
 
 function authHandlers(path: Path, state: MockApiState): HttpHandler[] {
     const token = (type: number) => ({
-        expireDate: '2030-01-01T00:00:00Z',
+        expireDate: state.expireDate,
         refreshTokenExpireDate: '2030-01-08T00:00:00Z',
         timezone: 'Europe/Istanbul',
         type,
@@ -104,10 +110,16 @@ function authHandlers(path: Path, state: MockApiState): HttpHandler[] {
             state.accessExpired = false
             return HttpResponse.json(token(0))
         }),
-        http.post(path('/Auth/Cookie/RefreshToken'), () => {
-            if (!state.refreshable || !state.signedIn)
-                return new HttpResponse(null, { status: 401 })
+        http.post(path('/Auth/Cookie/RefreshToken'), async ({ request }) => {
+            const { password } = (await request.json().catch(() => ({}))) as {
+                password?: string
+            }
+            state.refreshCalls.push(password)
+            const refused = refreshRefusal(state, password)
+            if (refused) return refused
             state.accessExpired = false
+            state.passwordRequired = false
+            state.expireDate = FAR_EXPIRE_DATE
             return HttpResponse.json(token(0))
         }),
         http.post(path('/Auth/Cookie/Logout'), () => {
@@ -240,4 +252,22 @@ function referenceCodeHandlers(path: Path, state: MockApiState): HttpHandler[] {
             return new HttpResponse(null, { status: 204 })
         }),
     ]
+}
+
+function refreshRefusal(
+    state: MockApiState,
+    password: string | undefined
+): Response | undefined {
+    if (state.refreshStatus !== undefined)
+        return new HttpResponse(null, { status: state.refreshStatus })
+    if (!state.refreshable || !state.signedIn)
+        return new HttpResponse(null, { status: 401 })
+    if (password === undefined && state.passwordRequired)
+        return HttpResponse.json({ error: 'Şifre gerekli.' }, { status: 400 })
+    if (password !== undefined && isWrongSecret(password))
+        return HttpResponse.json(
+            { error: 'Şifre veya PIN hatalı.' },
+            { status: 400 }
+        )
+    return undefined
 }

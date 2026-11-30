@@ -9,8 +9,9 @@ import { z } from 'zod'
 
 import { configureCookieClient } from './cookieClient'
 import { getDeviceId } from './deviceId'
-import { ApiError } from './errors'
-import { retryOnceAfterRefresh } from './refresh'
+import { createReauth, hasStatus, type Reauth } from './reauth'
+import { installRefreshInterceptors } from './refresh'
+import { createTokenExpiry } from './tokenExpiry'
 
 export const USER_TYPES = {
     brand: 2,
@@ -22,6 +23,13 @@ export const USER_TYPES = {
 export type UserType = Exclude<keyof typeof USER_TYPES, 'corporate'>
 
 const WEB_PLATFORM = 1
+const MINUTE_MS = 60_000
+
+const PASSWORDLESS_WINDOW_MS: Record<UserType, number> = {
+    brand: 10 * MINUTE_MS,
+    customer: MINUTE_MS,
+    employee: 10 * MINUTE_MS,
+}
 const COOKIE_PATH = '/Auth/Cookie'
 
 const cookieTokenSchema = z.object({
@@ -39,16 +47,19 @@ export interface CookieSession {
     completeLogin: (credentials: AuthLoginVerifyModel) => Promise<CookieToken>
     dispose: () => void
     logout: () => Promise<void>
+    reauth: Reauth
     startLogin: (credentials: AuthLoginModel) => Promise<CookieToken>
 }
 
 export interface CookieSessionOptions {
     baseUrl: string
+    onSessionEnded?: () => void
     userType: UserType
 }
 
 export function createCookieSession({
     baseUrl,
+    onSessionEnded,
     userType,
 }: CookieSessionOptions): CookieSession {
     const disposeClient = configureCookieClient(baseUrl, userType)
@@ -60,15 +71,38 @@ export function createCookieSession({
 
     const postLogout = () => client.post({ url: `${COOKIE_PATH}/Logout` })
 
-    const refresh = async (): Promise<void> => {
-        await client.post({
-            body: {},
+    const expiry = createTokenExpiry(userType)
+
+    const refresh = async (password?: string): Promise<void> => {
+        const { data } = await client.post({
+            body: password === undefined ? {} : { password },
             headers: headers(),
             url: `${COOKIE_PATH}/RefreshToken`,
+            ...skipResponseValidation,
         })
+        expiry.set(cookieTokenSchema.parse(data).expireDate)
     }
 
-    const stopRefreshing = retryOnceAfterRefresh(refresh)
+    const endSession = async (): Promise<void> => {
+        await postLogout().catch(() => undefined)
+        expiry.clear()
+        onSessionEnded?.()
+    }
+
+    const reauth = createReauth({
+        endSession,
+        expiry,
+        passwordlessWindowMs: PASSWORDLESS_WINDOW_MS[userType],
+        refresh,
+    })
+    const finishLogout = () => {
+        expiry.clear()
+        reauth.abandon()
+    }
+    const stopRefreshing = installRefreshInterceptors({
+        expiry,
+        recover: reauth.recover,
+    })
 
     return {
         completeLogin: async body => {
@@ -77,15 +111,20 @@ export function createCookieSession({
                 headers: { 'Device-Id': getDeviceId() },
                 ...skipResponseValidation,
             })
-            return cookieTokenSchema.parse(data)
+            const token = cookieTokenSchema.parse(data)
+            expiry.set(token.expireDate)
+            return token
         },
         dispose: () => {
             stopRefreshing()
+            reauth.dispose()
+            expiry.dispose()
             disposeClient()
         },
         logout: async () => {
             try {
                 await postLogout()
+                finishLogout()
                 return
             } catch (error) {
                 if (!hasStatus(error, [401])) throw error
@@ -93,11 +132,14 @@ export function createCookieSession({
             try {
                 await refresh()
             } catch (error) {
-                if (hasStatus(error, [401, 403])) return
-                throw error
+                if (!hasStatus(error, [401, 403])) throw error
+                finishLogout()
+                return
             }
             await postLogout()
+            finishLogout()
         },
+        reauth,
         startLogin: async body => {
             const { data } = await authLogin({
                 body,
@@ -107,8 +149,4 @@ export function createCookieSession({
             return cookieTokenSchema.parse(data)
         },
     }
-}
-
-function hasStatus(error: unknown, statuses: number[]): boolean {
-    return error instanceof ApiError && statuses.includes(error.status)
 }
