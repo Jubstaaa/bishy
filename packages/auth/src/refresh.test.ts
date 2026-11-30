@@ -1,11 +1,12 @@
 import { employeeUserGetUserProfile } from '@bishy/api'
 import { createMockApi, OTP_CODE, WRONG_PIN } from '@bishy/mocks'
-import { delay, http, HttpResponse } from 'msw'
+import { http, HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
 import {
     afterAll,
     afterEach,
     beforeAll,
+    beforeEach,
     describe,
     expect,
     it,
@@ -25,13 +26,19 @@ const MINUTE_MS = 60_000
 const mock = createMockApi(BASE_URL)
 const server = setupServer(...mock.handlers)
 
+const NOW = new Date('2030-01-01T12:00:00.000Z')
+
 let session: CookieSession | undefined
 let sessionEnded = vi.fn()
 
 beforeAll(() => {
     server.listen({ onUnhandledFrame: 'error' })
 })
+beforeEach(() => {
+    vi.useFakeTimers({ now: NOW, toFake: ['Date'] })
+})
 afterEach(() => {
+    vi.useRealTimers()
     session?.dispose()
     session = undefined
     server.resetHandlers()
@@ -62,7 +69,18 @@ async function signIn(
     return session
 }
 
-const settleBroadcast = () => delay(20)
+async function shareFromOtherTab(
+    otherTab: ReturnType<typeof createTokenExpiry>,
+    scope: UserType,
+    expireDate: string
+): Promise<void> {
+    const probe = createTokenExpiry(scope)
+    otherTab.set(expireDate)
+    await vi.waitFor(() => {
+        expect(probe.get()).toBe(expireDate)
+    })
+    probe.dispose()
+}
 
 const profile = () => employeeUserGetUserProfile({ throwOnError: true })
 
@@ -119,8 +137,7 @@ describe('proactive refresh', () => {
         await signIn('employee', secondsFromNow(-30))
         const otherTab = createTokenExpiry('employee')
 
-        otherTab.set(secondsFromNow(600))
-        await settleBroadcast()
+        await shareFromOtherTab(otherTab, 'employee', secondsFromNow(600))
         mock.state.accessExpired = false
         await profile()
 
@@ -257,9 +274,12 @@ describe('refresh refused', () => {
         const otherTab = createTokenExpiry('employee')
         server.use(
             http.post(`${BASE_URL}/Auth/Cookie/RefreshToken`, async () => {
-                otherTab.set(secondsFromNow(600))
                 mock.state.accessExpired = false
-                await settleBroadcast()
+                await shareFromOtherTab(
+                    otherTab,
+                    'employee',
+                    secondsFromNow(600)
+                )
                 return new HttpResponse(null, { status: 401 })
             })
         )
