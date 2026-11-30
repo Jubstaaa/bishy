@@ -9,6 +9,7 @@
     "exports": {
         ".": "./src/index.ts",
         "./styles.css": "./src/styles.css",
+        "./jitless": "./src/jitless.ts",
         "./testing": "./src/testing.tsx",
         "./kit": "./src/form/kit.ts"
     },
