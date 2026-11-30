@@ -2,6 +2,10 @@ import type { EmployeeGetReferenceCodesViewModel } from '@bishy/api'
 
 import { http, type HttpHandler, HttpResponse } from 'msw'
 
+import type { MockApiState } from './state'
+
+import { notifications } from './brandFixtures'
+import { brandHandlers } from './brandHandlers'
 import {
     accounts,
     currencies,
@@ -13,8 +17,9 @@ import {
     referenceCodes,
     WRONG_PASSWORD,
 } from './fixtures'
+import { type Guarded, notFound, paginate, type Path } from './helpers'
 
-const DEFAULT_PAGE_SIZE = 20
+export type { MockApiState } from './state'
 
 export interface MockApi {
     handlers: HttpHandler[]
@@ -22,23 +27,10 @@ export interface MockApi {
     state: MockApiState
 }
 
-export interface MockApiState {
-    accessExpired: boolean
-    permissions: string[]
-    referenceCodes: EmployeeGetReferenceCodesViewModel[]
-    refreshable: boolean
-    signedIn: boolean
-}
-
-type Path = (suffix: string) => string
-
-interface Row {
-    createDate: string
-}
-
 export function createMockApi(baseUrl: string): MockApi {
     const initialState = (): MockApiState => ({
         accessExpired: false,
+        notifications: [...notifications],
         permissions: [...employeeProfile.permissions],
         referenceCodes: [...referenceCodes],
         refreshable: true,
@@ -46,7 +38,7 @@ export function createMockApi(baseUrl: string): MockApi {
     })
     const state = initialState()
     const path: Path = suffix => `${baseUrl}${suffix}`
-    const guarded = (body: () => object): Response =>
+    const guarded: Guarded = body =>
         state.signedIn && !state.accessExpired
             ? HttpResponse.json(body())
             : new HttpResponse(null, { status: 401 })
@@ -55,6 +47,7 @@ export function createMockApi(baseUrl: string): MockApi {
         handlers: [
             ...authHandlers(path, state),
             ...employeeHandlers(path, guarded, state),
+            ...brandHandlers(path, guarded, state),
             ...referenceCodeHandlers(path, state),
         ],
         reset: () => {
@@ -107,7 +100,7 @@ function authHandlers(path: Path, state: MockApiState): HttpHandler[] {
 
 function employeeHandlers(
     path: Path,
-    guarded: (body: () => object) => Response,
+    guarded: Guarded,
     state: MockApiState
 ): HttpHandler[] {
     return [
@@ -172,31 +165,6 @@ function matchesCustomer(
         customer.email.includes(query.get('EmailQuery') ?? '') &&
         (status === null || customer.status === Number(status))
     )
-}
-
-function notFound(): Response {
-    return HttpResponse.json({ error: 'Kayıt bulunamadı.' }, { status: 404 })
-}
-
-function paginate<T extends Row>(items: T[], request: Request) {
-    const query = new URL(request.url).searchParams
-    const pageIndex = Number(query.get('PageIndex') ?? 1)
-    const pageSize = Number(query.get('PageSize') ?? DEFAULT_PAGE_SIZE)
-    const direction = query.get('IsDescending') === 'true' ? -1 : 1
-    const sorted =
-        query.get('SortBy')?.toLowerCase() === 'createdate'
-            ? [...items].sort(
-                  (a, b) => direction * a.createDate.localeCompare(b.createDate)
-              )
-            : items
-    const start = (pageIndex - 1) * pageSize
-    return {
-        hasNextPage: start + pageSize < sorted.length,
-        itemCount: sorted.length,
-        items: sorted.slice(start, start + pageSize),
-        maxPageCount: Math.ceil(sorted.length / pageSize),
-        pageIndex,
-    }
 }
 
 function referenceCodeHandlers(path: Path, state: MockApiState): HttpHandler[] {
