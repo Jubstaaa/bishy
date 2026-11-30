@@ -5,7 +5,7 @@ import { buttonVariants } from '@heroui/styles'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { DesktopMenus, MobileMenu } from '@/components/HeaderNav'
+import { DesktopMenus, MobileMenu } from '@/components/HeaderMenus'
 import { HEADER_MENUS, POS_APPLY_HREF } from '@/config/navigation'
 import { HEADER_LOGO_PATH, LOGO_SIZE } from '@/config/site'
 
