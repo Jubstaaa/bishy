@@ -1,7 +1,7 @@
-import { screen } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 
 import { API_URL, useMockedApp } from '@/testing'
@@ -17,6 +17,39 @@ describe('uncompleted customers', () => {
 
         expect(await screen.findByText('Kerem Tan')).toBeTruthy()
         expect((await axe(document.body)).violations).toEqual([])
+    })
+
+    it('downloads the list as UnCompletedCustomer.xlsx with the filters', async () => {
+        const queries: URLSearchParams[] = []
+        app.server.use(
+            http.get(
+                `${API_URL}/Employee/Customers/UnCompleted/Download`,
+                ({ request }) => {
+                    queries.push(new URL(request.url).searchParams)
+                    return new HttpResponse(new Blob(['x']), {
+                        headers: { 'Content-Type': 'application/octet-stream' },
+                    })
+                }
+            )
+        )
+        const names: string[] = []
+        vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(
+            function click(this: HTMLAnchorElement) {
+                names.push(this.download)
+            }
+        )
+        app.mock.state.signedIn = true
+        app.open('/uncompleted-customers')
+        await screen.findByText('Kerem Tan')
+
+        await userEvent.click(
+            screen.getByRole('button', { name: 'Excel indir' })
+        )
+
+        await waitFor(() => {
+            expect(names).toEqual(['UnCompletedCustomer.xlsx'])
+        })
+        expect(queries[0]?.has('PageIndex')).toBe(false)
     })
 
     it('opens the detail with the identity block and the notes', async () => {
