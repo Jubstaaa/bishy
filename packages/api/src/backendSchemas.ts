@@ -1,6 +1,10 @@
 import { z } from 'zod'
 
-import { zCustomerGetCardByIdForCustomerViewModel } from './generated/zod.gen'
+import {
+    zCustomerGetBankCardByIdForCustomerViewModel,
+    zCustomerGetBankCardsViewModel,
+    zCustomerGetCardByIdForCustomerViewModel,
+} from './generated/zod.gen'
 
 const currency = z.object({
     code: z.string(),
@@ -60,3 +64,11 @@ export const cardsResponseSchema = z.object({
 })
 
 export type CustomerCard = z.output<typeof cardSchema>
+
+export const bankCardSchema =
+    zCustomerGetBankCardByIdForCustomerViewModel.transform(lastFourOnly)
+
+export const bankCardsResponseSchema = z.object({
+    itemCount: z.number(),
+    items: z.array(zCustomerGetBankCardsViewModel.transform(lastFourOnly)),
+})
