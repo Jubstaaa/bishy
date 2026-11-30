@@ -5,12 +5,12 @@ import {
     formatDateTime,
     PageHeader,
     StatusChip,
+    statusFilter,
     useDataTable,
 } from '@bishy/dashboard'
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { t } from '@/copy'
-import { statusFilter } from '@/pages/statusFilter'
 
 type Customer = EmployeeGetCustomersViewModel
 

@@ -7,6 +7,7 @@ export { LinkButton } from './components/LinkButton'
 export { PageHeader } from './components/PageHeader'
 export { ShowPage } from './components/ShowPage'
 export { StatusChip } from './components/StatusChip'
+export { STATUS_OPTIONS, statusFilter } from './components/statusFilter'
 export type { FilterMeta } from './components/tableMeta'
 export {
     CarriedFormField,

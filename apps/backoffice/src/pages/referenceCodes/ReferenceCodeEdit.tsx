@@ -2,19 +2,13 @@ import type { BaseRecord, HttpError } from '@refinedev/core'
 import type { z } from 'zod'
 
 import { zEmployeeUpdateReferenceCodeModel } from '@bishy/api/schemas'
-import { FormPage, SelectFormField } from '@bishy/dashboard'
+import { FormPage, SelectFormField, STATUS_OPTIONS } from '@bishy/dashboard'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from '@refinedev/react-hook-form'
 
 import { t } from '@/copy'
-import { statusFilter } from '@/pages/statusFilter'
 
 type Values = z.infer<typeof zEmployeeUpdateReferenceCodeModel>
-
-const STATUS_OPTIONS = (() => {
-    const filter = statusFilter('')
-    return filter.kind === 'select' ? filter.options : []
-})()
 
 export function ReferenceCodeEdit() {
     const {
