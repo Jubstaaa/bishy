@@ -40,7 +40,7 @@ export function useQueryTable<
     ) => UseQueryOptions<TPage, unknown, TPage, TKey>
 }): Pick<
     DataTableProps<TItem>,
-    'isError' | 'isLoading' | 'onRetry' | 'table' | 'total'
+    'error' | 'isError' | 'isLoading' | 'onRetry' | 'table' | 'total'
 > {
     const [pagination, setPagination] = useState<PaginationState>({
         pageIndex: 0,
@@ -74,6 +74,7 @@ export function useQueryTable<
         state: { columnFilters, pagination },
     })
     return {
+        error: query.error,
         isError: query.isError,
         isLoading: query.isLoading,
         onRetry: () => {
