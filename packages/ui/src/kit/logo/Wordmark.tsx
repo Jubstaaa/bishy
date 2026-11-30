@@ -2,8 +2,9 @@ import type { ReactElement } from 'react'
 
 import type { LogoTone } from './MaskedLogo'
 
-import wordmark from './assets/bishy-wordmark.svg'
 import { MaskedLogo } from './MaskedLogo'
+
+const SOURCE = new URL('./assets/bishy-wordmark.svg', import.meta.url).href
 
 interface WordmarkProps {
     alt: string
@@ -16,5 +17,5 @@ export const Wordmark = ({
     className,
     tone = 'auto',
 }: WordmarkProps): ReactElement => (
-    <MaskedLogo alt={alt} className={className} src={wordmark} tone={tone} />
+    <MaskedLogo alt={alt} className={className} src={SOURCE} tone={tone} />
 )

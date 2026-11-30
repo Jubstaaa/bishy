@@ -2,8 +2,9 @@ import type { ReactElement } from 'react'
 
 import type { LogoTone } from './MaskedLogo'
 
-import symbol from './assets/bishy-symbol.svg'
 import { MaskedLogo } from './MaskedLogo'
+
+const SOURCE = new URL('./assets/bishy-symbol.svg', import.meta.url).href
 
 interface LogoMarkProps {
     alt: string
@@ -16,5 +17,5 @@ export const LogoMark = ({
     className,
     tone = 'auto',
 }: LogoMarkProps): ReactElement => (
-    <MaskedLogo alt={alt} className={className} src={symbol} tone={tone} />
+    <MaskedLogo alt={alt} className={className} src={SOURCE} tone={tone} />
 )
