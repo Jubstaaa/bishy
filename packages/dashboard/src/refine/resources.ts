@@ -17,7 +17,7 @@ export interface ResourceDefinition {
     create?: SdkCall<{ body: never }, unknown>
     list?: ListOperation
     one?: SdkCall<{ path: { id: string } }, BaseRecord>
-    permissions?: Partial<Record<Action, string>>
+    permissions?: Partial<Record<Action, string | true>>
     remove?: SdkCall<{ path: { id: string } }, unknown>
     update?: SdkCall<{ body: never; path: { id: string } }, unknown>
 }
