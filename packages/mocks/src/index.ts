@@ -1,5 +1,6 @@
 export * from './bankHandlers'
 export * from './customerFixtures'
+export * from './depositHandlers'
 export * from './fixtures'
 export * from './forgotHandlers'
 export * from './handlers'

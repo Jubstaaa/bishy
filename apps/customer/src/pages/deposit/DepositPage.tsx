@@ -1,80 +1,48 @@
-import { customerContractedBankAccountGetContractedBankAccountsforCustomerOptions } from '@bishy/api'
-import { DescriptionList, PageHeader, StateMessage } from '@bishy/dashboard'
-import { notify } from '@bishy/dashboard'
-import { Button } from '@bishy/ui/components/button'
-import { Skeleton } from '@bishy/ui/components/skeleton'
-import { useQuery } from '@tanstack/react-query'
-import { Copy } from 'lucide-react'
+import { PageHeader } from '@bishy/dashboard'
+import { Card, CardContent } from '@bishy/ui/components/card'
+import { CreditCard, Landmark } from 'lucide-react'
+import { Link } from 'react-router'
 
 import { t } from '@/copy'
 import { PageTitle } from '@/shell/PageTitle'
 
+const OPTIONS = [
+    {
+        description: t('customer.deposit.hub.transfer.description'),
+        icon: Landmark,
+        title: t('customer.deposit.hub.transfer.title'),
+        to: '/deposit/transfer',
+    },
+    {
+        description: t('customer.deposit.hub.card.description'),
+        icon: CreditCard,
+        title: t('customer.deposit.hub.card.title'),
+        to: '/deposit/card',
+    },
+]
+
 export function DepositPage() {
-    const { data, isError, isPending, refetch } = useQuery(
-        customerContractedBankAccountGetContractedBankAccountsforCustomerOptions()
-    )
     return (
         <div className="flex max-w-3xl flex-col gap-6">
             <PageTitle title={t('customer.deposit.title')} />
             <PageHeader title={t('customer.deposit.title')} />
-            <p className="text-muted-foreground">
-                {t('customer.deposit.description')}
-            </p>
-            {isError ? (
-                <StateMessage
-                    isError
-                    onRetry={() => {
-                        void refetch()
-                    }}
-                />
-            ) : isPending ? (
-                <Skeleton aria-busy="true" className="h-40 w-full rounded-xl" />
-            ) : (
-                data.map(bank => (
-                    <section
-                        aria-label={bank.bankName}
-                        className="flex flex-col gap-3"
-                        key={bank.iban}>
-                        <DescriptionList
-                            items={[
-                                {
-                                    label: t('customer.deposit.bank'),
-                                    value: bank.bankName,
-                                },
-                                {
-                                    label: t('customer.deposit.holder'),
-                                    value: bank.accountHolder,
-                                },
-                                {
-                                    label: t('customer.deposit.iban'),
-                                    value: bank.iban,
-                                },
-                                {
-                                    label: t('customer.deposit.note'),
-                                    value: bank.description,
-                                },
-                            ]}
-                        />
-                        <Button
-                            className="self-start"
-                            onClick={() => {
-                                copyIban(bank.iban)
-                            }}
-                            variant="outline">
-                            <Copy aria-hidden="true" />
-                            {t('customer.deposit.copy', {
-                                bank: bank.bankName,
-                            })}
-                        </Button>
-                    </section>
-                ))
-            )}
+            <ul className="grid gap-3 sm:grid-cols-2">
+                {OPTIONS.map(({ description, icon: Icon, title, to }) => (
+                    <li key={to}>
+                        <Link className="block h-full" to={to}>
+                            <Card className="h-full">
+                                <CardContent className="flex flex-col gap-2">
+                                    <Icon aria-hidden="true" />
+                                    <p className="font-medium">{title}</p>
+                                    <p className="text-sm text-muted-foreground">
+                                        {description}
+                                    </p>
+                                </CardContent>
+                            </Card>
+                        </Link>
+                    </li>
+                ))}
+            </ul>
         </div>
     )
-}
-
-function copyIban(iban: string) {
-    void navigator.clipboard.writeText(iban).then(() => {
-        notify({ message: t('customer.deposit.copied'), type: 'success' })
-    })
 }

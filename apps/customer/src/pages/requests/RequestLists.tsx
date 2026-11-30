@@ -2,16 +2,10 @@ import type { ReactNode } from 'react'
 
 import {
     customerTransferRequestCancelTransferRequestMutation,
-    customerTransferRequestDenyTransferRequestMutation,
     customerTransferRequestGetIncomingTransferRequestsOptions,
     customerTransferRequestGetTransferRequestsCustomerTransferRequestsOptions,
 } from '@bishy/api'
-import {
-    ConfirmDialog,
-    LinkButton,
-    notify,
-    StateMessage,
-} from '@bishy/dashboard'
+import { LinkButton, notify, StateMessage } from '@bishy/dashboard'
 import { Button } from '@bishy/ui/components/button'
 import { Skeleton } from '@bishy/ui/components/skeleton'
 import {
@@ -23,6 +17,7 @@ import {
 } from '@tanstack/react-query'
 
 import { t } from '@/copy'
+import { DenyRequestButton } from '@/pages/requests/DenyRequestButton'
 import { RequestRow } from '@/pages/requests/RequestRow'
 import { Section } from '@/shell/Section'
 
@@ -35,11 +30,6 @@ type RequestItem = Parameters<typeof RequestRow>[0]['request'] & {
 }
 
 export function IncomingRequests() {
-    const queryClient = useQueryClient()
-    const deny = useMutation({
-        ...customerTransferRequestDenyTransferRequestMutation(),
-        ...refreshAfter(queryClient, t('customer.requests.denied')),
-    })
     return (
         <RequestSection
             actions={request => (
@@ -49,20 +39,7 @@ export function IncomingRequests() {
                         variant="default">
                         {t('customer.requests.pay')}
                     </LinkButton>
-                    <ConfirmDialog
-                        confirmLabel={t('customer.requests.deny')}
-                        description={t('customer.requests.denyDescription')}
-                        onConfirm={() => {
-                            deny.mutate({
-                                body: { canResendRequest: true },
-                                path: { id: request.id },
-                            })
-                        }}
-                        title={t('customer.requests.denyTitle')}>
-                        <Button variant="outline">
-                            {t('customer.requests.deny')}
-                        </Button>
-                    </ConfirmDialog>
+                    <DenyRequestButton id={request.id} />
                 </>
             )}
             emptyText={t('customer.requests.empty.incoming')}

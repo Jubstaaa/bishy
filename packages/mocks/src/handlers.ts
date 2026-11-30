@@ -20,6 +20,7 @@ import { contentHandlers } from './contentHandlers'
 import { cards } from './customerFixtures'
 import { customerHandlers } from './customerHandlers'
 import { customerTabsHandlers } from './customerTabsHandlers'
+import { depositHandlers } from './depositHandlers'
 import {
     accounts,
     currencies,
@@ -139,6 +140,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...brandHandlers(path, guarded, state),
             ...instrumentHandlers(path, guarded, state),
             ...customerHandlers(path, guarded),
+            ...depositHandlers(path, guarded),
             ...communicationHandlers(path, guarded, state),
             ...referenceCodeHandlers(path, state),
             ...supportHandlers(path, guarded, state),
