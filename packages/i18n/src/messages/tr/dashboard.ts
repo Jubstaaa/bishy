@@ -54,6 +54,25 @@ export const dashboard = {
         title: 'PIN kodunu değiştir',
         verify: 'Yeni PIN (tekrar)',
     },
+    reauth: {
+        password: {
+            description: 'Güvenliğin için devam etmeden önce şifreni gir.',
+            hint: 'Şifreni hatırlamıyorsan çıkış yapıp şifreni sıfırlayabilirsin.',
+            label: 'Şifre',
+        },
+        pin: {
+            description: 'Güvenliğin için devam etmeden önce PIN kodunu gir.',
+            hint: 'PIN kodunu hatırlamıyorsan çıkış yapıp PIN kodunu sıfırlayabilirsin.',
+            label: 'PIN',
+        },
+        retry: 'Tekrar dene',
+        retryDescription:
+            'Sunucuya bağlanılamadı. Oturumun açık, bağlantı düzelince tekrar deneyebilirsin.',
+        retryTitle: 'Bağlantı kurulamadı',
+        signOut: 'Çıkış yap',
+        submit: 'Devam et',
+        title: 'Oturumunu doğrula',
+    },
     record: {
         back: 'Listeye dön',
         create: 'Yeni kayıt',

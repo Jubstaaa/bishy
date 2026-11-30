@@ -12,10 +12,14 @@ export interface MockApiState {
     callRequests: EmployeeGetCallRequestByIdViewModel[]
     contacts: EmployeeGetContactByIdViewModel[]
     feedbacks: EmployeeGetFeedbackByIdViewModel[]
+    expireDate: string
     notifications: CommonGetNotificationsViewModel[]
+    passwordRequired: boolean
     permissions: string[]
     referenceCodes: EmployeeGetReferenceCodesViewModel[]
     refreshable: boolean
+    refreshCalls: (string | undefined)[]
+    refreshStatus: number | undefined
     signedIn: boolean
     vposApplies: EmployeeGetVposApplyByIdViewModel[]
 }

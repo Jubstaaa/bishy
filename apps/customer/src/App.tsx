@@ -3,6 +3,7 @@ import {
     GuestRoute,
     LOGIN_PATH,
     NotFoundPage,
+    ReauthDialog,
     SessionRoute,
 } from '@bishy/dashboard'
 import { QueryClientProvider } from '@tanstack/react-query'
@@ -75,6 +76,7 @@ export function App({ services }: { services: Services }) {
                             </Route>
                         </Route>
                     </Routes>
+                    <ReauthDialog secret="pin" services={services} />
                 </DashboardProviders>
             </BrowserRouter>
         </QueryClientProvider>

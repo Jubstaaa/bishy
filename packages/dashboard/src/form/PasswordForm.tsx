@@ -1,3 +1,5 @@
+import type { z } from 'zod'
+
 import { commonUserChangePasswordMutation } from '@bishy/api/query'
 import { zUserChangePasswordModel } from '@bishy/api/schemas'
 import {
@@ -9,28 +11,26 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
-import { z } from 'zod'
 
 import { PendingButton } from '../components/PendingButton'
 import { t } from '../copy'
 import { notify } from '../notify'
 import { TextFormField } from './fields'
+import { secretSchemas } from './secretSchemas'
 
 export type SecretKind = 'password' | 'pin'
 
-const required = z.string().min(1, t('dashboard.password.required'))
-const pin = z.string().regex(/^\d{6}$/, t('dashboard.pin.format'))
 
 const schemas = {
     password: zUserChangePasswordModel.extend({
-        currentPassword: required,
-        newPassword: required,
-        newPasswordVerify: required,
+        currentPassword: secretSchemas.password,
+        newPassword: secretSchemas.password,
+        newPasswordVerify: secretSchemas.password,
     }),
     pin: zUserChangePasswordModel.extend({
-        currentPassword: pin,
-        newPassword: pin,
-        newPasswordVerify: pin,
+        currentPassword: secretSchemas.pin,
+        newPassword: secretSchemas.pin,
+        newPasswordVerify: secretSchemas.pin,
     }),
 } as const
 

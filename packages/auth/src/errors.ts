@@ -14,6 +14,7 @@ export class ApiError extends Error {
 }
 
 export function toApiError(body: unknown, response?: Response): ApiError {
+    if (body instanceof ApiError) return body
     const status = response?.status ?? 0
     return new ApiError(status, messageOf(body, response))
 }

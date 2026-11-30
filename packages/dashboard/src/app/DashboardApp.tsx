@@ -22,6 +22,7 @@ import { createI18nProvider } from '../refine/i18nProvider'
 import { createNotificationProvider } from '../refine/notificationProvider'
 import { RefineLayout, RefineLoginPage } from '../refine/RefineShell'
 import { LOGIN_PATH } from '../session/paths'
+import { ReauthDialog } from '../session/ReauthDialog'
 
 const notificationProvider = createNotificationProvider()
 
@@ -118,6 +119,7 @@ export function DashboardApp({
                             />
                         </Route>
                     </Routes>
+                    <ReauthDialog secret="password" services={services} />
                     <UnsavedChangesNotifier />
                     <DocumentTitleHandler handler={documentTitle} />
                 </Refine>
