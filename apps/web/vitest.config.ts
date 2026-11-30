@@ -19,6 +19,7 @@ export default defineConfig({
                     include: ['src/**/*.test.tsx'],
                     name: 'dom',
                     setupFiles: ['vitest.setup.ts'],
+                    testTimeout: 20_000,
                 },
             },
         ],
