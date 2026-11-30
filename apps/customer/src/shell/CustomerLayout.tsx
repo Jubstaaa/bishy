@@ -1,6 +1,7 @@
 import {
     DashboardLayout,
     Navigation,
+    RouteBoundary,
     UserMenu,
     useSignOut,
 } from '@bishy/dashboard'
@@ -39,7 +40,9 @@ export function CustomerLayout() {
                     onLogout={signOut}
                 />
             }>
-            <Outlet />
+            <RouteBoundary>
+                <Outlet />
+            </RouteBoundary>
         </DashboardLayout>
     )
 }

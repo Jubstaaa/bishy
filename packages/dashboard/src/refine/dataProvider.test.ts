@@ -1,3 +1,4 @@
+import { ApiError } from '@bishy/auth'
 import { describe, expect, it, vi } from 'vitest'
 
 import { createAccessControlProvider } from './accessControl'
@@ -37,7 +38,10 @@ function setup() {
         create,
         list,
         one,
-        provider: createResourceDataProvider(resources, 'https://api.test'),
+        provider: createResourceDataProvider(
+            () => Promise.resolve(resources),
+            'https://api.test'
+        ),
         remove,
         resources,
         update,
@@ -176,21 +180,37 @@ describe('resource data provider', () => {
     it('turns a failed call into an error with the HTTP status', async () => {
         const { list, provider } = setup()
         list.mockRejectedValueOnce(
-            Object.assign(new Error('Kayıt bulunamadı.'), { status: 404 })
+            new ApiError(404, 'not found', { body: { error: 'x' } })
         )
 
         await expect(
             provider.getList({ resource: 'people' })
         ).rejects.toMatchObject({
-            message: 'Kayıt bulunamadı.',
+            message: 'Aradığın kayıt bulunamadı.',
             statusCode: 404,
+        })
+    })
+
+    it('hands field errors to Refine so the form fields show them', async () => {
+        const { list, provider } = setup()
+        list.mockRejectedValueOnce(
+            new ApiError(400, 'x', {
+                body: { errors: { PhoneNumber: ['Telefon geçersiz.'] } },
+            })
+        )
+
+        await expect(
+            provider.getList({ resource: 'people' })
+        ).rejects.toMatchObject({
+            errors: { phoneNumber: 'Telefon geçersiz.' },
+            statusCode: 400,
         })
     })
 
     it('rejects an unknown resource and an operation the resource does not have', async () => {
         const { provider } = setup()
         const bare = createResourceDataProvider(
-            defineResources({ empty: {} }),
+            () => Promise.resolve(defineResources({ empty: {} })),
             'https://api.test'
         )
 
@@ -206,8 +226,9 @@ describe('resource data provider', () => {
 describe('access control provider', () => {
     it('allows an action only with the permission the resource names for it', async () => {
         const { resources } = setup()
-        const provider = createAccessControlProvider(resources, () =>
-            Promise.resolve(['DisplayPerson'])
+        const provider = createAccessControlProvider(
+            () => Promise.resolve(resources),
+            () => Promise.resolve(['DisplayPerson'])
         )
 
         expect(

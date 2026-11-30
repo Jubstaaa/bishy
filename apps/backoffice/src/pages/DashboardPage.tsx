@@ -1,3 +1,5 @@
+import type { EmployeeGetDashboardInfoViewModel } from '@bishy/api'
+
 import { employeeReportGetDashboardInfoOptions } from '@bishy/api'
 import {
     BarBreakdownCard,
@@ -6,32 +8,34 @@ import {
     formatNumber,
     KpiGrid,
     PageHeader,
+    SectionTabs,
+    SpreadsheetButton,
 } from '@bishy/dashboard'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
 import { amountChart, countChart, userChart } from '@/pages/dashboardCharts'
+import {
+    DAILY_TILES,
+    GENERAL_TILES,
+    tileItems,
+    tileRows,
+} from '@/pages/dashboardTiles'
 
-const COUNT_KPIS = [
-    'totalUserCount',
-    'totalCompletedUserCount',
-    'totalUnCompletedUserCount',
-    'dailyTransferCount',
-] as const
+type Info = EmployeeGetDashboardInfoViewModel
 
-const MONEY_KPIS = [
-    'totalBalanceInWallet',
-    'dailyDepositAmount',
-    'dailyPaymentAmount',
-] as const
-
-const KPI_COUNT = 8
+interface Source {
+    data: Info | undefined
+    isError: boolean
+    onRetry: () => void
+}
 
 export function DashboardPage() {
     const { data, isError, refetch } = useQuery(
         employeeReportGetDashboardInfoOptions()
     )
-    const source = {
+    const source: Source = {
+        data,
         isError,
         onRetry: () => {
             void refetch()
@@ -43,62 +47,85 @@ export function DashboardPage() {
                 description={t('backoffice.dashboard.description')}
                 title={t('backoffice.dashboard.title')}
             />
-            <KpiGrid
-                isError={isError}
-                items={
-                    data && [
-                        ...MONEY_KPIS.map(key => ({
-                            label: t(`backoffice.dashboard.kpis.${key}`),
-                            value: formatMoney(data[key]),
-                        })),
-                        ...COUNT_KPIS.map(key => ({
-                            label: t(`backoffice.dashboard.kpis.${key}`),
-                            value: formatNumber(data[key]),
-                        })),
-                        {
-                            label: t('backoffice.dashboard.kpis.dailyNewUsers'),
-                            value: formatNumber(
-                                data.dailyNewCompletedUserCount +
-                                    data.dailyNewUnCompletedUserCount
-                            ),
-                        },
-                    ]
-                }
-                placeholders={KPI_COUNT}
+            <SectionTabs
+                sections={[
+                    {
+                        content: <GeneralReports {...source} />,
+                        id: 'general',
+                        label: t('backoffice.dashboard.tabs.general'),
+                    },
+                    {
+                        content: <DailyReports {...source} />,
+                        id: 'daily',
+                        label: t('backoffice.dashboard.tabs.daily'),
+                    },
+                ]}
             />
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-                <div className="lg:col-span-2">
-                    <BarBreakdownCard
-                        {...source}
-                        data={data && amountChart(data)}
-                        description={t(
-                            'backoffice.dashboard.charts.amounts.description'
-                        )}
-                        format={formatMoney}
-                        title={t('backoffice.dashboard.charts.amounts.title')}
-                    />
-                </div>
-                <DonutBreakdownCard
-                    {...source}
-                    data={data && userChart(data)}
+        </div>
+    )
+}
+
+function DailyReports({ data, isError, onRetry }: Source) {
+    return (
+        <div className="flex flex-col gap-6">
+            <div className="flex justify-end">
+                <SpreadsheetButton
+                    fileName={t('backoffice.dashboard.export.fileName')}
+                    headers={[
+                        t('backoffice.dashboard.export.metric'),
+                        t('backoffice.dashboard.export.value'),
+                    ]}
+                    rows={data && tileRows(data, DAILY_TILES)}
+                />
+            </div>
+            <KpiGrid
+                columns="grid-cols-1 sm:grid-cols-2 xl:grid-cols-4"
+                isError={isError}
+                items={data && tileItems(data, DAILY_TILES)}
+                placeholders={DAILY_TILES.length}
+            />
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                <BarBreakdownCard
+                    data={data && amountChart(data)}
                     description={t(
-                        'backoffice.dashboard.charts.users.description'
+                        'backoffice.dashboard.charts.amounts.description'
+                    )}
+                    format={formatMoney}
+                    isError={isError}
+                    onRetry={onRetry}
+                    title={t('backoffice.dashboard.charts.amounts.title')}
+                />
+                <BarBreakdownCard
+                    data={data && countChart(data)}
+                    description={t(
+                        'backoffice.dashboard.charts.counts.description'
                     )}
                     format={formatNumber}
-                    title={t('backoffice.dashboard.charts.users.title')}
+                    isError={isError}
+                    onRetry={onRetry}
+                    title={t('backoffice.dashboard.charts.counts.title')}
                 />
-                <div className="lg:col-span-3">
-                    <BarBreakdownCard
-                        {...source}
-                        data={data && countChart(data)}
-                        description={t(
-                            'backoffice.dashboard.charts.counts.description'
-                        )}
-                        format={formatNumber}
-                        title={t('backoffice.dashboard.charts.counts.title')}
-                    />
-                </div>
             </div>
+        </div>
+    )
+}
+
+function GeneralReports({ data, isError, onRetry }: Source) {
+    return (
+        <div className="flex flex-col gap-6">
+            <KpiGrid
+                isError={isError}
+                items={data && tileItems(data, GENERAL_TILES)}
+                placeholders={GENERAL_TILES.length}
+            />
+            <DonutBreakdownCard
+                data={data && userChart(data)}
+                description={t('backoffice.dashboard.charts.users.description')}
+                format={formatNumber}
+                isError={isError}
+                onRetry={onRetry}
+                title={t('backoffice.dashboard.charts.users.title')}
+            />
         </div>
     )
 }

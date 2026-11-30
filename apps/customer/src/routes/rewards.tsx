@@ -1,11 +1,31 @@
 import type { RouteObject } from 'react-router'
 
-import { CashbackDetailPage } from '@/pages/cashback/CashbackDetailPage'
-import { CashbackPage } from '@/pages/cashback/CashbackPage'
-import { MarketPage } from '@/pages/market/MarketPage'
-import { ProductPage } from '@/pages/market/ProductPage'
-import { PurchaseHistoryPage } from '@/pages/market/PurchaseHistoryPage'
-import { WheelPage } from '@/pages/wheel/WheelPage'
+import { lazyPage } from '@bishy/dashboard'
+
+const CashbackDetailPage = lazyPage(
+    () => import('@/pages/cashback/CashbackDetailPage'),
+    'CashbackDetailPage'
+)
+const CashbackPage = lazyPage(
+    () => import('@/pages/cashback/CashbackPage'),
+    'CashbackPage'
+)
+const MarketPage = lazyPage(
+    () => import('@/pages/market/MarketPage'),
+    'MarketPage'
+)
+const ProductPage = lazyPage(
+    () => import('@/pages/market/ProductPage'),
+    'ProductPage'
+)
+const PurchaseHistoryPage = lazyPage(
+    () => import('@/pages/market/PurchaseHistoryPage'),
+    'PurchaseHistoryPage'
+)
+const WheelPage = lazyPage(
+    () => import('@/pages/wheel/WheelPage'),
+    'WheelPage'
+)
 
 export const rewardRoutes: RouteObject[] = [
     { element: <CashbackPage />, path: '/cashback' },

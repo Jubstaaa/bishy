@@ -1,4 +1,5 @@
 import { backofficeAccess } from './backofficeAccess'
+import { backofficeCampaigns } from './backofficeCampaigns'
 import { backofficeContent } from './backofficeContent'
 import { backofficeCustomers } from './backofficeCustomers'
 import { backofficeImages } from './backofficeImages'
@@ -10,6 +11,7 @@ import { backofficeTemplates } from './backofficeTemplates'
 
 export const backoffice = {
     ...backofficeImages,
+    ...backofficeCampaigns,
     ...backofficeLedger,
     ...backofficeReports,
     ...backofficeMaster,
@@ -67,11 +69,38 @@ export const backoffice = {
             },
         },
         description: 'Cüzdan ve kullanıcı hareketlerinin günlük özeti.',
-        kpis: {
-            dailyDepositAmount: 'Bugünkü yatırım',
-            dailyNewUsers: 'Bugünkü yeni kullanıcı',
-            dailyPaymentAmount: 'Bugünkü ödeme',
-            dailyTransferCount: 'Bugünkü transfer',
+        export: {
+            fileName: 'Dashboard.xlsx',
+            metric: 'Gösterge',
+            value: 'Değer',
+        },
+        tabs: { daily: '24 saatlik raporlar', general: 'Genel raporlar' },
+        tiles: {
+            dailyCancelAmount: 'İptal tutarı',
+            dailyCancelCount: 'İptal adedi',
+            dailyCashbackAmount: 'Cashback tutarı',
+            dailyCashbackCount: 'Cashback adedi',
+            dailyCreatedPhysicalCardCount: 'Oluşturulan fiziksel kart',
+            dailyCreatedVirtualCardCount: 'Oluşturulan sanal kart',
+            dailyDepositAmount: 'Para yatırma tutarı',
+            dailyDepositCount: 'Para yatırma adedi',
+            dailyNewCompletedUserCount: 'Yeni kaydı tamamlanan kullanıcı',
+            dailyNewUnCompletedUserCount: 'Yeni kaydı tamamlanmayan kullanıcı',
+            dailyPaymentAmount: 'Ödeme tutarı',
+            dailyPaymentCount: 'Ödeme adedi',
+            dailyPhysicalCardPaymentAmount: 'Fiziksel kart ödeme tutarı',
+            dailyPhysicalCardPaymentCount: 'Fiziksel kart ödeme adedi',
+            dailyQrPaymentAmount: 'QR ödeme tutarı',
+            dailyQrPaymentCount: 'QR ödeme adedi',
+            dailyRefundAmount: 'İade tutarı',
+            dailyRefundCount: 'İade adedi',
+            dailyTransferAmount: 'Transfer tutarı',
+            dailyTransferCount: 'Transfer adedi',
+            dailyUserCount: 'Yeni kullanıcı',
+            dailyVirtualCardPaymentAmount: 'Sanal kart ödeme tutarı',
+            dailyVirtualCardPaymentCount: 'Sanal kart ödeme adedi',
+            dailyWithdrawAmount: 'Para çekme tutarı',
+            dailyWithdrawCount: 'Para çekme adedi',
             totalBalanceInWallet: 'Cüzdanlardaki toplam bakiye',
             totalCompletedUserCount: 'Kaydı tamamlanan kullanıcı',
             totalUnCompletedUserCount: 'Kaydı tamamlanmayan kullanıcı',
@@ -122,6 +151,7 @@ export const backoffice = {
         brands: 'Markalar',
         callRequests: 'Arama talepleri',
         cardTypes: 'Kart tipleri',
+        communicationCampaigns: 'İletişim kampanyaları',
         contacts: 'İletişim mesajları',
         contractedBankAccounts: 'Anlaşmalı banka hesapları',
         corporates: 'Kurumsal hesaplar',

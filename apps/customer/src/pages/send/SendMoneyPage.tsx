@@ -47,6 +47,7 @@ export function SendMoneyPage() {
                         const created = await create.mutateAsync({ query })
                         return {
                             currency: created.currency,
+                            expireDate: created.expireDate,
                             label: `${created.name} ${created.surname}`,
                             token: created.token,
                         }

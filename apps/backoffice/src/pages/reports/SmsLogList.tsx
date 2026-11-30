@@ -3,6 +3,7 @@ import type { EmployeeGetSmsViewModel } from '@bishy/api'
 import {
     dateRangeColumns,
     formatDateTime,
+    type ListScope,
     ResourceListPage,
     StatusChip,
 } from '@bishy/dashboard'
@@ -57,13 +58,22 @@ const columns = [
     }),
 ]
 
-export function SmsLogList() {
+export function SmsLogList({
+    embedded = false,
+    resource = 'smsLogs',
+    scope,
+}: {
+    embedded?: boolean
+    resource?: 'campaignSms' | 'smsLogs'
+    scope?: ListScope
+}) {
     return (
         <ResourceListPage<Sms>
             columns={columns}
+            embedded={embedded}
             filtersCollapsed
-            list={resources.smsLogs.list}
-            resource="smsLogs"
+            list={resources[resource].list}
+            resource={resource}
             rowDialog={sms => ({
                 items: [
                     {
@@ -97,6 +107,7 @@ export function SmsLogList() {
                 ],
                 title: t('backoffice.communicationLogs.sms.show'),
             })}
+            {...(scope ? { scope } : {})}
             title={t('backoffice.communicationLogs.sms.title')}
         />
     )

@@ -2,6 +2,9 @@
     "name": "@bishy/ui",
     "version": "0.0.0",
     "private": true,
+    "sideEffects": [
+        "*.css"
+    ],
     "type": "module",
     "exports": {
         "./theme.css": "./src/theme.css",

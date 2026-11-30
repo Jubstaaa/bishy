@@ -1,14 +1,114 @@
 export const customerMoney = {
+    accountDetails: {
+        description: 'Hesabına ait bilgiler ve işlem ücretleri.',
+        empty: 'Gösterilecek hesap bilgisi yok.',
+        menuDescription: 'Hesap bilgilerini ve işlem ücretlerini incele.',
+        title: 'Hesap detayları',
+    },
+    accounts: {
+        balance: 'Bakiye',
+        buy: 'Al',
+        create: 'Hesap oluştur',
+        created: 'Hesabın oluşturuldu.',
+        createDescription:
+            'Bu hesabı kullanabilmek için hesap sözleşmesini onaylaman gerekiyor.',
+        createTitle: 'Hesap oluşturulsun mu',
+        description: 'Tüm hesaplarını görüntüle, yeni hesap oluştur.',
+        empty: 'Gösterilecek hesap yok.',
+        menuDescription: 'Hesaplarını görüntüle, kıymetli maden al veya sat.',
+        notified: 'Teşekkürler, sana haber vereceğiz',
+        notify: 'Gelince haber ver',
+        notifyDone: 'Bildirim talebin başarıyla alındı.',
+        sell: 'Sat',
+        title: 'Hesaplarım',
+    },
     deposit: {
         bank: 'Banka',
+        card: {
+            choose: 'Banka/Kredi kartı seç',
+            confirm: 'Onayla ve yatır',
+            done: 'İşlem başarılı.',
+            doneHint:
+                'Bishy hesabına para yatırma işlemi başarıyla gerçekleştirildi.',
+            empty: {
+                hint: 'Kartla para yatırmak için önce bir banka veya kredi kartı ekle.',
+                title: 'Kayıtlı kartın yok',
+            },
+            recipient: 'Kart',
+            title: 'Banka/Kredi kartı ile yatır',
+            warning: {
+                confirm: 'Anladım, devam et',
+                description:
+                    'Kredi veya banka kartı kullanılarak yatırılan bakiye, nakit olarak çekilemez.',
+                title: 'Bilgilendirme',
+            },
+        },
         copied: 'IBAN kopyalandı.',
         copy: '{bank} IBAN kopyala',
         description:
             'Aşağıdaki hesaplardan birine havale veya EFT ile para gönder. Açıklamadaki notu aynen yaz.',
         holder: 'Hesap sahibi',
+        hub: {
+            card: {
+                description:
+                    'Banka/kredi kartlarını kullanarak para yatırabilirsin.',
+                title: 'Banka/Kredi kartı ile yatır',
+            },
+            transfer: {
+                description:
+                    'Bishy ID ile Bishy’den seçeceğin bankadaki havuz hesabına para yatırabilirsin.',
+                title: 'Havale/EFT ile yatır',
+            },
+        },
         iban: 'IBAN',
         note: 'Açıklama',
+        result: {
+            fail: {
+                description: 'Bishy hesabına para yüklerken bir sorun oluştu.',
+                title: 'İşlem başarısız',
+            },
+            ok: {
+                description:
+                    'Bishy hesabına para yatırma işlemi başarıyla gerçekleştirildi.',
+                title: 'İşlem başarılı',
+            },
+            retry: 'Tekrar dene',
+            unknown: 'Bu sayfa bir ödeme sonucu olmadan açıldı.',
+        },
         title: 'Para yatır',
+        transferTitle: 'Havale/EFT ile yatır',
+    },
+    metals: {
+        accountsLink: 'Hesaplarım',
+        agreement: 'Mesafeli satış sözleşmesini okudum, onaylıyorum.',
+        agreementLink: 'Mesafeli satış sözleşmesi',
+        agreementRequired: 'Devam etmek için sözleşmeyi onayla.',
+        amountIn: 'Tutarı şu cinsten gir',
+        buy: {
+            confirm: 'Onayla ve al',
+            description:
+                'Güvenli ve hızlı bir şekilde kıymetli maden alabilirsin.',
+            recipient: 'Alınacak maden',
+            title: 'Kıymetli maden al',
+        },
+        choose: 'Maden hesabını seç',
+        done: 'İşleminiz gerçekleşti.',
+        doneHint: 'İşlem hareketlerinde görünür.',
+        empty: {
+            hint: 'Kıymetli maden işlemi için önce Hesaplarım sayfasından bir maden hesabı oluştur.',
+            title: 'Maden hesabın yok',
+        },
+        metalAmount: 'Maden miktarı',
+        point: 'Kazanılacak puan',
+        rate: 'Anlık kur',
+        rateFixed: 'Döviz kuru 20 sn sabitlenmiştir.',
+        sell: {
+            confirm: 'Onayla ve sat',
+            description:
+                'Güvenli ve hızlı bir şekilde kıymetli maden satabilirsin.',
+            recipient: 'Satılacak maden',
+            title: 'Kıymetli maden sat',
+        },
     },
     money: {
         addAsFriend: 'Alıcıyı arkadaş olarak ekle',
@@ -22,6 +122,7 @@ export const customerMoney = {
         back: 'Geri',
         done: { home: 'Ana sayfa', transactions: 'İşlemlerim' },
         error: 'İşlem tamamlanamadı. İşlemlerini kontrol edip tekrar dene.',
+        expired: 'İşlem süresi doldu.',
         friends: 'Arkadaşlarım',
         recipient: {
             fields: {
@@ -68,8 +169,10 @@ export const customerMoney = {
         cancelled: 'İstek iptal edildi.',
         denied: 'İstek reddedildi.',
         deny: 'Reddet',
+        denyBlock: 'Bu kişinin istek atmasını engelle',
         denyDescription: 'Bu isteği reddetmek istediğine emin misin?',
         denyTitle: 'İstek reddedilsin mi',
+        detail: { title: 'İstek detayı' },
         empty: { incoming: 'Gelen istek yok.', sent: 'Gönderdiğin istek yok.' },
         error: 'İstekler yüklenemedi.',
         incoming: 'Gelen istekler',
@@ -105,6 +208,7 @@ export const customerMoney = {
         },
         direction: { all: 'Tümü', incoming: 'Gelen', outgoing: 'Giden' },
         filters: {
+            account: 'Hesap',
             direction: 'Yön',
             endDate: 'Bitiş tarihi',
             search: 'Ara',
@@ -113,6 +217,12 @@ export const customerMoney = {
         },
         menuDescription:
             'Hesabındaki tüm işlemleri takip edebilir, detaylarını inceleyebilirsin.',
+        rangeErrors: {
+            maxRange:
+                'Başlangıç ve bitiş tarihi arasındaki süre 90 günü aşamaz.',
+            startAfterEnd:
+                'Başlangıç tarihi, bitiş tarihinden sonraki bir tarih olamaz.',
+        },
         receipt: {
             iban: 'IBAN',
             print: 'Makbuzu yazdır veya PDF kaydet',
@@ -128,7 +238,9 @@ export const customerMoney = {
             cashback: 'Cashback',
             deposit: 'Para yatırma',
             fee: 'Ücret',
+            incomingTransfer: 'Gelen para transferi',
             none: 'Diğer',
+            outgoingTransfer: 'Giden para transferi',
             payment: 'Ödeme',
             refund: 'İade',
             reward: 'Ödül',

@@ -62,6 +62,19 @@ describe('login', () => {
         ).toBeTruthy()
     })
 
+    it('returns to the page the visitor came from after signing in', async () => {
+        app.open('/profile')
+        await submitCredentials('secret')
+        await userEvent.type(
+            await screen.findByLabelText('Doğrulama kodu'),
+            OTP_CODE
+        )
+        await userEvent.click(screen.getByRole('button', { name: 'Giriş yap' }))
+
+        expect(await screen.findByText('Pazarlama müdürü')).toBeTruthy()
+        expect(window.location.pathname).toBe('/profile')
+    })
+
     it('signs out from the user menu', async () => {
         app.mock.state.signedIn = true
         app.open('/')

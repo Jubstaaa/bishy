@@ -2,7 +2,7 @@ import {
     customerTransferCancelFiatTransferMutation,
     customerTransferCompleteFiatTransferMutation,
     customerTransferCreateFiatTransferWithTransferRequestMutation,
-    customerTransferRequestGetIncomingTransferRequestsOptions,
+    customerTransferRequestGetTransferRequestsCustomerTransferRequestsByIdOptions,
 } from '@bishy/api'
 import { notify, PendingButton, StateMessage } from '@bishy/dashboard'
 import { useMutation, useQuery } from '@tanstack/react-query'
@@ -54,14 +54,19 @@ function ApproveStart({
     id: string
     onStarted: (review: FlowReview) => void
 }) {
-    const { data, isError, refetch } = useQuery(
-        customerTransferRequestGetIncomingTransferRequestsOptions()
+    const {
+        data: request,
+        isError,
+        refetch,
+    } = useQuery(
+        customerTransferRequestGetTransferRequestsCustomerTransferRequestsByIdOptions(
+            { path: { id } }
+        )
     )
     const create = useMutation(
         customerTransferCreateFiatTransferWithTransferRequestMutation()
     )
-    const request = data?.items.find(item => item.id === id)
-    if (isError || (data && !request))
+    if (isError)
         return (
             <StateMessage
                 isError
