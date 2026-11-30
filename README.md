@@ -16,6 +16,7 @@ Web front end of Bishy, a Turkish multi-currency wallet: the marketing site and,
 - `apps/merchant`: the brand panel on the same stack, built from the same shared packages; the brand API is small, so it has a dashboard of notification counts, notifications, the profile with the account manager and a password change; see [Merchant](#merchant).
 - `packages/app-config`: the Vite, Vitest and ESLint setup of the dashboard apps and the generated `_headers` (CSP and security headers).
 - `apps/customer`: the customer dashboard (phone first: bottom navigation on phones, sidebar on desktop) on the same shared packages but without Refine, because its screens are not CRUD resources; see [Customer](#customer). All apps authenticate through HttpOnly cookies set by the backend, so no app touches tokens.
+- `packages/emails`: React Email templates of every transactional and campaign e-mail (Turkish and English, one OneSignal placeholder contract per template); `bun run --cwd packages/emails build` writes the HTML the backend team uploads to OneSignal; see [packages/emails](packages/emails/README.md).
 
 ## Getting started
 
@@ -69,6 +70,8 @@ The backoffice and the merchant app read one variable, validated with Zod at sta
 | `bun run --cwd apps/merchant preview`     | Serve `dist/` with `wrangler dev` after a build, honouring `_headers`   |
 | `bun run --cwd apps/backoffice preview`   | Serve `dist/` with `wrangler dev` after a build, honouring `_headers`   |
 | `bun run --cwd apps/web lighthouse`       | Lighthouse CI with budgets against `out/` (needs a build and Chrome)    |
+| `bun run --cwd packages/emails dev`       | Preview every e-mail template on port 3010                              |
+| `bun run --cwd packages/emails build`     | Write `packages/emails/dist/*.html` and `manifest.json` for OneSignal   |
 
 ## Development
 
