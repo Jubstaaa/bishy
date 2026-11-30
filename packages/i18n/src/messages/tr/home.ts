@@ -44,6 +44,11 @@ export const home = {
     },
     infoTitle:
         'Bishy ile Binlerce kişi Ödemelerinde Yeni Bir Döneme Adım Atıyor',
+    reviews: {
+        appStore: 'App Store',
+        googlePlay: 'Google Play',
+        title: 'Kullanıcılar Bishy diyor',
+    },
     security: {
         description:
             'Bishy ile tüm işlemlerini en üst düzey güvenlik önlemleriyle gerçekleştir.',

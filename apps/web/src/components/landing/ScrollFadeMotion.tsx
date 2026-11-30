@@ -2,7 +2,7 @@
 
 import type { CSSProperties, ReactElement, ReactNode } from 'react'
 
-import { m, useScroll } from 'motion/react'
+import { domAnimation, LazyMotion, m, useScroll } from 'motion/react'
 import { useRef } from 'react'
 
 export function ScrollFadeMotion({
@@ -18,11 +18,15 @@ export function ScrollFadeMotion({
         target: ref,
     })
     return (
-        <m.p
-            className={className}
-            ref={ref}
-            style={{ '--fade': scrollYProgress } as unknown as CSSProperties}>
-            {children}
-        </m.p>
+        <LazyMotion features={domAnimation}>
+            <m.p
+                className={className}
+                ref={ref}
+                style={
+                    { '--fade': scrollYProgress } as unknown as CSSProperties
+                }>
+                {children}
+            </m.p>
+        </LazyMotion>
     )
 }
