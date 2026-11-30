@@ -14,9 +14,11 @@ import {
 export function AmountStep({
     onBack,
     onSubmit,
+    withNote,
 }: {
     onBack: () => void
     onSubmit: (values: AmountSubmission) => Promise<void>
+    withNote: boolean
 }) {
     const { control, formState, handleSubmit } = useForm<AmountFormValues>({
         defaultValues: { amount: '', description: '' },
@@ -38,12 +40,14 @@ export function AmountStep({
                 label={t('customer.money.amount.label')}
                 name="amount"
             />
-            <TextFormField
-                autoComplete="off"
-                control={control}
-                label={t('customer.money.amount.description')}
-                name="description"
-            />
+            {withNote ? (
+                <TextFormField
+                    autoComplete="off"
+                    control={control}
+                    label={t('customer.money.amount.description')}
+                    name="description"
+                />
+            ) : null}
             <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
                 <Button onClick={onBack} type="button" variant="outline">
                     {t('customer.money.back')}

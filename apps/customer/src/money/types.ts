@@ -38,4 +38,5 @@ export interface MoneyFlowProps {
         token: string,
         values: AmountSubmission
     ) => Promise<FlowReview>
+    withNote?: boolean
 }
