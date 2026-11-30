@@ -70,3 +70,30 @@ describe('notifications', () => {
         expect(app.mock.state.communication).toEqual({ email: true, sms: true })
     })
 })
+
+describe('notification click-through', () => {
+    const app = useMockedApp()
+
+    it('opens the feedback of a feedback notification and marks it read', async () => {
+        app.mock.state.signedIn = true
+        app.mock.state.notifications = [
+            {
+                content: 'Geri bildirimin cevaplandı.',
+                createDate: '2026-11-29T10:00:00Z',
+                date: '2026-11-29T10:00:00Z',
+                entityId: 'f2000000-0000-4000-8000-000000000001',
+                id: 'b3000000-0000-4000-8000-000000000001',
+                isRead: false,
+                status: 0,
+                title: 'Geri bildirim',
+                type: 5,
+            },
+        ]
+        app.open('/notifications')
+
+        await userEvent.click(await screen.findByRole('link', { name: 'Aç' }))
+
+        await screen.findByText('Geri bildirimin için teşekkürler.')
+        expect(app.mock.state.notifications[0]?.isRead).toBe(true)
+    })
+})

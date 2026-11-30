@@ -1,5 +1,7 @@
 import { http, type HttpHandler } from 'msw'
 
+import type { MockApiState } from './state'
+
 import { accountHandlers } from './accountHandlers'
 import { bankHandlers } from './bankHandlers'
 import {
@@ -15,12 +17,18 @@ import {
 } from './customerFixtures'
 import { type Guarded, notFound, pageOf, type Path } from './helpers'
 import { requestHandlers } from './requestHandlers'
+import { supportCustomerHandlers } from './supportCustomerHandlers'
 import { transferHandlers } from './transferHandlers'
 
-export function customerHandlers(path: Path, guarded: Guarded): HttpHandler[] {
+export function customerHandlers(
+    path: Path,
+    guarded: Guarded,
+    state: MockApiState
+): HttpHandler[] {
     return [
         ...transferHandlers(path, guarded),
         ...requestHandlers(path, guarded),
+        ...supportCustomerHandlers(path, guarded, state),
         ...bankHandlers(path, guarded),
         ...accountHandlers(path, guarded),
         http.get(path('/Customer/Users/Profile'), () =>
