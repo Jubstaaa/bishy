@@ -13,6 +13,10 @@ export interface Collection<T extends Row> {
     toListItem?: (row: T) => Row
 }
 
+export interface Localized {
+    languageCode: string
+}
+
 interface Row {
     createDate: string
     id: string
@@ -79,4 +83,31 @@ export function contains(value: string, query: null | string): boolean {
 
 export function matchesNumber(value: number, query: null | string): boolean {
     return query === null || value === Number(query)
+}
+
+export function stampedRecord<T extends { localizations: Localized[] }>(
+    body: T,
+    id: string
+): Row & T {
+    const stamp = { createDate: new Date().toISOString(), status: 0 }
+    return {
+        ...body,
+        ...stamp,
+        id,
+        localizations: body.localizations.map(item => ({
+            ...item,
+            ...stamp,
+            id: crypto.randomUUID(),
+        })),
+    }
+}
+
+export function withDefaultLanguage<T extends Localized>(
+    localizations: T[]
+): T {
+    const found =
+        localizations.find(item => item.languageCode === 'tr') ??
+        localizations.at(0)
+    if (!found) throw new Error('A record without localizations')
+    return found
 }

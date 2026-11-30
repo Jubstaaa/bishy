@@ -30,6 +30,7 @@ export { StatusChip } from './components/StatusChip'
 export { STATUS_OPTIONS, statusFilter } from './components/statusFilter'
 export { type FilterOption } from './components/tableMeta'
 export { UserMenu } from './components/UserMenu'
+export { CheckboxGroupFormField } from './form/CheckboxGroupField'
 export { DEFAULT_LOCALIZATIONS } from './form/defaultLocalizations'
 export {
     CarriedFormField,

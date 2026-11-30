@@ -11,6 +11,9 @@ import { CustomerEdit } from '@/pages/customers/CustomerEdit'
 import { CustomerList } from '@/pages/customers/CustomerList'
 import { CustomerShow } from '@/pages/customers/CustomerShow'
 import { DashboardPage } from '@/pages/DashboardPage'
+import { EmployeeForm } from '@/pages/employees/EmployeeForm'
+import { EmployeeList } from '@/pages/employees/EmployeeList'
+import { EmployeeShow } from '@/pages/employees/EmployeeShow'
 import { FaqForm } from '@/pages/faqs/FaqForm'
 import { FaqList } from '@/pages/faqs/FaqList'
 import { FaqShow } from '@/pages/faqs/FaqShow'
@@ -24,6 +27,9 @@ import { ReferenceCodeCreate } from '@/pages/referenceCodes/ReferenceCodeCreate'
 import { ReferenceCodeEdit } from '@/pages/referenceCodes/ReferenceCodeEdit'
 import { ReferenceCodeList } from '@/pages/referenceCodes/ReferenceCodeList'
 import { ReferenceCodeShow } from '@/pages/referenceCodes/ReferenceCodeShow'
+import { RoleForm } from '@/pages/roles/RoleForm'
+import { RoleList } from '@/pages/roles/RoleList'
+import { RoleShow } from '@/pages/roles/RoleShow'
 import { SmsTemplateForm } from '@/pages/smsTemplates/SmsTemplateForm'
 import { SmsTemplateList } from '@/pages/smsTemplates/SmsTemplateList'
 import { SmsTemplateShow } from '@/pages/smsTemplates/SmsTemplateShow'
@@ -89,6 +95,18 @@ export const resourceRoutes = (
                 element={<FeedbackTemplateForm mode="edit" />}
                 path="edit/:id"
             />
+        </Route>
+        <Route path="/employees">
+            <Route element={<EmployeeList />} index />
+            <Route element={<EmployeeForm mode="create" />} path="create" />
+            <Route element={<EmployeeShow />} path="show/:id" />
+            <Route element={<EmployeeForm mode="edit" />} path="edit/:id" />
+        </Route>
+        <Route path="/roles">
+            <Route element={<RoleList />} index />
+            <Route element={<RoleForm mode="create" />} path="create" />
+            <Route element={<RoleShow />} path="show/:id" />
+            <Route element={<RoleForm mode="edit" />} path="edit/:id" />
         </Route>
     </>
 )

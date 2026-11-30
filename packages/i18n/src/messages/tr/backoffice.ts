@@ -139,6 +139,25 @@ export const backoffice = {
         },
         title: 'Genel bakış',
     },
+    employees: {
+        columns: {
+            createDate: 'Oluşturulma',
+            email: 'E-posta',
+            name: 'Ad soyad',
+            phone: 'Telefon',
+            role: 'Rol',
+            status: 'Durum',
+        },
+        create: { title: 'Çalışan ekle' },
+        edit: { title: 'Çalışanı düzenle' },
+        filters: { name: 'Ad soyad', role: 'Rol', status: 'Durum' },
+        form: {
+            password: 'Şifre',
+            userId: 'Kullanıcı kimliği',
+        },
+        show: { title: 'Çalışan detayı' },
+        title: 'Çalışanlar',
+    },
     faqs: {
         columns: {
             answer: 'Cevap',
@@ -246,12 +265,30 @@ export const backoffice = {
         contacts: 'İletişim mesajları',
         customers: 'Müşteriler',
         dashboard: 'Genel bakış',
+        employees: 'Çalışanlar',
         faqs: 'Sık sorulan sorular',
         feedbacks: 'Geri bildirimler',
         feedbackTemplates: 'Geri bildirim şablonları',
         referenceCodes: 'Referans kodları',
+        roles: 'Roller',
         smsTemplates: 'SMS şablonları',
         vposApplies: 'VPOS başvuruları',
+    },
+    roles: {
+        columns: {
+            createDate: 'Oluşturulma',
+            description: 'Açıklama',
+            key: 'Anahtar',
+            name: 'Ad',
+            permissions: 'Yetkiler',
+            status: 'Durum',
+            userType: 'Kullanıcı tipi',
+        },
+        create: { title: 'Rol ekle' },
+        edit: { title: 'Rolü düzenle' },
+        filters: { name: 'Ad', status: 'Durum', userType: 'Kullanıcı tipi' },
+        show: { title: 'Rol detayı' },
+        title: 'Roller',
     },
     smsTemplates: {
         columns: {

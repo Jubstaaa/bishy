@@ -14,17 +14,21 @@ import {
     zEmployeeCurrencyGetCurrenciesResponse,
     zEmployeeCustomerGetCustomerByIdResponse,
     zEmployeeCustomerGetCustomersResponse,
+    zEmployeeEmployeeGetEmployeeByIdResponse,
     zEmployeeFaqGetFaqByIdResponse,
     zEmployeeFeedbackGetFeedbacksResponse,
     zEmployeeFeedbackTemplateGetFeedbackTemplateByIdResponse,
     zEmployeeReferenceCodeGetReferenceCodesResponse,
     zEmployeeReportGetDashboardInfoResponse,
+    zEmployeeRoleGetPermissionsResponse,
+    zEmployeeRoleGetRoleByIdResponse,
     zEmployeeSmsTemplateGetSmsTemplateByIdResponse,
     zEmployeeUserGetUserProfileResponse,
     zEmployeeVposApplyGetVposAppliesResponse,
 } from '@bishy/api/schemas'
 import { describe, expect, it } from 'vitest'
 
+import { employees, permissionGroups, roles } from './accessFixtures'
 import { brandProfile, notifications } from './brandFixtures'
 import { faqs, feedbackTemplates, smsTemplates } from './contentFixtures'
 import {
@@ -110,6 +114,17 @@ describe('fixtures against the generated response schemas', () => {
             'feedback template detail',
             zEmployeeFeedbackTemplateGetFeedbackTemplateByIdResponse,
             feedbackTemplates[0],
+        ],
+        ['role detail', zEmployeeRoleGetRoleByIdResponse, roles[0]],
+        [
+            'permission groups',
+            zEmployeeRoleGetPermissionsResponse,
+            permissionGroups,
+        ],
+        [
+            'employee detail',
+            zEmployeeEmployeeGetEmployeeByIdResponse,
+            employees[0],
         ],
         ['contacts', zEmployeeContactGetContactsResponse, page(contacts)],
         [
