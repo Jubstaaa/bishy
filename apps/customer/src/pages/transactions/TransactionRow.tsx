@@ -16,6 +16,7 @@ import {
     Undo2,
     Wallet,
 } from 'lucide-react'
+import { Link } from 'react-router'
 
 import { t } from '@/copy'
 import { TYPE_KEYS } from '@/pages/transactions/transactionTypes'
@@ -40,13 +41,15 @@ const ICONS: Record<TransactionType, ReactElement> = {
 }
 
 export function TransactionRow({
-    transaction: { amount, currency, date, title, type },
+    transaction: { amount, currency, date, id, title, type },
 }: {
     transaction: CustomerGetTransactionsForCustomerViewModel
 }) {
     const isIncoming = amount > 0
     return (
-        <div className="flex items-center gap-3 rounded-2xl bg-surface p-3 ring-1 ring-foreground/10">
+        <Link
+            className="flex items-center gap-3 rounded-2xl bg-surface p-3 ring-1 ring-foreground/10 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+            to={`/transactions/${id}`}>
             <span
                 aria-hidden="true"
                 className="grid size-10 shrink-0 place-items-center rounded-full bg-muted text-foreground">
@@ -64,6 +67,6 @@ export function TransactionRow({
                 {isIncoming ? '+' : ''}
                 {formatAmount(amount, currency)}
             </p>
-        </div>
+        </Link>
     )
 }

@@ -154,6 +154,16 @@ export const customer = {
     },
     transactions: {
         description: 'Hesabındaki tüm hareketler.',
+        detail: {
+            amount: 'Tutar',
+            back: 'İşlemler',
+            balance: 'İşlem sonrası bakiye',
+            date: 'Tarih',
+            description: 'Açıklama',
+            fee: 'İşlem ücreti',
+            number: 'İşlem numarası',
+            type: 'İşlem türü',
+        },
         direction: { all: 'Tümü', incoming: 'Gelen', outgoing: 'Giden' },
         filters: {
             direction: 'Yön',
@@ -161,6 +171,14 @@ export const customer = {
             search: 'Ara',
             startDate: 'Başlangıç tarihi',
             type: 'İşlem türü',
+        },
+        receipt: {
+            iban: 'IBAN',
+            print: 'Makbuzu yazdır veya PDF kaydet',
+            receiver: 'Alıcı',
+            sender: 'Gönderen',
+            title: 'İşlem makbuzu',
+            unavailable: 'Bu işlem için makbuz yok.',
         },
         title: 'İşlemler',
         types: {

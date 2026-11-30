@@ -8,6 +8,7 @@ import {
     customerAccounts,
     customerProfile,
     DEFAULT_ACCOUNT_ID,
+    receiptOf,
     transactions,
 } from './customerFixtures'
 import { type Guarded, notFound, pageOf, type Path } from './helpers'
@@ -38,6 +39,14 @@ export function customerHandlers(path: Path, guarded: Guarded): HttpHandler[] {
         http.get(path('/Customer/Cashbacks'), ({ request }) =>
             guarded(() => pageOf(cashbacks, request))
         ),
+        http.get(path('/Customer/Transactions/Receipt/:id'), ({ params }) => {
+            const found = transactions.find(item => item.id === params.id)
+            return found ? guarded(() => receiptOf(found)) : notFound()
+        }),
+        http.get(path('/Customer/Transactions/:id'), ({ params }) => {
+            const found = transactions.find(item => item.id === params.id)
+            return found ? guarded(() => found) : notFound()
+        }),
         http.get(path('/Customer/Transactions'), ({ request }) =>
             guarded(() => pageOf(matchingTransactions(request), request))
         ),
