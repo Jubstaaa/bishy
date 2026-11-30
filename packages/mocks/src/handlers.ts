@@ -6,6 +6,7 @@ import type { MockApiState } from './state'
 
 import { notifications } from './brandFixtures'
 import { brandHandlers } from './brandHandlers'
+import { customerHandlers } from './customerHandlers'
 import {
     accounts,
     currencies,
@@ -15,9 +16,14 @@ import {
     employeeProfile,
     OTP_CODE,
     referenceCodes,
-    WRONG_PASSWORD,
 } from './fixtures'
-import { type Guarded, notFound, paginate, type Path } from './helpers'
+import {
+    type Guarded,
+    isWrongSecret,
+    notFound,
+    paginate,
+    type Path,
+} from './helpers'
 
 export type { MockApiState } from './state'
 
@@ -48,6 +54,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...authHandlers(path, state),
             ...employeeHandlers(path, guarded, state),
             ...brandHandlers(path, guarded, state),
+            ...customerHandlers(path, guarded),
             ...referenceCodeHandlers(path, state),
         ],
         reset: () => {
@@ -67,7 +74,7 @@ function authHandlers(path: Path, state: MockApiState): HttpHandler[] {
     return [
         http.post(path('/Auth/Login'), async ({ request }) => {
             const body = (await request.json()) as { password: string }
-            return body.password === WRONG_PASSWORD
+            return isWrongSecret(body.password)
                 ? HttpResponse.json(
                       { error: 'Kullanıcı adı veya şifre hatalı.' },
                       { status: 400 }

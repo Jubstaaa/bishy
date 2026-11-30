@@ -3,8 +3,13 @@ import { http, type HttpHandler, HttpResponse } from 'msw'
 import type { MockApiState } from './state'
 
 import { brandProfile } from './brandFixtures'
-import { WRONG_PASSWORD } from './fixtures'
-import { type Guarded, notFound, paginate, type Path } from './helpers'
+import {
+    type Guarded,
+    isWrongSecret,
+    notFound,
+    paginate,
+    type Path,
+} from './helpers'
 
 export function brandHandlers(
     path: Path,
@@ -47,7 +52,7 @@ export function brandHandlers(
         }),
         http.put(path('/Common/Users/Password'), async ({ request }) => {
             const body = (await request.json()) as { currentPassword: string }
-            return body.currentPassword === WRONG_PASSWORD
+            return isWrongSecret(body.currentPassword)
                 ? HttpResponse.json(
                       { error: 'Mevcut şifre hatalı.' },
                       { status: 400 }

@@ -1,6 +1,13 @@
+import { cardsResponseSchema, limitsResponseSchema } from '@bishy/api'
 import {
     zBrandUserGetUserProfileResponse,
     zCommonNotificationGetNotificationsResponse,
+    zCustomerAccountGetAccountsResponse,
+    zCustomerAccountGetAccountSummaryResponse,
+    zCustomerCardGetCardByIdResponse,
+    zCustomerCashbackGetCashbacksResponse,
+    zCustomerTransactionGetTransactionsResponse,
+    zCustomerUserGetUserProfileResponse,
     zEmployeeAccountGetAccountsResponse,
     zEmployeeCurrencyGetCurrenciesResponse,
     zEmployeeCustomerGetCustomerByIdResponse,
@@ -12,6 +19,15 @@ import {
 import { describe, expect, it } from 'vitest'
 
 import { brandProfile, notifications } from './brandFixtures'
+import {
+    accountLimits,
+    accountSummary,
+    cards,
+    cashbacks,
+    customerAccounts,
+    customerProfile,
+    transactions,
+} from './customerFixtures'
 import {
     accounts,
     currencies,
@@ -59,6 +75,34 @@ describe('fixtures against the generated response schemas', () => {
             zEmployeeReferenceCodeGetReferenceCodesResponse,
             page(referenceCodes),
         ],
+        [
+            'customer profile',
+            zCustomerUserGetUserProfileResponse,
+            customerProfile,
+        ],
+        [
+            'customer accounts',
+            zCustomerAccountGetAccountsResponse,
+            customerAccounts,
+        ],
+        [
+            'account summary',
+            zCustomerAccountGetAccountSummaryResponse,
+            accountSummary,
+        ],
+        [
+            'customer transactions',
+            zCustomerTransactionGetTransactionsResponse,
+            page(transactions),
+        ],
+        [
+            'customer cashbacks',
+            zCustomerCashbackGetCashbacksResponse,
+            page(cashbacks),
+        ],
+        ['card detail', zCustomerCardGetCardByIdResponse, cards[0]],
+        ['cards', cardsResponseSchema, page(cards)],
+        ['limits and fees', limitsResponseSchema, accountLimits],
     ])('%s', async (_name, schema, fixture) => {
         await expect(schema.parseAsync(fixture)).resolves.toBeDefined()
     })

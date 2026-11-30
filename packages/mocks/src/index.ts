@@ -1,2 +1,3 @@
+export * from './customerFixtures'
 export * from './fixtures'
 export * from './handlers'
