@@ -47,10 +47,6 @@ export const customer = {
         sms: 'SMS ile bilgilendirme',
         title: 'İletişim tercihleri',
     },
-    faq: {
-        description: 'Sık sorulan sorular ve cevapları.',
-        title: 'Sıkça sorulan sorular',
-    },
     deposit: {
         bank: 'Banka',
         copied: 'IBAN kopyalandı.',
@@ -61,6 +57,10 @@ export const customer = {
         iban: 'IBAN',
         note: 'Açıklama',
         title: 'Para yatır',
+    },
+    faq: {
+        description: 'Sık sorulan sorular ve cevapları.',
+        title: 'Sıkça sorulan sorular',
     },
     home: {
         accounts: 'Hesaplarım',
