@@ -6,7 +6,7 @@ export const backofficeLedger = {
     transactions: {
         columns: {
             amount: 'Tutar',
-                date: 'Tarih',
+            date: 'Tarih',
             description: 'Açıklama',
             fee: 'Komisyon',
             parties: 'Gönderen ve alıcı',
