@@ -9,8 +9,15 @@ export const dashboard = {
         cancel: 'Vazgeç',
         save: 'Kaydet',
         saving: 'Kaydediliyor',
+        selectPlaceholder: 'Seçin',
     },
     shell: {
+        actions: {
+            create: 'Oluştur',
+            edit: 'Düzenle',
+            list: 'Liste',
+            show: 'Detay',
+        },
         breadcrumbs: 'Sayfa yolu',
         closeMenu: 'Menüyü kapat',
         logout: 'Çıkış yap',

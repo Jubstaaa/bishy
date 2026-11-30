@@ -1,8 +1,11 @@
 import { type ReactNode, useLayoutEffect } from 'react'
+import { I18nProvider } from 'react-aria-components'
 
 import { useTheme } from './theme'
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
+const LOCALE = 'tr-TR'
+
+export function DashboardProviders({ children }: { children: ReactNode }) {
     const theme = useTheme()
     useLayoutEffect(() => {
         const root = document.documentElement
@@ -11,5 +14,5 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         root.dataset.theme = theme
         root.style.colorScheme = theme
     }, [theme])
-    return children
+    return <I18nProvider locale={LOCALE}>{children}</I18nProvider>
 }

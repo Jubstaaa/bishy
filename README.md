@@ -9,7 +9,11 @@ Web front end of Bishy, a Turkish multi-currency wallet: the marketing site and,
 - `packages/i18n`: Turkish message catalog with typed keys on `use-intl`. There is no locale path prefix; adding a locale means adding a catalog and a negotiation step.
 - `packages/api`: typed client, Zod schemas and TanStack Query options generated from the committed OpenAPI snapshot.
 - `packages/content`: Turkish legal, campaign and contract documents as MDX with front matter (`title`, `slug`, optional `description` and `date`); blog, press and project posts use the same format and none exist yet.
-- `apps/customer`, `apps/backoffice`, `apps/merchant` are planned as Vite, React 19 and TanStack Router SPAs served as static assets by a Worker. They authenticate through HttpOnly cookies set by the backend, so no app touches tokens.
+- `apps/backoffice`: the employee panel, a Vite and React 19 SPA on Refine (headless) with HeroUI v3 and TanStack Table, served as static assets by a Worker. Customers, accounts and reference codes are live; see [Backoffice](#backoffice).
+- `packages/dashboard`: the building blocks every dashboard app uses (app shell, server-side data table, form fields, confirm dialog, KPI card, theme switch) and the Refine providers (resource data provider, access control, Turkish labels).
+- `packages/auth`: cookie-mode session logic on the generated client (login in two steps, refresh once on 401, logout, device id) and the Refine auth provider.
+- `packages/mocks`: MSW handlers and fixtures typed with the generated client, shared by the tests of every app.
+- `apps/customer` and `apps/merchant` are planned on the same stack as the backoffice. All apps authenticate through HttpOnly cookies set by the backend, so no app touches tokens.
 
 ## Getting started
 
@@ -59,6 +63,47 @@ packages/    shared libraries; ui, i18n, api and content are all leaves for now
 
 Apps import packages by workspace name and reach their own code through the `@/` alias; imports that climb two folders are forbidden. Dependency-cruiser enforces the layering (apps import packages only, packages never import apps, leaf packages import no other package). Tooling comes from `@jubstaa/config`. Commits and pull request titles follow Conventional Commits.
 
+### Backoffice
+
+Run it against the mock API, which needs no credentials (`bun run --cwd apps/backoffice dev:mock`, then open `http://localhost:5174`; sign in with any e-mail and password, the one time code is `123456`). Against a real backend, put its URL in `apps/backoffice/.env.local` (`VITE_API_URL`, see `.env.example`) and run `bun run --cwd apps/backoffice dev`. The backend must list the dev origin in its CORS and CSRF allow lists. `bun run dev` starts every app, the backoffice on port 5174.
+
+The app contains only its resource map (`src/resources.ts`), its pages and its routes. Adding a resource is an entry in the map (operation, filter and sort parameters, permissions), an entry in `src/refineResources.tsx` (route and menu label) and the pages.
+
+```ts
+customers: {
+    list: { call: employeeCustomerGetCustomers, filters: { name: 'FullNameQuery' }, sorts: { createDate: 'CreateDate' } },
+    one: employeeCustomerGetCustomerById,
+    update: employeeCustomerUpdateCustomer,
+    permissions: { list: 'DisplayCustomer', show: 'DisplayCustomerDetail', edit: 'UpdateCustomer' },
+}
+```
+
+#### What the API looks like
+
+- Operations: 347 in the generated client, 195 of them `employee*` (`/Employee/<Resources>`, `[Authorize(Policy = Access, Roles = Employee)]`). Most are the five CRUD calls per resource (`GetX`, `GetXById`, `CreateX`, `UpdateX`, `DeleteX`) plus a few reports and downloads. There is no `/Admin`.
+- Lists are plain `GET` with query parameters, not POST search bodies: `PageIndex` (starts at 1), `PageSize` (1 to 100, default 20), `SortBy` (one property name of the entity, evaluated by Dynamic LINQ, so only entity properties such as `CreateDate` are safe), `IsDescending`, and resource specific filters (`FullNameQuery`, `Status`, `StartDate`, ...). The answer is `{ pageIndex, hasNextPage, itemCount, maxPageCount, items }`. `Create` returns the new id as a string, `Update` and `Delete` return an empty body. `Update` replaces the whole record.
+- Errors: `{ "error": "<message>" }` for 400 and 422 (validation, the message is already localized), an empty body for 401 and 403, `ProblemDetails` for model binding failures.
+- Auth in cookie mode: every request sends `X-Auth-Mode: cookie`, `X-Requested-With: XMLHttpRequest` and `credentials: 'include'`; the backend sets `__Host-bishy_at` and `__Secure-bishy_rt` (HttpOnly, Secure, SameSite=Strict) and answers a token body without the tokens. An employee signs in in two steps: `POST /Auth/Login` (e-mail, password) returns a `LoginVerify` session and e-mails a code, `POST /Auth/Login/Verify` (code, password) returns the access session. `POST /Auth/Cookie/RefreshToken` and `/Auth/Cookie/Logout` replace the body-token endpoints. Auth operations also take `Device-Id`, `Platform-Type: 1` and `User-Type: 1`.
+- Permissions: `GET /Employee/Users/Profile` returns `permissions: string[]` of keys (`DisplayCustomer`, `DisplayCustomerDetail`, `CreateX`, `UpdateX`, `DeleteX`); the backend checks one key per operation, so the resource map names the key of each action instead of deriving it. A customer detail carries permission ids (uuid), a different thing.
+
+#### Decision record
+
+- Framework: Refine core (`@refinedev/core` 5) with `@refinedev/react-router` (React Router 7) for routing, `@refinedev/react-table` on TanStack Table 8 for lists and `@refinedev/react-hook-form` for forms. Refine has no TanStack Router binding; its router adapters cover React Router, Next.js and Remix only, so the backoffice uses React Router while the marketing site stays on Next.js. The adapters pin `react-router ^7` and `@tanstack/react-table ^8`, so Renovate must not move them to 8 and 9 on its own.
+- UI kit: HeroUI v3 everywhere, as the customer and merchant apps will use it too. Ant Design (`@refinedev/antd`) writes the least code for a single admin app but adds a second component library, a second theme system and a CSS-in-JS runtime to a monorepo that already ships HeroUI and Tailwind 4; one kit means one set of tokens, one dark mode and shared components. Cost: the table, filters and forms are assembled in `packages/dashboard` instead of coming from the kit, once for all apps. HeroUI's own TanStack Table example uses version 9; Refine's adapter needs 8, so the data table uses the 8 API.
+- Data layer: `@refinedev/simple-rest` builds REST URLs (`/<resource>?_start=&_end=`, `X-Total-Count`) and `@refinedev/nestjsx-crud` and the other maintained providers assume other query dialects, none of which match PageIndex/PageSize/`<Field>Query`/`{ items, itemCount }` or the generated, validated SDK. `createResourceDataProvider` is one small provider over a declarative resource map that calls the generated operations; the filter and sort parameters of every resource are data, and an unmapped field fails loudly.
+- Auth: Refine auth provider on the generated login operations; the profile is fetched once per minute through TanStack Query and serves `check`, identity and permissions; a 401 refreshes the session once and retries the request in a client interceptor, then sends the user to the login page.
+- Dark mode and theme: tokens live in `packages/ui` (`dashboard.css` imports the existing `theme.css`); the switch is a small `useSyncExternalStore` hook, because `next-themes` injects an inline script that the app's `script-src 'self'` rejects and React 19 warns about.
+- Shared by design: everything that is not about employees lives in packages (`dashboard`, `auth`, `mocks`, tokens in `ui`, copy in `i18n`); the app imports packages only.
+
+#### Gaps and next steps
+
+- The generated client predates cookie mode: it has no `/Auth/Cookie/*` operations and types the login answer as a `Token` with tokens, which cookie mode does not send. `packages/auth` calls the cookie endpoints through the generated client and parses the body with a small schema; the next `bun run api:sync` against the backend that serves them removes the gap.
+- A session cookie is host-only and `SameSite=Strict`, so the dev deployment can sign in only once it has a hostname under `bishy.com.tr` (`testemployee.bishy.com.tr`), which must also be in the backend CORS and CSRF allow lists with credentials. No route or hostname is attached yet.
+- `GET /Employee/Transactions` needs an `AccountId`; transactions belong on the account page as a nested table, not in the menu. Account details have no owner or currency name.
+- Sorting is enabled only on `CreateDate`, the one property every entity has; other columns need their entity property names confirmed with the backend.
+- Remaining resources (roles, employees, cashbacks, cards, banks, notifications, SMS, feedback, reports) are map entries plus pages; forms with images and localization lists need an image field and a repeater in `packages/dashboard`.
+- The bundle is one 1.3 MB chunk; route level `lazy()` and a split of the HeroUI chunk are the first optimization.
+
 ### Content
 
 The prose of the archived Next.js site was moved byte for byte into `packages/content/src/<kind>/<slug>.mdx` (kinds `legal`, `docs`, `blog`, `press`, `projects`; only long legal documents are MDX, the inner pages such as `/about-us` and `/iletisim` are TSX components with their copy in `packages/i18n`); `content.manifest.json` records the sha256 of every body and the old source file, and `content.source-text.json` holds the visible text of each old document, produced once from the old repository. Tests fail when a body differs from its manifest entry or when its rendered text differs from the old text, so edits are deliberate: change the MDX, then run `bun run content:manifest`. Front matter is read by `remark-mdx-frontmatter` inside `@next/mdx`; the plugins are passed by absolute path because the loader resolves them from its own folder. The app-store reviews of the old home page were scraped at build time and no snapshot exists in the old repository, so there is no `reviews.json`.
@@ -106,7 +151,7 @@ The web app has no server code, so the backend project has to do what the remove
 
 ## Deployment
 
-Environments run on Cloudflare (zone `bishy.com.tr`) as Workers static assets: `wrangler.jsonc` has an `assets` block (`directory: out`, `not_found_handling: 404-page`) and no `main`, so there is no Worker script, KV namespace or other binding. A merge to `main` builds with `.env.dev` and deploys `bishy-web-dev` on `test.bishy.com.tr`. A release tag (cut by release-please, one version for the repository, manifest mode) builds with `.env.production`, uploads a version of `bishy-web` on `bishy.com.tr`, then promotes it to 100 percent in a job on the `production` GitHub environment, where required reviewers can be added. The Rollback workflow serves the previous production version or a given version id.
+Environments run on Cloudflare (zone `bishy.com.tr`) as Workers static assets: `wrangler.jsonc` has an `assets` block (`directory: out`, `not_found_handling: 404-page`) and no `main`, so there is no Worker script, KV namespace or other binding. A merge to `main` builds with `.env.dev` and deploys `bishy-web-dev` on `test.bishy.com.tr`. The backoffice is a second assets-only Worker (`apps/backoffice/wrangler.jsonc`, `not_found_handling: single-page-application`, `_headers` written by the Vite build): `deploy-backoffice-dev.yml` deploys `bishy-backoffice-dev` on a push to `main` that touches the app or a package and on demand, `deploy-backoffice.yml` deploys `bishy-backoffice` on demand only, and neither has a route or custom domain yet. A release tag (cut by release-please, one version for the repository, manifest mode) builds with `.env.production`, uploads a version of `bishy-web` on `bishy.com.tr`, then promotes it to 100 percent in a job on the `production` GitHub environment, where required reviewers can be added. The Rollback workflow serves the previous production version or a given version id.
 
 Deploy jobs are skipped until `CLOUDFLARE_DEPLOY` is `true`.
 

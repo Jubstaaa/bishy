@@ -14,6 +14,8 @@ import {
     type FieldValues,
 } from 'react-hook-form'
 
+import { t } from '../copy'
+
 export interface SelectOption {
     label: string
     value: number | string
@@ -53,6 +55,7 @@ export function SelectFormField<T extends FieldValues>({
                             )?.value
                         )
                     }}
+                    placeholder={t('dashboard.form.selectPlaceholder')}
                     value={toText(field.value)}>
                     <Label>{label}</Label>
                     <Select.Trigger>
