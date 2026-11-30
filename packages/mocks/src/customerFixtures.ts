@@ -4,6 +4,7 @@ import type {
     CustomerGetCardByIdForCustomerViewModel,
     CustomerGetCashbacksForCustomerViewModel,
     CustomerGetCustomerUserByTokenViewModel,
+    CustomerGetTransactionReceiptByIdForCustomerViewModel,
     CustomerGetTransactionsForCustomerViewModel,
     TransactionType,
 } from '@bishy/api'
@@ -265,4 +266,25 @@ export const accountLimits = {
             title: 'Para girişi',
         },
     ],
+}
+
+export function receiptOf(
+    item: CustomerGetTransactionsForCustomerViewModel
+): CustomerGetTransactionReceiptByIdForCustomerViewModel {
+    return {
+        amount: item.amount,
+        createDate: item.date,
+        currency: item.currency,
+        date: item.date,
+        description: item.description,
+        fee: item.fee,
+        id: item.id,
+        number: item.number ?? '',
+        receiverIban: 'TR330006100519786457841326',
+        receiverName: item.title,
+        senderAccountCode: customerProfile.accountCode,
+        senderName: `${customerProfile.name} ${customerProfile.surname}`,
+        status: 0,
+        type: item.type,
+    }
 }

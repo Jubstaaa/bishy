@@ -51,7 +51,7 @@ export function DashboardLayout({
                 href="#content">
                 {t('dashboard.shell.skipToContent')}
             </a>
-            <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 border-r border-sidebar-border lg:block">
+            <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 border-r border-sidebar-border lg:block print:hidden">
                 <Sidebar className="w-full" collapsible="none">
                     <SidebarHeader>
                         <Brand appName={appName} />
@@ -60,7 +60,7 @@ export function DashboardLayout({
                 </Sidebar>
             </aside>
             <div className="flex min-w-0 flex-1 flex-col">
-                <header className="sticky top-0 z-10 flex h-14 items-center gap-2 border-b bg-background/85 px-4 backdrop-blur lg:px-8">
+                <header className="sticky top-0 z-10 flex h-14 print:hidden items-center gap-2 border-b bg-background/85 px-4 backdrop-blur lg:px-8">
                     {hasBottomNavigation ? (
                         <div className="lg:hidden">
                             <Brand appName={appName} />
@@ -88,7 +88,7 @@ export function DashboardLayout({
                 </main>
             </div>
             {hasBottomNavigation ? (
-                <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-card/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+                <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-card/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden print:hidden">
                     {navigation('bottom')}
                 </div>
             ) : (
