@@ -74,9 +74,9 @@ describe('RouteBoundary', () => {
 
     it('retries a failed render in place', async () => {
         vi.spyOn(console, 'error').mockImplementation(() => undefined)
-        let failures = 1
+        let broken = true
         const Flaky = () => {
-            if (failures-- > 0) throw new ApiError(500, 'x')
+            if (broken) throw new ApiError(500, 'x')
             return <h1>Hesaplar</h1>
         }
         render(
@@ -90,6 +90,7 @@ describe('RouteBoundary', () => {
         expect(
             await screen.findByText(/Sunucuda bir sorun oluştu/)
         ).toBeDefined()
+        broken = false
         fireEvent.click(screen.getByRole('button', { name: 'Tekrar dene' }))
         expect(
             await screen.findByRole('heading', { name: 'Hesaplar' })
