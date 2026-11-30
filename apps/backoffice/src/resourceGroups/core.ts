@@ -56,6 +56,7 @@ export const coreResources = defineResources({
         update: employeeCustomerUpdateCustomer,
     },
     dashboard: { permissions: { list: 'DisplayDashboardReports' } },
+    profile: { permissions: { list: true } },
     referenceCodes: {
         create: employeeReferenceCodeCreateReferenceCode,
         list: {
