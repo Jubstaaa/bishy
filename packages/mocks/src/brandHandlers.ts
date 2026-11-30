@@ -50,6 +50,10 @@ export function brandHandlers(
             state.notifications = []
             return done()
         }),
+        http.get(path('/Common/CommunicationSettings'), () =>
+            guarded(() => ({ email: true, sms: false }))
+        ),
+        http.put(path('/Common/Users/Profile'), () => done()),
         http.put(path('/Common/Users/Password'), async ({ request }) => {
             const body = (await request.json()) as { currentPassword: string }
             return isWrongSecret(body.currentPassword)

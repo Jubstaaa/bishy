@@ -1,0 +1,151 @@
+'use client'
+
+import type { ReactElement, ReactNode, Ref } from 'react'
+import type React from 'react'
+import type {
+    TextAreaProps as AriaTextAreaProps,
+    TextFieldProps as AriaTextFieldProps,
+} from 'react-aria-components'
+
+import {
+    TextArea as AriaTextArea,
+    TextField as AriaTextField,
+} from 'react-aria-components'
+
+import { HintText } from '../input/HintText'
+import { Label } from '../input/Label'
+import { cx } from '../utils/cx'
+
+const getResizeHandleBg = (color: string) => {
+    return `url(data:image/svg+xml;base64,${btoa(`<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 2L2 10" stroke="${color}" stroke-linecap="round"/><path d="M11 7L7 11" stroke="${color}" stroke-linecap="round"/></svg>`)})`
+}
+
+interface TextAreaBaseProps extends AriaTextAreaProps {
+    ref?: Ref<HTMLTextAreaElement>
+
+    size?: 'md' | 'sm'
+}
+
+const TextAreaBase = ({
+    className,
+    size = 'md',
+    ...props
+}: TextAreaBaseProps): ReactElement => {
+    return (
+        <AriaTextArea
+            {...props}
+            className={state =>
+                cx(
+                    'w-full scroll-py-3 rounded-lg bg-primary text-primary shadow-xs ring-1 ring-primary transition duration-100 ease-linear ring-inset placeholder:text-placeholder autofill:rounded-lg autofill:text-primary focus:outline-hidden',
+
+                    size === 'sm' && 'p-3 text-sm',
+                    size === 'md' && 'px-3.5 py-3 text-md',
+
+                    '[&::-webkit-resizer]:bg-(image:--resize-handle-bg) [&::-webkit-resizer]:bg-contain dark:[&::-webkit-resizer]:bg-(image:--resize-handle-bg-dark)',
+
+                    state.isFocused && !state.isDisabled && 'ring-2 ring-brand',
+                    state.isDisabled && 'cursor-not-allowed opacity-50',
+                    state.isInvalid && 'ring-error_subtle',
+                    state.isInvalid && state.isFocused && 'ring-2 ring-error',
+
+                    typeof className === 'function'
+                        ? className(state)
+                        : className
+                )
+            }
+            style={
+                {
+                    '--resize-handle-bg': getResizeHandleBg('#D5D7DA'),
+                    '--resize-handle-bg-dark': getResizeHandleBg('#373A41'),
+                } as React.CSSProperties
+            }
+        />
+    )
+}
+
+TextAreaBase.displayName = 'TextAreaBase'
+
+interface TextFieldProps extends AriaTextFieldProps {
+    cols?: number
+
+    hideRequiredIndicator?: boolean
+
+    hint?: ReactNode
+
+    label?: string
+
+    placeholder?: string
+
+    ref?: Ref<HTMLDivElement>
+
+    rows?: number
+
+    size?: TextAreaBaseProps['size']
+
+    textAreaClassName?: TextAreaBaseProps['className']
+
+    textAreaRef?: TextAreaBaseProps['ref']
+
+    tooltip?: string
+}
+
+export const TextArea = ({
+    className,
+    cols,
+    hideRequiredIndicator,
+    hint,
+    label,
+    placeholder,
+    rows,
+    size = 'md',
+    textAreaClassName,
+    textAreaRef,
+    tooltip,
+    ...props
+}: TextFieldProps): ReactElement => {
+    return (
+        <AriaTextField
+            {...props}
+            className={state =>
+                cx(
+                    'group flex h-max w-full flex-col items-start justify-start gap-1.5',
+                    typeof className === 'function'
+                        ? className(state)
+                        : className
+                )
+            }>
+            {({ isInvalid, isRequired }) => (
+                <>
+                    {label && (
+                        <Label
+                            isRequired={
+                                hideRequiredIndicator
+                                    ? !hideRequiredIndicator
+                                    : isRequired
+                            }
+                            tooltip={tooltip}>
+                            {label}
+                        </Label>
+                    )}
+
+                    <TextAreaBase
+                        className={textAreaClassName}
+                        cols={cols}
+                        placeholder={placeholder}
+                        ref={textAreaRef}
+                        rows={rows}
+                        size={size}
+                    />
+
+                    {hint && (
+                        <HintText isInvalid={isInvalid} size={size}>
+                            {hint}
+                        </HintText>
+                    )}
+                </>
+            )}
+        </AriaTextField>
+    )
+}
+
+TextArea.displayName = 'TextArea'

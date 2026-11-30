@@ -20,4 +20,6 @@ export const resources = defineResources({
         remove: commonNotificationDeleteNotification,
     },
     profile: { permissions: { list: true } },
+    support: { permissions: { list: true } },
+    taxExemption: { permissions: { list: true } },
 })

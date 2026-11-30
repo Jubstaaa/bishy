@@ -7,16 +7,15 @@ import {
 import { useQuery } from '@tanstack/react-query'
 import { Outlet } from 'react-router'
 
-import type { Services } from '@/services'
-
 import { t } from '@/copy'
 import { NotificationBell } from '@/pages/notifications/NotificationBell'
 import { profileQuery } from '@/profileQuery'
+import { useServices } from '@/services'
 import { navItems } from '@/shell/navItems'
 
-export function CustomerLayout({ services }: { services: Services }) {
+export function CustomerLayout() {
     const { data: profile } = useQuery(profileQuery())
-    const signOut = useSignOut(services)
+    const signOut = useSignOut(useServices())
     return (
         <DashboardLayout
             appName={t('customer.appName')}
