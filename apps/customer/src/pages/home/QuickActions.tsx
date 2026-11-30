@@ -1,4 +1,4 @@
-import { HandCoins, Send } from 'lucide-react'
+import { HandCoins, Landmark, Send, Wallet } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { t } from '@/copy'
@@ -19,13 +19,23 @@ const actions = [
         label: t('customer.requests.title'),
         to: '/requests',
     },
+    {
+        icon: <Landmark size={ICON_SIZE} />,
+        label: t('customer.deposit.title'),
+        to: '/deposit',
+    },
+    {
+        icon: <Wallet size={ICON_SIZE} />,
+        label: t('customer.withdraw.title'),
+        to: '/withdraw',
+    },
     ...navItems.filter(({ to }) => SHORTCUTS.has(to)),
 ]
 
 export function QuickActions() {
     return (
         <Section title={t('customer.home.quickActions')}>
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {actions.map(({ icon, label, to }) => (
                     <li key={to}>
                         <Link

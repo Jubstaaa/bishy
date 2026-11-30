@@ -29,6 +29,7 @@ export function MoneyFlow({
     renderReviewExtra,
     renderStart,
     updateAmount,
+    withNote = true,
 }: MoneyFlowProps) {
     const [stage, setStage] = useState<Stage>({ kind: 'start' })
     const [error, setError] = useState<null | string>(null)
@@ -74,6 +75,7 @@ export function MoneyFlow({
                             setError(messageOf(failure))
                         }
                     }}
+                    withNote={withNote}
                 />
             ) : null}
             {stage.kind === 'review' ? (

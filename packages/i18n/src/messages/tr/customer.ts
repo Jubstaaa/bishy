@@ -51,6 +51,17 @@ export const customer = {
         description: 'Sık sorulan sorular ve cevapları.',
         title: 'Sıkça sorulan sorular',
     },
+    deposit: {
+        bank: 'Banka',
+        copied: 'IBAN kopyalandı.',
+        copy: '{bank} IBAN kopyala',
+        description:
+            'Aşağıdaki hesaplardan birine havale veya EFT ile para gönder. Açıklamadaki notu aynen yaz.',
+        holder: 'Hesap sahibi',
+        iban: 'IBAN',
+        note: 'Açıklama',
+        title: 'Para yatır',
+    },
     home: {
         accounts: 'Hesaplarım',
         availableBalance: 'Kullanılabilir {amount}',
@@ -266,5 +277,17 @@ export const customer = {
             transfer: 'Transfer',
             withdraw: 'Para çekme',
         },
+    },
+    withdraw: {
+        choose: 'Banka hesabını seç',
+        confirm: 'Onayla ve çek',
+        done: 'Para çekme talebin alındı.',
+        doneHint: 'Tutar banka hesabına aktarılır.',
+        empty: {
+            hint: 'Para çekmek için önce mobil uygulamadan bir banka hesabı ekle.',
+            title: 'Kayıtlı banka hesabın yok',
+        },
+        recipient: 'Banka hesabı',
+        title: 'Para çek',
     },
 } as const
