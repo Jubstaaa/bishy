@@ -1,3 +1,5 @@
+import { STORE_LINKS } from '@bishy/content/stores'
+
 export interface SiteSettings {
     metaPixelId: string
     socialProfiles: readonly SocialProfile[]
@@ -21,9 +23,5 @@ export const SITE_SETTINGS: SiteSettings = {
         { name: 'YouTube', url: 'https://www.youtube.com/@BishyPayment' },
         { name: 'X', url: 'https://x.com/bishypayment' },
     ],
-    stores: {
-        appStore: 'https://apps.apple.com/us/app/bishy/id6670708668',
-        playStore:
-            'https://play.google.com/store/apps/details?id=com.bishy.android',
-    },
+    stores: STORE_LINKS,
 }

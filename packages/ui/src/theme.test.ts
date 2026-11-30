@@ -5,7 +5,7 @@ const css = readFileSync(new URL('theme.css', import.meta.url), 'utf8')
 
 describe('brand theme', () => {
     it('sets the light primary', () => {
-        expect(css).toMatch(/--accent:\s*#088cff/i)
+        expect(css).toMatch(/--accent:\s*#0075dc/i)
     })
 
     it('sets the dark primary', () => {

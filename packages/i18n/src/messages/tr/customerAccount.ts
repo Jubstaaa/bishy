@@ -103,6 +103,11 @@ export const customerAccount = {
         description: 'Telefon numaran ve PIN kodunla devam et.',
         phone: 'Telefon numarası',
         pin: 'PIN kodu',
+        signUp: {
+            appStore: 'App Store',
+            note: 'Hesabın yok mu? Mobil uygulamadan kayıt ol:',
+            playStore: 'Google Play',
+        },
         title: 'Bishy hesabına giriş',
     },
     profile: {
