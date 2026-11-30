@@ -18,6 +18,7 @@ const DEFAULT_PAGE_SIZE = 20
 
 export interface MockApi {
     handlers: HttpHandler[]
+    reset: () => void
     state: MockApiState
 }
 
@@ -36,13 +37,14 @@ interface Row {
 }
 
 export function createMockApi(baseUrl: string): MockApi {
-    const state: MockApiState = {
+    const initialState = (): MockApiState => ({
         accessExpired: false,
         permissions: [...employeeProfile.permissions],
         referenceCodes: [...referenceCodes],
         refreshable: true,
         signedIn: false,
-    }
+    })
+    const state = initialState()
     const path: Path = suffix => `${baseUrl}${suffix}`
     const guarded = (body: () => object): Response =>
         state.signedIn && !state.accessExpired
@@ -55,6 +57,9 @@ export function createMockApi(baseUrl: string): MockApi {
             ...employeeHandlers(path, guarded, state),
             ...referenceCodeHandlers(path, state),
         ],
+        reset: () => {
+            Object.assign(state, initialState())
+        },
         state,
     }
 }

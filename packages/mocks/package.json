@@ -4,7 +4,8 @@
     "private": true,
     "type": "module",
     "exports": {
-        ".": "./src/index.ts"
+        ".": "./src/index.ts",
+        "./serve": "./src/serve.ts"
     },
     "scripts": {
         "lint": "eslint --max-warnings 0 .",
@@ -16,6 +17,7 @@
         "msw": "^3.0.8"
     },
     "devDependencies": {
+        "@types/bun": "^1.4.5",
         "vitest": "^5.1.2"
     }
 }
