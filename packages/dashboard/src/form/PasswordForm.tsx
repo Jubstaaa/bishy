@@ -15,6 +15,7 @@ import { useForm } from 'react-hook-form'
 import { PendingButton } from '../components/PendingButton'
 import { t } from '../copy'
 import { notify } from '../notify'
+import { apiErrorMessage } from './apiErrorMessage'
 import { TextFormField } from './fields'
 import { secretSchemas } from './secretSchemas'
 
@@ -64,7 +65,7 @@ export function PasswordForm({ kind = 'password' }: { kind?: SecretKind }) {
             })
         } catch (error) {
             notify({
-                message: error instanceof Error ? error.message : String(error),
+                message: apiErrorMessage(error),
                 type: 'error',
             })
         }

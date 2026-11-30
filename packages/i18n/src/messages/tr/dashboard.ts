@@ -20,6 +20,30 @@ export const dashboard = {
         selectPlaceholder: 'Seçin',
     },
     image: { none: '-', remove: 'Görseli kaldır' },
+    kit: {
+        agreements: 'Devam edebilmek için bütün anlaşmaları kabul etmelisin.',
+        amount: {
+            insufficient: 'Gönderilebilir bakiye yetersiz.',
+            invalid: 'Geçerli bir tutar gir, en fazla 2 ondalık basamak.',
+            tooHigh: 'Tutar en fazla {max} olabilir.',
+            zero: 'Tutar sıfırdan yüksek olmalıdır.',
+        },
+        cardNumber: { invalid: 'Geçerli bir kart numarası gir.' },
+        error: 'Bir şeyler yanlış gitti.',
+        iban: { invalid: 'Geçerli bir IBAN gir.' },
+        otp: {
+            expired:
+                'Doğrulama kodunun süresi doldu. Lütfen yeni bir kod iste.',
+            format: 'Kod 6 haneli olmalı.',
+            label: 'Doğrulama kodu',
+            resend: 'Tekrar gönder',
+            resendIn: 'Tekrar gönder ({seconds} sn)',
+            verify: 'Doğrula',
+        },
+        phone: { invalid: 'Geçerli bir telefon numarası gir.' },
+        tckn: { invalid: 'Geçerli bir T.C. kimlik numarası gir.' },
+        wizard: { label: 'Adımlar', step: '{current}. adım, toplam {total}' },
+    },
     localization: {
         add: '{language} içerik ekle',
         en: 'İngilizce',

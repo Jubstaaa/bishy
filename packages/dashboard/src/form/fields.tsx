@@ -1,4 +1,9 @@
-import { Field, FieldError, FieldLabel } from '@bishy/ui/components/field'
+import {
+    Field,
+    FieldDescription,
+    FieldError,
+    FieldLabel,
+} from '@bishy/ui/components/field'
 import { Input } from '@bishy/ui/components/input'
 import {
     Select,
@@ -114,15 +119,21 @@ export function SwitchFormField<T extends FieldValues>({
 export function TextFormField<T extends FieldValues>({
     autoComplete,
     control,
+    description,
     inputMode,
     label,
+    maxLength,
     multiline = false,
     name,
+    normalize,
     type = 'text',
 }: FieldProps<T> & {
     autoComplete?: string | undefined
+    description?: string
     inputMode?: InputMode
+    maxLength?: number
     multiline?: boolean
+    normalize?: (text: string) => string
     type?: string
 }) {
     return (
@@ -149,10 +160,11 @@ export function TextFormField<T extends FieldValues>({
                             name={field.name}
                             onBlur={field.onBlur}
                             onChange={event => {
+                                const text = normalize
+                                    ? normalize(event.target.value)
+                                    : event.target.value
                                 field.onChange(
-                                    type === 'number'
-                                        ? toNumber(event.target.value)
-                                        : event.target.value
+                                    type === 'number' ? toNumber(text) : text
                                 )
                             }}
                             ref={field.ref}
@@ -160,8 +172,12 @@ export function TextFormField<T extends FieldValues>({
                             value={toText(field.value)}
                             {...(autoComplete ? { autoComplete } : {})}
                             {...(inputMode ? { inputMode } : {})}
+                            {...(maxLength ? { maxLength } : {})}
                         />
                     )}
+                    {description ? (
+                        <FieldDescription>{description}</FieldDescription>
+                    ) : null}
                     <FieldError>{fieldState.error?.message}</FieldError>
                 </Field>
             )}
