@@ -15,11 +15,17 @@ import { classifyError } from '../errors/classifyError'
 import { listQuery } from './listQuery'
 
 class ResourceError extends Error implements HttpError {
+    readonly errors: Record<string, string>
     readonly statusCode: number
 
-    constructor(message: string, statusCode: number) {
+    constructor(
+        message: string,
+        statusCode: number,
+        errors: Record<string, string>
+    ) {
         super(message)
         this.name = 'ResourceError'
+        this.errors = errors
         this.statusCode = statusCode
     }
 }
@@ -118,6 +124,8 @@ async function run<T extends { data: BaseRecord | BaseRecord[] }>(
 }
 
 function toHttpError(error: unknown): unknown {
-    const { kind, message, status } = classifyError(error)
-    return kind === 'unknown' ? error : new ResourceError(message, status)
+    const { fieldErrors, kind, message, status } = classifyError(error)
+    return kind === 'unknown'
+        ? error
+        : new ResourceError(message, status, fieldErrors)
 }

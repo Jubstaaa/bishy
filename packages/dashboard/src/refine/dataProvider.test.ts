@@ -191,6 +191,22 @@ describe('resource data provider', () => {
         })
     })
 
+    it('hands field errors to Refine so the form fields show them', async () => {
+        const { list, provider } = setup()
+        list.mockRejectedValueOnce(
+            new ApiError(400, 'x', {
+                body: { errors: { PhoneNumber: ['Telefon geçersiz.'] } },
+            })
+        )
+
+        await expect(
+            provider.getList({ resource: 'people' })
+        ).rejects.toMatchObject({
+            errors: { phoneNumber: 'Telefon geçersiz.' },
+            statusCode: 400,
+        })
+    })
+
     it('rejects an unknown resource and an operation the resource does not have', async () => {
         const { provider } = setup()
         const bare = createResourceDataProvider(
