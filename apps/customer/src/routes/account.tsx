@@ -1,5 +1,6 @@
-import { lazyPage } from '@bishy/dashboard'
 import type { RouteObject } from 'react-router'
+
+import { lazyPage } from '@bishy/dashboard'
 
 const AccountPage = lazyPage(
     () => import('@/pages/account/AccountPage'),
