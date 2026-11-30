@@ -12,7 +12,11 @@ import {
     vi,
 } from 'vitest'
 
-import { type CookieSession, createCookieSession, type UserType } from './session'
+import {
+    type CookieSession,
+    createCookieSession,
+    type UserType,
+} from './session'
 import { createTokenExpiry } from './tokenExpiry'
 
 const BASE_URL = 'https://api.test'
@@ -211,9 +215,9 @@ describe('PIN dialog flow', () => {
         const failed = expect(request).rejects.toMatchObject({ status: 401 })
         mock.state.refreshable = false
 
-        await expect(
-            session?.reauth.submitPassword(PIN)
-        ).rejects.toMatchObject({ status: 401 })
+        await expect(session?.reauth.submitPassword(PIN)).rejects.toMatchObject(
+            { status: 401 }
+        )
 
         await failed
         expect(sessionEnded).toHaveBeenCalledOnce()

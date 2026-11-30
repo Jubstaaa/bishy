@@ -81,7 +81,10 @@ export function createReauth({
                 await endSession()
                 waiting.reject(error)
             } else if (hasStatus(error, [400, 404])) {
-                waiting.setState({ status: 'password', tries: current.tries + 1 })
+                waiting.setState({
+                    status: 'password',
+                    tries: current.tries + 1,
+                })
             }
             throw error
         }

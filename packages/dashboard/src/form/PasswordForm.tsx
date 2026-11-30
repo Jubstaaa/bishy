@@ -20,7 +20,6 @@ import { secretSchemas } from './secretSchemas'
 
 export type SecretKind = 'password' | 'pin'
 
-
 const schemas = {
     password: zUserChangePasswordModel.extend({
         currentPassword: secretSchemas.password,

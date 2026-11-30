@@ -74,7 +74,11 @@ function PasswordStep({
     const { error, isPending, mutateAsync, reset } = useMutation({
         mutationFn: submit,
     })
-    const { control, handleSubmit, reset: resetForm } = useForm({
+    const {
+        control,
+        handleSubmit,
+        reset: resetForm,
+    } = useForm({
         defaultValues: { password: '' },
         resolver: zodResolver(z.object({ password: secretSchemas[secret] })),
     })

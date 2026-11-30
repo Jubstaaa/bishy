@@ -47,13 +47,13 @@ export interface CookieSession {
     completeLogin: (credentials: AuthLoginVerifyModel) => Promise<CookieToken>
     dispose: () => void
     logout: () => Promise<void>
-        reauth: Reauth
+    reauth: Reauth
     startLogin: (credentials: AuthLoginModel) => Promise<CookieToken>
 }
 
 export interface CookieSessionOptions {
     baseUrl: string
-        onSessionEnded?: () => void
+    onSessionEnded?: () => void
     userType: UserType
 }
 

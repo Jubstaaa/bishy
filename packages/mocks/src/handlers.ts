@@ -111,9 +111,9 @@ function authHandlers(path: Path, state: MockApiState): HttpHandler[] {
             return HttpResponse.json(token(0))
         }),
         http.post(path('/Auth/Cookie/RefreshToken'), async ({ request }) => {
-            const { password } = (await request
-                .json()
-                .catch(() => ({}))) as { password?: string }
+            const { password } = (await request.json().catch(() => ({}))) as {
+                password?: string
+            }
             state.refreshCalls.push(password)
             const refused = refreshRefusal(state, password)
             if (refused) return refused
@@ -263,10 +263,7 @@ function refreshRefusal(
     if (!state.refreshable || !state.signedIn)
         return new HttpResponse(null, { status: 401 })
     if (password === undefined && state.passwordRequired)
-        return HttpResponse.json(
-            { error: 'Şifre gerekli.' },
-            { status: 400 }
-        )
+        return HttpResponse.json({ error: 'Şifre gerekli.' }, { status: 400 })
     if (password !== undefined && isWrongSecret(password))
         return HttpResponse.json(
             { error: 'Şifre veya PIN hatalı.' },

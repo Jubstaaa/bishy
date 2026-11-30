@@ -69,7 +69,11 @@ export function isPasswordRequired(
 }
 
 function expiresAt(expireDate: string): number {
-    return Date.parse(/(?:Z|[+-]\d\d:?\d\d)$/i.test(expireDate) ? expireDate : `${expireDate}Z`)
+    return Date.parse(
+        /(?:Z|[+-]\d\d:?\d\d)$/i.test(expireDate)
+            ? expireDate
+            : `${expireDate}Z`
+    )
 }
 
 function readStored(key: string): string | undefined {
@@ -84,6 +88,5 @@ function writeStored(key: string, value: string | undefined): void {
     try {
         if (value === undefined) globalThis.sessionStorage.removeItem(key)
         else globalThis.sessionStorage.setItem(key, value)
-    } catch {
-    }
+    } catch {}
 }

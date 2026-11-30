@@ -33,11 +33,7 @@ export function installRefreshInterceptors({
     const responseInterceptor = client.interceptors.response.use(
         async (response, request, options) => {
             const attempt = sent.get(request)
-            if (
-                response.status !== 401 ||
-                !attempt ||
-                isAuthRequest(request)
-            )
+            if (response.status !== 401 || !attempt || isAuthRequest(request))
                 return response
             try {
                 await recover(attempt.expireDate)
