@@ -1,4 +1,4 @@
-import { Spinner } from '@bishy/ui/components/spinner'
+import { LoadingIndicator } from '@bishy/ui/kit'
 import { type ReactNode, Suspense } from 'react'
 import { ErrorBoundary, type FallbackProps } from 'react-error-boundary'
 import { useLocation } from 'react-router'
@@ -31,9 +31,9 @@ function RouteError({ error, resetErrorBoundary }: FallbackProps) {
 function RouteFallback() {
     return (
         <div className="flex justify-center py-16">
-            <Spinner
-                aria-label={t('dashboard.route.loading')}
-                className="size-6"
+            <LoadingIndicator
+                isLabelHidden
+                label={t('dashboard.route.loading')}
             />
         </div>
     )

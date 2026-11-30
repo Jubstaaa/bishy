@@ -1,6 +1,6 @@
 import type { ResourceProps } from '@refinedev/core'
 
-import { Bell, BellRing, Tags } from 'lucide-react'
+import { Bell01, BellRinging01, Tag01 } from '@untitledui/icons'
 
 import { t } from '@/copy'
 import { ICON_SIZE } from '@/menuGroups/iconSize'
@@ -11,7 +11,7 @@ export const templatesMenu: ResourceProps[] = [
         edit: '/template-parameters/edit/:id',
         list: '/template-parameters',
         meta: {
-            icon: <Tags size={ICON_SIZE} />,
+            icon: <Tag01 size={ICON_SIZE} />,
             label: t('backoffice.resources.templateParameters'),
         },
         name: 'templateParameters',
@@ -22,7 +22,7 @@ export const templatesMenu: ResourceProps[] = [
         edit: '/notification-template-configs/edit/:id',
         list: '/notification-template-configs',
         meta: {
-            icon: <BellRing size={ICON_SIZE} />,
+            icon: <BellRinging01 size={ICON_SIZE} />,
             label: t('backoffice.resources.notificationTemplateConfigs'),
         },
         name: 'notificationTemplateConfigs',
@@ -33,7 +33,7 @@ export const templatesMenu: ResourceProps[] = [
         edit: '/notification-templates/edit/:id',
         list: '/notification-templates',
         meta: {
-            icon: <Bell size={ICON_SIZE} />,
+            icon: <Bell01 size={ICON_SIZE} />,
             label: t('backoffice.resources.notificationTemplates'),
         },
         name: 'notificationTemplates',
