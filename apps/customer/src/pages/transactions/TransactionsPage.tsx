@@ -18,7 +18,11 @@ import { useAccounts } from '@/accounts'
 import { t } from '@/copy'
 import { resolveDateRange } from '@/pages/transactions/dateRange'
 import { TransactionRow } from '@/pages/transactions/TransactionRow'
-import { typeOptionsFor } from '@/pages/transactions/transactionTypes'
+import {
+    isTransferDirection,
+    TRANSFER_DIRECTIONS,
+    typeOptionsFor,
+} from '@/pages/transactions/transactionTypes'
 import { PageTitle } from '@/shell/PageTitle'
 
 type Transaction = CustomerGetTransactionsForCustomerViewModel
@@ -192,10 +196,8 @@ function transactionFilters(filters: Record<string, unknown>) {
         ...(typeof filters.search === 'string'
             ? { SearchQuery: filters.search }
             : {}),
-        ...(typeof filters.type === 'number'
-            ? { TransactionType: filters.type as Transaction['type'] }
-            : {}),
         ...(typeof filters.sign === 'string' ? { Sign: filters.sign } : {}),
+        ...typeFilter(filters.type),
         ...(error || !startDate ? {} : { StartDate: startOfDay(startDate) }),
         ...(error || !endDate ? {} : { EndDate: endOfDay(endDate) }),
     }
@@ -240,4 +242,15 @@ function TransactionList({
             />
         </>
     )
+}
+
+function typeFilter(type: unknown) {
+    if (isTransferDirection(type))
+        return {
+            Sign: TRANSFER_DIRECTIONS[type].sign,
+            TransactionType: TRANSFER_DIRECTIONS[type].type,
+        }
+    return typeof type === 'number'
+        ? { TransactionType: type as Transaction['type'] }
+        : {}
 }

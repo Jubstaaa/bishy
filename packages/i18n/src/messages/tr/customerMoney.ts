@@ -73,6 +73,7 @@ export const customerMoney = {
         back: 'Geri',
         done: { home: 'Ana sayfa', transactions: 'İşlemlerim' },
         error: 'İşlem tamamlanamadı. İşlemlerini kontrol edip tekrar dene.',
+        expired: 'İşlem süresi doldu.',
         friends: 'Arkadaşlarım',
         recipient: {
             fields: {
@@ -188,7 +189,9 @@ export const customerMoney = {
             cashback: 'Cashback',
             deposit: 'Para yatırma',
             fee: 'Ücret',
+            incomingTransfer: 'Gelen para transferi',
             none: 'Diğer',
+            outgoingTransfer: 'Giden para transferi',
             payment: 'Ödeme',
             refund: 'İade',
             reward: 'Ödül',
