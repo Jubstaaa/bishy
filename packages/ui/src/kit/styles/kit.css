@@ -1,2 +1,37 @@
 @import 'tailwindcss';
-@import './kit-base.css';
+@import 'tw-animate-css';
+@import '@fontsource-variable/inter/index.css';
+@import './theme.css';
+
+@plugin 'tailwindcss-react-aria-components';
+
+@source '../';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@utility transition-inherit-all {
+    transition-property: inherit;
+    transition-duration: inherit;
+    transition-timing-function: inherit;
+}
+
+html,
+body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-kerning: normal;
+    font-variant-ligatures: contextual;
+}
+
+@layer base {
+    *,
+    ::after,
+    ::before {
+        border-color: var(--color-border-secondary);
+    }
+
+    body {
+        @apply bg-ui-secondary text-ui-primary;
+    }
+}

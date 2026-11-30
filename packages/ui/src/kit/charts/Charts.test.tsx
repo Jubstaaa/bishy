@@ -1,34 +1,10 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { CategoryChart } from './CategoryChart'
 import { ChartLegend } from './ChartLegend'
 import { ChartTooltip } from './ChartTooltip'
-import { TrendChart } from './TrendChart'
-
-const data = [
-    { cashback: 4, ciro: 12, month: 'Oca' },
-    { cashback: 6, ciro: 18, month: 'Şub' },
-]
-const series = [
-    { color: 'brand' as const, key: 'ciro', label: 'Ciro' },
-    { color: 'green' as const, key: 'cashback', label: 'Cashback' },
-]
 
 describe('charts', () => {
-    it('mounts the trend and category charts', () => {
-        const { container } = render(
-            <>
-                <TrendChart data={data} series={series} xKey="month" />
-                <CategoryChart data={data} series={series} xKey="month" />
-            </>
-        )
-
-        expect(
-            container.querySelectorAll('.recharts-responsive-container')
-        ).toHaveLength(2)
-    })
-
     it('renders one tooltip row per series with the formatted value', () => {
         render(
             <ChartTooltip

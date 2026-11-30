@@ -6,7 +6,9 @@
     },
     "workspaces": {
         "apps/web": {
-            "entry": ["scripts/*.ts"],
+            "entry": [
+                "scripts/*.ts"
+            ],
             "ignoreDependencies": [
                 "eslint-config-next",
                 "@fontsource-variable/maven-pro",
@@ -14,35 +16,42 @@
                 "remark-frontmatter",
                 "remark-mdx-frontmatter"
             ],
-            "ignoreBinaries": ["ffmpeg"]
+            "ignoreBinaries": [
+                "ffmpeg"
+            ]
         },
         "packages/*": {
-            "ignore": ["src/generated/**"],
+            "ignore": [
+                "src/generated/**"
+            ],
             "includeEntryExports": true,
             "ignoreDependencies": [
                 "eslint-plugin-react-hooks",
                 "eslint-plugin-react-refresh"
             ]
         },
-        "packages/ui": {
-            "includeEntryExports": false
-        },
         "apps/backoffice": {
-            "entry": ["scripts/*.ts"],
+            "entry": [
+                "scripts/*.ts"
+            ],
             "ignoreDependencies": [
                 "eslint-plugin-react-hooks",
                 "eslint-plugin-react-refresh"
             ]
         },
         "apps/customer": {
-            "entry": ["scripts/*.ts"],
+            "entry": [
+                "scripts/*.ts"
+            ],
             "ignoreDependencies": [
                 "eslint-plugin-react-hooks",
                 "eslint-plugin-react-refresh"
             ]
         },
         "apps/merchant": {
-            "entry": ["scripts/*.ts"],
+            "entry": [
+                "scripts/*.ts"
+            ],
             "ignoreDependencies": [
                 "eslint-plugin-react-hooks",
                 "eslint-plugin-react-refresh"

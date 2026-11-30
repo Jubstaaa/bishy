@@ -3,7 +3,7 @@
 import type { MouseEventHandler, ReactElement, ReactNode } from 'react'
 import type { LinkProps as AriaLinkProps } from 'react-aria-components'
 
-import { ChevronDown, Share04 } from '@untitledui/icons'
+import { Share04 } from '@untitledui/icons'
 import { isValidElement } from 'react'
 import { Link as AriaLink } from 'react-aria-components'
 
@@ -74,26 +74,6 @@ const NavIcon = ({
         </span>
     ) : null
 }
-
-export const NavGroupSummary = ({
-    badge,
-    children,
-    current,
-    icon,
-    onClick,
-}: NavItemCommonProps): ReactElement => (
-    <summary
-        className={cx('group/item p-2', ROOT_CLASS, current && SELECTED_CLASS)}
-        onClick={onClick}>
-        <NavIcon current={current} icon={icon} />
-        <NavLabel current={current}>{children}</NavLabel>
-        <NavBadge badge={badge} />
-        <ChevronDown
-            aria-hidden="true"
-            className="ml-3 size-4 shrink-0 stroke-[2.5px] text-fg-quaternary in-open:-scale-y-100"
-        />
-    </summary>
-)
 
 interface NavItemProps
     extends

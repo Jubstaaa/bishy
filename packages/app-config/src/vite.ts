@@ -12,7 +12,7 @@ const chunkGroups = [
     ['vendor-forms', /node_modules[\\/](react-hook-form|@hookform)[\\/]/],
     [
         'vendor-ui',
-        /node_modules[\\/](@radix-ui|radix-ui|lucide-react|sonner|react-aria[^\\/]*|@react-aria|@react-stately|@internationalized)[\\/]/,
+        /node_modules[\\/](sonner|react-aria[^\\/]*|@react-aria|@react-stately|@internationalized)[\\/]/,
     ],
 ] as const
 

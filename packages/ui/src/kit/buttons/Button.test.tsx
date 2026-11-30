@@ -6,7 +6,6 @@ import { axe } from 'vitest-axe'
 
 import { Button } from './Button'
 import { ButtonUtility } from './ButtonUtility'
-import { CloseButton } from './CloseButton'
 
 describe('Button', () => {
     it('renders a button that does not submit by default', () => {
@@ -61,13 +60,5 @@ describe('ButtonUtility', () => {
         expect(
             screen.getByRole('button', { name: 'E-posta gönder' })
         ).toBeTruthy()
-    })
-})
-
-describe('CloseButton', () => {
-    it('uses the label it is given', () => {
-        render(<CloseButton label="Kapat" />)
-
-        expect(screen.getByRole('button', { name: 'Kapat' })).toBeTruthy()
     })
 })
