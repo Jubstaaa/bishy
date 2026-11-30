@@ -1,4 +1,14 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": ["github>Jubstaaa/configs"]
+    "extends": ["github>Jubstaaa/configs"],
+    "packageRules": [
+        {
+            "allowedVersions": "<8",
+            "matchPackageNames": ["react-router"]
+        },
+        {
+            "allowedVersions": "<9",
+            "matchPackageNames": ["@tanstack/react-table"]
+        }
+    ]
 }
