@@ -9,10 +9,12 @@ import { PageHeader } from './PageHeader'
 
 export function ShowPage<T extends BaseRecord>({
     actions,
+    children,
     items,
     title,
 }: {
     actions?: (record: T) => ReactNode
+    children?: (record: T) => ReactNode
     items: (record: T) => DescriptionItem[]
     title: string
 }) {
@@ -36,6 +38,7 @@ export function ShowPage<T extends BaseRecord>({
         <div className="flex flex-col gap-6">
             <PageHeader actions={actions?.(record)} title={title} />
             <DescriptionList items={items(record)} />
+            {children?.(record)}
         </div>
     )
 }

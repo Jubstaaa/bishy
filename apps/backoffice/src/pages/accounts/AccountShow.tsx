@@ -9,6 +9,7 @@ import {
 } from '@bishy/dashboard'
 
 import { t } from '@/copy'
+import { AccountTransactions } from '@/pages/accounts/AccountTransactions'
 
 export function AccountShow() {
     return (
@@ -54,7 +55,8 @@ export function AccountShow() {
                     value: formatDateTime(account.createDate),
                 },
             ]}
-            title={t('backoffice.accounts.show.title')}
-        />
+            title={t('backoffice.accounts.show.title')}>
+            {({ id }) => <AccountTransactions accountId={id} />}
+        </ShowPage>
     )
 }

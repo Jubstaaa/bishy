@@ -53,6 +53,8 @@ export const employeeProfile: EmployeeGetEmployeeUserByTokenViewModel = {
         'DisplayVposApplyDetail',
         'DisplayContact',
         'DisplayContactDetail',
+        'DisplayTransaction',
+        'DisplayTransactionDetail',
         'DisplayBank',
         'DisplayBankDetail',
         'CreateBank',

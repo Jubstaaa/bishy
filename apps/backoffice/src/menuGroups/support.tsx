@@ -3,6 +3,7 @@ import type { ResourceProps } from '@refinedev/core'
 import { Mail, MessageSquare, PhoneCall, Store } from 'lucide-react'
 
 import { t } from '@/copy'
+import { NewCallRequestBadge, UnresolvedFeedbackBadge } from '@/menuBadges'
 import { ICON_SIZE } from '@/menuGroups/iconSize'
 
 export const supportMenu: ResourceProps[] = [
@@ -10,6 +11,7 @@ export const supportMenu: ResourceProps[] = [
         edit: '/feedbacks/edit/:id',
         list: '/feedbacks',
         meta: {
+            badge: UnresolvedFeedbackBadge,
             icon: <MessageSquare size={ICON_SIZE} />,
             label: t('backoffice.resources.feedbacks'),
         },
@@ -20,6 +22,7 @@ export const supportMenu: ResourceProps[] = [
         edit: '/call-requests/edit/:id',
         list: '/call-requests',
         meta: {
+            badge: NewCallRequestBadge,
             icon: <PhoneCall size={ICON_SIZE} />,
             label: t('backoffice.resources.callRequests'),
         },

@@ -19,6 +19,7 @@ import type {
 } from '@bishy/api'
 
 import type { EmployeeRow } from './accessFixtures'
+import type { TransactionRow } from './ledgerFixtures'
 import type { BankBinRow } from './masterFixtures'
 
 export interface MockApiState {
@@ -49,5 +50,6 @@ export interface MockApiState {
     signedIn: boolean
     smsTemplates: EmployeeGetSmsTemplateByIdViewModel[]
     templateParameters: EmployeeGetTemplateParameterByIdViewModel[]
+    transactions: TransactionRow[]
     vposApplies: EmployeeGetVposApplyByIdViewModel[]
 }
