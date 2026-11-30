@@ -1,14 +1,14 @@
 import { Route } from 'react-router'
 
-import { NotificationTemplateConfigForm } from '@/pages/notificationTemplateConfigs/NotificationTemplateConfigForm'
-import { NotificationTemplateConfigList } from '@/pages/notificationTemplateConfigs/NotificationTemplateConfigList'
-import { NotificationTemplateConfigShow } from '@/pages/notificationTemplateConfigs/NotificationTemplateConfigShow'
-import { NotificationTemplateForm } from '@/pages/notificationTemplates/NotificationTemplateForm'
-import { NotificationTemplateList } from '@/pages/notificationTemplates/NotificationTemplateList'
-import { NotificationTemplateShow } from '@/pages/notificationTemplates/NotificationTemplateShow'
-import { TemplateParameterForm } from '@/pages/templateParameters/TemplateParameterForm'
-import { TemplateParameterList } from '@/pages/templateParameters/TemplateParameterList'
-import { TemplateParameterShow } from '@/pages/templateParameters/TemplateParameterShow'
+import { NotificationTemplateConfigForm } from '@/pages/notification-template-configs/NotificationTemplateConfigForm'
+import { NotificationTemplateConfigList } from '@/pages/notification-template-configs/NotificationTemplateConfigList'
+import { NotificationTemplateConfigShow } from '@/pages/notification-template-configs/NotificationTemplateConfigShow'
+import { NotificationTemplateForm } from '@/pages/notification-templates/NotificationTemplateForm'
+import { NotificationTemplateList } from '@/pages/notification-templates/NotificationTemplateList'
+import { NotificationTemplateShow } from '@/pages/notification-templates/NotificationTemplateShow'
+import { TemplateParameterForm } from '@/pages/template-parameters/TemplateParameterForm'
+import { TemplateParameterList } from '@/pages/template-parameters/TemplateParameterList'
+import { TemplateParameterShow } from '@/pages/template-parameters/TemplateParameterShow'
 
 export const templatesRoutes = (
     <>
