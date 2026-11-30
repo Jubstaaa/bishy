@@ -7,20 +7,4 @@ export default defineConfig([
         tailwindEntry: 'src/app/globals.css',
         tsconfigRootDir: import.meta.dirname,
     }),
-    {
-        rules: {
-            'no-restricted-imports': [
-                'error',
-                {
-                    patterns: [
-                        {
-                            group: ['../../**'],
-                            message:
-                                'Import through the @/ alias instead of climbing two or more folders.',
-                        },
-                    ],
-                },
-            ],
-        },
-    },
 ])
