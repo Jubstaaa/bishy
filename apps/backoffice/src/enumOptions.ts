@@ -97,3 +97,14 @@ export const TRANSACTION_TYPES = [
     { label: t('backoffice.transactionTypes.buy'), value: 10 },
     { label: t('backoffice.transactionTypes.sell'), value: 11 },
 ]
+
+export const FORTUNE_WHEEL_TYPES = [
+    { label: t('backoffice.customerTabs.wheel.types.pass'), value: 0 },
+    { label: t('backoffice.customerTabs.wheel.types.reward'), value: 1 },
+    { label: t('backoffice.customerTabs.wheel.types.newSpinAdded'), value: 2 },
+]
+
+export const USER_NOTE_TYPES = [
+    { label: t('backoffice.customerTabs.notes.types.normal'), value: 0 },
+    { label: t('backoffice.customerTabs.notes.types.important'), value: 1 },
+]

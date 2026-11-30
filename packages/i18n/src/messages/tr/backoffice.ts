@@ -1,5 +1,6 @@
 import { backofficeAccess } from './backofficeAccess'
 import { backofficeContent } from './backofficeContent'
+import { backofficeCustomers } from './backofficeCustomers'
 import { backofficeImages } from './backofficeImages'
 import { backofficeLedger } from './backofficeLedger'
 import { backofficeMaster } from './backofficeMaster'
@@ -15,6 +16,7 @@ export const backoffice = {
     ...backofficeSupport,
     ...backofficeAccess,
     ...backofficeContent,
+    ...backofficeCustomers,
     ...backofficeTemplates,
     accounts: {
         columns: {
@@ -36,49 +38,6 @@ export const backoffice = {
         no: 'Hayır',
         notFound: 'Kayıt bulunamadı.',
         yes: 'Evet',
-    },
-    customers: {
-        blockStatus: {
-            adminManualBlock: 'Yönetici engeli',
-            fraudulentActivity: 'Dolandırıcılık',
-            inactiveAccount: 'Pasif hesap',
-            multipleWrongPassword: 'Çok sayıda hatalı şifre',
-            none: 'Yok',
-            suspiciousActivity: 'Şüpheli işlem',
-        },
-        columns: {
-            accountCode: 'Hesap kodu',
-            createDate: 'Kayıt tarihi',
-            email: 'E-posta',
-            name: 'Ad soyad',
-            phone: 'Telefon',
-            status: 'Durum',
-        },
-        edit: {
-            dialCode: 'Ülke kodu',
-            email: 'E-posta',
-            isBlocked: 'Hesap engelli',
-            name: 'Ad',
-            phone: 'Telefon',
-            surname: 'Soyad',
-            title: 'Müşteriyi düzenle',
-        },
-        filters: {
-            email: 'E-posta',
-            name: 'Ad soyad',
-            phone: 'Telefon',
-            status: 'Durum',
-        },
-        show: {
-            address: 'Adres',
-            birthday: 'Doğum tarihi',
-            blockStatus: 'Engel durumu',
-            city: 'Şehir',
-            identityNumber: 'Kimlik numarası',
-            isBlocked: 'Hesap engelli',
-            title: 'Müşteri detayı',
-        },
-        title: 'Müşteriler',
     },
     dashboard: {
         charts: {
@@ -173,6 +132,7 @@ export const backoffice = {
         smsTemplates: 'SMS şablonları',
         templateParameters: 'Şablon parametreleri',
         transactions: 'Hesap hareketleri',
+        uncompletedCustomers: 'Tamamlanmamış müşteriler',
         vposApplies: 'VPOS başvuruları',
     },
     userTypes: {

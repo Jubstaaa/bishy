@@ -13,54 +13,74 @@ import { DownloadButton } from './DownloadButton'
 import { LinkButton } from './LinkButton'
 import { PageHeader } from './PageHeader'
 
+export interface ListScope {
+    field: string
+    value: string
+}
+
 export function ResourceListPage<T extends BaseRecord>({
     basePath,
     columns,
     creatable = false,
+    embedded = false,
     filtersCollapsed = false,
     list,
     resource,
+    scope,
     title,
 }: {
-    basePath: string
+    basePath?: string
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- TanStack Table types column arrays that mix value types with any
     columns: ColumnDef<T, any>[]
     creatable?: boolean
+    embedded?: boolean
     filtersCollapsed?: boolean
     list?: ListOperation
     resource: string
+    scope?: ListScope
     title: string
 }) {
-    const tableProps = useDataTable<T>({ columns, resource })
+    const tableProps = useDataTable<T>({
+        columns,
+        resource,
+        ...(scope ? { permanentFilters: [scope] } : {}),
+    })
     return (
         <div className="flex flex-col gap-6">
-            <PageHeader
-                actions={
-                    <>
-                        {list?.download ? (
-                            <DownloadButton
-                                download={list.download}
-                                query={tableQuery(list, tableProps.table)}
-                            />
-                        ) : null}
-                        {creatable ? (
-                            <CanAccess action="create" resource={resource}>
-                                <LinkButton
-                                    to={`${basePath}/create`}
-                                    variant="default">
-                                    {t('dashboard.record.create')}
-                                </LinkButton>
-                            </CanAccess>
-                        ) : null}
-                    </>
-                }
-                title={title}
-            />
+            {embedded ? null : (
+                <PageHeader
+                    actions={
+                        <>
+                            {list?.download ? (
+                                <DownloadButton
+                                    download={list.download}
+                                    query={tableQuery(list, tableProps.table)}
+                                />
+                            ) : null}
+                            {creatable ? (
+                                <CanAccess action="create" resource={resource}>
+                                    <LinkButton
+                                        to={`${basePath ?? ''}/create`}
+                                        variant="default">
+                                        {t('dashboard.record.create')}
+                                    </LinkButton>
+                                </CanAccess>
+                            ) : null}
+                        </>
+                    }
+                    title={title}
+                />
+            )}
             <DataTable
                 {...tableProps}
                 filtersCollapsed={filtersCollapsed}
                 label={title}
-                rowHref={({ id }) => `${basePath}/show/${String(id)}`}
+                {...(basePath
+                    ? {
+                          rowHref: ({ id }: T) =>
+                              `${basePath}/show/${String(id)}`,
+                      }
+                    : {})}
             />
         </div>
     )

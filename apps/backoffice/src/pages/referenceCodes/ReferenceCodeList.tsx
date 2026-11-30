@@ -3,6 +3,7 @@ import type { EmployeeGetReferenceCodesViewModel } from '@bishy/api'
 import {
     formatDateTime,
     formatMoney,
+    type ListScope,
     ResourceListPage,
     StatusChip,
     statusFilter,
@@ -50,13 +51,14 @@ const columns = [
     }),
 ]
 
-export function ReferenceCodeList() {
+export function ReferenceCodeList({ scope }: { scope?: ListScope }) {
     return (
         <ResourceListPage<ReferenceCode>
             basePath="/reference-codes"
             columns={columns}
             creatable
             resource="referenceCodes"
+            {...(scope ? { embedded: true, scope } : {})}
             title={t('backoffice.referenceCodes.title')}
         />
     )

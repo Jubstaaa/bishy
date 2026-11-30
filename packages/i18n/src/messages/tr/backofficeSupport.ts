@@ -60,7 +60,16 @@ export const backofficeSupport = {
             customer: 'Müşteri',
             status: 'Durum',
         },
-        show: { reply: 'Yanıtla', title: 'Geri bildirim detayı' },
+        show: {
+            defaultResponseConfirmDescription:
+                'Hazır yanıt müşteriye bildirim olarak gönderilir ve geri alınamaz.',
+            defaultResponseConfirmLabel: 'Hazır yanıtı gönder',
+            defaultResponseConfirmTitle: 'Hazır yanıt gönderilsin mi?',
+            reply: 'Yanıtla',
+            sendDefaultResponse: 'Hazır yanıt gönder',
+            sendSms: 'SMS gönder',
+            title: 'Geri bildirim detayı',
+        },
         status: { inProgress: 'Bekliyor', resolved: 'Yanıtlandı' },
         title: 'Geri bildirimler',
     },

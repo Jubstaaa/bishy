@@ -5,19 +5,25 @@ import { formatDateTime, RecordActions, ShowPage } from '@bishy/dashboard'
 import { t } from '@/copy'
 import { FEEDBACK_STATUSES } from '@/enumOptions'
 import { OptionBadge } from '@/OptionBadge'
+import { FeedbackReplyActions } from '@/pages/feedbacks/FeedbackReplyActions'
 
 export function FeedbackShow() {
     return (
         <ShowPage<EmployeeGetFeedbackByIdViewModel>
-            actions={({ feedbackStatus, id }) => (
-                <RecordActions
-                    basePath="/feedbacks"
-                    deletable
-                    editable={feedbackStatus === 0}
-                    editLabel={t('backoffice.feedbacks.show.reply')}
-                    id={id}
-                    resource="feedbacks"
-                />
+            actions={feedback => (
+                <>
+                    <RecordActions
+                        basePath="/feedbacks"
+                        deletable
+                        editable={feedback.feedbackStatus === 0}
+                        editLabel={t('backoffice.feedbacks.show.reply')}
+                        id={feedback.id}
+                        resource="feedbacks"
+                    />
+                    {feedback.feedbackStatus === 0 ? (
+                        <FeedbackReplyActions feedback={feedback} />
+                    ) : null}
+                </>
             )}
             items={feedback => [
                 {

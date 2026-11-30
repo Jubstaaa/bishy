@@ -1,15 +1,17 @@
 import type { BaseRecord, HttpError } from '@refinedev/core'
 import type { z } from 'zod'
 
+import { employeeCustomerGetPermissionsOptions } from '@bishy/api'
 import { zEmployeeUpdateCustomerModel } from '@bishy/api/schemas'
 import {
-    CarriedFormField,
+    CheckboxGroupFormField,
     FormPage,
     SwitchFormField,
     TextFormField,
 } from '@bishy/dashboard'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from '@refinedev/react-hook-form'
+import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
 
@@ -24,6 +26,14 @@ export function CustomerEdit() {
         refineCoreProps: { redirect: 'show', resource: 'customers' },
         resolver: zodResolver(zEmployeeUpdateCustomerModel),
     })
+    const { data } = useQuery(employeeCustomerGetPermissionsOptions())
+    const groups = (data ?? []).map(group => ({
+        label: group.name,
+        options: group.permissions.map(permission => ({
+            label: permission.name,
+            value: permission.id,
+        })),
+    }))
     return (
         <FormPage
             isLoading={query?.isLoading ?? false}
@@ -58,7 +68,12 @@ export function CustomerEdit() {
                 label={t('backoffice.customers.edit.email')}
                 name="email"
             />
-            <CarriedFormField control={control} name="permissions" />
+            <CheckboxGroupFormField
+                control={control}
+                groups={groups}
+                label={t('backoffice.customers.edit.permissions')}
+                name="permissions"
+            />
             <SwitchFormField
                 control={control}
                 label={t('backoffice.customers.edit.isBlocked')}

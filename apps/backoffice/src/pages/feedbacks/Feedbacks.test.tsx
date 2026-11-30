@@ -48,12 +48,52 @@ describe('feedbacks', () => {
         expect(body).toEqual({ response: 'Sorunu giderdik.' })
     })
 
+    it('sends the default response only after the confirmation', async () => {
+        let body: unknown
+        app.server.use(
+            http.put(
+                `${API_URL}/Employee/Feedbacks/:id`,
+                async ({ request }) => {
+                    body = await request.json()
+                    return new HttpResponse(null, { status: 204 })
+                }
+            )
+        )
+        app.mock.state.signedIn = true
+        app.open('/feedbacks/show/f1000000-0000-4000-8000-000000000001')
+
+        await userEvent.click(
+            await screen.findByRole('button', { name: 'Hazır yanıt gönder' })
+        )
+        const dialog = await screen.findByRole('alertdialog', {
+            name: 'Hazır yanıt gönderilsin mi?',
+        })
+        expect(body).toBeUndefined()
+        await userEvent.click(
+            within(dialog).getByRole('button', { name: 'Hazır yanıtı gönder' })
+        )
+
+        await screen.findByText('Geri bildirim detayı')
+        expect(body).toEqual({ response: null })
+    })
+
+    it('links to the SMS form of the customer', async () => {
+        app.mock.state.signedIn = true
+        app.open('/feedbacks/show/f1000000-0000-4000-8000-000000000001')
+
+        const link = await screen.findByRole('link', { name: 'SMS gönder' })
+        expect(link.getAttribute('href')).toBe(
+            '/customers/show/c0000000-0000-4000-8000-000000000000/sms/create'
+        )
+    })
+
     it('offers no reply once the feedback is resolved', async () => {
         app.mock.state.signedIn = true
         app.open('/feedbacks/show/f1000000-0000-4000-8000-000000000002')
 
         expect(await screen.findByText('Beğenmene sevindik.')).toBeTruthy()
         expect(screen.queryByRole('link', { name: 'Yanıtla' })).toBeNull()
+        expect(screen.queryByRole('link', { name: 'SMS gönder' })).toBeNull()
     })
 
     it('deletes a feedback after the confirmation', async () => {

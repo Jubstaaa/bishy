@@ -50,6 +50,22 @@ const columns = [
     column.accessor('accountCode', {
         enableSorting: false,
         header: t('backoffice.customers.columns.accountCode'),
+        meta: {
+            filter: {
+                kind: 'text',
+                label: t('backoffice.customers.filters.accountCode'),
+            },
+        },
+    }),
+    column.accessor('identityNumber', {
+        enableSorting: false,
+        header: t('backoffice.customers.columns.identityNumber'),
+        meta: {
+            filter: {
+                kind: 'text',
+                label: t('backoffice.customers.filters.identityNumber'),
+            },
+        },
     }),
     column.accessor('status', {
         cell: info => <StatusChip status={info.getValue()} />,

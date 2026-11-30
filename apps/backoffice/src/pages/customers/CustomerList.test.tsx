@@ -40,6 +40,39 @@ describe('customer list', () => {
         expect(screen.queryByText('musteri0@bishy.example')).toBeNull()
     })
 
+    it('filters by identity number and account code on the server', async () => {
+        const queries: URLSearchParams[] = []
+        app.server.use(
+            http.get(`${API_URL}/Employee/Customers`, ({ request }) => {
+                queries.push(new URL(request.url).searchParams)
+                return HttpResponse.json({
+                    hasNextPage: false,
+                    itemCount: 0,
+                    items: [],
+                    maxPageCount: 0,
+                    pageIndex: 1,
+                })
+            })
+        )
+        app.mock.state.signedIn = true
+        app.open('/customers')
+        await screen.findByText('Kayıt bulunamadı')
+
+        await userEvent.type(
+            screen.getByRole('searchbox', { name: 'Kimlik numarası' }),
+            '10000000001{Enter}'
+        )
+        await userEvent.type(
+            screen.getByRole('searchbox', { name: 'Hesap kodu' }),
+            '1000000001{Enter}'
+        )
+
+        await screen.findByText('Kayıt bulunamadı')
+        const last = queries.at(-1)
+        expect(last?.get('IdentityNumberQuery')).toBe('10000000001')
+        expect(last?.get('AccountCodeQuery')).toBe('1000000001')
+    })
+
     it('sorts by the registration date through the API', async () => {
         const queries: URLSearchParams[] = []
         app.server.use(
