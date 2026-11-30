@@ -26,7 +26,11 @@ const LATEST_COUNT = 8
 const POLL_MS = 60_000
 const MAX_SHOWN_COUNT = 99
 
-export function NotificationBell({ allPath }: { allPath?: string }) {
+export function NotificationBell({
+    allPath,
+}: {
+    allPath?: string | undefined
+}) {
     const queryClient = useQueryClient()
     const { data: unread = 0 } = useQuery({
         ...commonNotificationGetUnreadNotificationCountOptions(),

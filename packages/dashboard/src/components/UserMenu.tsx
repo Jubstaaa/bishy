@@ -29,7 +29,7 @@ export function UserMenu({
 }: {
     identity: undefined | UserIdentity
     onLogout: () => void
-    profilePath?: string
+    profilePath?: string | undefined
 }) {
     const name = identity?.name ?? ''
     return (

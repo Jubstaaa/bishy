@@ -93,12 +93,8 @@ export function DashboardApp({
                                     <IdleLogout services={services} />
                                     <RefineLayout
                                         appName={appName}
-                                        {...(notificationsPath
-                                            ? { notificationsPath }
-                                            : {})}
-                                        {...(profilePath
-                                            ? { profilePath }
-                                            : {})}>
+                                        notificationsPath={notificationsPath}
+                                        profilePath={profilePath}>
                                         <CanAccess fallback={<ForbiddenPage />}>
                                             <Outlet />
                                         </CanAccess>

@@ -28,8 +28,8 @@ export function RefineLayout({
 }: {
     appName: string
     children: ReactNode
-    notificationsPath?: string
-    profilePath?: string
+    notificationsPath?: string | undefined
+    profilePath?: string | undefined
 }) {
     const { data: identity } = useGetIdentity<UserIdentity>()
     const { mutate: logout } = useLogout()
@@ -40,17 +40,13 @@ export function RefineLayout({
             navigation={variant => <RefineNavigation variant={variant} />}
             userMenu={
                 <>
-                    <NotificationBell
-                        {...(notificationsPath
-                            ? { allPath: notificationsPath }
-                            : {})}
-                    />
+                    <NotificationBell allPath={notificationsPath} />
                     <UserMenu
                         identity={identity}
                         onLogout={() => {
                             logout()
                         }}
-                        {...(profilePath ? { profilePath } : {})}
+                        profilePath={profilePath}
                     />
                 </>
             }>
