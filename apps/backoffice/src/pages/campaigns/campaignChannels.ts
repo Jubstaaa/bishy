@@ -1,6 +1,6 @@
 import { t } from '@/copy'
 
-export const SMS_CHANNEL = 0
+const SMS_CHANNEL = 0
 export const NOTIFICATION_CHANNEL = 1
 
 export const CAMPAIGN_CHANNELS = [
