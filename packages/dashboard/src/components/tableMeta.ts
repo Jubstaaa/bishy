@@ -1,6 +1,7 @@
 import '@tanstack/react-table'
 
 export type FilterMeta =
+    | { kind: 'date'; label: string }
     | { kind: 'select'; label: string; options: FilterOption[] }
     | { kind: 'text'; label: string }
 

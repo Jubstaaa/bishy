@@ -1,13 +1,12 @@
 import type { SortDescriptor } from '@heroui/react'
 
-import { Button, EmptyState, Table as HeroTable, Skeleton } from '@heroui/react'
+import { Table as HeroTable, Skeleton } from '@heroui/react'
 import { flexRender, type Table } from '@tanstack/react-table'
-import { RefreshCw } from 'lucide-react'
 
-import { t } from '../copy'
 import { DataTableColumnMenu } from './DataTableColumnMenu'
 import { DataTableFilters } from './DataTableFilters'
 import { DataTablePagination } from './DataTablePagination'
+import { StateMessage } from './StateMessage'
 
 export interface DataTableProps<T> {
     isError: boolean
@@ -78,7 +77,7 @@ export function DataTable<T>({
                         </HeroTable.Header>
                         <HeroTable.Body
                             renderEmptyState={() => (
-                                <TableMessage
+                                <StateMessage
                                     isError={isError}
                                     onRetry={onRetry}
                                 />
@@ -125,33 +124,4 @@ function skeletonRows(columnCount: number, rowCount: number) {
             </HeroTable.Row>
         )
     })
-}
-
-function TableMessage({
-    isError,
-    onRetry,
-}: {
-    isError: boolean
-    onRetry: () => void
-}) {
-    return (
-        <EmptyState className="flex w-full flex-col items-center gap-2 py-10 text-center">
-            <p className="font-medium" role={isError ? 'alert' : 'status'}>
-                {t(isError ? 'dashboard.table.error' : 'dashboard.table.empty')}
-            </p>
-            <p className="text-sm text-muted">
-                {t(
-                    isError
-                        ? 'dashboard.table.errorHint'
-                        : 'dashboard.table.emptyHint'
-                )}
-            </p>
-            {isError ? (
-                <Button onPress={onRetry} variant="secondary">
-                    <RefreshCw size={16} />
-                    {t('dashboard.table.retry')}
-                </Button>
-            ) : null}
-        </EmptyState>
-    )
 }

@@ -14,6 +14,7 @@
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {
+        "@bishy/api": "workspace:*",
         "@bishy/auth": "workspace:*",
         "@bishy/i18n": "workspace:*",
         "@bishy/ui": "workspace:*",

@@ -13,13 +13,15 @@ import routerProvider, {
 import { type ReactNode, useMemo } from 'react'
 import { BrowserRouter, Outlet, Route, Routes } from 'react-router'
 
+import type { DashboardServices } from './services'
+
 import { DashboardProviders } from '../components/DashboardProviders'
 import { ForbiddenPage } from '../pages/ForbiddenPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { createI18nProvider } from '../refine/i18nProvider'
 import { createNotificationProvider } from '../refine/notificationProvider'
 import { RefineLayout, RefineLoginPage } from '../refine/RefineShell'
-import { type DashboardServices, LOGIN_PATH } from './services'
+import { LOGIN_PATH } from '../session/paths'
 
 const notificationProvider = createNotificationProvider()
 

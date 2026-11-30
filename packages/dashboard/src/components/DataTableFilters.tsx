@@ -1,6 +1,14 @@
 import type { Column, Table } from '@tanstack/react-table'
 
-import { Button, Label, ListBox, SearchField, Select } from '@heroui/react'
+import {
+    Button,
+    Input,
+    Label,
+    ListBox,
+    SearchField,
+    Select,
+    TextField,
+} from '@heroui/react'
 import { X } from 'lucide-react'
 import { useState } from 'react'
 
@@ -53,7 +61,31 @@ function ColumnFilter<T>({ column }: { column: Column<T> }) {
         )
     if (meta?.kind === 'text')
         return <TextFilter column={column} label={meta.label} />
+    if (meta?.kind === 'date')
+        return <DateFilter column={column} label={meta.label} />
     return null
+}
+
+function DateFilter<T>({
+    column,
+    label,
+}: {
+    column: Column<T>
+    label: string
+}) {
+    const current = column.getFilterValue()
+    return (
+        <TextField
+            name={column.id}
+            onChange={value => {
+                column.setFilterValue(value === '' ? undefined : value)
+            }}
+            type="date"
+            value={typeof current === 'string' ? current : ''}>
+            <Label>{label}</Label>
+            <Input className="w-44" />
+        </TextField>
+    )
 }
 
 function SelectFilter<T>({

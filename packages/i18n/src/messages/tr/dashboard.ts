@@ -30,6 +30,26 @@ export const dashboard = {
         description: 'Aradığın sayfa bulunamadı.',
         title: 'Sayfa bulunamadı',
     },
+    password: {
+        current: 'Mevcut şifre',
+        mismatch: 'Şifreler eşleşmiyor.',
+        new: 'Yeni şifre',
+        required: 'Bu alan zorunlu.',
+        submit: 'Şifreyi değiştir',
+        success: 'Şifren güncellendi.',
+        title: 'Şifreni değiştir',
+        verify: 'Yeni şifre (tekrar)',
+    },
+    pin: {
+        current: 'Mevcut PIN',
+        format: 'PIN 6 haneli olmalı.',
+        mismatch: 'PIN kodları eşleşmiyor.',
+        new: 'Yeni PIN',
+        submit: 'PIN kodunu değiştir',
+        success: 'PIN kodun güncellendi.',
+        title: 'PIN kodunu değiştir',
+        verify: 'Yeni PIN (tekrar)',
+    },
     shell: {
         actions: {
             create: 'Oluştur',

@@ -19,9 +19,9 @@ import type { ResourceMap } from '../refine/resources'
 
 import { createAccessControlProvider } from '../refine/accessControl'
 import { createResourceDataProvider } from '../refine/dataProvider'
+import { LOGIN_PATH } from '../session/paths'
 
 const HOME_PATH = '/'
-export const LOGIN_PATH = '/login'
 
 export interface DashboardServices extends SessionServices {
     accessControlProvider: AccessControlProvider

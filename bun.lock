@@ -226,6 +226,7 @@
       "name": "@bishy/dashboard",
       "version": "0.0.0",
       "dependencies": {
+        "@bishy/api": "workspace:*",
         "@bishy/auth": "workspace:*",
         "@bishy/i18n": "workspace:*",
         "@bishy/ui": "workspace:*",

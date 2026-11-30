@@ -21,3 +21,24 @@ export function formatMoney(value: number, currency = 'TRY'): string {
 export function formatNumber(value: number): string {
     return number.format(value)
 }
+
+const amount = new Intl.NumberFormat(LOCALE, {
+    maximumFractionDigits: 2,
+    minimumFractionDigits: 2,
+})
+
+export interface CurrencyDisplay {
+    isSymbolOnRight: boolean
+    symbol: string
+}
+
+export function formatAmount(
+    value: number,
+    { isSymbolOnRight, symbol }: CurrencyDisplay
+): string {
+    const digits = amount.format(Math.abs(value))
+    const sign = value < 0 ? '-' : ''
+    return isSymbolOnRight
+        ? `${sign}${digits} ${symbol}`
+        : `${sign}${symbol}${digits}`
+}
