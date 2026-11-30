@@ -1,12 +1,12 @@
 import type { EmployeeGetUserNotesViewModel } from '@bishy/api'
 
 import {
-    Button,
     ConfirmDialog,
     formatDateTime,
     LinkButton,
     ResourceListPage,
 } from '@bishy/dashboard'
+import { Button } from '@bishy/ui/kit'
 import { CanAccess, useDelete } from '@refinedev/core'
 import { createColumnHelper } from '@tanstack/react-table'
 
@@ -27,7 +27,7 @@ function DeleteNote({ id }: { id: string }) {
                     remove({ id, resource: 'userNotes' })
                 }}
                 title={t('backoffice.customerTabs.notes.confirmDelete')}>
-                <Button size="sm" variant="destructive">
+                <Button color="primary-destructive" size="sm">
                     {t('dashboard.record.delete')}
                 </Button>
             </ConfirmDialog>
