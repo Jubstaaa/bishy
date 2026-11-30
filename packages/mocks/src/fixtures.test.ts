@@ -9,12 +9,16 @@ import {
     zCustomerTransactionGetTransactionsResponse,
     zCustomerUserGetUserProfileResponse,
     zEmployeeAccountGetAccountsResponse,
+    zEmployeeCallRequestGetCallRequestsResponse,
+    zEmployeeContactGetContactsResponse,
     zEmployeeCurrencyGetCurrenciesResponse,
     zEmployeeCustomerGetCustomerByIdResponse,
     zEmployeeCustomerGetCustomersResponse,
+    zEmployeeFeedbackGetFeedbacksResponse,
     zEmployeeReferenceCodeGetReferenceCodesResponse,
     zEmployeeReportGetDashboardInfoResponse,
     zEmployeeUserGetUserProfileResponse,
+    zEmployeeVposApplyGetVposAppliesResponse,
 } from '@bishy/api/schemas'
 import { describe, expect, it } from 'vitest'
 
@@ -37,6 +41,12 @@ import {
     employeeProfile,
     referenceCodes,
 } from './fixtures'
+import {
+    callRequests,
+    contacts,
+    feedbacks,
+    vposApplies,
+} from './supportFixtures'
 
 function page<T>(items: T[]) {
     return {
@@ -75,6 +85,18 @@ describe('fixtures against the generated response schemas', () => {
             zEmployeeReferenceCodeGetReferenceCodesResponse,
             page(referenceCodes),
         ],
+        ['feedbacks', zEmployeeFeedbackGetFeedbacksResponse, page(feedbacks)],
+        [
+            'call requests',
+            zEmployeeCallRequestGetCallRequestsResponse,
+            page(callRequests),
+        ],
+        [
+            'VPOS applications',
+            zEmployeeVposApplyGetVposAppliesResponse,
+            page(vposApplies),
+        ],
+        ['contacts', zEmployeeContactGetContactsResponse, page(contacts)],
         [
             'customer profile',
             zCustomerUserGetUserProfileResponse,

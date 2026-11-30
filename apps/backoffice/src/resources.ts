@@ -1,15 +1,26 @@
 import {
     employeeAccountGetAccountById,
     employeeAccountGetAccounts,
+    employeeCallRequestCallRequests,
+    employeeCallRequestGetCallRequestById,
+    employeeCallRequestGetCallRequests,
+    employeeContactGetContactById,
+    employeeContactGetContacts,
     employeeCurrencyGetCurrencies,
     employeeCustomerGetCustomerById,
     employeeCustomerGetCustomers,
     employeeCustomerUpdateCustomer,
+    employeeFeedbackDeleteFeedback,
+    employeeFeedbackGetFeedbackById,
+    employeeFeedbackGetFeedbacks,
+    employeeFeedbackUpdateFeedback,
     employeeReferenceCodeCreateReferenceCode,
     employeeReferenceCodeDeleteReferenceCode,
     employeeReferenceCodeGetReferenceCodeById,
     employeeReferenceCodeGetReferenceCodes,
     employeeReferenceCodeUpdateReferenceCode,
+    employeeVposApplyGetVposApplies,
+    employeeVposApplyGetVposApplyById,
 } from '@bishy/api'
 import { defineResources } from '@bishy/dashboard'
 
@@ -26,6 +37,40 @@ export const resources = defineResources({
         permissions: {
             list: 'DisplayAccount',
             show: 'DisplayAccountDetail',
+        },
+    },
+    callRequests: {
+        list: {
+            call: employeeCallRequestGetCallRequests,
+            filters: {
+                callRequestStatus: 'CallRequestStatus',
+                name: 'FullNameQuery',
+                phone: 'PhoneQuery',
+            },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeCallRequestGetCallRequestById,
+        permissions: {
+            edit: 'UpdateCallRequest',
+            list: 'DisplayCallRequest',
+            show: 'DisplayCallRequestDetail',
+        },
+        update: employeeCallRequestCallRequests,
+    },
+    contacts: {
+        list: {
+            call: employeeContactGetContacts,
+            filters: {
+                email: 'EmailQuery',
+                name: 'FullNameQuery',
+                subject: 'SubjectQuery',
+            },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeContactGetContactById,
+        permissions: {
+            list: 'DisplayContact',
+            show: 'DisplayContactDetail',
         },
     },
     currencies: {
@@ -52,6 +97,26 @@ export const resources = defineResources({
         update: employeeCustomerUpdateCustomer,
     },
     dashboard: { permissions: { list: 'DisplayDashboardReports' } },
+    feedbacks: {
+        list: {
+            call: employeeFeedbackGetFeedbacks,
+            filters: {
+                accountCode: 'AccountCodeQuery',
+                customer: 'FullNameQuery',
+                feedbackStatus: 'FeedbackStatus',
+            },
+            sorts: { date: 'CreateDate' },
+        },
+        one: employeeFeedbackGetFeedbackById,
+        permissions: {
+            delete: 'DeleteFeedback',
+            edit: 'UpdateFeedback',
+            list: 'DisplayFeedback',
+            show: 'DisplayFeedbackDetail',
+        },
+        remove: employeeFeedbackDeleteFeedback,
+        update: employeeFeedbackUpdateFeedback,
+    },
     referenceCodes: {
         create: employeeReferenceCodeCreateReferenceCode,
         list: {
@@ -69,5 +134,17 @@ export const resources = defineResources({
         },
         remove: employeeReferenceCodeDeleteReferenceCode,
         update: employeeReferenceCodeUpdateReferenceCode,
+    },
+    vposApplies: {
+        list: {
+            call: employeeVposApplyGetVposApplies,
+            filters: { company: 'CompanyNameQuery', name: 'FullNameQuery' },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeVposApplyGetVposApplyById,
+        permissions: {
+            list: 'DisplayVposApply',
+            show: 'DisplayVposApplyDetail',
+        },
     },
 })

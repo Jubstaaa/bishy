@@ -1,56 +1,26 @@
 import type { EmployeeGetReferenceCodeByIdViewModel } from '@bishy/api'
 
 import {
-    ConfirmDialog,
     formatDateTime,
     formatMoney,
-    LinkButton,
+    RecordActions,
     ShowPage,
     StatusChip,
 } from '@bishy/dashboard'
-import { Button } from '@bishy/ui/components/button'
-import { CanAccess, useDelete, useGo } from '@refinedev/core'
 
 import { t } from '@/copy'
 
-const LIST_PATH = '/reference-codes'
-
 export function ReferenceCodeShow() {
-    const { mutate: remove } = useDelete()
-    const go = useGo()
     return (
         <ShowPage<EmployeeGetReferenceCodeByIdViewModel>
             actions={({ id }) => (
-                <>
-                    <LinkButton to={LIST_PATH}>
-                        {t('backoffice.common.back')}
-                    </LinkButton>
-                    <CanAccess action="edit" resource="referenceCodes">
-                        <LinkButton to={`${LIST_PATH}/edit/${id}`}>
-                            {t('backoffice.common.edit')}
-                        </LinkButton>
-                    </CanAccess>
-                    <CanAccess action="delete" resource="referenceCodes">
-                        <ConfirmDialog
-                            onConfirm={() => {
-                                remove(
-                                    { id, resource: 'referenceCodes' },
-                                    {
-                                        onSuccess: () => {
-                                            go({
-                                                to: LIST_PATH,
-                                                type: 'replace',
-                                            })
-                                        },
-                                    }
-                                )
-                            }}>
-                            <Button variant="destructive">
-                                {t('backoffice.common.delete')}
-                            </Button>
-                        </ConfirmDialog>
-                    </CanAccess>
-                </>
+                <RecordActions
+                    basePath="/reference-codes"
+                    deletable
+                    editable
+                    id={id}
+                    resource="referenceCodes"
+                />
             )}
             items={code => [
                 {

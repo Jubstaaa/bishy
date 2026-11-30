@@ -54,6 +54,12 @@ export const dashboard = {
         title: 'PIN kodunu değiştir',
         verify: 'Yeni PIN (tekrar)',
     },
+    record: {
+        back: 'Listeye dön',
+        create: 'Yeni kayıt',
+        delete: 'Sil',
+        edit: 'Düzenle',
+    },
     shell: {
         actions: {
             create: 'Oluştur',

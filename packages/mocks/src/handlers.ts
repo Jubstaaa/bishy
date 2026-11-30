@@ -24,6 +24,13 @@ import {
     paginate,
     type Path,
 } from './helpers'
+import {
+    callRequests,
+    contacts,
+    feedbacks,
+    vposApplies,
+} from './supportFixtures'
+import { supportHandlers } from './supportHandlers'
 
 export type { MockApiState } from './state'
 
@@ -36,11 +43,15 @@ export interface MockApi {
 export function createMockApi(baseUrl: string): MockApi {
     const initialState = (): MockApiState => ({
         accessExpired: false,
+        callRequests: structuredClone(callRequests),
+        contacts: structuredClone(contacts),
+        feedbacks: structuredClone(feedbacks),
         notifications: [...notifications],
         permissions: [...employeeProfile.permissions],
         referenceCodes: [...referenceCodes],
         refreshable: true,
         signedIn: false,
+        vposApplies: structuredClone(vposApplies),
     })
     const state = initialState()
     const path: Path = suffix => `${baseUrl}${suffix}`
@@ -56,6 +67,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...brandHandlers(path, guarded, state),
             ...customerHandlers(path, guarded),
             ...referenceCodeHandlers(path, state),
+            ...supportHandlers(path, guarded, state),
         ],
         reset: () => {
             Object.assign(state, initialState())

@@ -16,7 +16,6 @@
         "@bishy/api": "workspace:*",
         "@bishy/dashboard": "workspace:*",
         "@bishy/i18n": "workspace:*",
-        "@bishy/ui": "workspace:*",
         "@hookform/resolvers": "^7.0.9",
         "@refinedev/core": "^5.0.12",
         "@refinedev/react-hook-form": "^5.0.4",

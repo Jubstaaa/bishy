@@ -1,0 +1,66 @@
+import type { EmployeeGetFeedbacksViewModel } from '@bishy/api'
+
+import { formatDateTime, ResourceListPage } from '@bishy/dashboard'
+import { createColumnHelper } from '@tanstack/react-table'
+
+import { t } from '@/copy'
+import { FEEDBACK_STATUSES } from '@/enumOptions'
+import { OptionBadge } from '@/OptionBadge'
+
+type Feedback = EmployeeGetFeedbacksViewModel
+
+const column = createColumnHelper<Feedback>()
+
+const columns = [
+    column.accessor(row => `${row.customerName} ${row.customerSurname}`, {
+        enableSorting: false,
+        header: t('backoffice.feedbacks.columns.customer'),
+        id: 'customer',
+        meta: {
+            filter: {
+                kind: 'text',
+                label: t('backoffice.feedbacks.filters.customer'),
+            },
+        },
+    }),
+    column.accessor('customerAccountCode', {
+        enableSorting: false,
+        header: t('backoffice.feedbacks.columns.accountCode'),
+        id: 'accountCode',
+        meta: {
+            filter: {
+                kind: 'text',
+                label: t('backoffice.feedbacks.filters.accountCode'),
+            },
+        },
+    }),
+    column.accessor('feedbackStatus', {
+        cell: info => (
+            <OptionBadge options={FEEDBACK_STATUSES} value={info.getValue()} />
+        ),
+        enableSorting: false,
+        header: t('backoffice.feedbacks.columns.feedbackStatus'),
+        meta: {
+            filter: {
+                kind: 'select',
+                label: t('backoffice.feedbacks.filters.status'),
+                options: FEEDBACK_STATUSES,
+            },
+        },
+    }),
+    column.accessor('date', {
+        cell: info => formatDateTime(info.getValue()),
+        header: t('backoffice.feedbacks.columns.date'),
+    }),
+]
+
+export function FeedbackList() {
+    return (
+        <ResourceListPage<Feedback>
+            basePath="/feedbacks"
+            columns={columns}
+            resource="feedbacks"
+            title={t('backoffice.feedbacks.title')}
+        />
+    )
+}

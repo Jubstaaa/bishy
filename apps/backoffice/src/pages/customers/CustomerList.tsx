@@ -1,12 +1,10 @@
 import type { EmployeeGetCustomersViewModel } from '@bishy/api'
 
 import {
-    DataTable,
     formatDateTime,
-    PageHeader,
+    ResourceListPage,
     StatusChip,
     statusFilter,
-    useDataTable,
 } from '@bishy/dashboard'
 import { createColumnHelper } from '@tanstack/react-table'
 
@@ -67,18 +65,12 @@ const columns = [
 ]
 
 export function CustomerList() {
-    const tableProps = useDataTable<Customer>({
-        columns,
-        resource: 'customers',
-    })
     return (
-        <div className="flex flex-col gap-6">
-            <PageHeader title={t('backoffice.customers.title')} />
-            <DataTable
-                {...tableProps}
-                label={t('backoffice.customers.title')}
-                rowHref={({ id }) => `/customers/show/${id}`}
-            />
-        </div>
+        <ResourceListPage<Customer>
+            basePath="/customers"
+            columns={columns}
+            resource="customers"
+            title={t('backoffice.customers.title')}
+        />
     )
 }

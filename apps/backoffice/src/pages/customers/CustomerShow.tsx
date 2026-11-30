@@ -2,11 +2,10 @@ import type { EmployeeGetCustomerByIdViewModel } from '@bishy/api'
 
 import {
     formatDateTime,
-    LinkButton,
+    RecordActions,
     ShowPage,
     StatusChip,
 } from '@bishy/dashboard'
-import { CanAccess } from '@refinedev/core'
 
 import { t } from '@/copy'
 
@@ -23,18 +22,12 @@ export function CustomerShow() {
     return (
         <ShowPage<EmployeeGetCustomerByIdViewModel>
             actions={({ id }) => (
-                <>
-                    <LinkButton to="/customers">
-                        {t('backoffice.common.back')}
-                    </LinkButton>
-                    <CanAccess action="edit" resource="customers">
-                        <LinkButton
-                            to={`/customers/edit/${id}`}
-                            variant="default">
-                            {t('backoffice.common.edit')}
-                        </LinkButton>
-                    </CanAccess>
-                </>
+                <RecordActions
+                    basePath="/customers"
+                    editable
+                    id={id}
+                    resource="customers"
+                />
             )}
             items={customer => [
                 {
