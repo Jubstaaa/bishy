@@ -1,26 +1,90 @@
+import { lazyPage } from '@bishy/dashboard'
 import { Route } from 'react-router'
 
-import { CustomerAccounts } from '@/pages/customer-tabs/CustomerAccounts'
-import { CustomerAuthorizationAttempts } from '@/pages/customer-tabs/CustomerAuthorizationAttempts'
-import { CustomerBankAccounts } from '@/pages/customer-tabs/CustomerBankAccounts'
-import { CustomerCards } from '@/pages/customer-tabs/CustomerCards'
-import { CustomerFeedbacks } from '@/pages/customer-tabs/CustomerFeedbacks'
-import { CustomerNoteCreate } from '@/pages/customer-tabs/CustomerNoteCreate'
-import { CustomerNotes } from '@/pages/customer-tabs/CustomerNotes'
-import { CustomerNotifications } from '@/pages/customer-tabs/CustomerNotifications'
-import { CustomerReferenceCodes } from '@/pages/customer-tabs/CustomerReferenceCodes'
-import { CustomerSms } from '@/pages/customer-tabs/CustomerSms'
-import { CustomerWheelSpins } from '@/pages/customer-tabs/CustomerWheelSpins'
-import { CustomerEdit } from '@/pages/customers/CustomerEdit'
-import { CustomerGeneral } from '@/pages/customers/CustomerGeneral'
-import { CustomerLayout } from '@/pages/customers/CustomerLayout'
-import { CustomerList } from '@/pages/customers/CustomerList'
-import { CustomerPermissions } from '@/pages/customers/CustomerPermissions'
-import { NotificationCreate } from '@/pages/messaging/NotificationCreate'
-import { SmsCreate } from '@/pages/messaging/SmsCreate'
-import { UncompletedCustomerList } from '@/pages/uncompleted-customers/UncompletedCustomerList'
-import { UncompletedCustomerShow } from '@/pages/uncompleted-customers/UncompletedCustomerShow'
-import { UncompletedNoteCreate } from '@/pages/uncompleted-customers/UncompletedNoteCreate'
+const CustomerAccounts = lazyPage(
+    () => import('@/pages/customer-tabs/CustomerAccounts'),
+    'CustomerAccounts'
+)
+const CustomerAuthorizationAttempts = lazyPage(
+    () => import('@/pages/customer-tabs/CustomerAuthorizationAttempts'),
+    'CustomerAuthorizationAttempts'
+)
+const CustomerBankAccounts = lazyPage(
+    () => import('@/pages/customer-tabs/CustomerBankAccounts'),
+    'CustomerBankAccounts'
+)
+const CustomerCards = lazyPage(
+    () => import('@/pages/customer-tabs/CustomerCards'),
+    'CustomerCards'
+)
+const CustomerFeedbacks = lazyPage(
+    () => import('@/pages/customer-tabs/CustomerFeedbacks'),
+    'CustomerFeedbacks'
+)
+const CustomerNoteCreate = lazyPage(
+    () => import('@/pages/customer-tabs/CustomerNoteCreate'),
+    'CustomerNoteCreate'
+)
+const CustomerNotes = lazyPage(
+    () => import('@/pages/customer-tabs/CustomerNotes'),
+    'CustomerNotes'
+)
+const CustomerNotifications = lazyPage(
+    () => import('@/pages/customer-tabs/CustomerNotifications'),
+    'CustomerNotifications'
+)
+const CustomerReferenceCodes = lazyPage(
+    () => import('@/pages/customer-tabs/CustomerReferenceCodes'),
+    'CustomerReferenceCodes'
+)
+const CustomerSms = lazyPage(
+    () => import('@/pages/customer-tabs/CustomerSms'),
+    'CustomerSms'
+)
+const CustomerWheelSpins = lazyPage(
+    () => import('@/pages/customer-tabs/CustomerWheelSpins'),
+    'CustomerWheelSpins'
+)
+const CustomerEdit = lazyPage(
+    () => import('@/pages/customers/CustomerEdit'),
+    'CustomerEdit'
+)
+const CustomerGeneral = lazyPage(
+    () => import('@/pages/customers/CustomerGeneral'),
+    'CustomerGeneral'
+)
+const CustomerLayout = lazyPage(
+    () => import('@/pages/customers/CustomerLayout'),
+    'CustomerLayout'
+)
+const CustomerList = lazyPage(
+    () => import('@/pages/customers/CustomerList'),
+    'CustomerList'
+)
+const CustomerPermissions = lazyPage(
+    () => import('@/pages/customers/CustomerPermissions'),
+    'CustomerPermissions'
+)
+const NotificationCreate = lazyPage(
+    () => import('@/pages/messaging/NotificationCreate'),
+    'NotificationCreate'
+)
+const SmsCreate = lazyPage(
+    () => import('@/pages/messaging/SmsCreate'),
+    'SmsCreate'
+)
+const UncompletedCustomerList = lazyPage(
+    () => import('@/pages/uncompleted-customers/UncompletedCustomerList'),
+    'UncompletedCustomerList'
+)
+const UncompletedCustomerShow = lazyPage(
+    () => import('@/pages/uncompleted-customers/UncompletedCustomerShow'),
+    'UncompletedCustomerShow'
+)
+const UncompletedNoteCreate = lazyPage(
+    () => import('@/pages/uncompleted-customers/UncompletedNoteCreate'),
+    'UncompletedNoteCreate'
+)
 
 export const customerRoutes = (
     <>

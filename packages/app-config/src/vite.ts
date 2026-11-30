@@ -1,3 +1,4 @@
+import optimizeLocales from '@react-aria/optimize-locales-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type UserConfigFnObject } from 'vite'
@@ -38,7 +39,15 @@ export function dashboardViteConfig({
                     },
                 },
             },
-            plugins: [react(), tailwindcss(), securityHeaders(apiUrl)],
+            plugins: [
+                react(),
+                tailwindcss(),
+                {
+                    ...optimizeLocales.vite({ locales: ['tr-TR'] }),
+                    enforce: 'pre',
+                },
+                securityHeaders(apiUrl),
+            ],
             resolve: { tsconfigPaths: true },
             server: { port },
         }

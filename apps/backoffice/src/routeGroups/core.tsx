@@ -1,13 +1,38 @@
+import { lazyPage } from '@bishy/dashboard'
 import { Route } from 'react-router'
 
-import { AccountList } from '@/pages/accounts/AccountList'
-import { AccountShow } from '@/pages/accounts/AccountShow'
-import { DashboardPage } from '@/pages/DashboardPage'
-import { ProfilePage } from '@/pages/profile/ProfilePage'
-import { ReferenceCodeCreate } from '@/pages/referenceCodes/ReferenceCodeCreate'
-import { ReferenceCodeEdit } from '@/pages/referenceCodes/ReferenceCodeEdit'
-import { ReferenceCodeList } from '@/pages/referenceCodes/ReferenceCodeList'
-import { ReferenceCodeShow } from '@/pages/referenceCodes/ReferenceCodeShow'
+const AccountList = lazyPage(
+    () => import('@/pages/accounts/AccountList'),
+    'AccountList'
+)
+const AccountShow = lazyPage(
+    () => import('@/pages/accounts/AccountShow'),
+    'AccountShow'
+)
+const DashboardPage = lazyPage(
+    () => import('@/pages/DashboardPage'),
+    'DashboardPage'
+)
+const ProfilePage = lazyPage(
+    () => import('@/pages/profile/ProfilePage'),
+    'ProfilePage'
+)
+const ReferenceCodeCreate = lazyPage(
+    () => import('@/pages/referenceCodes/ReferenceCodeCreate'),
+    'ReferenceCodeCreate'
+)
+const ReferenceCodeEdit = lazyPage(
+    () => import('@/pages/referenceCodes/ReferenceCodeEdit'),
+    'ReferenceCodeEdit'
+)
+const ReferenceCodeList = lazyPage(
+    () => import('@/pages/referenceCodes/ReferenceCodeList'),
+    'ReferenceCodeList'
+)
+const ReferenceCodeShow = lazyPage(
+    () => import('@/pages/referenceCodes/ReferenceCodeShow'),
+    'ReferenceCodeShow'
+)
 
 export const coreRoutes = (
     <>

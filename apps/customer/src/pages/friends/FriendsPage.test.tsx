@@ -110,7 +110,9 @@ describe('friends', () => {
             expect(
                 await screen.findByText('Hesap kodun henüz oluşturulmadı')
             ).toBeTruthy()
-            expect(screen.queryByRole('img')).toBeNull()
+            expect(
+                within(screen.getByRole('main')).queryByRole('img')
+            ).toBeNull()
             expect(screen.queryByText(/null/)).toBeNull()
             expect((await axe(document.body)).violations).toEqual([])
         }

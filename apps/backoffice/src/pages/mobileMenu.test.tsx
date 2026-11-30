@@ -16,7 +16,7 @@ describe('mobile menu', () => {
 
         const drawer = await screen.findByRole('dialog')
         await userEvent.click(
-            within(drawer).getByRole('link', { name: 'Hesaplar' })
+            await within(drawer).findByRole('link', { name: 'Hesaplar' })
         )
 
         expect(
