@@ -35,6 +35,7 @@ export const employeeProfile: EmployeeGetEmployeeUserByTokenViewModel = {
         'DisplayCustomer',
         'DisplayCustomerDetail',
         'UpdateCustomer',
+        'DisplayCustomerReports',
         'DisplayAccount',
         'DisplayAccountDetail',
         'DisplayReferenceCode',

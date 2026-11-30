@@ -1,5 +1,14 @@
-import { customerAccountGetAccountsOptions } from '@bishy/api'
+import {
+    type CurrencyType,
+    customerAccountGetAccountsOptions,
+} from '@bishy/api'
 import { useQuery } from '@tanstack/react-query'
+
+export const CURRENCY_TYPE = {
+    fiat: 0,
+    point: 1,
+    preciousMetal: 2,
+} as const satisfies Record<string, CurrencyType>
 
 const ACCOUNTS_STALE_MS = 30_000
 

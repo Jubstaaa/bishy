@@ -13,6 +13,7 @@ import { z } from 'zod'
 
 import { PendingButton } from '../components/PendingButton'
 import { t } from '../copy'
+import { apiErrorMessage } from '../form/apiErrorMessage'
 import { TextFormField } from '../form/fields'
 import { EMPLOYEE_LOGIN_FIELDS, type LoginFields } from './loginFields'
 
@@ -128,7 +129,7 @@ function CodeStep({
                             password: credentials.password,
                         })
                     } catch (error) {
-                        onError(messageOf(error))
+                        onError(apiErrorMessage(error))
                     }
                 })(event)
             }}>
@@ -182,7 +183,7 @@ function CredentialsStep({
                         await startLogin(values)
                         onVerified(values)
                     } catch (error) {
-                        onError(messageOf(error))
+                        onError(apiErrorMessage(error))
                     }
                 })(event)
             }}>
@@ -206,8 +207,4 @@ function CredentialsStep({
             </PendingButton>
         </form>
     )
-}
-
-function messageOf(error: unknown): string {
-    return error instanceof Error ? error.message : String(error)
 }

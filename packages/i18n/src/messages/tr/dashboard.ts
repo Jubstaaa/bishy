@@ -9,6 +9,11 @@ export const dashboard = {
         deleteDescription: 'Bu işlem geri alınamaz.',
         deleteTitle: 'Kaydı silmek istiyor musun?',
     },
+    download: {
+        error: 'Dosya indirilemedi. Tekrar dene.',
+        excel: 'Excel indir',
+        pending: 'İndiriliyor',
+    },
     forbidden: {
         description: 'Bu sayfayı görüntülemek için gerekli yetkin yok.',
         title: 'Yetkin yok',
@@ -19,7 +24,38 @@ export const dashboard = {
         saving: 'Kaydediliyor',
         selectPlaceholder: 'Seçin',
     },
+    idle: {
+        description:
+            'Uzun süredir işlem yapmadın. {seconds} saniye içinde güvenliğin için oturumun kapanacak.',
+        signOut: 'Çıkış yap',
+        stay: 'Oturumu sürdür',
+        title: 'Oturumun kapanmak üzere',
+    },
     image: { none: '-', remove: 'Görseli kaldır' },
+    kit: {
+        agreements: 'Devam edebilmek için bütün anlaşmaları kabul etmelisin.',
+        amount: {
+            insufficient: 'Gönderilebilir bakiye yetersiz.',
+            invalid: 'Geçerli bir tutar gir, en fazla 2 ondalık basamak.',
+            tooHigh: 'Tutar en fazla {max} olabilir.',
+            zero: 'Tutar sıfırdan yüksek olmalıdır.',
+        },
+        cardNumber: { invalid: 'Geçerli bir kart numarası gir.' },
+        error: 'Bir şeyler yanlış gitti.',
+        iban: { invalid: 'Geçerli bir IBAN gir.' },
+        otp: {
+            expired:
+                'Doğrulama kodunun süresi doldu. Lütfen yeni bir kod iste.',
+            format: 'Kod 6 haneli olmalı.',
+            label: 'Doğrulama kodu',
+            resend: 'Tekrar gönder',
+            resendIn: 'Tekrar gönder ({seconds} sn)',
+            verify: 'Doğrula',
+        },
+        phone: { invalid: 'Geçerli bir telefon numarası gir.' },
+        tckn: { invalid: 'Geçerli bir T.C. kimlik numarası gir.' },
+        wizard: { label: 'Adımlar', step: '{current}. adım, toplam {total}' },
+    },
     localization: {
         add: '{language} içerik ekle',
         en: 'İngilizce',

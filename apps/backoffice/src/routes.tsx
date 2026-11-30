@@ -4,6 +4,7 @@ import { coreRoutes } from '@/routeGroups/core'
 import { imagesRoutes } from '@/routeGroups/images'
 import { ledgerRoutes } from '@/routeGroups/ledger'
 import { masterRoutes } from '@/routeGroups/master'
+import { reportsRoutes } from '@/routeGroups/reports'
 import { supportRoutes } from '@/routeGroups/support'
 import { templatesRoutes } from '@/routeGroups/templates'
 
@@ -17,5 +18,6 @@ export const resourceRoutes = (
         {masterRoutes}
         {ledgerRoutes}
         {imagesRoutes}
+        {reportsRoutes}
     </>
 )

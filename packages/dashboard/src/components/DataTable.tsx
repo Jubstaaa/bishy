@@ -14,6 +14,7 @@ import { SortButton } from './SortButton'
 import { StateMessage } from './StateMessage'
 
 export interface DataTableProps<T> {
+    filtersCollapsed?: boolean
     isError: boolean
     isLoading: boolean
     label: string
@@ -26,6 +27,7 @@ export interface DataTableProps<T> {
 const MAX_SKELETON_ROWS = 10
 
 export function DataTable<T>({
+    filtersCollapsed = false,
     isError,
     isLoading,
     label,
@@ -43,7 +45,7 @@ export function DataTable<T>({
     return (
         <div aria-busy={isLoading} className="flex flex-col gap-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
-                <DataTableFilters table={table} />
+                <DataTableFilters collapsed={filtersCollapsed} table={table} />
                 <DataTableColumnMenu table={table} />
             </div>
             <div className="rounded-xl bg-card ring-1 ring-foreground/10">

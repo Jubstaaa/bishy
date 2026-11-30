@@ -24,6 +24,9 @@
                 "eslint-plugin-react-refresh"
             ]
         },
+        "packages/ui": {
+            "includeEntryExports": false
+        },
         "apps/backoffice": {
             "entry": ["scripts/*.ts"],
             "ignoreDependencies": [
@@ -45,5 +48,11 @@
                 "eslint-plugin-react-refresh"
             ]
         }
+    },
+    "ignoreIssues": {
+        "packages/dashboard/src/form/{kit,kitFields,kitSchemas,useWizard,WizardSteps,OtpStep,AgreementCheckboxes}.{ts,tsx}": [
+            "exports",
+            "types"
+        ]
     }
 }

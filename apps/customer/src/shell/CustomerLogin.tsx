@@ -3,9 +3,8 @@ import { parsePhoneNumberFromString } from 'libphonenumber-js'
 import { useNavigate } from 'react-router'
 import { z } from 'zod'
 
-import type { Services } from '@/services'
-
 import { t } from '@/copy'
+import { useServices } from '@/services'
 
 const PHONE_REGION = 'TR'
 
@@ -41,11 +40,8 @@ const fields: LoginFields = {
     },
 }
 
-export function CustomerLogin({
-    services: { queryClient, session },
-}: {
-    services: Services
-}) {
+export function CustomerLogin() {
+    const { queryClient, session } = useServices()
     const navigate = useNavigate()
     return (
         <LoginPage
