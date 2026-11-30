@@ -28,6 +28,7 @@ export function MoneyFlow({
     complete,
     copy,
     onCompleted,
+    renderAmountExtra,
     renderReviewExtra,
     renderStart,
     updateAmount,
@@ -69,6 +70,7 @@ export function MoneyFlow({
                 : null}
             {stage.kind === 'amount' && updateAmount ? (
                 <AmountStep
+                    extra={renderAmountExtra?.()}
                     onBack={() => {
                         restart(stage.session.token)
                     }}

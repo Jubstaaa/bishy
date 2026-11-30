@@ -5,6 +5,23 @@ export const customerMoney = {
         menuDescription: 'Hesap bilgilerini ve işlem ücretlerini incele.',
         title: 'Hesap detayları',
     },
+    accounts: {
+        balance: 'Bakiye',
+        buy: 'Al',
+        create: 'Hesap oluştur',
+        created: 'Hesabın oluşturuldu.',
+        createDescription:
+            'Bu hesabı kullanabilmek için hesap sözleşmesini onaylaman gerekiyor.',
+        createTitle: 'Hesap oluşturulsun mu',
+        description: 'Tüm hesaplarını görüntüle, yeni hesap oluştur.',
+        empty: 'Gösterilecek hesap yok.',
+        menuDescription: 'Hesaplarını görüntüle, kıymetli maden al veya sat.',
+        notified: 'Teşekkürler, sana haber vereceğiz',
+        notify: 'Gelince haber ver',
+        notifyDone: 'Bildirim talebin başarıyla alındı.',
+        sell: 'Sat',
+        title: 'Hesaplarım',
+    },
     deposit: {
         bank: 'Banka',
         card: {
@@ -60,6 +77,38 @@ export const customerMoney = {
         },
         title: 'Para yatır',
         transferTitle: 'Havale/EFT ile yatır',
+    },
+    metals: {
+        accountsLink: 'Hesaplarım',
+        agreement: 'Mesafeli satış sözleşmesini okudum, onaylıyorum.',
+        agreementLink: 'Mesafeli satış sözleşmesi',
+        agreementRequired: 'Devam etmek için sözleşmeyi onayla.',
+        amountIn: 'Tutarı şu cinsten gir',
+        buy: {
+            confirm: 'Onayla ve al',
+            description:
+                'Güvenli ve hızlı bir şekilde kıymetli maden alabilirsin.',
+            recipient: 'Alınacak maden',
+            title: 'Kıymetli maden al',
+        },
+        choose: 'Maden hesabını seç',
+        done: 'İşleminiz gerçekleşti.',
+        doneHint: 'İşlem hareketlerinde görünür.',
+        empty: {
+            hint: 'Kıymetli maden işlemi için önce Hesaplarım sayfasından bir maden hesabı oluştur.',
+            title: 'Maden hesabın yok',
+        },
+        metalAmount: 'Maden miktarı',
+        point: 'Kazanılacak puan',
+        rate: 'Anlık kur',
+        rateFixed: 'Döviz kuru 20 sn sabitlenmiştir.',
+        sell: {
+            confirm: 'Onayla ve sat',
+            description:
+                'Güvenli ve hızlı bir şekilde kıymetli maden satabilirsin.',
+            recipient: 'Satılacak maden',
+            title: 'Kıymetli maden sat',
+        },
     },
     money: {
         addAsFriend: 'Alıcıyı arkadaş olarak ekle',
