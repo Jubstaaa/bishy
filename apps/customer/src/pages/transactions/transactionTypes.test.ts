@@ -23,9 +23,12 @@ describe('typeOptionsFor', () => {
         expect(keysFor(2)).toContain('buy')
     })
 
-    it('leaves out buy and sell for fiat', () => {
+    it('leaves out buy and sell for fiat and splits transfers by direction', () => {
         expect(keysFor(0)).not.toContain('buy')
+        expect(keysFor(0)).not.toContain('transfer')
         expect(keysFor(0)).toContain('deposit')
+        expect(keysFor(0)).toContain('incomingTransfer')
+        expect(keysFor(0)).toContain('outgoingTransfer')
     })
 
     it('keeps the type value the server expects', () => {

@@ -75,6 +75,7 @@ export function BankAccountStep({
                                     .then(created => {
                                         onStarted({
                                             currency: created.currency,
+                                            expireDate: created.expireDate,
                                             label: `${created.name} · ${bank.iban}`,
                                             token: created.token,
                                         })
