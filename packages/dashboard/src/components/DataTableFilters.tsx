@@ -99,6 +99,7 @@ function DateFilter<T>({
     const current = column.getFilterValue()
     return (
         <Input
+            className="w-full sm:w-44"
             label={label}
             name={column.id}
             onChange={value => {
@@ -107,7 +108,6 @@ function DateFilter<T>({
             size="sm"
             type="date"
             value={typeof current === 'string' ? current : ''}
-            wrapperClassName="w-full sm:w-44"
         />
     )
 }
