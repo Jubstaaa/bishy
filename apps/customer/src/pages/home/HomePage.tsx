@@ -8,6 +8,7 @@ import { CashbackSummary } from '@/pages/home/CashbackSummary'
 import { MonthCharts } from '@/pages/home/MonthCharts'
 import { QuickActions } from '@/pages/home/QuickActions'
 import { RecentTransactions } from '@/pages/home/RecentTransactions'
+import { StoriesRow } from '@/pages/home/StoriesRow'
 import { profileQuery } from '@/profileQuery'
 import { PageTitle } from '@/shell/PageTitle'
 import { HomeTour } from '@/tour/HomeTour'
@@ -24,9 +25,12 @@ export function HomePage() {
                     name: profile?.name ?? '',
                 })}
             />
+            <StoriesRow />
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-[3fr_2fr]">
                 <div className="flex flex-col gap-6">
-                    <BalanceCard />
+                    <div data-tour="accounts">
+                        <BalanceCard />
+                    </div>
                     <QuickActions />
                     <CashbackSummary />
                 </div>
