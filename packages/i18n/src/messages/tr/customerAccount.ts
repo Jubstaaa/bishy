@@ -7,12 +7,21 @@ export const customerAccount = {
         sms: 'SMS ile bilgilendirme',
         title: 'İletişim tercihleri',
     },
+    gates: {
+        addressTitle: 'Adres doğrulama',
+        attempts: {
+            description: 'Hesabına yapılan son başarısız giriş denemeleri:',
+            item: '{date} - {system}',
+            ok: 'Tamam',
+            title: 'Başarısız giriş denemeleri',
+        },
+        pinTitle: 'PIN kodunu yenile',
+        placeholder: 'Bu adım yakında burada olacak.',
+    },
     login: {
         code: 'SMS ile gelen kod',
         codeDescription: 'Telefonuna gönderilen 6 haneli kodu gir.',
         description: 'Telefon numaran ve PIN kodunla devam et.',
-        invalidCode: 'Kod 6 haneli olmalı.',
-        invalidPhone: 'Geçerli bir telefon numarası gir.',
         phone: 'Telefon numarası',
         pin: 'PIN kodu',
         title: 'Bishy hesabına giriş',

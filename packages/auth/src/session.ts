@@ -37,6 +37,9 @@ const cookieTokenSchema = z.object({
     refreshTokenExpireDate: z.string(),
     timezone: z.string(),
     type: z.number(),
+    unauthorizedAttempts: z
+        .array(z.object({ date: z.string(), operatingSystem: z.string() }))
+        .default([]),
 })
 
 export type CookieToken = z.infer<typeof cookieTokenSchema>

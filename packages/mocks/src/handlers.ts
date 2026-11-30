@@ -145,6 +145,7 @@ function authHandlers(path: Path, state: MockApiState): HttpHandler[] {
         refreshTokenExpireDate: '2030-01-08T00:00:00Z',
         timezone: 'Europe/Istanbul',
         type,
+        unauthorizedAttempts: [],
     })
     return [
         http.post(path('/Auth/Login'), async ({ request }) => {
