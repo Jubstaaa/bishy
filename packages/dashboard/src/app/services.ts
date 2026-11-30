@@ -20,7 +20,7 @@ import type { ResourceMap } from '../refine/resources'
 import { createAccessControlProvider } from '../refine/accessControl'
 import { createResourceDataProvider } from '../refine/dataProvider'
 
-export const HOME_PATH = '/'
+const HOME_PATH = '/'
 export const LOGIN_PATH = '/login'
 
 export interface DashboardServices {

@@ -22,14 +22,13 @@
       "version": "0.0.0",
       "dependencies": {
         "@bishy/api": "workspace:*",
-        "@bishy/auth": "workspace:*",
         "@bishy/dashboard": "workspace:*",
+        "@bishy/edge": "workspace:*",
         "@bishy/i18n": "workspace:*",
         "@heroui/react": "^3.2.8",
         "@hookform/resolvers": "^7.0.9",
         "@refinedev/core": "^5.0.12",
         "@refinedev/react-hook-form": "^5.0.4",
-        "@refinedev/react-router": "^2.0.4",
         "@tanstack/react-query": "^5.108.4",
         "@tanstack/react-table": "^8.21.3",
         "lucide-react": "^1.84.0",
@@ -190,6 +189,14 @@
         "vitest": "^5.1.2",
       },
     },
+    "packages/edge": {
+      "name": "@bishy/edge",
+      "version": "0.0.0",
+      "devDependencies": {
+        "vite": "^8.4.0",
+        "vitest": "^5.1.2",
+      },
+    },
     "packages/i18n": {
       "name": "@bishy/i18n",
       "version": "0.0.0",
@@ -279,6 +286,8 @@
     "@bishy/content": ["@bishy/content@workspace:packages/content"],
 
     "@bishy/dashboard": ["@bishy/dashboard@workspace:packages/dashboard"],
+
+    "@bishy/edge": ["@bishy/edge@workspace:packages/edge"],
 
     "@bishy/i18n": ["@bishy/i18n@workspace:packages/i18n"],
 

@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest'
+
+import { contentSecurityPolicy, headerRules, renderHeaders } from './index'
+
+const API_ORIGIN = 'https://api.example.test'
+
+describe('security headers', () => {
+    it('lets the page talk to itself and the API only', () => {
+        const policy = contentSecurityPolicy(API_ORIGIN)
+        expect(policy).toContain(`connect-src 'self' ${API_ORIGIN}`)
+        expect(policy).toContain("script-src 'self'")
+        expect(policy).toContain("frame-ancestors 'none'")
+    })
+
+    it('renders one block per source with indented header lines', () => {
+        const text = renderHeaders(headerRules(API_ORIGIN))
+        expect(text).toMatch(/^\/\*\n {2}Content-Security-Policy: /)
+        expect(text).toContain(
+            '\n\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n'
+        )
+        expect(text.endsWith('\n')).toBe(true)
+    })
+
+    it('keeps every app out of search engines', () => {
+        expect(renderHeaders(headerRules(API_ORIGIN))).toContain(
+            'X-Robots-Tag: noindex, nofollow'
+        )
+    })
+})
