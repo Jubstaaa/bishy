@@ -8,13 +8,13 @@ import { employees, roles } from './accessFixtures'
 import { accessHandlers } from './accessHandlers'
 import { notifications } from './brandFixtures'
 import { brandHandlers } from './brandHandlers'
-import { communicationHandlers } from './communicationHandlers'
 import {
     cardTypes,
     organizationCategories,
     organizations,
 } from './catalogFixtures'
 import { catalogHandlers } from './catalogHandlers'
+import { communicationHandlers } from './communicationHandlers'
 import { faqs, feedbackTemplates, smsTemplates } from './contentFixtures'
 import { contentHandlers } from './contentHandlers'
 import { customerHandlers } from './customerHandlers'
@@ -76,8 +76,8 @@ export function createMockApi(baseUrl: string): MockApi {
         banks: structuredClone(banks),
         brands: structuredClone(brands),
         callRequests: structuredClone(callRequests),
-        communication: { email: true, sms: false },
         cardTypes: structuredClone(cardTypes),
+        communication: { email: true, sms: false },
         contacts: structuredClone(contacts),
         contractedBankAccounts: structuredClone(contractedBankAccounts),
         corporates: structuredClone(corporates),
@@ -91,9 +91,9 @@ export function createMockApi(baseUrl: string): MockApi {
             notificationTemplateConfigs
         ),
         notificationTemplates: structuredClone(notificationTemplates),
-        passwordRequired: false,
         organizationCategories: structuredClone(organizationCategories),
         organizations: structuredClone(organizations),
+        passwordRequired: false,
         permissions: [...employeeProfile.permissions],
         referenceCodes: [...referenceCodes],
         refreshable: true,

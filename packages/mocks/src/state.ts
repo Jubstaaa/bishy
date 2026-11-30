@@ -31,8 +31,8 @@ export interface MockApiState {
     banks: EmployeeGetBankByIdViewModel[]
     brands: EmployeeGetBrandByIdViewModel[]
     callRequests: EmployeeGetCallRequestByIdViewModel[]
-    communication: { email: boolean; sms: boolean }
     cardTypes: EmployeeGetCardTypeByIdViewModel[]
+    communication: { email: boolean; sms: boolean }
     contacts: EmployeeGetContactByIdViewModel[]
     contractedBankAccounts: EmployeeGetContractedBankAccountByIdViewModel[]
     corporates: EmployeeGetCorporateByIdViewModel[]
@@ -44,9 +44,9 @@ export interface MockApiState {
     notifications: CommonGetNotificationsViewModel[]
     notificationTemplateConfigs: EmployeeGetNotificationTemplateConfigByIdViewModel[]
     notificationTemplates: EmployeeGetNotificationTemplateByIdViewModel[]
-    passwordRequired: boolean
     organizationCategories: EmployeeGetOrganizationCategoryByIdViewModel[]
     organizations: EmployeeGetOrganizationByIdViewModel[]
+    passwordRequired: boolean
     permissions: string[]
     referenceCodes: EmployeeGetReferenceCodesViewModel[]
     refreshable: boolean
