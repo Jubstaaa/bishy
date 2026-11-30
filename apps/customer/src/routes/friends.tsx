@@ -1,6 +1,6 @@
-import { lazyPage } from '@bishy/dashboard'
 import type { RouteObject } from 'react-router'
 
+import { lazyPage } from '@bishy/dashboard'
 import { Navigate } from 'react-router'
 
 import { TransferLink } from '@/friends/TransferLink'
