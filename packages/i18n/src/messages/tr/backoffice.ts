@@ -1,4 +1,5 @@
 import { backofficeAccess } from './backofficeAccess'
+import { backofficeCampaigns } from './backofficeCampaigns'
 import { backofficeContent } from './backofficeContent'
 import { backofficeCustomers } from './backofficeCustomers'
 import { backofficeImages } from './backofficeImages'
@@ -10,6 +11,7 @@ import { backofficeTemplates } from './backofficeTemplates'
 
 export const backoffice = {
     ...backofficeImages,
+    ...backofficeCampaigns,
     ...backofficeLedger,
     ...backofficeReports,
     ...backofficeMaster,
@@ -121,6 +123,7 @@ export const backoffice = {
         banks: 'Bankalar',
         brands: 'Markalar',
         callRequests: 'Arama talepleri',
+        communicationCampaigns: 'İletişim kampanyaları',
         cardTypes: 'Kart tipleri',
         contacts: 'İletişim mesajları',
         contractedBankAccounts: 'Anlaşmalı banka hesapları',
