@@ -94,6 +94,7 @@ function Phone({
             <m.img
                 alt=""
                 className="relative h-auto w-full lg:w-1/2"
+                loading="lazy"
                 src="/images/hero.webp"
                 style={{
                     left,

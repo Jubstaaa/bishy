@@ -33,7 +33,8 @@ export function PosHero({
             </h1>
             <AnimatedCard
                 cardClassName="items-center justify-center gap-8 p-8 lg:gap-16 lg:p-16"
-                className="z-10 order-2 lg:order-1 lg:z-0">
+                className="z-10 order-2 lg:order-1 lg:z-0"
+                reveal={false}>
                 <div className="flex flex-col items-start justify-start gap-6">
                     <p className="relative block w-full text-justify text-xl leading-normal font-medium lg:w-1/2">
                         {description}
@@ -45,7 +46,7 @@ export function PosHero({
             </AnimatedCard>
             <Image
                 alt={imageAlt}
-                className="relative right-0 -bottom-10 z-0 block h-[120%] w-auto lg:absolute lg:bottom-0 lg:z-10"
+                className="relative right-0 -bottom-10 z-0 block h-auto w-auto max-w-full lg:absolute lg:bottom-0 lg:z-10 lg:h-[120%]"
                 height={1920}
                 priority
                 src={imageSrc}

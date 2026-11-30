@@ -20,11 +20,13 @@ export function AnimatedCard({
     children,
     className,
     href,
+    reveal = true,
 }: {
     cardClassName?: string
     children: ReactNode
     className?: string
     href?: string
+    reveal?: boolean
 }): ReactElement {
     const classes = card.base({
         className: `h-full w-full overflow-hidden ${cardClassName ?? ''}`,
@@ -34,7 +36,9 @@ export function AnimatedCard({
             <LazyMotion features={domAnimation}>
                 <m.div
                     className={className}
-                    initial={{ opacity: 0, scale: 0.95, y: 40 }}
+                    initial={
+                        reveal ? { opacity: 0, scale: 0.95, y: 40 } : false
+                    }
                     transition={REVEAL}
                     viewport={{
                         amount: 0.2,

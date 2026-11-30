@@ -44,7 +44,6 @@ export const home = {
     },
     infoTitle:
         'Bishy ile Binlerce kişi Ödemelerinde Yeni Bir Döneme Adım Atıyor',
-    more: 'Daha Fazla',
     security: {
         description:
             'Bishy ile tüm işlemlerini en üst düzey güvenlik önlemleriyle gerçekleştir.',

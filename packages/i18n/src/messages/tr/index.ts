@@ -21,7 +21,6 @@ export const tr = {
         empty: 'Kart türleri şu anda gösterilemiyor. Lütfen daha sonra tekrar deneyin.',
         title: 'Bishy Kartın\ngüzel günlerde\nharcaman için',
         types: 'Kart Türleri',
-        virtual: 'Sanal Kart',
     },
     cashback,
     common: {
@@ -92,10 +91,8 @@ export const tr = {
     },
     hakem: {
         brochure: 'Ek3 - Hakem heyeti broşür',
-        docx: 'Word belgesi',
         info: 'Ek1 - Bilgilendirme metni',
         listLabel: 'Hakem heyeti belgeleri',
-        pdf: 'PDF belgesi',
         regulation: 'Ek2 - Bireysel müşteri hakem heyeti yönetmeliği',
         title: 'TÖDEB Hakem Heyeti',
     },
