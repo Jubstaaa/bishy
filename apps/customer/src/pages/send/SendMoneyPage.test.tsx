@@ -64,6 +64,8 @@ describe('send money', () => {
 
         expect(await screen.findByText('Paran gönderildi.')).toBeTruthy()
         expect(completed).toBe(1)
+        await userEvent.click(screen.getByRole('link', { name: 'Ana sayfa' }))
+        await screen.findByText('Hızlı işlemler')
         expect(balanceReads).toBeGreaterThan(readsBefore)
     })
 
