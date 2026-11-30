@@ -9,7 +9,7 @@ import {
     StatusBadge,
     useDataTable,
 } from '@bishy/dashboard'
-import { Button } from '@bishy/ui/components/button'
+import { Button } from '@bishy/ui/kit'
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { t } from '@/copy'
@@ -101,8 +101,8 @@ export function NotificationList() {
                             onConfirm={actions.removeAll}
                             title={t('merchant.notifications.deleteAll.title')}>
                             <Button
-                                disabled={tableProps.total === 0}
-                                variant="destructive">
+                                color="primary-destructive"
+                                isDisabled={tableProps.total === 0}>
                                 {t('merchant.notifications.actions.deleteAll')}
                             </Button>
                         </ConfirmDialog>
@@ -124,11 +124,11 @@ function RowActions({ notification }: { notification: Notification }) {
         <div className="flex gap-2">
             {notification.isRead ? null : (
                 <Button
+                    color="tertiary"
                     onClick={() => {
                         actions.markRead([notification.id])
                     }}
-                    size="sm"
-                    variant="ghost">
+                    size="sm">
                     {t('merchant.notifications.actions.markRead')}
                 </Button>
             )}
@@ -136,7 +136,7 @@ function RowActions({ notification }: { notification: Notification }) {
                 onConfirm={() => {
                     actions.remove(notification.id)
                 }}>
-                <Button size="sm" variant="destructive">
+                <Button color="primary-destructive" size="sm">
                     {t('merchant.notifications.actions.delete')}
                 </Button>
             </ConfirmDialog>
