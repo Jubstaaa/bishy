@@ -58,6 +58,7 @@ The backoffice and the merchant app read one variable, validated with Zod at sta
 | `bun run knip`                            | Unused files, exports and dependencies                                  |
 | `bun run jscpd`                           | Duplicate code, at most 3 percent                                       |
 | `bun run depcruise`                       | Layering rules                                                          |
+| `bun run size`                            | Gzip size budgets of every app (run after a build)                      |
 | `bun run api:sync`                        | Fetch the backend spec and regenerate the client (needs secrets)        |
 | `bun run content:manifest`                | Rewrite `content.manifest.json` after a deliberate content edit         |
 | `bun run --cwd apps/web preview`          | Serve `out/` with `wrangler dev`, honouring `_headers` and `_redirects` |
@@ -78,6 +79,10 @@ packages/    shared libraries; ui, i18n, api and content are all leaves for now
 ```
 
 Apps import packages by workspace name and reach their own code through the `@/` alias; imports that climb two folders are forbidden. Dependency-cruiser enforces the layering (apps import packages only, packages never import apps, leaf packages import no other package). Tooling comes from `@jubstaa/config`. Commits and pull request titles follow Conventional Commits.
+
+### Size budgets and dev smoke test
+
+`.size-limit.ts` holds the gzip budget of each app's JavaScript and CSS, one entry per app, set about 6 percent above the size measured when the budgets were introduced; pull requests run `bun run size` after the build, so growth beyond that fails. When an app legitimately grows (the dashboards are moving to a new UI kit), retune its `limit` in that one file. After every dev deploy the `Smoke dev` workflow opens the four dev hostnames in a browser with the shared `playwright-smoke` workflow of deploy-actions: HTTP 200, no console or CSP errors, no serious accessibility violations. It needs no credentials and sends no writes; run it by hand from the Actions tab.
 
 ### Structure and naming
 

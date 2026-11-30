@@ -6,5 +6,5 @@
         "target": "ESNext",
         "types": ["node"]
     },
-    "include": ["*.ts", ".dependency-cruiser.ts"]
+    "include": ["*.ts", ".dependency-cruiser.ts", ".size-limit.ts"]
 }

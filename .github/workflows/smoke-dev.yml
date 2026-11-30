@@ -1,0 +1,24 @@
+name: Smoke dev
+
+on:
+    workflow_run:
+        workflows: [Deploy dev, Deploy backoffice dev, Deploy merchant dev, Deploy customer dev]
+        types: [completed]
+        branches: [main]
+    workflow_dispatch:
+
+permissions: {}
+
+jobs:
+    smoke:
+        if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+        permissions:
+            contents: read
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@e6d5c304c20d8543da26ee2602910c1113b05229 # v2.8.1
+        with:
+            base-urls: |
+                https://test.bishy.com.tr
+                https://test-app.bishy.com.tr
+                https://test-employee.bishy.com.tr
+                https://test-brand.bishy.com.tr
+            wait-for-url: 60
