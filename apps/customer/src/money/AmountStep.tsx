@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 import { PendingButton, TextFormField } from '@bishy/dashboard'
 import { Button } from '@bishy/ui/components/button'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -12,10 +14,12 @@ import {
 } from '@/money/amount'
 
 export function AmountStep({
+    extra,
     onBack,
     onSubmit,
     withNote,
 }: {
+    extra?: ReactNode
     onBack: () => void
     onSubmit: (values: AmountSubmission) => Promise<void>
     withNote: boolean
@@ -40,6 +44,7 @@ export function AmountStep({
                 label={t('customer.money.amount.label')}
                 name="amount"
             />
+            {extra}
             {withNote ? (
                 <TextFormField
                     autoComplete="off"

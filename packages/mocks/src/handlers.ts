@@ -56,6 +56,7 @@ import {
     corporates,
 } from './masterFixtures'
 import { bankHandlers, partyHandlers } from './masterHandlers'
+import { metalHandlers } from './metalHandlers'
 import { reportHandlers } from './reportHandlers'
 import {
     callRequests,
@@ -139,6 +140,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...instrumentHandlers(path, guarded, state),
             ...customerHandlers(path, guarded),
             ...depositHandlers(path, guarded),
+            ...metalHandlers(path, guarded),
             ...communicationHandlers(path, guarded, state),
             ...referenceCodeHandlers(path, state),
             ...supportHandlers(path, guarded, state),
