@@ -10,7 +10,7 @@
         "jsx": "react-jsx",
         "lib": ["ESNext", "DOM", "DOM.Iterable"],
         "paths": { "@/*": ["./src/*"] },
-        "types": ["node", "vite/client", "vitest/globals"]
+        "types": ["bun", "node", "vite/client", "vitest/globals"]
     },
-    "include": ["src", "plugins", "*.ts"]
+    "include": ["src", "plugins", "scripts", "*.ts"]
 }

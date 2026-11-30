@@ -40,9 +40,7 @@ export function ReferenceCodeCreate() {
             errorMessage={mutation.error?.message}
             isLoading={false}
             isPending={formLoading}
-            onSubmit={event => {
-                void handleSubmit(onFinish)(event)
-            }}
+            onSubmit={handleSubmit(onFinish)}
             title={t('backoffice.referenceCodes.create.title')}>
             <TextFormField
                 control={control}

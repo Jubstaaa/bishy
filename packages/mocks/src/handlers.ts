@@ -23,6 +23,7 @@ export interface MockApi {
 
 export interface MockApiState {
     accessExpired: boolean
+    permissions: string[]
     referenceCodes: EmployeeGetReferenceCodesViewModel[]
     refreshable: boolean
     signedIn: boolean
@@ -37,6 +38,7 @@ interface Row {
 export function createMockApi(baseUrl: string): MockApi {
     const state: MockApiState = {
         accessExpired: false,
+        permissions: [...employeeProfile.permissions],
         referenceCodes: [...referenceCodes],
         refreshable: true,
         signedIn: false,
@@ -50,7 +52,7 @@ export function createMockApi(baseUrl: string): MockApi {
     return {
         handlers: [
             ...authHandlers(path, state),
-            ...employeeHandlers(path, guarded),
+            ...employeeHandlers(path, guarded, state),
             ...referenceCodeHandlers(path, state),
         ],
         state,
@@ -100,11 +102,15 @@ function authHandlers(path: Path, state: MockApiState): HttpHandler[] {
 
 function employeeHandlers(
     path: Path,
-    guarded: (body: () => object) => Response
+    guarded: (body: () => object) => Response,
+    state: MockApiState
 ): HttpHandler[] {
     return [
         http.get(path('/Employee/Users/Profile'), () =>
-            guarded(() => employeeProfile)
+            guarded(() => ({
+                ...employeeProfile,
+                permissions: state.permissions,
+            }))
         ),
         http.get(path('/Employee/Reports/Dashboard'), () =>
             guarded(() => dashboardInfo)

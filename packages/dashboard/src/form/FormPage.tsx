@@ -1,4 +1,4 @@
-import type { ReactNode, SubmitEventHandler } from 'react'
+import type { ReactNode, SubmitEvent } from 'react'
 
 import { Alert, Skeleton } from '@heroui/react'
 import { useBack } from '@refinedev/core'
@@ -18,7 +18,7 @@ export function FormPage({
     errorMessage?: string
     isLoading: boolean
     isPending: boolean
-    onSubmit: SubmitEventHandler<HTMLFormElement>
+    onSubmit: (event: SubmitEvent<HTMLFormElement>) => Promise<unknown>
     title: string
 }) {
     const back = useBack()
@@ -31,7 +31,9 @@ export function FormPage({
                 <form
                     className="flex flex-col gap-4"
                     noValidate
-                    onSubmit={onSubmit}>
+                    onSubmit={event => {
+                        onSubmit(event).catch(() => undefined)
+                    }}>
                     {errorMessage ? (
                         <Alert status="danger">
                             <Alert.Content>

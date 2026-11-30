@@ -25,6 +25,13 @@ interface FieldProps<T extends FieldValues> {
     name: FieldPath<T>
 }
 
+export function CarriedFormField<T extends FieldValues>({
+    control,
+    name,
+}: Pick<FieldProps<T>, 'control' | 'name'>) {
+    return <Controller control={control} name={name} render={() => <></>} />
+}
+
 export function SelectFormField<T extends FieldValues>({
     control,
     label,

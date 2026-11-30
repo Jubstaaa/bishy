@@ -111,7 +111,11 @@ export function createResourceDataProvider(
     }
 }
 
-export function listQuery(
+function isBlank(value: unknown): boolean {
+    return value === undefined || value === null || value === ''
+}
+
+function listQuery(
     list: ListOperation,
     {
         filters = [],
@@ -141,10 +145,6 @@ export function listQuery(
             boolean | number | string
     }
     return query
-}
-
-function isBlank(value: unknown): boolean {
-    return value === undefined || value === null || value === ''
 }
 
 function mapped(

@@ -39,6 +39,7 @@ function Harness({
     data: Row[]
     isLoading?: boolean
 }) {
+    // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table returns functions the React compiler cannot memoize; the harness only renders it
     const table = useReactTable({
         columns,
         data,

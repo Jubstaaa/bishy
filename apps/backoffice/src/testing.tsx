@@ -1,6 +1,6 @@
-import { createMockApi, type MockApi } from '@bishy/mocks'
+import { createMockApi, employeeProfile, type MockApi } from '@bishy/mocks'
 import { render } from '@testing-library/react'
-import { setupServer } from 'msw/node'
+import { setupServer, type SetupServer } from 'msw/node'
 import { afterAll, afterEach, beforeAll, beforeEach } from 'vitest'
 
 import { App } from '@/App'
@@ -11,6 +11,7 @@ export const API_URL = 'http://localhost:3000'
 export function useMockedApp(): {
     mock: MockApi
     open: (path: string) => void
+    server: SetupServer
 } {
     const mock = createMockApi(API_URL)
     const server = setupServer(...mock.handlers)
@@ -25,8 +26,11 @@ export function useMockedApp(): {
     afterEach(() => {
         services?.dispose()
         server.resetHandlers()
-        mock.state.signedIn = false
-        mock.state.accessExpired = false
+        Object.assign(mock.state, {
+            accessExpired: false,
+            permissions: [...employeeProfile.permissions],
+            signedIn: false,
+        })
     })
     afterAll(() => {
         server.close()
@@ -39,5 +43,6 @@ export function useMockedApp(): {
             window.history.pushState({}, '', path)
             render(<App services={services} />)
         },
+        server,
     }
 }

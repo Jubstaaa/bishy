@@ -30,9 +30,7 @@ export function ReferenceCodeEdit() {
             errorMessage={mutation.error?.message}
             isLoading={query?.isLoading ?? false}
             isPending={formLoading}
-            onSubmit={event => {
-                void handleSubmit(onFinish)(event)
-            }}
+            onSubmit={handleSubmit(onFinish)}
             title={t('backoffice.referenceCodes.edit.title')}>
             <SelectFormField
                 control={control}

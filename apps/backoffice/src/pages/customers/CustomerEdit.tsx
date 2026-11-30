@@ -2,7 +2,12 @@ import type { BaseRecord, HttpError } from '@refinedev/core'
 import type { z } from 'zod'
 
 import { zEmployeeUpdateCustomerModel } from '@bishy/api/schemas'
-import { FormPage, SwitchFormField, TextFormField } from '@bishy/dashboard'
+import {
+    CarriedFormField,
+    FormPage,
+    SwitchFormField,
+    TextFormField,
+} from '@bishy/dashboard'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from '@refinedev/react-hook-form'
 
@@ -24,9 +29,7 @@ export function CustomerEdit() {
             errorMessage={mutation.error?.message}
             isLoading={query?.isLoading ?? false}
             isPending={formLoading}
-            onSubmit={event => {
-                void handleSubmit(onFinish)(event)
-            }}
+            onSubmit={handleSubmit(onFinish)}
             title={t('backoffice.customers.edit.title')}>
             <TextFormField
                 control={control}
@@ -56,6 +59,7 @@ export function CustomerEdit() {
                 label={t('backoffice.customers.edit.email')}
                 name="email"
             />
+            <CarriedFormField control={control} name="permissions" />
             <SwitchFormField
                 control={control}
                 label={t('backoffice.customers.edit.isBlocked')}

@@ -17,7 +17,18 @@
         },
         "packages/*": {
             "ignore": ["src/generated/**"],
-            "includeEntryExports": true
+            "includeEntryExports": true,
+            "ignoreDependencies": [
+                "eslint-plugin-react-hooks",
+                "eslint-plugin-react-refresh"
+            ]
+        },
+        "apps/backoffice": {
+            "entry": ["scripts/*.ts", "plugins/*.ts"],
+            "ignoreDependencies": [
+                "eslint-plugin-react-hooks",
+                "eslint-plugin-react-refresh"
+            ]
         }
     }
 }
