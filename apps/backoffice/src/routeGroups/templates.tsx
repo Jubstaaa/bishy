@@ -1,14 +1,45 @@
+import { lazyPage } from '@bishy/dashboard'
 import { Route } from 'react-router'
 
-import { NotificationTemplateConfigForm } from '@/pages/notification-template-configs/NotificationTemplateConfigForm'
-import { NotificationTemplateConfigList } from '@/pages/notification-template-configs/NotificationTemplateConfigList'
-import { NotificationTemplateConfigShow } from '@/pages/notification-template-configs/NotificationTemplateConfigShow'
-import { NotificationTemplateForm } from '@/pages/notification-templates/NotificationTemplateForm'
-import { NotificationTemplateList } from '@/pages/notification-templates/NotificationTemplateList'
-import { NotificationTemplateShow } from '@/pages/notification-templates/NotificationTemplateShow'
-import { TemplateParameterForm } from '@/pages/template-parameters/TemplateParameterForm'
-import { TemplateParameterList } from '@/pages/template-parameters/TemplateParameterList'
-import { TemplateParameterShow } from '@/pages/template-parameters/TemplateParameterShow'
+const NotificationTemplateConfigForm = lazyPage(
+    () =>
+        import('@/pages/notification-template-configs/NotificationTemplateConfigForm'),
+    'NotificationTemplateConfigForm'
+)
+const NotificationTemplateConfigList = lazyPage(
+    () =>
+        import('@/pages/notification-template-configs/NotificationTemplateConfigList'),
+    'NotificationTemplateConfigList'
+)
+const NotificationTemplateConfigShow = lazyPage(
+    () =>
+        import('@/pages/notification-template-configs/NotificationTemplateConfigShow'),
+    'NotificationTemplateConfigShow'
+)
+const NotificationTemplateForm = lazyPage(
+    () => import('@/pages/notification-templates/NotificationTemplateForm'),
+    'NotificationTemplateForm'
+)
+const NotificationTemplateList = lazyPage(
+    () => import('@/pages/notification-templates/NotificationTemplateList'),
+    'NotificationTemplateList'
+)
+const NotificationTemplateShow = lazyPage(
+    () => import('@/pages/notification-templates/NotificationTemplateShow'),
+    'NotificationTemplateShow'
+)
+const TemplateParameterForm = lazyPage(
+    () => import('@/pages/template-parameters/TemplateParameterForm'),
+    'TemplateParameterForm'
+)
+const TemplateParameterList = lazyPage(
+    () => import('@/pages/template-parameters/TemplateParameterList'),
+    'TemplateParameterList'
+)
+const TemplateParameterShow = lazyPage(
+    () => import('@/pages/template-parameters/TemplateParameterShow'),
+    'TemplateParameterShow'
+)
 
 export const templatesRoutes = (
     <>

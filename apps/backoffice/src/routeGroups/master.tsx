@@ -1,20 +1,57 @@
+import { lazyPage } from '@bishy/dashboard'
 import { Route } from 'react-router'
 
-import { BankBinForm } from '@/pages/bank-bins/BankBinForm'
-import { BankBinList } from '@/pages/bank-bins/BankBinList'
-import { BankBinShow } from '@/pages/bank-bins/BankBinShow'
-import { BankForm } from '@/pages/banks/BankForm'
-import { BankList } from '@/pages/banks/BankList'
-import { BankShow } from '@/pages/banks/BankShow'
-import { BrandForm } from '@/pages/brands/BrandForm'
-import { BrandList } from '@/pages/brands/BrandList'
-import { BrandShow } from '@/pages/brands/BrandShow'
-import { ContractedBankAccountForm } from '@/pages/contracted-bank-accounts/ContractedBankAccountForm'
-import { ContractedBankAccountList } from '@/pages/contracted-bank-accounts/ContractedBankAccountList'
-import { ContractedBankAccountShow } from '@/pages/contracted-bank-accounts/ContractedBankAccountShow'
-import { CorporateForm } from '@/pages/corporates/CorporateForm'
-import { CorporateList } from '@/pages/corporates/CorporateList'
-import { CorporateShow } from '@/pages/corporates/CorporateShow'
+const BankBinForm = lazyPage(
+    () => import('@/pages/bank-bins/BankBinForm'),
+    'BankBinForm'
+)
+const BankBinList = lazyPage(
+    () => import('@/pages/bank-bins/BankBinList'),
+    'BankBinList'
+)
+const BankBinShow = lazyPage(
+    () => import('@/pages/bank-bins/BankBinShow'),
+    'BankBinShow'
+)
+const BankForm = lazyPage(() => import('@/pages/banks/BankForm'), 'BankForm')
+const BankList = lazyPage(() => import('@/pages/banks/BankList'), 'BankList')
+const BankShow = lazyPage(() => import('@/pages/banks/BankShow'), 'BankShow')
+const BrandForm = lazyPage(
+    () => import('@/pages/brands/BrandForm'),
+    'BrandForm'
+)
+const BrandList = lazyPage(
+    () => import('@/pages/brands/BrandList'),
+    'BrandList'
+)
+const BrandShow = lazyPage(
+    () => import('@/pages/brands/BrandShow'),
+    'BrandShow'
+)
+const ContractedBankAccountForm = lazyPage(
+    () => import('@/pages/contracted-bank-accounts/ContractedBankAccountForm'),
+    'ContractedBankAccountForm'
+)
+const ContractedBankAccountList = lazyPage(
+    () => import('@/pages/contracted-bank-accounts/ContractedBankAccountList'),
+    'ContractedBankAccountList'
+)
+const ContractedBankAccountShow = lazyPage(
+    () => import('@/pages/contracted-bank-accounts/ContractedBankAccountShow'),
+    'ContractedBankAccountShow'
+)
+const CorporateForm = lazyPage(
+    () => import('@/pages/corporates/CorporateForm'),
+    'CorporateForm'
+)
+const CorporateList = lazyPage(
+    () => import('@/pages/corporates/CorporateList'),
+    'CorporateList'
+)
+const CorporateShow = lazyPage(
+    () => import('@/pages/corporates/CorporateShow'),
+    'CorporateShow'
+)
 
 export const masterRoutes = (
     <>
