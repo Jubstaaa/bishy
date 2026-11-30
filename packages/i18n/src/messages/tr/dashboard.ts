@@ -5,11 +5,30 @@ export const dashboard = {
         deleteDescription: 'Bu işlem geri alınamaz.',
         deleteTitle: 'Kaydı silmek istiyor musun?',
     },
+    forbidden: {
+        description: 'Bu sayfayı görüntülemek için gerekli yetkin yok.',
+        title: 'Yetkin yok',
+    },
     form: {
         cancel: 'Vazgeç',
         save: 'Kaydet',
         saving: 'Kaydediliyor',
         selectPlaceholder: 'Seçin',
+    },
+    login: {
+        back: 'Geri dön',
+        otpCode: 'Doğrulama kodu',
+        otpDescription: 'E-posta adresine gönderilen doğrulama kodunu gir.',
+        otpTitle: 'Doğrulama kodu',
+        password: 'Şifre',
+        required: 'Bu alan zorunlu.',
+        submit: 'Devam et',
+        username: 'E-posta',
+        verify: 'Giriş yap',
+    },
+    notFound: {
+        description: 'Aradığın sayfa bulunamadı.',
+        title: 'Sayfa bulunamadı',
     },
     shell: {
         actions: {

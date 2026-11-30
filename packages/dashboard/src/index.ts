@@ -1,3 +1,5 @@
+export { DashboardApp } from './app/DashboardApp'
+export { createDashboardServices, type DashboardServices } from './app/services'
 export { ConfirmDialog } from './components/ConfirmDialog'
 export { DashboardLayout } from './components/DashboardLayout'
 export { DashboardProviders } from './components/DashboardProviders'

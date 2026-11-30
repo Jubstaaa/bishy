@@ -1,2 +1,10 @@
-export { createCookieAuthProvider } from './refineAuthProvider'
-export { createCookieSession } from './session'
+export {
+    type CookieAuthProviderOptions,
+    createCookieAuthProvider,
+    type Identity,
+} from './refineAuthProvider'
+export {
+    type CookieSession,
+    createCookieSession,
+    type UserType,
+} from './session'
