@@ -11,8 +11,8 @@ export interface MockApiState {
     accessExpired: boolean
     callRequests: EmployeeGetCallRequestByIdViewModel[]
     contacts: EmployeeGetContactByIdViewModel[]
-    feedbacks: EmployeeGetFeedbackByIdViewModel[]
     expireDate: string
+    feedbacks: EmployeeGetFeedbackByIdViewModel[]
     notifications: CommonGetNotificationsViewModel[]
     passwordRequired: boolean
     permissions: string[]
