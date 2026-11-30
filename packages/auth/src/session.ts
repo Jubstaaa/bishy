@@ -9,6 +9,7 @@ import { z } from 'zod'
 
 import { configureCookieClient } from './cookieClient'
 import { getDeviceId } from './deviceId'
+import { createForgotApi } from './forgot'
 import { createReauth, hasStatus, type Reauth } from './reauth'
 import { installRefreshInterceptors } from './refresh'
 import { createTokenExpiry } from './tokenExpiry'
@@ -49,9 +50,12 @@ const skipResponseValidation = { responseValidator: () => Promise.resolve() }
 export interface CookieSession {
     completeLogin: (credentials: AuthLoginVerifyModel) => Promise<CookieToken>
     dispose: () => void
+    forgotPassword: (username: string) => Promise<void>
     logout: () => Promise<void>
     reauth: Reauth
+    resetPassword: (password: string) => Promise<void>
     startLogin: (credentials: AuthLoginModel) => Promise<CookieToken>
+    verifyForgotPassword: (otpCode: string) => Promise<void>
 }
 
 export interface CookieSessionOptions {
@@ -108,6 +112,7 @@ export function createCookieSession({
     })
 
     return {
+        ...createForgotApi(USER_TYPES[userType]),
         completeLogin: async body => {
             const { data } = await authLoginVerify({
                 body,

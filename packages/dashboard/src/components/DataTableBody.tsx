@@ -6,12 +6,14 @@ import { Link, useNavigate } from 'react-router'
 export function DataTableBody<T>({
     columnCount,
     isLoading,
+    onRowSelect,
     rowHref,
     skeletonRows,
     table,
 }: {
     columnCount: number
     isLoading: boolean
+    onRowSelect?: ((row: T) => void) | undefined
     rowHref?: ((row: T) => string) | undefined
     skeletonRows: number
     table: Table<T>
@@ -39,6 +41,7 @@ export function DataTableBody<T>({
                 <DataTableRow
                     href={rowHref?.(row.original)}
                     key={row.id}
+                    onSelect={onRowSelect}
                     row={row}
                 />
             ))}
@@ -48,22 +51,26 @@ export function DataTableBody<T>({
 
 function DataTableRow<T>({
     href,
+    onSelect,
     row,
 }: {
     href: string | undefined
+    onSelect: ((row: T) => void) | undefined
     row: Row<T>
 }) {
     const navigate = useNavigate()
+    const open = href
+        ? () => {
+              void navigate(href)
+          }
+        : onSelect &&
+          (() => {
+              onSelect(row.original)
+          })
     return (
         <TableRow
-            className={href ? 'cursor-pointer' : undefined}
-            onClick={
-                href
-                    ? () => {
-                          void navigate(href)
-                      }
-                    : undefined
-            }>
+            className={open ? 'cursor-pointer' : undefined}
+            onClick={open}>
             {row.getVisibleCells().map((cell, index) => {
                 const content = flexRender(
                     cell.column.columnDef.cell,
@@ -77,6 +84,12 @@ function DataTableRow<T>({
                                 to={href}>
                                 {content}
                             </Link>
+                        ) : onSelect && index === 0 ? (
+                            <button
+                                className="font-medium text-primary underline-offset-4 hover:underline"
+                                type="button">
+                                {content}
+                            </button>
                         ) : (
                             content
                         )}
