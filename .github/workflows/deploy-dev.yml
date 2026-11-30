@@ -44,7 +44,10 @@ jobs:
         needs: deploy
         permissions:
             contents: read
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@e6d5c304c20d8543da26ee2602910c1113b05229 # v2.8.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@3870c3ee3634a1d7dd69fc15e0a76f008bd30ef1 # v2.9.0
         with:
             base-urls: https://test.bishy.com.tr
             wait-for-url: 60
+            header-name: x-smoke-token
+        secrets:
+            header-value: ${{ secrets.SMOKE_TOKEN }}
