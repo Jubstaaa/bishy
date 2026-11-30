@@ -82,7 +82,7 @@ Apps import packages by workspace name and reach their own code through the `@/`
 
 ### Size budgets and dev smoke test
 
-`.size-limit.ts` holds the gzip budget of each app's JavaScript and CSS, one entry per app, set about 6 percent above the size measured when the budgets were introduced; pull requests run `bun run size` after the build, so growth beyond that fails. When an app legitimately grows (the dashboards are moving to a new UI kit), retune its `limit` in that one file. After every dev deploy the `Smoke dev` workflow opens the four dev hostnames in a browser with the shared `playwright-smoke` workflow of deploy-actions: HTTP 200, no console or CSP errors, no serious accessibility violations. It needs no credentials and sends no writes; run it by hand from the Actions tab.
+`.size-limit.ts` holds the gzip budget of each app's JavaScript and CSS, one entry per app, set about 6 percent above the size measured when the budgets were introduced; pull requests run `bun run size` after the build, so growth beyond that fails. When an app legitimately grows (the dashboards are moving to a new UI kit), retune its `limit` in that one file. After each dev deploy, a `smoke` job in that deploy workflow opens the deployed hostname in a browser with the shared `playwright-smoke` workflow of deploy-actions: HTTP 200, no console or CSP errors, no serious accessibility violations. It needs no credentials and sends no writes; a manual run of a dev deploy workflow runs it too.
 
 ### Structure and naming
 
