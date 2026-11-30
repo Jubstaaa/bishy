@@ -18,7 +18,6 @@ import { HintText } from '../input/HintText'
 import { Label } from '../input/Label'
 import { cx } from '../utils/cx'
 import { isReactComponent } from '../utils/isReactComponent'
-import { ComboBox } from './Combobox'
 import { Popover } from './Popover'
 import { SelectItem } from './SelectItem'
 import {
@@ -224,10 +223,8 @@ const Select = ({
 }
 
 const _Select = Select as typeof Select & {
-    ComboBox: typeof ComboBox
     Item: typeof SelectItem
 }
-_Select.ComboBox = ComboBox
 _Select.Item = SelectItem
 
 export { _Select as Select }

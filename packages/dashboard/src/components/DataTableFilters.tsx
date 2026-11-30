@@ -1,7 +1,6 @@
 import type { Column, Table } from '@tanstack/react-table'
 
-import { Button, DatePicker, Input, Select } from '@bishy/ui/kit'
-import { parseDate } from '@internationalized/date'
+import { Button, Input, Select } from '@bishy/ui/kit'
 import { ChevronDown, XClose } from '@untitledui/icons'
 import { useId, useState } from 'react'
 import { I18nProvider } from 'react-aria-components'
@@ -99,20 +98,17 @@ function DateFilter<T>({
 }) {
     const current = column.getFilterValue()
     return (
-        <div className="flex flex-col gap-1.5">
-            <span className="text-sm font-medium text-ui-secondary">
-                {label}
-            </span>
-            <DatePicker
-                aria-label={label}
-                name={column.id}
-                onChange={value => {
-                    column.setFilterValue(value?.toString())
-                }}
-                placeholder={t('dashboard.kit.datePlaceholder')}
-                value={typeof current === 'string' ? parseDate(current) : null}
-            />
-        </div>
+        <Input
+            label={label}
+            name={column.id}
+            onChange={value => {
+                column.setFilterValue(value === '' ? undefined : value)
+            }}
+            size="sm"
+            type="date"
+            value={typeof current === 'string' ? current : ''}
+            wrapperClassName="w-full sm:w-44"
+        />
     )
 }
 

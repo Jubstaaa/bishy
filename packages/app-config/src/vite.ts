@@ -10,10 +10,7 @@ const chunkGroups = [
     ['vendor-router', /node_modules[\\/](react-router|@refinedev)[\\/]/],
     ['vendor-data', /node_modules[\\/](@tanstack|zod)[\\/]/],
     ['vendor-forms', /node_modules[\\/](react-hook-form|@hookform)[\\/]/],
-    [
-        'vendor-ui',
-        /node_modules[\\/](sonner|react-aria[^\\/]*|@react-aria|@react-stately|@internationalized)[\\/]/,
-    ],
+    ['vendor-ui', /node_modules[\\/](sonner)[\\/]/],
 ] as const
 
 export function dashboardViteConfig({

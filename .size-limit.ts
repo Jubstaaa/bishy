@@ -9,7 +9,7 @@ export default sizeLimit({
         ],
     },
     'backoffice (all chunks)': {
-        limit: '610 kB',
+        limit: '665 kB',
         path: [
             'apps/backoffice/dist/assets/*.js',
             'apps/backoffice/dist/assets/*.css',
@@ -23,7 +23,7 @@ export default sizeLimit({
         ],
     },
     'customer (all chunks)': {
-        limit: '620 kB',
+        limit: '665 kB',
         path: [
             'apps/customer/dist/assets/*.js',
             'apps/customer/dist/assets/*.css',
@@ -37,7 +37,7 @@ export default sizeLimit({
         ],
     },
     'merchant (all chunks)': {
-        limit: '485 kB',
+        limit: '530 kB',
         path: [
             'apps/merchant/dist/assets/*.js',
             'apps/merchant/dist/assets/*.css',

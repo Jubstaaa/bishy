@@ -26,7 +26,6 @@ import {
 import type { IconComponent } from '../utils/isReactComponent'
 
 import { CheckboxBase } from '../checkbox/Checkbox'
-import { RadioButtonBase } from '../radio-buttons/RadioButtons'
 import { cx } from '../utils/cx'
 
 interface DropdownItemProps extends AriaMenuItemProps {
@@ -43,7 +42,7 @@ interface SelectionIndicatorProps {
     type: SelectionIndicatorType
 }
 
-type SelectionIndicatorType = 'checkbox' | 'checkmark' | 'radio'
+type SelectionIndicatorType = 'checkbox' | 'checkmark'
 
 const SelectionIndicator = ({
     className,
@@ -57,15 +56,6 @@ const SelectionIndicator = ({
                 isIndeterminate={state.isSelected && state.hasSubmenu}
                 isSelected={state.isSelected && !state.hasSubmenu}
                 size="sm"
-            />
-        )
-    }
-
-    if (type === 'radio') {
-        return (
-            <RadioButtonBase
-                className={cx('shrink-0', className)}
-                isSelected={state.isSelected}
             />
         )
     }

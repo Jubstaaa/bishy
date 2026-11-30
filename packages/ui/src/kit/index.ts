@@ -11,7 +11,7 @@ export { chartSeriesColor } from './charts/chartSeries'
 export type { ChartSeriesColor } from './charts/chartSeries'
 export { ChartTooltip } from './charts/ChartTooltip'
 export { Checkbox } from './checkbox/Checkbox'
-export { DatePicker } from './date-picker/DatePicker'
+
 export { Dropdown } from './dropdown/Dropdown'
 export { EmptyState } from './empty-state/EmptyState'
 export { FileUploadDropZone } from './file-upload/FileUploadDropZone'
