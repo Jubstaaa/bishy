@@ -11,6 +11,8 @@ jobs:
         uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@859621ddce2e62e26ea282f0c8f0c680c37fe517 # v2.7.0
         with:
             node-version-file: .node-version
+            scripts: |
+                size
             env: |
                 API_URL=http://127.0.0.1:9
 

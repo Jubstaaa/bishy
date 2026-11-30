@@ -33,7 +33,8 @@
         "jscpd": "jscpd .",
         "knip": "knip",
         "lint": "turbo run lint //#lint:root --continue",
-        "lint:root": "eslint --max-warnings 0 eslint.config.ts prettier.config.ts .dependency-cruiser.ts",
+        "lint:root": "eslint --max-warnings 0 eslint.config.ts prettier.config.ts .dependency-cruiser.ts .size-limit.ts",
+        "size": "size-limit",
         "test": "turbo run test",
         "typecheck": "turbo run typecheck //#typecheck:root --continue",
         "typecheck:root": "tsc --noEmit"
@@ -42,7 +43,8 @@
         "js-yaml": "^5.0.0"
     },
     "devDependencies": {
-        "@jubstaa/config": "^3.12.1",
+        "@jubstaa/config": "^3.13.0",
+        "@size-limit/file": "^14.3.0",
         "@types/node": "^26",
         "@typescript/native": "npm:typescript@^7.0.2",
         "dependency-cruiser": "^18.8.0",
@@ -50,6 +52,7 @@
         "jscpd": "^5.4.3",
         "knip": "^6.49.0",
         "prettier": "^3.10.1",
+        "size-limit": "^14.3.0",
         "turbo": "^2.11.13",
         "typescript": "npm:@typescript/typescript6@^6.0.2"
     },
