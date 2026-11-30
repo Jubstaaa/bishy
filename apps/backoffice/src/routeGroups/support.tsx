@@ -1,15 +1,46 @@
+import { lazyPage } from '@bishy/dashboard'
 import { Route } from 'react-router'
 
-import { CallRequestEdit } from '@/pages/callRequests/CallRequestEdit'
-import { CallRequestList } from '@/pages/callRequests/CallRequestList'
-import { CallRequestShow } from '@/pages/callRequests/CallRequestShow'
-import { ContactList } from '@/pages/contacts/ContactList'
-import { ContactShow } from '@/pages/contacts/ContactShow'
-import { FeedbackEdit } from '@/pages/feedbacks/FeedbackEdit'
-import { FeedbackList } from '@/pages/feedbacks/FeedbackList'
-import { FeedbackShow } from '@/pages/feedbacks/FeedbackShow'
-import { VposApplyList } from '@/pages/vposApplies/VposApplyList'
-import { VposApplyShow } from '@/pages/vposApplies/VposApplyShow'
+const CallRequestEdit = lazyPage(
+    () => import('@/pages/callRequests/CallRequestEdit'),
+    'CallRequestEdit'
+)
+const CallRequestList = lazyPage(
+    () => import('@/pages/callRequests/CallRequestList'),
+    'CallRequestList'
+)
+const CallRequestShow = lazyPage(
+    () => import('@/pages/callRequests/CallRequestShow'),
+    'CallRequestShow'
+)
+const ContactList = lazyPage(
+    () => import('@/pages/contacts/ContactList'),
+    'ContactList'
+)
+const ContactShow = lazyPage(
+    () => import('@/pages/contacts/ContactShow'),
+    'ContactShow'
+)
+const FeedbackEdit = lazyPage(
+    () => import('@/pages/feedbacks/FeedbackEdit'),
+    'FeedbackEdit'
+)
+const FeedbackList = lazyPage(
+    () => import('@/pages/feedbacks/FeedbackList'),
+    'FeedbackList'
+)
+const FeedbackShow = lazyPage(
+    () => import('@/pages/feedbacks/FeedbackShow'),
+    'FeedbackShow'
+)
+const VposApplyList = lazyPage(
+    () => import('@/pages/vposApplies/VposApplyList'),
+    'VposApplyList'
+)
+const VposApplyShow = lazyPage(
+    () => import('@/pages/vposApplies/VposApplyShow'),
+    'VposApplyShow'
+)
 
 export const supportRoutes = (
     <>
