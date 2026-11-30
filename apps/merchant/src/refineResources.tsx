@@ -1,6 +1,12 @@
 import type { ResourceProps } from '@refinedev/core'
 
-import { Bell, LayoutDashboard, UserRound } from 'lucide-react'
+import {
+    Bell,
+    Calculator,
+    LayoutDashboard,
+    LifeBuoy,
+    UserRound,
+} from 'lucide-react'
 
 import { t } from '@/copy'
 
@@ -30,5 +36,21 @@ export const refineResources: ResourceProps[] = [
             label: t('merchant.resources.profile'),
         },
         name: 'profile',
+    },
+    {
+        list: '/support',
+        meta: {
+            icon: <LifeBuoy size={ICON_SIZE} />,
+            label: t('merchant.resources.support'),
+        },
+        name: 'support',
+    },
+    {
+        list: '/tax-exemption',
+        meta: {
+            icon: <Calculator size={ICON_SIZE} />,
+            label: t('merchant.resources.taxExemption'),
+        },
+        name: 'taxExemption',
     },
 ]
