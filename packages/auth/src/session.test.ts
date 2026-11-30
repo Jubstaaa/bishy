@@ -59,6 +59,7 @@ describe('cookie session', () => {
 
         expect(seen?.headers.get('X-Auth-Mode')).toBe('cookie')
         expect(seen?.headers.get('X-Requested-With')).toBe('XMLHttpRequest')
+        expect(seen?.headers.get('X-Auth-Audience')).toBe('employee')
         expect(seen?.headers.get('Accept-Language')).toBe('tr')
         expect(client.getConfig().credentials).toBe('include')
     })
