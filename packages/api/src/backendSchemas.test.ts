@@ -6,7 +6,12 @@ import type {
     CustomerCardGetCardsResponses,
 } from './generated'
 
-import { cardsResponseSchema, limitsResponseSchema } from './backendSchemas'
+import {
+    bankCardSchema,
+    bankCardsResponseSchema,
+    cardsResponseSchema,
+    limitsResponseSchema,
+} from './backendSchemas'
 
 describe('backendSchemas', () => {
     it('stays only while /Common/Accounts/Limits has no typed 200 response; typecheck fails once it is typed, then delete the stub', () => {
@@ -64,5 +69,28 @@ describe('backendSchemas', () => {
         expect(parsed.items[0]).not.toHaveProperty('cvv')
         expect(parsed.items[0]).not.toHaveProperty('number')
         expect(parsed.items[0]?.lastFour).toBe('1234')
+    })
+
+    it('keeps only the last four digits of a bank card', () => {
+        const row = {
+            darkImageUrl: {},
+            id: 'b1000000-0000-4000-8000-000000000001',
+            lightImageUrl: {},
+            name: 'Maaş kartım',
+            number: '4543600000005678',
+        }
+        const list = bankCardsResponseSchema.parse({
+            itemCount: 1,
+            items: [row],
+        })
+        const detail = bankCardSchema.parse({
+            ...row,
+            createDate: '2026-01-01T00:00:00Z',
+            status: 0,
+        })
+        for (const parsed of [list.items[0], detail]) {
+            expect(parsed).not.toHaveProperty('number')
+            expect(parsed?.lastFour).toBe('5678')
+        }
     })
 })

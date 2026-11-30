@@ -1,5 +1,9 @@
 import type {
     CommonGetNotificationsViewModel,
+    CustomerGetBankAccountByIdForCustomerViewModel,
+    CustomerGetBankCardByIdForCustomerViewModel,
+    CustomerGetCardByIdForCustomerViewModel,
+    CustomerGetCardTypesForCustomerViewModel,
     EmployeeGetBankByIdViewModel,
     EmployeeGetBrandByIdViewModel,
     EmployeeGetCallRequestByIdViewModel,
@@ -36,6 +40,10 @@ export interface MockApiState {
     contacts: EmployeeGetContactByIdViewModel[]
     contractedBankAccounts: EmployeeGetContractedBankAccountByIdViewModel[]
     corporates: EmployeeGetCorporateByIdViewModel[]
+    customerBankAccounts: CustomerGetBankAccountByIdForCustomerViewModel[]
+    customerBankCards: CustomerGetBankCardByIdForCustomerViewModel[]
+    customerCards: CustomerGetCardByIdForCustomerViewModel[]
+    customerCardTypes: CustomerGetCardTypesForCustomerViewModel[]
     employees: EmployeeRow[]
     expireDate: string
     faqs: EmployeeGetFaqByIdViewModel[]

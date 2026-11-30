@@ -4,7 +4,6 @@ import { bankHandlers } from './bankHandlers'
 import {
     accountLimits,
     accountSummary,
-    cards,
     cashbacks,
     customerAccounts,
     customerProfile,
@@ -34,13 +33,6 @@ export function customerHandlers(path: Path, guarded: Guarded): HttpHandler[] {
         http.get(path('/Customer/Accounts/Default/Limits'), () =>
             guarded(() => accountLimits)
         ),
-        http.get(path('/Customer/Cards'), ({ request }) =>
-            guarded(() => pageOf(cards, request))
-        ),
-        http.get(path('/Customer/Cards/:id'), ({ params }) => {
-            const card = cards.find(item => item.id === params.id)
-            return card ? guarded(() => card) : notFound()
-        }),
         http.get(path('/Customer/Cashbacks'), ({ request }) =>
             guarded(() => pageOf(cashbacks, request))
         ),

@@ -1,4 +1,6 @@
 export {
+    bankCardSchema,
+    bankCardsResponseSchema,
     cardSchema,
     cardsResponseSchema,
     type CustomerCard,
