@@ -22,3 +22,15 @@ body {
     font-kerning: normal;
     font-variant-ligatures: contextual;
 }
+
+@layer base {
+    *,
+    ::after,
+    ::before {
+        border-color: var(--color-border-secondary);
+    }
+
+    body {
+        @apply bg-ui-secondary text-ui-primary;
+    }
+}
