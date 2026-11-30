@@ -1,10 +1,10 @@
 import { customerCashbackGetCashbacksOptions } from '@bishy/api'
 import {
-    BackButton,
     DescriptionList,
     formatAmount,
     formatDateTime,
     imageUrlOf,
+    LinkButton,
     PageHeader,
     StateMessage,
 } from '@bishy/dashboard'
@@ -38,7 +38,9 @@ export function CashbackDetailPage() {
     if (!campaign)
         return (
             <div className="flex flex-col gap-4">
-                <BackButton />
+                <LinkButton to="/cashback">
+                    {t('customer.cashback.detail.back')}
+                </LinkButton>
                 <StateMessage
                     empty={{
                         hint: '',
@@ -53,7 +55,9 @@ export function CashbackDetailPage() {
     return (
         <div className="flex max-w-2xl flex-col gap-6">
             <PageTitle title={campaign.title} />
-            <BackButton />
+            <LinkButton to="/cashback">
+                {t('customer.cashback.detail.back')}
+            </LinkButton>
             <PageHeader
                 description={campaign.description}
                 title={campaign.title}

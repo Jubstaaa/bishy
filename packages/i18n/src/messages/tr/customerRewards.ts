@@ -2,6 +2,7 @@ export const customerRewards = {
     cashback: {
         description: 'Şu an geçerli olan kampanyalar.',
         detail: {
+            back: 'Kampanyalara dön',
             maxDiscount: 'En yüksek indirim',
             maxUsage: 'En fazla kullanım',
             notFound: 'Kampanya bulunamadı.',
@@ -19,6 +20,7 @@ export const customerRewards = {
         until: '{date} tarihine kadar',
     },
     market: {
+        back: 'Markete dön',
         buy: 'Ödülü Al',
         confirm: {
             description: 'Hesabından {amount} puan kullanılacak',

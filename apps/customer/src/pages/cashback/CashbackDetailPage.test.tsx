@@ -17,7 +17,7 @@ describe('campaign detail', () => {
         expect(
             await screen.findByRole('heading', { name: 'Migros' })
         ).toBeTruthy()
-        expect(screen.getByText('Kullanım koşulları')).toBeTruthy()
+        expect(await screen.findByText('Kullanım koşulları')).toBeTruthy()
         expect(screen.getByText('Kampanya koşulları geçerlidir.')).toBeTruthy()
         expect(screen.getByText('Süresiz')).toBeTruthy()
     })

@@ -3,7 +3,6 @@ import {
     customerProductGetProductByIdOptions,
 } from '@bishy/api'
 import {
-    BackButton,
     ConfirmDialog,
     formatNumber,
     imageUrlOf,
@@ -64,7 +63,7 @@ export function ProductPage() {
             <PageTitle
                 title={localization?.name ?? t('customer.market.title')}
             />
-            <BackButton />
+            <LinkButton to="/market">{t('customer.market.back')}</LinkButton>
             <PageHeader
                 description={localization?.description}
                 title={localization?.name ?? t('customer.market.title')}

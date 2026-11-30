@@ -1,9 +1,9 @@
 import { customerProductGetProductPurchaseHistoriesOptions } from '@bishy/api'
 import {
-    BackButton,
     formatDateTime,
     formatNumber,
     imageUrlOf,
+    LinkButton,
     PageHeader,
     StateMessage,
 } from '@bishy/dashboard'
@@ -24,7 +24,7 @@ export function PurchaseHistoryPage() {
     return (
         <div className="flex max-w-3xl flex-col gap-6">
             <PageTitle title={t('customer.market.history.title')} />
-            <BackButton />
+            <LinkButton to="/market">{t('customer.market.back')}</LinkButton>
             <PageHeader title={t('customer.market.history.title')} />
             {isError ? (
                 <StateMessage
