@@ -6,6 +6,8 @@ import type { MockApiState } from './state'
 
 import { employees, roles } from './accessFixtures'
 import { accessHandlers } from './accessHandlers'
+import { currencyRows, fortuneWheels, splashes } from './appContentFixtures'
+import { appContentHandlers } from './appContentHandlers'
 import { notifications } from './brandFixtures'
 import { brandHandlers } from './brandHandlers'
 import { campaignHandlers } from './campaignHandlers'
@@ -24,7 +26,6 @@ import { customerTabsHandlers } from './customerTabsHandlers'
 import { depositHandlers } from './depositHandlers'
 import {
     accounts,
-    currencies,
     customerDetail,
     customers,
     dashboardInfo,
@@ -96,6 +97,7 @@ export function createMockApi(baseUrl: string): MockApi {
         contacts: structuredClone(contacts),
         contractedBankAccounts: structuredClone(contractedBankAccounts),
         corporates: structuredClone(corporates),
+        currencies: structuredClone(currencyRows),
         customerBankAccounts: structuredClone(bankAccounts),
         customerBankCards: structuredClone(bankCards),
         customerCards: structuredClone(cards),
@@ -106,6 +108,7 @@ export function createMockApi(baseUrl: string): MockApi {
         faqs: structuredClone(faqs),
         feedbacks: structuredClone(feedbacks),
         feedbackTemplates: structuredClone(feedbackTemplates),
+        fortuneWheels: structuredClone(fortuneWheels),
         notifications: structuredClone(notifications),
         notificationTemplateConfigs: structuredClone(
             notificationTemplateConfigs
@@ -122,6 +125,7 @@ export function createMockApi(baseUrl: string): MockApi {
         roles: structuredClone(roles),
         signedIn: false,
         smsTemplates: structuredClone(smsTemplates),
+        splashes: structuredClone(splashes),
         templateParameters: structuredClone(templateParameters),
         transactions: structuredClone(transactions),
         vposApplies: structuredClone(vposApplies),
@@ -155,6 +159,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...bankHandlers(path, guarded, state),
             ...partyHandlers(path, guarded, state),
             ...reportHandlers(path, guarded),
+            ...appContentHandlers(path, guarded, state),
             ...campaignHandlers(path, guarded),
         ],
         reset: () => {
@@ -246,9 +251,6 @@ function employeeHandlers(
         http.put(
             path('/Employee/Customers/:id'),
             () => new HttpResponse(null, { status: 204 })
-        ),
-        http.get(path('/Employee/Currencies'), ({ request }) =>
-            guarded(() => paginate(currencies, request))
         ),
         http.get(path('/Employee/Accounts'), ({ request }) =>
             guarded(() => paginate(accounts, request))

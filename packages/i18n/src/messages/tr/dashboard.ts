@@ -9,6 +9,11 @@ export const dashboard = {
         deleteDescription: 'Bu işlem geri alınamaz.',
         deleteTitle: 'Kaydı silmek istiyor musun?',
     },
+    dateTime: {
+        clear: 'Temizle',
+        placeholder: 'Tarih ve saat seçin',
+        time: 'Saat',
+    },
     download: {
         error: 'Dosya indirilemedi. Tekrar dene.',
         excel: 'Excel indir',
@@ -83,6 +88,7 @@ export const dashboard = {
         tckn: { invalid: 'Geçerli bir T.C. kimlik numarası gir.' },
         wizard: { label: 'Adımlar', step: '{current}. adım, toplam {total}' },
     },
+    list: { add: 'Ekle', remove: 'Kaldır' },
     localization: {
         add: '{language} içerik ekle',
         en: 'İngilizce',
