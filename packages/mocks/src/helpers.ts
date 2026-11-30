@@ -20,6 +20,10 @@ interface Row {
     createDate: string
 }
 
+export function badRequest(error: string): Response {
+    return HttpResponse.json({ error }, { status: 400 })
+}
+
 export function isWrongSecret(secret: string): boolean {
     return secret === WRONG_PASSWORD || secret === WRONG_PIN
 }

@@ -11,9 +11,11 @@ import {
     transactions,
 } from './customerFixtures'
 import { type Guarded, notFound, pageOf, type Path } from './helpers'
+import { transferHandlers } from './transferHandlers'
 
 export function customerHandlers(path: Path, guarded: Guarded): HttpHandler[] {
     return [
+        ...transferHandlers(path, guarded),
         http.get(path('/Customer/Users/Profile'), () =>
             guarded(() => customerProfile)
         ),
