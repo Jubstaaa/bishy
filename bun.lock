@@ -62,6 +62,7 @@
       "version": "0.0.0",
       "dependencies": {
         "@bishy/api": "workspace:*",
+        "@bishy/content": "workspace:*",
         "@bishy/dashboard": "workspace:*",
         "@bishy/i18n": "workspace:*",
         "@bishy/ui": "workspace:*",
@@ -271,6 +272,7 @@
         "@bishy/auth": "workspace:*",
         "@bishy/i18n": "workspace:*",
         "@bishy/ui": "workspace:*",
+        "@date-fns/tz": "^1.5.0",
         "@hookform/resolvers": "^7.0.9",
         "@refinedev/core": "^5.0.12",
         "@refinedev/react-hook-form": "^5.0.4",
@@ -477,6 +479,8 @@
     "@cspotcode/source-map-support": ["@cspotcode/source-map-support@0.8.1", "", { "dependencies": { "@jridgewell/trace-mapping": "0.3.9" } }, "sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw=="],
 
     "@cyberalien/svg-utils": ["@cyberalien/svg-utils@1.2.21", "", { "dependencies": { "@iconify/types": "^2.0.0" } }, "sha512-exLnXg7+DfTRHD6Qm0SbWLXAICO0L4SdYevvY3irn3bU6zJ+WvIS6ogomE3T7EXE3krJjCpUKmkiRq4Mp/HoTw=="],
+
+    "@date-fns/tz": ["@date-fns/tz@1.5.0", "", {}, "sha512-lwYN/vDPeNRULcepoE/LO2Pgx+7/RV+S9ARfbc9lr2DtGkOD7pAiruHvbR1RX3Qyf6ja47EWJDMsNK5vK08DJg=="],
 
     "@dual-bundle/import-meta-resolve": ["@dual-bundle/import-meta-resolve@4.2.1", "", {}, "sha512-id+7YRUgoUX6CgV0DtuhirQWodeeA7Lf4i2x71JS/vtA5pRb/hIGWlw+G6MeXvsM+MXrz0VAydTGElX1rAfgPg=="],
 

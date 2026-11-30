@@ -11,10 +11,12 @@ import type {
     EmployeeGetContactByIdViewModel,
     EmployeeGetContractedBankAccountByIdViewModel,
     EmployeeGetCorporateByIdViewModel,
+    EmployeeGetCurrencyByIdViewModel,
     EmployeeGetFaqByIdViewModel,
     EmployeeGetFeedbackByIdForCustomerViewModel,
     EmployeeGetFeedbackByIdViewModel,
     EmployeeGetFeedbackTemplateByIdViewModel,
+    EmployeeGetFortuneWheelsViewModel,
     EmployeeGetNotificationTemplateByIdViewModel,
     EmployeeGetNotificationTemplateConfigByIdViewModel,
     EmployeeGetOrganizationByIdViewModel,
@@ -22,6 +24,7 @@ import type {
     EmployeeGetReferenceCodesViewModel,
     EmployeeGetRoleByIdViewModel,
     EmployeeGetSmsTemplateByIdViewModel,
+    EmployeeGetSplashByIdViewModel,
     EmployeeGetTemplateParameterByIdViewModel,
     EmployeeGetVposApplyByIdViewModel,
 } from '@bishy/api'
@@ -42,6 +45,7 @@ export interface MockApiState {
     contacts: EmployeeGetContactByIdViewModel[]
     contractedBankAccounts: EmployeeGetContractedBankAccountByIdViewModel[]
     corporates: EmployeeGetCorporateByIdViewModel[]
+    currencies: EmployeeGetCurrencyByIdViewModel[]
     customerBankAccounts: CustomerGetBankAccountByIdForCustomerViewModel[]
     customerBankCards: CustomerGetBankCardByIdForCustomerViewModel[]
     customerCards: CustomerGetCardByIdForCustomerViewModel[]
@@ -52,6 +56,7 @@ export interface MockApiState {
     faqs: EmployeeGetFaqByIdViewModel[]
     feedbacks: EmployeeGetFeedbackByIdViewModel[]
     feedbackTemplates: EmployeeGetFeedbackTemplateByIdViewModel[]
+    fortuneWheels: EmployeeGetFortuneWheelsViewModel[]
     notifications: CommonGetNotificationsViewModel[]
     notificationTemplateConfigs: EmployeeGetNotificationTemplateConfigByIdViewModel[]
     notificationTemplates: EmployeeGetNotificationTemplateByIdViewModel[]
@@ -66,6 +71,7 @@ export interface MockApiState {
     roles: EmployeeGetRoleByIdViewModel[]
     signedIn: boolean
     smsTemplates: EmployeeGetSmsTemplateByIdViewModel[]
+    splashes: EmployeeGetSplashByIdViewModel[]
     templateParameters: EmployeeGetTemplateParameterByIdViewModel[]
     transactions: TransactionRow[]
     vposApplies: EmployeeGetVposApplyByIdViewModel[]

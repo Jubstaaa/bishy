@@ -9,6 +9,11 @@ export const dashboard = {
         deleteDescription: 'Bu işlem geri alınamaz.',
         deleteTitle: 'Kaydı silmek istiyor musun?',
     },
+    dateTime: {
+        clear: 'Temizle',
+        placeholder: 'Tarih ve saat seçin',
+        time: 'Saat',
+    },
     download: {
         error: 'Dosya indirilemedi. Tekrar dene.',
         excel: 'Excel indir',
@@ -99,6 +104,7 @@ export const dashboard = {
         rights: 'Tüm hakları saklıdır.',
         terms: 'Hizmet ve Kullanım Sözleşmesi',
     },
+    list: { add: 'Ekle', remove: 'Kaldır' },
     localization: {
         add: '{language} içerik ekle',
         en: 'İngilizce',

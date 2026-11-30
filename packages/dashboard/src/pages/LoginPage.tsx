@@ -1,6 +1,6 @@
 import { Alert, Button, InputField, PinInputField } from '@bishy/ui/kit'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link } from 'react-router'
 import { useLocalStorage } from 'usehooks-ts'
@@ -30,6 +30,7 @@ export function LoginPage({
     completeLogin,
     description,
     fields = EMPLOYEE_LOGIN_FIELDS,
+    footer,
     forgot,
     startLogin,
     title,
@@ -41,6 +42,7 @@ export function LoginPage({
     }) => Promise<unknown>
     description: string
     fields?: LoginFields
+    footer?: ReactNode
     forgot?: { label: string; to: string }
     startLogin: (credentials: Credentials) => Promise<unknown>
     title: string
@@ -85,6 +87,7 @@ export function LoginPage({
                         {forgot.label}
                     </Link>
                 ) : null}
+                {credentials ? null : footer}
             </div>
         </AuthLayout>
     )

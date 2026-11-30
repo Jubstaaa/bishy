@@ -9,6 +9,7 @@
     "exports": {
         ".": "./src/index.ts",
         "./styles.css": "./src/styles.css",
+        "./jitless": "./src/jitless.ts",
         "./testing": "./src/testing.tsx",
         "./kit": "./src/form/kit.ts"
     },
@@ -22,6 +23,7 @@
         "@bishy/auth": "workspace:*",
         "@bishy/i18n": "workspace:*",
         "@bishy/ui": "workspace:*",
+        "@date-fns/tz": "^1.5.0",
         "@hookform/resolvers": "^7.0.9",
         "@refinedev/core": "^5.0.12",
         "@refinedev/react-hook-form": "^5.0.4",
