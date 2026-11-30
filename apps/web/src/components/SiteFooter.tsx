@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import type { NavLink } from '@/config/navigation'
+
 import { StoreBadges } from '@/components/StoreBadges'
 import { link } from '@/components/styles'
 import {

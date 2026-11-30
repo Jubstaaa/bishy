@@ -41,7 +41,6 @@ const full: LandingData = {
 
 const empty: LandingData = { cashbacks: [] }
 
-
 function page(data: LandingData) {
     return render(
         <>

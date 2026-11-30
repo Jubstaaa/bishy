@@ -6,8 +6,8 @@ import { preload } from 'react-dom'
 
 import { HeroSequence } from '@/components/landing/HeroSequence'
 import { HeroStage } from '@/components/landing/HeroStage'
-import { SITE_SETTINGS } from '@/config/siteSettings'
 import { DESKTOP_QUERY, MOBILE_QUERY } from '@/config/heroMedia'
+import { SITE_SETTINGS } from '@/config/siteSettings'
 import { posterSrc } from '@/lib/sequence'
 
 const ACTION = buttonVariants({
