@@ -3,13 +3,16 @@ import type { EmployeeGetUnCompletedCustomersViewModel } from '@bishy/api'
 import {
     DataTable,
     dateRangeColumns,
+    DownloadButton,
     formatDateTime,
     PageHeader,
+    tableQuery,
     useDataTable,
 } from '@bishy/dashboard'
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { t } from '@/copy'
+import { resources } from '@/resources'
 
 type Row = EmployeeGetUnCompletedCustomersViewModel
 
@@ -48,6 +51,8 @@ const columns = [
     }),
 ]
 
+const { list } = resources.uncompletedCustomers
+
 export function UncompletedCustomerList() {
     const tableProps = useDataTable<Row>({
         columns,
@@ -55,7 +60,15 @@ export function UncompletedCustomerList() {
     })
     return (
         <div className="flex flex-col gap-6">
-            <PageHeader title={t('backoffice.uncompleted.title')} />
+            <PageHeader
+                actions={
+                    <DownloadButton
+                        download={list.download}
+                        query={tableQuery(list, tableProps.table)}
+                    />
+                }
+                title={t('backoffice.uncompleted.title')}
+            />
             <DataTable
                 {...tableProps}
                 label={t('backoffice.uncompleted.title')}

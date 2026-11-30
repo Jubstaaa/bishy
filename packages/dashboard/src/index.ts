@@ -17,6 +17,7 @@ export { DashboardProviders } from './components/DashboardProviders'
 export { DataList } from './components/DataList'
 export { DataTable } from './components/DataTable'
 export { DescriptionList } from './components/DescriptionList'
+export { DownloadButton } from './components/DownloadButton'
 export {
     dateRangeColumns,
     filterOnlyColumn,
