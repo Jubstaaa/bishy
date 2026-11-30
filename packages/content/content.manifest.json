@@ -23,9 +23,17 @@
         "sha256": "ae3f95d8341085f4a73bdcdd1789c5b7dc9cf42fa44a368a797085da46b37285",
         "source": "app/[locale]/(docs)/minted-docs/uyelik-sozlesmesi/page.js"
     },
+    "legal/acik-riza-metni": {
+        "sha256": "b34e179d6690ca7395b570c8575209f86f1b7314e7fb339ae4570f2686502a9e",
+        "source": "app/[locale]/(docs)/vepara-docs/acik-riza-metni/page.js"
+    },
     "legal/aydinlatma-metni": {
         "sha256": "0be601aa1700ebd14d2f5a2cf0df607a0a98e9bb1be43e0b6838117499778073",
         "source": "app/[locale]/(front)/(with-promo)/(terms)/privacy-policy/page.js"
+    },
+    "legal/bireysel-cuzdan-sozlesmesi": {
+        "sha256": "0e1af166cd129b5d4271004604c272f3398107b08849a490f38326a9132f02a6",
+        "source": "app/[locale]/(docs)/vepara-docs/bireysel-cuzdan-sozlesmesi/page.js"
     },
     "legal/cerez-politikasi": {
         "sha256": "de8292fc1d1e1283ffa2652c421875f50c0d7e3a57c909815243494fc883d4b4",
@@ -43,8 +51,16 @@
         "sha256": "8abadc6c11e4b7ae3b30c9caef09d355f1b596da780b311d496f431fd1a3d04c",
         "source": "app/[locale]/(front)/(with-promo)/(terms)/usage-agreement/page.js"
     },
+    "legal/kvkk-aydinlatma": {
+        "sha256": "66aad36d381d89076cf9de7aeeadb20d861e04006b166203d87e35607cae180c",
+        "source": "app/[locale]/(docs)/vepara-docs/kvkk-aydinlatma/page.js"
+    },
     "legal/kvkk": {
         "sha256": "bb7bcbd8fa4b8c4f5c19c611fbeca9e433ca7a98784fd70b3a979512a268c693",
         "source": "app/[locale]/(front)/(with-promo)/(terms)/kvkk/page.js"
+    },
+    "legal/ticari-elektronik-ileti-izni": {
+        "sha256": "96e33cf22b159003428e746905aa48a8a6bcd4d554cfdcf723976e98daac50b8",
+        "source": "app/[locale]/(docs)/vepara-docs/ticari-elektronik-ileti-izni/page.js"
     }
 }

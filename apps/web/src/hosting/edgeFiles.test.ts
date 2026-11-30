@@ -158,6 +158,16 @@ describe('_redirects', () => {
             expect(map.get(`${prefix}/usage-agreement`)).toBe(
                 '/kullanim-sozlesmesi'
             )
+            for (const slug of [
+                'bireysel-cuzdan-sozlesmesi',
+                'kvkk-aydinlatma',
+                'acik-riza-metni',
+                'ticari-elektronik-ileti-izni',
+            ]) {
+                expect(map.get(`${prefix}/vepara-docs/${slug}`)).toBe(
+                    `/${slug}`
+                )
+            }
         }
         for (const locale of ['tr', 'en']) {
             expect(map.get(`/${locale}`)).toBe('/')

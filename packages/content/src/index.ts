@@ -14,13 +14,19 @@ export interface DocumentModule {
 type Loader = () => Promise<DocumentModule>
 
 export const legalLoaders: Record<LegalSlug, Loader> = {
+    'acik-riza-metni': () => import('./legal/acik-riza-metni.mdx'),
     'aydinlatma-metni': () => import('./legal/aydinlatma-metni.mdx'),
+    'bireysel-cuzdan-sozlesmesi': () =>
+        import('./legal/bireysel-cuzdan-sozlesmesi.mdx'),
     'cerez-politikasi': () => import('./legal/cerez-politikasi.mdx'),
     'complaint-and-satisfaction-policy': () =>
         import('./legal/complaint-and-satisfaction-policy.mdx'),
     'information-security': () => import('./legal/information-security.mdx'),
     'kullanim-sozlesmesi': () => import('./legal/kullanim-sozlesmesi.mdx'),
     'kvkk': () => import('./legal/kvkk.mdx'),
+    'kvkk-aydinlatma': () => import('./legal/kvkk-aydinlatma.mdx'),
+    'ticari-elektronik-ileti-izni': () =>
+        import('./legal/ticari-elektronik-ileti-izni.mdx'),
 }
 
 export const campaignLoaders: Record<CampaignSlug, Loader> = {

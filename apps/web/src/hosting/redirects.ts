@@ -12,6 +12,13 @@ const LEGACY_PAGES: readonly (readonly [string, string])[] = [
     ['/cookie-policy', '/cerez-politikasi'],
     ['/usage-agreement', '/kullanim-sozlesmesi'],
     ['/privacy-policy', '/aydinlatma-metni'],
+    ['/vepara-docs/bireysel-cuzdan-sozlesmesi', '/bireysel-cuzdan-sozlesmesi'],
+    ['/vepara-docs/kvkk-aydinlatma', '/kvkk-aydinlatma'],
+    ['/vepara-docs/acik-riza-metni', '/acik-riza-metni'],
+    [
+        '/vepara-docs/ticari-elektronik-ileti-izni',
+        '/ticari-elektronik-ileti-izni',
+    ],
 ]
 
 export const redirects: readonly Redirect[] = [

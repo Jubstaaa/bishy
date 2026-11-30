@@ -4,17 +4,33 @@ export interface DocumentEntry {
 }
 
 export const legalDocuments = [
+    {
+        slug: 'acik-riza-metni',
+        title: 'Vepara Elektronik Para ve Ödeme Hizmetleri Anonim Şirketi Kullanıcı Açık Rıza Metni',
+    },
     { slug: 'aydinlatma-metni', title: 'Gizlilik Sözleşmesi' },
     {
         slug: 'complaint-and-satisfaction-policy',
         title: 'ŞİKAYET VE MEMNUNİYET POLİTİKAMIZ',
     },
+    {
+        slug: 'bireysel-cuzdan-sozlesmesi',
+        title: 'VEPARA BİREYSEL CÜZDAN SÖZLEŞMESİ',
+    },
     { slug: 'cerez-politikasi', title: 'Çerez Politikamız' },
     { slug: 'information-security', title: 'Bilgi Güvenliği Politikamız' },
     { slug: 'kullanim-sozlesmesi', title: 'HİZMET VE KULLANIM SÖZLEŞMESİ' },
     {
+        slug: 'kvkk-aydinlatma',
+        title: 'Vepara Mobil Uygulama Kullanıcılarının Kişisel Verilerine Yönelik Aydınlatma Metni',
+    },
+    {
         slug: 'kvkk',
         title: 'Bishy Yazılım Ticaret ve Sanayi Ltd. Kişisel Verilerin İşlenmesi Aydınlatma Metni',
+    },
+    {
+        slug: 'ticari-elektronik-ileti-izni',
+        title: 'TİCARİ ELEKTRONİK İLETİ İZNİ',
     },
 ] as const satisfies readonly DocumentEntry[]
 
