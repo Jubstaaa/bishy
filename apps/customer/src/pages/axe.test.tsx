@@ -25,6 +25,8 @@ describe('accessibility', () => {
         ['/transactions', 'İşlemler', 'Maaş'],
         ['/limits', 'Ücretler ve limitler', 'Para çıkışı'],
         ['/send', 'Para gönder', 'Mehmet Kaya'],
+        ['/cashback', 'Kampanyalar', 'Kahve Dünyası'],
+        ['/faq', 'Sıkça sorulan sorular', 'Cashback ne zaman hesabıma geçer?'],
         ['/profile', 'Profil', 'elif.yilmaz@example.com'],
     ])('has no axe violations on %s', async (path, heading, content) => {
         app.mock.state.signedIn = true

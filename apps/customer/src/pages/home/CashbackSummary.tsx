@@ -12,7 +12,12 @@ export function CashbackSummary() {
         customerCashbackGetCashbacksOptions({ query: { pageSize: 1 } })
     )
     return (
-        <Section title={t('customer.home.cashback.title')}>
+        <Section
+            action={{
+                label: t('customer.home.seeAll'),
+                to: '/cashback',
+            }}
+            title={t('customer.home.cashback.title')}>
             <KpiGrid
                 columns="grid-cols-2 sm:grid-cols-3"
                 isError={summary.isError || campaigns.isError}
