@@ -33,7 +33,12 @@ export { PendingButton } from './components/PendingButton'
 export { ProfileAvatarForm } from './components/ProfileAvatarForm'
 export { RecordActions } from './components/RecordActions'
 export { type ListScope, ResourceListPage } from './components/ResourceListPage'
+export { SectionTabs, type TabSection } from './components/SectionTabs'
 export { ShowPage } from './components/ShowPage'
+export {
+    SpreadsheetButton,
+    type SpreadsheetRow,
+} from './components/SpreadsheetButton'
 export { StateMessage } from './components/StateMessage'
 export { StatusBadge, type StatusTone } from './components/StatusBadge'
 export { StatusChip } from './components/StatusChip'
