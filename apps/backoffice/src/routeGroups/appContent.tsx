@@ -1,15 +1,46 @@
+import { lazyPage } from '@bishy/dashboard'
 import { Route } from 'react-router'
 
-import { CurrencyForm } from '@/pages/currencies/CurrencyForm'
-import { CurrencyList } from '@/pages/currencies/CurrencyList'
-import { CurrencyShow } from '@/pages/currencies/CurrencyShow'
-import { FortuneWheelForm } from '@/pages/fortune-wheels/FortuneWheelForm'
-import { FortuneWheelList } from '@/pages/fortune-wheels/FortuneWheelList'
-import { FortuneWheelShow } from '@/pages/fortune-wheels/FortuneWheelShow'
-import { SplashForm } from '@/pages/splashes/SplashForm'
-import { SplashList } from '@/pages/splashes/SplashList'
-import { SplashShow } from '@/pages/splashes/SplashShow'
-import { UserFortuneWheelList } from '@/pages/user-fortune-wheels/UserFortuneWheelList'
+const CurrencyForm = lazyPage(
+    () => import('@/pages/currencies/CurrencyForm'),
+    'CurrencyForm'
+)
+const CurrencyList = lazyPage(
+    () => import('@/pages/currencies/CurrencyList'),
+    'CurrencyList'
+)
+const CurrencyShow = lazyPage(
+    () => import('@/pages/currencies/CurrencyShow'),
+    'CurrencyShow'
+)
+const FortuneWheelForm = lazyPage(
+    () => import('@/pages/fortune-wheels/FortuneWheelForm'),
+    'FortuneWheelForm'
+)
+const FortuneWheelList = lazyPage(
+    () => import('@/pages/fortune-wheels/FortuneWheelList'),
+    'FortuneWheelList'
+)
+const FortuneWheelShow = lazyPage(
+    () => import('@/pages/fortune-wheels/FortuneWheelShow'),
+    'FortuneWheelShow'
+)
+const SplashForm = lazyPage(
+    () => import('@/pages/splashes/SplashForm'),
+    'SplashForm'
+)
+const SplashList = lazyPage(
+    () => import('@/pages/splashes/SplashList'),
+    'SplashList'
+)
+const SplashShow = lazyPage(
+    () => import('@/pages/splashes/SplashShow'),
+    'SplashShow'
+)
+const UserFortuneWheelList = lazyPage(
+    () => import('@/pages/user-fortune-wheels/UserFortuneWheelList'),
+    'UserFortuneWheelList'
+)
 
 export const appContentRoutes = (
     <>
