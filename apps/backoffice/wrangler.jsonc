@@ -15,7 +15,7 @@
             "preview_urls": false,
             "routes": [
                 {
-                    "pattern": "testemployee.bishy.com.tr",
+                    "pattern": "test-employee.bishy.com.tr",
                     "custom_domain": true,
                 },
             ],
