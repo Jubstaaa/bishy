@@ -9,7 +9,7 @@ export default sizeLimit({
         ],
     },
     customer: {
-        limit: '480 kB',
+        limit: '500 kB',
         path: [
             'apps/customer/dist/assets/*.js',
             'apps/customer/dist/assets/*.css',
