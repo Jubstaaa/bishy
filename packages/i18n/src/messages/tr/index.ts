@@ -1,5 +1,6 @@
 import { about } from './about'
 import { cashback } from './cashback'
+import { dashboard } from './dashboard'
 import { home } from './home'
 import { payLink } from './payLink'
 import { vpos } from './vpos'
@@ -54,6 +55,7 @@ export const tr = {
     contract: {
         notice: 'Bu belge, bağlantıdaki bilgilerle doldurulmuş bir bilgilendirme örneğidir; bağlayıcı sipariş sözleşmesi uygulama içinde size sunulandır.',
     },
+    dashboard,
     faq: {
         empty: 'Sık sorulan sorular şu anda gösterilemiyor. Lütfen daha sonra tekrar deneyin.',
         title: 'Sormak istediğin bishy var mı?',

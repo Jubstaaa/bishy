@@ -1,0 +1,48 @@
+export const dashboard = {
+    confirm: {
+        cancel: 'Vazgeç',
+        delete: 'Sil',
+        deleteDescription: 'Bu işlem geri alınamaz.',
+        deleteTitle: 'Kaydı silmek istiyor musun?',
+    },
+    form: {
+        cancel: 'Vazgeç',
+        save: 'Kaydet',
+        saving: 'Kaydediliyor',
+    },
+    shell: {
+        breadcrumbs: 'Sayfa yolu',
+        closeMenu: 'Menüyü kapat',
+        logout: 'Çıkış yap',
+        mainNavigation: 'Ana gezinme',
+        openMenu: 'Menüyü aç',
+        skipToContent: 'İçeriğe geç',
+        theme: {
+            dark: 'Koyu temaya geç',
+            light: 'Açık temaya geç',
+        },
+        userMenu: 'Kullanıcı menüsü',
+    },
+    status: {
+        active: 'Aktif',
+        deleted: 'Silinmiş',
+        passive: 'Pasif',
+    },
+    table: {
+        all: 'Tümü',
+        clearFilters: 'Filtreleri temizle',
+        columns: 'Sütunlar',
+        empty: 'Kayıt bulunamadı',
+        emptyHint: 'Filtreleri değiştirmeyi dene.',
+        error: 'Veriler yüklenemedi',
+        errorHint: 'Bağlantını kontrol edip tekrar dene.',
+        filters: 'Filtreler',
+        next: 'Sonraki',
+        pageOf: 'Sayfa {page} / {count}',
+        pagination: 'Sayfalama',
+        previous: 'Önceki',
+        retry: 'Tekrar dene',
+        rowsPerPage: 'Sayfa başına kayıt',
+        summary: '{total} kayıttan {from}-{to}',
+    },
+} as const
