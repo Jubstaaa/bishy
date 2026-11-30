@@ -19,7 +19,7 @@ export const sampleSplash: EmployeeGetSplashByIdViewModel = {
     endDate: '2026-06-30T20:59:00Z',
     id: 'a5000000-0000-4000-8000-000000000001',
     imageUrl: image('yaz-splash'),
-    name: 'Yaz kampanyası',
+    name: 'Yaz açılış ekranı',
     onlyUseTime: true,
     startDate: '2026-06-01T00:00:00Z',
 }

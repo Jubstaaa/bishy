@@ -12,7 +12,7 @@ describe('splashes', () => {
     it('lists the splash screens and has no axe violations', async () => {
         app.mock.state.signedIn = true
         app.open('/splashes')
-        expect(await screen.findByText('Yaz kampanyası')).toBeTruthy()
+        expect(await screen.findByText('Yaz açılış ekranı')).toBeTruthy()
         expect((await axe(document.body)).violations).toEqual([])
     })
 
