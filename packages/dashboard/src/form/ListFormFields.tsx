@@ -106,10 +106,10 @@ function ListFormField<T extends FieldValues>({
                             )}
                             <Button
                                 aria-label={`${itemLabel}: ${t('dashboard.list.remove')}`}
+                                color="tertiary"
                                 onClick={() => {
                                     set(items.filter((_, at) => at !== index))
                                 }}
-                                color="tertiary"
                                 type="button">
                                 {t('dashboard.list.remove')}
                             </Button>
@@ -119,10 +119,10 @@ function ListFormField<T extends FieldValues>({
             </ul>
             <Button
                 className="self-start"
+                color="secondary"
                 onClick={() => {
                     set([...items, initial])
                 }}
-                color="secondary"
                 type="button">
                 {t('dashboard.list.add')}
             </Button>
