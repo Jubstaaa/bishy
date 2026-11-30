@@ -4,6 +4,7 @@ import { backoffice } from './backoffice'
 import { cashback } from './cashback'
 import { customer } from './customer'
 import { dashboard } from './dashboard'
+import { errors } from './errors'
 import { home } from './home'
 import { merchant } from './merchant'
 import { payLink } from './payLink'
@@ -64,6 +65,7 @@ export const tr = {
     },
     customer,
     dashboard,
+    errors,
     faq: {
         empty: 'Sık sorulan sorular şu anda gösterilemiyor. Lütfen daha sonra tekrar deneyin.',
         title: 'Sormak istediğin bishy var mı?',

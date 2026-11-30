@@ -1,3 +1,4 @@
+export { ApiError } from './errors'
 export {
     type CookieAuthProviderOptions,
     createCookieAuthProvider,

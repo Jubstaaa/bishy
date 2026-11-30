@@ -1,3 +1,4 @@
+import { ApiError } from '@bishy/auth'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -80,7 +81,11 @@ describe('OtpStep', () => {
     })
 
     it('verifies the code, shows the server message and resends after one minute', async () => {
-        const onVerify = vi.fn().mockRejectedValue(new Error('Kod hatalı'))
+        const onVerify = vi.fn().mockRejectedValue(
+            new ApiError(400, 'Kod hatalı', {
+                body: { error: 'Kod hatalı' },
+            })
+        )
         const onResend = vi.fn().mockResolvedValue(undefined)
         render(<OtpStep onResend={onResend} onVerify={onVerify} />)
         const resend = screen.getByRole<HTMLButtonElement>('button', {

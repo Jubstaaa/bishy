@@ -17,6 +17,7 @@ export { DashboardProviders } from './components/DashboardProviders'
 export { DataList } from './components/DataList'
 export { DataTable } from './components/DataTable'
 export { DescriptionList } from './components/DescriptionList'
+export { DownloadButton } from './components/DownloadButton'
 export {
     dateRangeColumns,
     filterOnlyColumn,
@@ -69,6 +70,7 @@ export { type LoginFields } from './pages/loginFields'
 export { LoginPage } from './pages/LoginPage'
 export { NotFoundPage } from './pages/NotFoundPage'
 export { defineResources } from './refine/resources'
+export { tableQuery } from './refine/tableQuery'
 export { useDataTable } from './refine/useDataTable'
 export { IdleLogout } from './session/IdleLogout'
 export { FORGOT_PATH, LOGIN_PATH } from './session/paths'

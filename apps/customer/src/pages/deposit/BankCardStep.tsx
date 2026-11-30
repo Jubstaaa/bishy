@@ -56,6 +56,7 @@ export function BankCardStep({
             .then(created => {
                 onStarted({
                     currency: created.currency,
+                    expireDate: created.expireDate,
                     label: `${card.name} · ${maskedNumber(card.lastFour)}`,
                     token: created.token,
                 })

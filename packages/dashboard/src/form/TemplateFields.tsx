@@ -22,19 +22,21 @@ const parametersSchema = z
 export function TemplateFields<T extends FieldValues>({
     control,
     label,
+    prefix = '',
     templates,
 }: {
     control: Control<T>
     label: string
+    prefix?: string
     templates: ParameterTemplate[]
 }) {
     const template = useController({
         control,
-        name: 'templateId' as FieldPath<T>,
+        name: `${prefix}templateId` as FieldPath<T>,
     })
     const parameters = useController({
         control,
-        name: 'parameters' as FieldPath<T>,
+        name: `${prefix}parameters` as FieldPath<T>,
     })
     const values = parametersSchema.parse(parameters.field.value)
     const selected = templates.find(item => item.id === template.field.value)
@@ -43,7 +45,7 @@ export function TemplateFields<T extends FieldValues>({
             <SelectFormField
                 control={control}
                 label={label}
-                name={'templateId' as FieldPath<T>}
+                name={`${prefix}templateId` as FieldPath<T>}
                 options={templates.map(item => ({
                     label: item.label,
                     value: item.id,

@@ -36,7 +36,13 @@ const EMPTY: Values = {
     newPasswordVerify: '',
 }
 
-export function PasswordForm({ kind = 'password' }: { kind?: SecretKind }) {
+export function PasswordForm({
+    kind = 'password',
+    onSuccess,
+}: {
+    kind?: SecretKind
+    onSuccess?: () => void
+}) {
     const { mutateAsync } = useMutation(commonUserChangePasswordMutation())
     const schema = schemas[kind].refine(
         values => values.newPassword === values.newPasswordVerify,
@@ -57,6 +63,7 @@ export function PasswordForm({ kind = 'password' }: { kind?: SecretKind }) {
                 message: t(`dashboard.${kind}.success`),
                 type: 'success',
             })
+            onSuccess?.()
         } catch (error) {
             notify({
                 message: apiErrorMessage(error),

@@ -14,6 +14,7 @@ import type {
 import { t } from '@/copy'
 import { AmountStep } from '@/money/AmountStep'
 import { ReviewStep } from '@/money/ReviewStep'
+import { useFlowExpiry } from '@/money/useFlowExpiry'
 import { PageTitle } from '@/shell/PageTitle'
 
 type Stage =
@@ -40,6 +41,13 @@ export function MoneyFlow({
         setError(null)
         setStage({ kind: 'start' })
     }
+    useFlowExpiry(
+        stage.kind === 'amount' ? stage.session : activeReview(stage),
+        token => {
+            restart(token)
+            setError(t('customer.money.expired'))
+        }
+    )
     return (
         <div className="flex max-w-xl flex-col gap-6">
             <PageTitle title={copy.title} />
@@ -106,6 +114,10 @@ export function MoneyFlow({
             ) : null}
         </div>
     )
+}
+
+function activeReview(stage: Stage) {
+    return stage.kind === 'review' ? stage.review : undefined
 }
 
 function DoneStep({
