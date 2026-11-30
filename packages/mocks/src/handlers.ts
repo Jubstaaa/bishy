@@ -35,6 +35,12 @@ import {
     vposApplies,
 } from './supportFixtures'
 import { supportHandlers } from './supportHandlers'
+import {
+    notificationTemplateConfigs,
+    notificationTemplates,
+    templateParameters,
+} from './templateFixtures'
+import { templateHandlers } from './templateHandlers'
 
 export type { MockApiState } from './state'
 
@@ -54,12 +60,17 @@ export function createMockApi(baseUrl: string): MockApi {
         feedbacks: structuredClone(feedbacks),
         feedbackTemplates: structuredClone(feedbackTemplates),
         notifications: [...notifications],
+        notificationTemplateConfigs: structuredClone(
+            notificationTemplateConfigs
+        ),
+        notificationTemplates: structuredClone(notificationTemplates),
         permissions: [...employeeProfile.permissions],
         referenceCodes: [...referenceCodes],
         refreshable: true,
         roles: structuredClone(roles),
         signedIn: false,
         smsTemplates: structuredClone(smsTemplates),
+        templateParameters: structuredClone(templateParameters),
         vposApplies: structuredClone(vposApplies),
     })
     const state = initialState()
@@ -79,6 +90,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...supportHandlers(path, guarded, state),
             ...contentHandlers(path, guarded, state),
             ...accessHandlers(path, guarded, state),
+            ...templateHandlers(path, guarded, state),
         ],
         reset: () => {
             Object.assign(state, initialState())

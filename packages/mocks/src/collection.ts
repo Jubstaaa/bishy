@@ -17,6 +17,10 @@ export interface Localized {
     languageCode: string
 }
 
+interface LocalizedBody {
+    localizations?: (Record<string, unknown> & { id?: null | string })[]
+}
+
 interface Row {
     createDate: string
     id: string
@@ -63,7 +67,10 @@ export function collectionHandlers<T extends Row>(
             http.put(path(`${route}/:id`), async ({ params, request }) => {
                 const found = rows().find(row => row.id === params.id)
                 if (!found) return notFound()
-                Object.assign(found, await request.json())
+                Object.assign(
+                    found,
+                    updated(found, (await request.json()) as LocalizedBody)
+                )
                 return done()
             })
         )
@@ -110,4 +117,18 @@ export function withDefaultLanguage<T extends Localized>(
         localizations.at(0)
     if (!found) throw new Error('A record without localizations')
     return found
+}
+
+function updated(row: Row, body: LocalizedBody) {
+    if (!body.localizations) return body
+    const existing = (row as LocalizedBody & Row).localizations ?? []
+    return {
+        ...body,
+        localizations: body.localizations.map(item => ({
+            createDate: new Date().toISOString(),
+            ...existing.find(old => old.id === item.id),
+            ...item,
+            id: item.id ?? crypto.randomUUID(),
+        })),
+    }
 }

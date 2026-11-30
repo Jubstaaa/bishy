@@ -61,3 +61,24 @@ export const FEEDBACK_TEMPLATE_TYPES = [
     { label: t('backoffice.feedbackTemplates.types.inApp'), value: 0 },
     { label: t('backoffice.feedbackTemplates.types.login'), value: 1 },
 ]
+
+export const FIELD_TYPES = [
+    { label: t('backoffice.fieldTypes.date'), value: 0 },
+    { label: t('backoffice.fieldTypes.time'), value: 1 },
+    { label: t('backoffice.fieldTypes.dateTime'), value: 2 },
+    { label: t('backoffice.fieldTypes.name'), value: 3 },
+    { label: t('backoffice.fieldTypes.amount'), value: 4 },
+    { label: t('backoffice.fieldTypes.percentage'), value: 5 },
+]
+
+export const NOTIFICATION_TYPES = [
+    { label: t('backoffice.notificationTypes.none'), value: 0 },
+    { label: t('backoffice.notificationTypes.transaction'), value: 1 },
+    { label: t('backoffice.notificationTypes.announcement'), value: 2 },
+    { label: t('backoffice.notificationTypes.celebration'), value: 3 },
+    { label: t('backoffice.notificationTypes.newReference'), value: 4 },
+    { label: t('backoffice.notificationTypes.feedback'), value: 5 },
+    { label: t('backoffice.notificationTypes.callRequest'), value: 6 },
+    { label: t('backoffice.notificationTypes.transferRequest'), value: 7 },
+    { label: t('backoffice.notificationTypes.fortuneWheelSpin'), value: 8 },
+]
