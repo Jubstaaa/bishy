@@ -23,7 +23,7 @@ export {
     numberRangeColumns,
 } from './components/filterOnlyColumns'
 export { ImageThumb } from './components/ImageThumb'
-export { KpiGrid } from './components/KpiGrid'
+export { KpiGrid, type KpiItem } from './components/KpiGrid'
 export { LinkButton } from './components/LinkButton'
 export { localizedItems } from './components/localizedItems'
 export { ModeTabs } from './components/ModeTabs'
@@ -33,12 +33,9 @@ export { PendingButton } from './components/PendingButton'
 export { ProfileAvatarForm } from './components/ProfileAvatarForm'
 export { RecordActions } from './components/RecordActions'
 export { type ListScope, ResourceListPage } from './components/ResourceListPage'
-export { SectionTabs, type TabSection } from './components/SectionTabs'
+export { SectionTabs } from './components/SectionTabs'
 export { ShowPage } from './components/ShowPage'
-export {
-    SpreadsheetButton,
-    type SpreadsheetRow,
-} from './components/SpreadsheetButton'
+export { SpreadsheetButton } from './components/SpreadsheetButton'
 export { StateMessage } from './components/StateMessage'
 export { StatusBadge, type StatusTone } from './components/StatusBadge'
 export { StatusChip } from './components/StatusChip'

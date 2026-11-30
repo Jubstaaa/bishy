@@ -1,5 +1,6 @@
 import type { EmployeeGetDashboardInfoViewModel } from '@bishy/api'
 import type { KpiItem } from '@bishy/dashboard'
+import type { ReactNode } from 'react'
 
 import { formatMoney, formatNumber } from '@bishy/dashboard'
 import {
@@ -19,7 +20,6 @@ import {
     UserX,
     Wallet,
 } from 'lucide-react'
-import { type ReactNode } from 'react'
 
 import { t } from '@/copy'
 
