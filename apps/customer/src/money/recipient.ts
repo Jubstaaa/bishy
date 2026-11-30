@@ -5,6 +5,7 @@ import { parsePhoneNumberFromString } from 'libphonenumber-js'
 import { z } from 'zod'
 
 import { t } from '@/copy'
+import { isAccountCode } from '@/friends/appLinks'
 
 export const RECIPIENT_METHODS = [
     'phone',
@@ -15,8 +16,11 @@ export const RECIPIENT_METHODS = [
 
 export type RecipientMethod = (typeof RECIPIENT_METHODS)[number]
 
-const validators: Record<RecipientMethod, (value: string) => boolean> = {
-    accountCode: value => value.length > 0,
+export const recipientValidators: Record<
+    RecipientMethod,
+    (value: string) => boolean
+> = {
+    accountCode: isAccountCode,
     email: value => z.email().safeParse(value).success,
     iban: value => isValidIBAN(value.replaceAll(' ', '').toUpperCase()),
     phone: value => parsePhoneNumberFromString(value, 'TR')?.isValid() ?? false,
@@ -29,7 +33,7 @@ export const recipientSchema = z
         value: z.string().trim(),
     })
     .superRefine((recipient, context) => {
-        if (!validators[recipient.method](recipient.value))
+        if (!recipientValidators[recipient.method](recipient.value))
             context.addIssue({
                 code: 'custom',
                 message: t(
@@ -52,6 +56,9 @@ export type RecipientQuery = Omit<
 
 export type RecipientValues = z.infer<typeof recipientSchema>
 
+export const toPhoneNumber = (value: string) =>
+    parsePhoneNumberFromString(value, 'TR')?.number ?? value
+
 export function toRecipientQuery({
     holder,
     method,
@@ -68,9 +75,6 @@ export function toRecipientQuery({
                 IbanHolder: holder,
             }
         case 'phone':
-            return {
-                PhoneNumber:
-                    parsePhoneNumberFromString(value, 'TR')?.number ?? value,
-            }
+            return { PhoneNumber: toPhoneNumber(value) }
     }
 }

@@ -28,6 +28,8 @@ export interface ResourceDefinition {
     update?: SdkCall<{ body: never; path: { id: string } }, unknown>
 }
 
+export type ResourceLoader = () => Promise<ResourceMap>
+
 export type ResourceMap = Record<string, ResourceDefinition>
 
 type DownloadCall = (options: {

@@ -8,6 +8,7 @@ export interface FlowReview {
     canAddAsFriend?: boolean
     currency: BasicCurrencyViewModel
     description?: null | string
+    expireDate?: string
     fee: number
     label: string
     token: string
@@ -16,6 +17,7 @@ export interface FlowReview {
 
 export interface FlowSession {
     currency: BasicCurrencyViewModel
+    expireDate?: string
     label: string
     token: string
 }
@@ -32,6 +34,8 @@ export interface MoneyFlowProps {
     cancel: (token: string) => Promise<unknown>
     complete: (token: string) => Promise<unknown>
     copy: MoneyFlowCopy
+    onCompleted?: (result: unknown) => void
+    renderAmountExtra?: () => ReactNode
     renderReviewExtra?: (review: FlowReview) => ReactNode
     renderStart: (begin: (start: FlowReview | FlowSession) => void) => ReactNode
     updateAmount?: (

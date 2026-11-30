@@ -14,6 +14,7 @@ import type {
 import { t } from '@/copy'
 import { AmountStep } from '@/money/AmountStep'
 import { ReviewStep } from '@/money/ReviewStep'
+import { useFlowExpiry } from '@/money/useFlowExpiry'
 import { PageTitle } from '@/shell/PageTitle'
 
 type Stage =
@@ -26,6 +27,8 @@ export function MoneyFlow({
     cancel,
     complete,
     copy,
+    onCompleted,
+    renderAmountExtra,
     renderReviewExtra,
     renderStart,
     updateAmount,
@@ -39,6 +42,13 @@ export function MoneyFlow({
         setError(null)
         setStage({ kind: 'start' })
     }
+    useFlowExpiry(
+        stage.kind === 'amount' ? stage.session : activeReview(stage),
+        token => {
+            restart(token)
+            setError(t('customer.money.expired'))
+        }
+    )
     return (
         <div className="flex max-w-xl flex-col gap-6">
             <PageTitle title={copy.title} />
@@ -60,6 +70,7 @@ export function MoneyFlow({
                 : null}
             {stage.kind === 'amount' && updateAmount ? (
                 <AmountStep
+                    extra={renderAmountExtra?.()}
                     onBack={() => {
                         restart(stage.session.token)
                     }}
@@ -86,10 +97,12 @@ export function MoneyFlow({
                     }}
                     onConfirm={async () => {
                         try {
-                            await complete(stage.review.token)
+                            const result = await complete(stage.review.token)
                             await queryClient.invalidateQueries()
                             setError(null)
-                            setStage({ kind: 'done', review: stage.review })
+                            if (onCompleted) onCompleted(result)
+                            else
+                                setStage({ kind: 'done', review: stage.review })
                         } catch (failure) {
                             setError(messageOf(failure))
                         }
@@ -103,6 +116,10 @@ export function MoneyFlow({
             ) : null}
         </div>
     )
+}
+
+function activeReview(stage: Stage) {
+    return stage.kind === 'review' ? stage.review : undefined
 }
 
 function DoneStep({

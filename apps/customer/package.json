@@ -20,15 +20,19 @@
         "@hookform/resolvers": "^7.0.9",
         "@tanstack/react-query": "^5.108.4",
         "@tanstack/react-table": "^8.21.3",
+        "@yudiel/react-qr-scanner": "^2.6.0",
+        "barcode-detector": "^3.2.5",
         "driver.js": "^1.14.0",
         "ibantools": "^4.5.4",
         "libphonenumber-js": "^1.12.0",
         "lucide-react": "^1.84.0",
+        "qrcode.react": "^4.2.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "react-hook-form": "^7.92.0",
         "react-router": "^7.18.7",
-        "zod": "^4.6.7"
+        "zod": "^4.6.7",
+        "zxing-wasm": "^3.1.8"
     },
     "devDependencies": {
         "@bishy/app-config": "workspace:*",

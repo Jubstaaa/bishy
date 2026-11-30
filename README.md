@@ -40,9 +40,10 @@ Validated with Zod when the build starts (`apps/web/src/env.ts`); only public id
 
 The backoffice and the merchant app read one variable, validated with Zod at start (`mountDashboard` in `packages/dashboard`); the modes `development`, `dev` and `production` have a committed `.env.<mode>` file.
 
-| Variable       | Purpose                                                               | Example                    |
-| -------------- | --------------------------------------------------------------------- | -------------------------- |
-| `VITE_API_URL` | Backend base URL; also the `connect-src` origin written to `_headers` | `https://api.bishy.com.tr` |
+| Variable           | Purpose                                                                | Example                    |
+| ------------------ | ---------------------------------------------------------------------- | -------------------------- |
+| `VITE_API_URL`     | Backend base URL; also the `connect-src` origin written to `_headers`  | `https://api.bishy.com.tr` |
+| `VITE_LANDING_URL` | Landing site origin (customer app only), used for legal document links | `https://bishy.com.tr`     |
 
 `apps/web/.env.production` and `apps/web/.env.dev` hold the non-secret values of each deployment and are committed; they are read at build time only, because the deployed site has no runtime.
 
@@ -82,7 +83,7 @@ Apps import packages by workspace name and reach their own code through the `@/`
 
 ### Size budgets and dev smoke test
 
-`.size-limit.ts` holds the gzip budget of each app's JavaScript and CSS, one entry per app, set about 6 percent above the size measured when the budgets were introduced; pull requests run `bun run size` after the build, so growth beyond that fails. When an app legitimately grows (the dashboards are moving to a new UI kit), retune its `limit` in that one file. After each dev deploy, a `smoke` job in that deploy workflow opens the deployed hostname in a browser with the shared `playwright-smoke` workflow of deploy-actions: HTTP 200, no console or CSP errors, no serious accessibility violations. It needs no credentials and sends no writes; a manual run of a dev deploy workflow runs it too.
+The dashboard apps load every page through `lazyPage` (`React.lazy` behind one `RouteBoundary` with spinner and retry) and split vendor code into `vendor-*` chunks (`dashboardViteConfig` in `packages/app-config`); a chunk that fails to load after a deploy reloads the page once. A new route imports its page with `lazyPage(() => import('@/pages/...'), 'Name')`, never statically. `.size-limit.ts` holds the gzip budget of each app's initial load (entry, vendor and copy chunks, CSS) and a looser budget for all chunks together, set just above the measured size; pull requests run `bun run size` after the build, so growth beyond that fails. When an app legitimately grows (the dashboards are moving to a new UI kit), retune its `limit` in that one file. After each dev deploy, a `smoke` job in that deploy workflow opens the deployed hostname in a browser with the shared `playwright-smoke` workflow of deploy-actions: HTTP 200, no console or CSP errors, no serious accessibility violations. It needs no credentials and sends no writes; a manual run of a dev deploy workflow runs it too.
 
 ### Structure and naming
 

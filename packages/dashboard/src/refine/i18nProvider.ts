@@ -7,6 +7,14 @@ const ACTION_LABELS: Record<string, string> = {
     'actions.edit': t('dashboard.shell.actions.edit'),
     'actions.list': t('dashboard.shell.actions.list'),
     'actions.show': t('dashboard.shell.actions.show'),
+    'notifications.createError': t('errors.actionFailed'),
+    'notifications.createSuccess': t('errors.actionSucceeded'),
+    'notifications.deleteError': t('errors.actionFailed'),
+    'notifications.deleteSuccess': t('errors.actionSucceeded'),
+    'notifications.editError': t('errors.actionFailed'),
+    'notifications.editSuccess': t('errors.actionSucceeded'),
+    'notifications.error': t('errors.actionFailed'),
+    'notifications.success': t('errors.succeeded'),
 }
 
 export function createI18nProvider(

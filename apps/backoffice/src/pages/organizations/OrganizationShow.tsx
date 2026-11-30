@@ -33,7 +33,7 @@ export function OrganizationShow() {
                 },
                 {
                     label: t('backoffice.organizations.columns.category'),
-                    value: record.organizationCategory.title,
+                    value: record.organizationCategory?.title ?? '-',
                 },
                 {
                     label: t('backoffice.organizations.columns.imageUrl'),

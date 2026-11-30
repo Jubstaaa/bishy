@@ -1,4 +1,4 @@
-import { CircleHelp } from 'lucide-react'
+import { CircleHelp, Headset } from 'lucide-react'
 
 import type { MenuEntry } from '@/menu/types'
 
@@ -12,5 +12,13 @@ export const supportEntries: MenuEntry[] = [
         id: 'faq',
         label: t('customer.faq.title'),
         to: '/faq',
+    },
+    {
+        areas: ['menu'],
+        description: t('customer.support.menuDescription'),
+        icon: Headset,
+        id: 'support',
+        label: t('customer.support.title'),
+        to: '/support',
     },
 ]

@@ -19,13 +19,13 @@ export function FormPage({
     isLoading: boolean
     isPending: boolean
     onSubmit: (event: SubmitEvent<HTMLFormElement>) => Promise<unknown>
-    title: string
+    title?: string
 }) {
     const back = useBack()
     const form = useRef<HTMLFormElement>(null)
     return (
         <div className="flex max-w-xl flex-col gap-6">
-            <PageHeader title={title} />
+            {title ? <PageHeader title={title} /> : null}
             {isLoading ? (
                 <Skeleton aria-busy="true" className="h-64 w-full rounded-xl" />
             ) : (

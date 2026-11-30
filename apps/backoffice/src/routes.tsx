@@ -1,5 +1,6 @@
 import { accessRoutes } from '@/routeGroups/access'
 import { appContentRoutes } from '@/routeGroups/appContent'
+import { campaignsRoutes } from '@/routeGroups/campaigns'
 import { contentRoutes } from '@/routeGroups/content'
 import { coreRoutes } from '@/routeGroups/core'
 import { customerRoutes } from '@/routeGroups/customers'
@@ -23,5 +24,6 @@ export const resourceRoutes = (
         {appContentRoutes}
         {imagesRoutes}
         {reportsRoutes}
+        {campaignsRoutes}
     </>
 )

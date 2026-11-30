@@ -10,6 +10,7 @@ import { currencyRows, fortuneWheels, splashes } from './appContentFixtures'
 import { appContentHandlers } from './appContentHandlers'
 import { notifications } from './brandFixtures'
 import { brandHandlers } from './brandHandlers'
+import { campaignHandlers } from './campaignHandlers'
 import {
     cardTypes,
     organizationCategories,
@@ -22,6 +23,7 @@ import { contentHandlers } from './contentHandlers'
 import { cards } from './customerFixtures'
 import { customerHandlers } from './customerHandlers'
 import { customerTabsHandlers } from './customerTabsHandlers'
+import { depositHandlers } from './depositHandlers'
 import {
     accounts,
     customerDetail,
@@ -55,7 +57,9 @@ import {
     corporates,
 } from './masterFixtures'
 import { bankHandlers, partyHandlers } from './masterHandlers'
+import { metalHandlers } from './metalHandlers'
 import { reportHandlers } from './reportHandlers'
+import { customerFeedbacks } from './supportCustomerFixtures'
 import {
     callRequests,
     contacts,
@@ -86,6 +90,7 @@ export function createMockApi(baseUrl: string): MockApi {
         bankBins: structuredClone(bankBins),
         banks: structuredClone(banks),
         brands: structuredClone(brands),
+        callRequested: false,
         callRequests: structuredClone(callRequests),
         cardTypes: structuredClone(cardTypes),
         communication: { email: true, sms: false },
@@ -97,6 +102,7 @@ export function createMockApi(baseUrl: string): MockApi {
         customerBankCards: structuredClone(bankCards),
         customerCards: structuredClone(cards),
         customerCardTypes: structuredClone(customerCardTypes),
+        customerFeedbacks: structuredClone(customerFeedbacks),
         employees: structuredClone(employees),
         expireDate: FAR_EXPIRE_DATE,
         faqs: structuredClone(faqs),
@@ -139,7 +145,9 @@ export function createMockApi(baseUrl: string): MockApi {
             ...employeeHandlers(path, guarded, state),
             ...brandHandlers(path, guarded, state),
             ...instrumentHandlers(path, guarded, state),
-            ...customerHandlers(path, guarded),
+            ...customerHandlers(path, guarded, state),
+            ...depositHandlers(path, guarded),
+            ...metalHandlers(path, guarded),
             ...communicationHandlers(path, guarded, state),
             ...referenceCodeHandlers(path, state),
             ...supportHandlers(path, guarded, state),
@@ -152,6 +160,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...partyHandlers(path, guarded, state),
             ...reportHandlers(path, guarded),
             ...appContentHandlers(path, guarded, state),
+            ...campaignHandlers(path, guarded),
         ],
         reset: () => {
             Object.assign(state, initialState())

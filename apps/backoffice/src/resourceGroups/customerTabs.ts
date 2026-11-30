@@ -4,6 +4,7 @@ import {
     employeeCustomerGetCustomerAuthorizationAttempts,
     employeeCustomerGetUnCompletedCustomerById,
     employeeCustomerGetUnCompletedCustomers,
+    employeeCustomerGetUnCompletedCustomersDownload,
     employeeNotificationCreateNotification,
     employeeNotificationGetNotifications,
     employeeSmsCreateSms,
@@ -114,6 +115,10 @@ export const customerTabsResources = defineResources({
     uncompletedCustomers: {
         list: {
             call: employeeCustomerGetUnCompletedCustomers,
+            download: {
+                call: employeeCustomerGetUnCompletedCustomersDownload,
+                fileName: 'UnCompletedCustomer.xlsx',
+            },
             filters: {
                 email: 'EmailQuery',
                 from: 'StartDate',

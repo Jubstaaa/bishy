@@ -37,6 +37,11 @@ export function requestHandlers(path: Path, guarded: Guarded): HttpHandler[] {
         http.get(path('/Customer/TransferRequests/Incoming'), ({ request }) =>
             guarded(() => pageOf([incoming], request))
         ),
+        http.get(path('/Customer/TransferRequests/:id'), ({ params }) =>
+            params.id === INCOMING_REQUEST_ID
+                ? guarded(() => incoming)
+                : notFound()
+        ),
         http.get(path('/Customer/TransferRequests'), ({ request }) =>
             guarded(() => pageOf([sent], request))
         ),

@@ -65,7 +65,7 @@ describe('withdraw and deposit', () => {
 
     it('shows the bank accounts to deposit to', async () => {
         app.mock.state.signedIn = true
-        app.open('/deposit')
+        app.open('/deposit/transfer')
 
         expect(
             await screen.findByText('TR120006200000012345678901')

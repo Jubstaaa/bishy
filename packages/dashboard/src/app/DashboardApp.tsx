@@ -16,6 +16,7 @@ import { BrowserRouter, Outlet, Route, Routes } from 'react-router'
 import type { DashboardServices } from './services'
 
 import { DashboardProviders } from '../components/DashboardProviders'
+import { RouteBoundary } from '../components/RouteBoundary'
 import { ForbiddenPage } from '../pages/ForbiddenPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { createI18nProvider } from '../refine/i18nProvider'
@@ -97,7 +98,9 @@ export function DashboardApp({
                                         notificationsPath={notificationsPath}
                                         profilePath={profilePath}>
                                         <CanAccess fallback={<ForbiddenPage />}>
-                                            <Outlet />
+                                            <RouteBoundary>
+                                                <Outlet />
+                                            </RouteBoundary>
                                         </CanAccess>
                                     </RefineLayout>
                                 </Authenticated>

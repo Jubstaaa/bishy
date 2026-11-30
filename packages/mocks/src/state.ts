@@ -13,6 +13,7 @@ import type {
     EmployeeGetCorporateByIdViewModel,
     EmployeeGetCurrencyByIdViewModel,
     EmployeeGetFaqByIdViewModel,
+    EmployeeGetFeedbackByIdForCustomerViewModel,
     EmployeeGetFeedbackByIdViewModel,
     EmployeeGetFeedbackTemplateByIdViewModel,
     EmployeeGetFortuneWheelsViewModel,
@@ -37,6 +38,7 @@ export interface MockApiState {
     bankBins: BankBinRow[]
     banks: EmployeeGetBankByIdViewModel[]
     brands: EmployeeGetBrandByIdViewModel[]
+    callRequested: boolean
     callRequests: EmployeeGetCallRequestByIdViewModel[]
     cardTypes: EmployeeGetCardTypeByIdViewModel[]
     communication: { email: boolean; sms: boolean }
@@ -48,6 +50,7 @@ export interface MockApiState {
     customerBankCards: CustomerGetBankCardByIdForCustomerViewModel[]
     customerCards: CustomerGetCardByIdForCustomerViewModel[]
     customerCardTypes: CustomerGetCardTypesForCustomerViewModel[]
+    customerFeedbacks: EmployeeGetFeedbackByIdForCustomerViewModel[]
     employees: EmployeeRow[]
     expireDate: string
     faqs: EmployeeGetFaqByIdViewModel[]

@@ -14,6 +14,7 @@ import { SortButton } from './SortButton'
 import { StateMessage } from './StateMessage'
 
 export interface DataTableProps<T> {
+    error?: unknown
     filtersCollapsed?: boolean
     isError: boolean
     isLoading: boolean
@@ -28,6 +29,7 @@ export interface DataTableProps<T> {
 const MAX_SKELETON_ROWS = 10
 
 export function DataTable<T>({
+    error,
     filtersCollapsed = false,
     isError,
     isLoading,
@@ -79,7 +81,11 @@ export function DataTable<T>({
                     />
                 </UiTable>
                 {!isLoading && !hasRows ? (
-                    <StateMessage isError={isError} onRetry={onRetry} />
+                    <StateMessage
+                        error={error}
+                        isError={isError}
+                        onRetry={onRetry}
+                    />
                 ) : null}
             </div>
             <DataTablePagination table={table} total={total} />

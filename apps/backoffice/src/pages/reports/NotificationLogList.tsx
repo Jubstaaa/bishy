@@ -3,6 +3,7 @@ import type { EmployeeGetNotificationsForEmployeeViewModel } from '@bishy/api'
 import {
     dateRangeColumns,
     formatDateTime,
+    type ListScope,
     ResourceListPage,
 } from '@bishy/dashboard'
 import { createColumnHelper } from '@tanstack/react-table'
@@ -46,13 +47,22 @@ const columns = [
     }),
 ]
 
-export function NotificationLogList() {
+export function NotificationLogList({
+    embedded = false,
+    resource = 'notificationLogs',
+    scope,
+}: {
+    embedded?: boolean
+    resource?: 'campaignNotifications' | 'notificationLogs'
+    scope?: ListScope
+}) {
     return (
         <ResourceListPage<Notification>
             columns={columns}
+            embedded={embedded}
             filtersCollapsed
-            list={resources.notificationLogs.list}
-            resource="notificationLogs"
+            list={resources[resource].list}
+            resource={resource}
             rowDialog={notification => ({
                 items: [
                     {
@@ -96,6 +106,7 @@ export function NotificationLogList() {
                 ],
                 title: t('backoffice.communicationLogs.notifications.show'),
             })}
+            {...(scope ? { scope } : {})}
             title={t('backoffice.communicationLogs.notifications.title')}
         />
     )
