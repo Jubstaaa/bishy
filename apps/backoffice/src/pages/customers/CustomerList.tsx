@@ -1,6 +1,7 @@
 import type { EmployeeGetCustomersViewModel } from '@bishy/api'
 
 import {
+    dateRangeColumns,
     formatDateTime,
     ResourceListPage,
     StatusChip,
@@ -61,6 +62,10 @@ const columns = [
     column.accessor('createDate', {
         cell: info => formatDateTime(info.getValue()),
         header: t('backoffice.customers.columns.createDate'),
+    }),
+    ...dateRangeColumns<Customer>({
+        from: t('dashboard.table.dateFrom'),
+        to: t('dashboard.table.dateTo'),
     }),
 ]
 

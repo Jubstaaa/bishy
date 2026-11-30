@@ -116,6 +116,8 @@ export const dashboard = {
         all: 'Tümü',
         clearFilters: 'Filtreleri temizle',
         columns: 'Sütunlar',
+        dateFrom: 'Başlangıç tarihi',
+        dateTo: 'Bitiş tarihi',
         empty: 'Kayıt bulunamadı',
         emptyHint: 'Filtreleri değiştirmeyi dene.',
         error: 'Veriler yüklenemedi',

@@ -14,5 +14,6 @@ declare module '@tanstack/react-table' {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars -- generics must match the augmented interface
     interface ColumnMeta<TData, TValue> {
         filter?: FilterMeta
+        filterOnly?: boolean
     }
 }
