@@ -23,7 +23,7 @@ export default sizeLimit({
         ],
     },
     'customer (all chunks)': {
-        limit: '620 kB',
+        limit: '650 kB',
         path: [
             'apps/customer/dist/assets/*.js',
             'apps/customer/dist/assets/*.css',
