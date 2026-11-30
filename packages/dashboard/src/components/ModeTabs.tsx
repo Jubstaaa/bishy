@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { Button } from '@bishy/ui/components/button'
-import { useId } from 'react'
+import { Tabs } from '@bishy/ui/kit'
 
 export interface ModeOption<T extends string> {
     label: string
@@ -21,35 +20,28 @@ export function ModeTabs<T extends string>({
     options: ModeOption<T>[]
     value: T
 }) {
-    const id = useId()
     return (
-        <div className="flex flex-col gap-4">
-            <div aria-label={label} className="flex gap-2" role="tablist">
+        <Tabs
+            onSelectionChange={key => {
+                const next = options.find(option => option.value === key)
+                if (next) onChange(next.value)
+            }}
+            selectedKey={value}>
+            <Tabs.List aria-label={label} type="button-brand">
                 {options.map(option => (
-                    <Button
-                        aria-controls={`${id}-panel`}
-                        aria-selected={option.value === value}
-                        id={`${id}-${option.value}`}
-                        key={option.value}
-                        onClick={() => {
-                            onChange(option.value)
-                        }}
-                        role="tab"
-                        type="button"
-                        variant={
-                            option.value === value ? 'default' : 'outline'
-                        }>
+                    <Tabs.Item id={option.value} key={option.value}>
                         {option.label}
-                    </Button>
+                    </Tabs.Item>
                 ))}
-            </div>
-            <div
-                aria-labelledby={`${id}-${value}`}
-                className="flex flex-col gap-5"
-                id={`${id}-panel`}
-                role="tabpanel">
-                {children}
-            </div>
-        </div>
+            </Tabs.List>
+            {options.map(option => (
+                <Tabs.Panel
+                    className="flex flex-col gap-5 pt-4"
+                    id={option.value}
+                    key={option.value}>
+                    {option.value === value ? children : null}
+                </Tabs.Panel>
+            ))}
+        </Tabs>
     )
 }

@@ -41,7 +41,7 @@ export function CustomerAction({
                     mutate()
                 }}
                 variant="default">
-                <PendingButton isPending={isPending} variant="outline">
+                <PendingButton color="secondary" isPending={isPending}>
                     {children}
                 </PendingButton>
             </ConfirmDialog>

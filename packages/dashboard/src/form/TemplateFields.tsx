@@ -1,5 +1,4 @@
-import { Field, FieldError, FieldLabel } from '@bishy/ui/components/field'
-import { Input } from '@bishy/ui/components/input'
+import { HintText, Input } from '@bishy/ui/kit'
 import {
     type Control,
     type FieldPath,
@@ -51,31 +50,32 @@ export function TemplateFields<T extends FieldValues>({
                 }))}
             />
             {selected?.parameters.map(parameter => {
-                const id = `parameter-${parameter.tag}`
                 const valueOf = (tag: string) =>
                     values.find(known => known.tag === tag)?.value ?? ''
                 return (
-                    <Field key={parameter.tag}>
-                        <FieldLabel htmlFor={id}>{parameter.name}</FieldLabel>
-                        <Input
-                            id={id}
-                            onChange={event => {
-                                parameters.field.onChange(
-                                    selected.parameters.map(item => ({
-                                        tag: item.tag,
-                                        value:
-                                            item.tag === parameter.tag
-                                                ? event.target.value
-                                                : valueOf(item.tag),
-                                    }))
-                                )
-                            }}
-                            value={valueOf(parameter.tag)}
-                        />
-                    </Field>
+                    <Input
+                        key={parameter.tag}
+                        label={parameter.name}
+                        onChange={text => {
+                            parameters.field.onChange(
+                                selected.parameters.map(item => ({
+                                    tag: item.tag,
+                                    value:
+                                        item.tag === parameter.tag
+                                            ? text
+                                            : valueOf(item.tag),
+                                }))
+                            )
+                        }}
+                        value={valueOf(parameter.tag)}
+                    />
                 )
             })}
-            <FieldError>{parameters.fieldState.error?.message}</FieldError>
+            {parameters.fieldState.error?.message ? (
+                <HintText isInvalid>
+                    {parameters.fieldState.error.message}
+                </HintText>
+            ) : null}
         </>
     )
 }

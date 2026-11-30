@@ -92,7 +92,10 @@ describe('send money', () => {
         await userEvent.click(
             await screen.findByRole('option', { name: 'IBAN' })
         )
-        await userEvent.type(screen.getByLabelText('IBAN'), 'TR000000')
+        await userEvent.type(
+            screen.getByRole('textbox', { name: 'IBAN' }),
+            'TR000000'
+        )
         await userEvent.click(screen.getByRole('button', { name: 'Devam' }))
 
         expect(await screen.findByText('Geçerli bir IBAN gir.')).toBeTruthy()
@@ -110,7 +113,10 @@ describe('send money', () => {
         await userEvent.click(
             await screen.findByRole('option', { name: 'IBAN' })
         )
-        await userEvent.type(screen.getByLabelText('IBAN'), TRANSFER_IBAN)
+        await userEvent.type(
+            screen.getByRole('textbox', { name: 'IBAN' }),
+            TRANSFER_IBAN
+        )
         await userEvent.type(
             screen.getByLabelText('Hesap sahibinin adı soyadı'),
             'Ayşe Demir'

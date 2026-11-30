@@ -20,7 +20,7 @@ export const EmptyState = ({
     actions,
     className,
     description,
-    heading: Heading = 'h3',
+    heading: Heading = 'h2',
     icon = SearchRefraction,
     title,
 }: EmptyStateProps): ReactElement => (

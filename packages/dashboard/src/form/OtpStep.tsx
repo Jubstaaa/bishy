@@ -1,5 +1,4 @@
-import { Alert, AlertDescription } from '@bishy/ui/components/alert'
-import { Button } from '@bishy/ui/components/button'
+import { Alert, Button } from '@bishy/ui/kit'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -66,19 +65,11 @@ export function OtpStep({
                 })(event)
             }}>
             {description ? (
-                <p className="text-sm text-muted-foreground">{description}</p>
+                <p className="text-sm text-tertiary">{description}</p>
             ) : null}
-            {error ? (
-                <Alert variant="destructive">
-                    <AlertDescription>{error}</AlertDescription>
-                </Alert>
-            ) : null}
+            {error ? <Alert tone="error">{error}</Alert> : null}
             {expireDate && seconds === 0 ? (
-                <Alert>
-                    <AlertDescription>
-                        {t('dashboard.kit.otp.expired')}
-                    </AlertDescription>
-                </Alert>
+                <Alert tone="warning">{t('dashboard.kit.otp.expired')}</Alert>
             ) : null}
             <OtpField control={control} name="code" />
             <div className="flex flex-wrap gap-2">
@@ -86,12 +77,12 @@ export function OtpStep({
                     {t('dashboard.kit.otp.verify')}
                 </PendingButton>
                 <Button
-                    disabled={seconds > 0}
+                    color="tertiary"
+                    isDisabled={seconds > 0}
                     onClick={() => {
                         void resend()
                     }}
-                    type="button"
-                    variant="ghost">
+                    type="button">
                     {seconds > 0
                         ? t('dashboard.kit.otp.resendIn', {
                               seconds: String(seconds),

@@ -1,12 +1,4 @@
-import { Button } from '@bishy/ui/components/button'
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-} from '@bishy/ui/components/dialog'
+import { Button, Dialog, Modal, ModalOverlay } from '@bishy/ui/kit'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useIdleTimer } from 'react-idle-timer'
 
@@ -53,36 +45,46 @@ export function IdleLogout({
         timeout: timeoutMs,
     })
     return (
-        <Dialog open={prompted}>
-            <DialogContent
-                onEscapeKeyDown={event => {
-                    event.preventDefault()
-                }}
-                onInteractOutside={event => {
-                    event.preventDefault()
-                }}
-                showCloseButton={false}>
-                <DialogHeader>
-                    <DialogTitle>{t('dashboard.idle.title')}</DialogTitle>
-                    <DialogDescription>
-                        <SecondsLeft
-                            getRemainingTime={() => timer.getRemainingTime()}
-                        />
-                    </DialogDescription>
-                </DialogHeader>
-                <DialogFooter>
-                    <Button onClick={signOut} variant="ghost">
-                        {t('dashboard.idle.signOut')}
-                    </Button>
-                    <Button
-                        onClick={() => {
-                            timer.activate()
-                        }}>
-                        {t('dashboard.idle.stay')}
-                    </Button>
-                </DialogFooter>
-            </DialogContent>
-        </Dialog>
+        <ModalOverlay
+            isDismissable={false}
+            isKeyboardDismissDisabled
+            isOpen={prompted}>
+            <Modal className="max-w-100">
+                <Dialog
+                    aria-label={t('dashboard.idle.title')}
+                    role="alertdialog">
+                    <div className="flex flex-col gap-5 p-6">
+                        <div className="flex flex-col gap-1">
+                            <h2 className="text-lg font-semibold text-ui-primary">
+                                {t('dashboard.idle.title')}
+                            </h2>
+                            <p className="text-sm text-tertiary">
+                                <SecondsLeft
+                                    getRemainingTime={() =>
+                                        timer.getRemainingTime()
+                                    }
+                                />
+                            </p>
+                        </div>
+                        <div className="grid grid-cols-2 gap-3">
+                            <Button
+                                color="secondary"
+                                onClick={signOut}
+                                size="lg">
+                                {t('dashboard.idle.signOut')}
+                            </Button>
+                            <Button
+                                onClick={() => {
+                                    timer.activate()
+                                }}
+                                size="lg">
+                                {t('dashboard.idle.stay')}
+                            </Button>
+                        </div>
+                    </div>
+                </Dialog>
+            </Modal>
+        </ModalOverlay>
     )
 }
 

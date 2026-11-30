@@ -83,12 +83,12 @@ export function NotificationList() {
                 actions={
                     <>
                         <PendingButton
+                            color="secondary"
                             disabled={unreadOnPage.length === 0}
                             isPending={actions.isPending}
                             onClick={() => {
                                 actions.markRead(unreadOnPage)
-                            }}
-                            variant="outline">
+                            }}>
                             {t('merchant.notifications.actions.markPageRead')}
                         </PendingButton>
                         <ConfirmDialog

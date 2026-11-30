@@ -24,10 +24,10 @@ export function hasValues(data: ChartDatum[]): boolean {
     return data.some(({ value }) => value > 0)
 }
 
-export function seriesColor(index: number): string {
-    return chartSeriesColor[SERIES[index % SERIES.length] ?? 'brand']
-}
-
 export function withFill(data: ChartDatum[]) {
     return data.map((datum, index) => ({ ...datum, fill: seriesColor(index) }))
+}
+
+function seriesColor(index: number): string {
+    return chartSeriesColor[SERIES[index % SERIES.length] ?? 'brand']
 }
