@@ -3,7 +3,7 @@ import type { EmployeeGetAccountByIdViewModel } from '@bishy/api'
 import {
     formatDateTime,
     formatMoney,
-    LinkButton,
+    RecordActions,
     ShowPage,
     StatusChip,
 } from '@bishy/dashboard'
@@ -13,10 +13,12 @@ import { t } from '@/copy'
 export function AccountShow() {
     return (
         <ShowPage<EmployeeGetAccountByIdViewModel>
-            actions={() => (
-                <LinkButton to="/accounts">
-                    {t('backoffice.common.back')}
-                </LinkButton>
+            actions={({ id }) => (
+                <RecordActions
+                    basePath="/accounts"
+                    id={id}
+                    resource="accounts"
+                />
             )}
             items={account => [
                 {

@@ -1,16 +1,12 @@
 import type { EmployeeGetReferenceCodesViewModel } from '@bishy/api'
 
 import {
-    DataTable,
     formatDateTime,
     formatMoney,
-    LinkButton,
-    PageHeader,
+    ResourceListPage,
     StatusChip,
     statusFilter,
-    useDataTable,
 } from '@bishy/dashboard'
-import { CanAccess } from '@refinedev/core'
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { t } from '@/copy'
@@ -55,29 +51,13 @@ const columns = [
 ]
 
 export function ReferenceCodeList() {
-    const tableProps = useDataTable<ReferenceCode>({
-        columns,
-        resource: 'referenceCodes',
-    })
     return (
-        <div className="flex flex-col gap-6">
-            <PageHeader
-                actions={
-                    <CanAccess action="create" resource="referenceCodes">
-                        <LinkButton
-                            to="/reference-codes/create"
-                            variant="default">
-                            {t('backoffice.common.create')}
-                        </LinkButton>
-                    </CanAccess>
-                }
-                title={t('backoffice.referenceCodes.title')}
-            />
-            <DataTable
-                {...tableProps}
-                label={t('backoffice.referenceCodes.title')}
-                rowHref={({ id }) => `/reference-codes/show/${id}`}
-            />
-        </div>
+        <ResourceListPage<ReferenceCode>
+            basePath="/reference-codes"
+            columns={columns}
+            creatable
+            resource="referenceCodes"
+            title={t('backoffice.referenceCodes.title')}
+        />
     )
 }

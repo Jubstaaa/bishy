@@ -8,6 +8,7 @@ import {
     SelectValue,
 } from '@bishy/ui/components/select'
 import { Switch } from '@bishy/ui/components/switch'
+import { Textarea } from '@bishy/ui/components/textarea'
 import {
     type Control,
     Controller,
@@ -115,11 +116,13 @@ export function TextFormField<T extends FieldValues>({
     control,
     inputMode,
     label,
+    multiline = false,
     name,
     type = 'text',
 }: FieldProps<T> & {
     autoComplete?: string | undefined
     inputMode?: InputMode
+    multiline?: boolean
     type?: string
 }) {
     return (
@@ -129,24 +132,36 @@ export function TextFormField<T extends FieldValues>({
             render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                     <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
-                    <Input
-                        aria-invalid={fieldState.invalid}
-                        id={field.name}
-                        name={field.name}
-                        onBlur={field.onBlur}
-                        onChange={event => {
-                            field.onChange(
-                                type === 'number'
-                                    ? toNumber(event.target.value)
-                                    : event.target.value
-                            )
-                        }}
-                        ref={field.ref}
-                        type={type}
-                        value={toText(field.value)}
-                        {...(autoComplete ? { autoComplete } : {})}
-                        {...(inputMode ? { inputMode } : {})}
-                    />
+                    {multiline ? (
+                        <Textarea
+                            aria-invalid={fieldState.invalid}
+                            id={field.name}
+                            name={field.name}
+                            onBlur={field.onBlur}
+                            onChange={field.onChange}
+                            ref={field.ref}
+                            value={toText(field.value)}
+                        />
+                    ) : (
+                        <Input
+                            aria-invalid={fieldState.invalid}
+                            id={field.name}
+                            name={field.name}
+                            onBlur={field.onBlur}
+                            onChange={event => {
+                                field.onChange(
+                                    type === 'number'
+                                        ? toNumber(event.target.value)
+                                        : event.target.value
+                                )
+                            }}
+                            ref={field.ref}
+                            type={type}
+                            value={toText(field.value)}
+                            {...(autoComplete ? { autoComplete } : {})}
+                            {...(inputMode ? { inputMode } : {})}
+                        />
+                    )}
                     <FieldError>{fieldState.error?.message}</FieldError>
                 </Field>
             )}

@@ -1,6 +1,15 @@
 import type { ResourceProps } from '@refinedev/core'
 
-import { CreditCard, Gift, LayoutDashboard, Users } from 'lucide-react'
+import {
+    CreditCard,
+    Gift,
+    LayoutDashboard,
+    Mail,
+    MessageSquare,
+    PhoneCall,
+    Store,
+    Users,
+} from 'lucide-react'
 
 import { t } from '@/copy'
 
@@ -44,5 +53,43 @@ export const refineResources: ResourceProps[] = [
         },
         name: 'referenceCodes',
         show: '/reference-codes/show/:id',
+    },
+    {
+        edit: '/feedbacks/edit/:id',
+        list: '/feedbacks',
+        meta: {
+            icon: <MessageSquare size={ICON_SIZE} />,
+            label: t('backoffice.resources.feedbacks'),
+        },
+        name: 'feedbacks',
+        show: '/feedbacks/show/:id',
+    },
+    {
+        edit: '/call-requests/edit/:id',
+        list: '/call-requests',
+        meta: {
+            icon: <PhoneCall size={ICON_SIZE} />,
+            label: t('backoffice.resources.callRequests'),
+        },
+        name: 'callRequests',
+        show: '/call-requests/show/:id',
+    },
+    {
+        list: '/contacts',
+        meta: {
+            icon: <Mail size={ICON_SIZE} />,
+            label: t('backoffice.resources.contacts'),
+        },
+        name: 'contacts',
+        show: '/contacts/show/:id',
+    },
+    {
+        list: '/vpos-applies',
+        meta: {
+            icon: <Store size={ICON_SIZE} />,
+            label: t('backoffice.resources.vposApplies'),
+        },
+        name: 'vposApplies',
+        show: '/vpos-applies/show/:id',
     },
 ]

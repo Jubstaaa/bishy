@@ -1,13 +1,11 @@
 import type { EmployeeGetAccountsViewModel } from '@bishy/api'
 
 import {
-    DataTable,
     formatDateTime,
     formatMoney,
-    PageHeader,
+    ResourceListPage,
     StatusChip,
     statusFilter,
-    useDataTable,
 } from '@bishy/dashboard'
 import { createColumnHelper } from '@tanstack/react-table'
 
@@ -52,18 +50,12 @@ const columns = [
 ]
 
 export function AccountList() {
-    const tableProps = useDataTable<Account>({
-        columns,
-        resource: 'accounts',
-    })
     return (
-        <div className="flex flex-col gap-6">
-            <PageHeader title={t('backoffice.accounts.title')} />
-            <DataTable
-                {...tableProps}
-                label={t('backoffice.accounts.title')}
-                rowHref={({ id }) => `/accounts/show/${id}`}
-            />
-        </div>
+        <ResourceListPage<Account>
+            basePath="/accounts"
+            columns={columns}
+            resource="accounts"
+            title={t('backoffice.accounts.title')}
+        />
     )
 }
