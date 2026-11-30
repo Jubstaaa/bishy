@@ -55,7 +55,7 @@ The backoffice and the merchant app read one variable, validated with Zod at sta
 | `bun run build`                           | Build every workspace                                                   |
 | `bun run lint`                            | ESLint with type information, zero warnings                             |
 | `bun run typecheck`                       | TypeScript in every workspace                                           |
-| `bun run test`                            | Vitest in every workspace, including axe checks                         |
+| `bun run test`                            | Vitest in every workspace, one workspace at a time, with axe checks     |
 | `bun run knip`                            | Unused files, exports and dependencies                                  |
 | `bun run jscpd`                           | Duplicate code, at most 3 percent                                       |
 | `bun run depcruise`                       | Layering rules                                                          |
