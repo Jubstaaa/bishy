@@ -149,6 +149,7 @@ export const dashboard = {
         passive: 'Pasif',
     },
     table: {
+        actions: 'İşlemler',
         all: 'Tümü',
         clearFilters: 'Filtreleri temizle',
         columns: 'Sütunlar',

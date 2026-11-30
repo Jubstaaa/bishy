@@ -19,7 +19,7 @@ export const coreResources = defineResources({
     accounts: {
         list: {
             call: employeeAccountGetAccounts,
-            filters: { iban: 'IbanQuery', status: 'Status' },
+            filters: { iban: 'IbanQuery', status: 'Status', userId: 'UserId' },
             sorts: CREATED_FIRST,
         },
         one: employeeAccountGetAccountById,
@@ -36,8 +36,10 @@ export const coreResources = defineResources({
         list: {
             call: employeeCustomerGetCustomers,
             filters: {
+                accountCode: 'AccountCodeQuery',
                 email: 'EmailQuery',
                 from: 'StartRegisterDate',
+                identityNumber: 'IdentityNumberQuery',
                 name: 'FullNameQuery',
                 phone: 'PhoneQuery',
                 status: 'Status',
@@ -58,7 +60,11 @@ export const coreResources = defineResources({
         create: employeeReferenceCodeCreateReferenceCode,
         list: {
             call: employeeReferenceCodeGetReferenceCodes,
-            filters: { code: 'CodeQuery', status: 'Status' },
+            filters: {
+                code: 'CodeQuery',
+                status: 'Status',
+                userId: 'UserId',
+            },
             sorts: CREATED_FIRST,
         },
         one: employeeReferenceCodeGetReferenceCodeById,

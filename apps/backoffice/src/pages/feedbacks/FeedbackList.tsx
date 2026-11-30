@@ -3,6 +3,7 @@ import type { EmployeeGetFeedbacksViewModel } from '@bishy/api'
 import {
     dateRangeColumns,
     formatDateTime,
+    type ListScope,
     ResourceListPage,
 } from '@bishy/dashboard'
 import { createColumnHelper } from '@tanstack/react-table'
@@ -62,12 +63,13 @@ const columns = [
     }),
 ]
 
-export function FeedbackList() {
+export function FeedbackList({ scope }: { scope?: ListScope }) {
     return (
         <ResourceListPage<Feedback>
             basePath="/feedbacks"
             columns={columns}
             resource="feedbacks"
+            {...(scope ? { embedded: true, scope } : {})}
             title={t('backoffice.feedbacks.title')}
         />
     )

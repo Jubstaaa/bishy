@@ -60,6 +60,7 @@ export const supportResources = defineResources({
             filters: {
                 accountCode: 'AccountCodeQuery',
                 customer: 'FullNameQuery',
+                customerId: 'CustomerId',
                 feedbackStatus: 'FeedbackStatus',
                 from: 'StartCreateDate',
                 to: 'EndCreateDate',

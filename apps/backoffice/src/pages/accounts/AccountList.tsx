@@ -3,6 +3,7 @@ import type { EmployeeGetAccountsViewModel } from '@bishy/api'
 import {
     formatDateTime,
     formatMoney,
+    type ListScope,
     ResourceListPage,
     StatusChip,
     statusFilter,
@@ -49,12 +50,13 @@ const columns = [
     }),
 ]
 
-export function AccountList() {
+export function AccountList({ scope }: { scope?: ListScope }) {
     return (
         <ResourceListPage<Account>
             basePath="/accounts"
             columns={columns}
             resource="accounts"
+            {...(scope ? { embedded: true, scope } : {})}
             title={t('backoffice.accounts.title')}
         />
     )

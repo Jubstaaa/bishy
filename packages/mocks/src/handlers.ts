@@ -18,6 +18,7 @@ import { communicationHandlers } from './communicationHandlers'
 import { faqs, feedbackTemplates, smsTemplates } from './contentFixtures'
 import { contentHandlers } from './contentHandlers'
 import { customerHandlers } from './customerHandlers'
+import { customerTabsHandlers } from './customerTabsHandlers'
 import {
     accounts,
     currencies,
@@ -117,6 +118,7 @@ export function createMockApi(baseUrl: string): MockApi {
     return {
         handlers: [
             ...authHandlers(path, state),
+            ...customerTabsHandlers(path, guarded),
             ...employeeHandlers(path, guarded, state),
             ...brandHandlers(path, guarded, state),
             ...customerHandlers(path, guarded),

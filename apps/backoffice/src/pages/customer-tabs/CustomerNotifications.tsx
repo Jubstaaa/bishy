@@ -1,0 +1,50 @@
+import type { EmployeeGetNotificationsForEmployeeViewModel } from '@bishy/api'
+
+import {
+    dateRangeColumns,
+    formatDateTime,
+    ResourceListPage,
+} from '@bishy/dashboard'
+import { createColumnHelper } from '@tanstack/react-table'
+
+import { t } from '@/copy'
+import { useCustomer } from '@/pages/customers/useCustomer'
+
+type Notification = EmployeeGetNotificationsForEmployeeViewModel
+
+const column = createColumnHelper<Notification>()
+
+function textColumn(key: 'content' | 'title') {
+    const label = t(`backoffice.messaging.notification.columns.${key}`)
+    return column.accessor(key, {
+        enableSorting: false,
+        header: label,
+        meta: { filter: { kind: 'text', label } },
+    })
+}
+
+const columns = [
+    textColumn('title'),
+    textColumn('content'),
+    column.accessor('date', {
+        cell: info => formatDateTime(info.getValue()),
+        header: t('backoffice.messaging.notification.columns.createDate'),
+    }),
+    ...dateRangeColumns<Notification>({
+        from: t('dashboard.table.dateFrom'),
+        to: t('dashboard.table.dateTo'),
+    }),
+]
+
+export function CustomerNotifications() {
+    const { userId } = useCustomer()
+    return (
+        <ResourceListPage<Notification>
+            columns={columns}
+            embedded
+            resource="customerNotifications"
+            scope={{ field: 'userId', value: userId }}
+            title={t('backoffice.customers.tabs.notifications')}
+        />
+    )
+}

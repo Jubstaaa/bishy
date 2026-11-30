@@ -20,12 +20,14 @@ export function ConfirmDialog({
     description = t('dashboard.confirm.deleteDescription'),
     onConfirm,
     title = t('dashboard.confirm.deleteTitle'),
+    variant = 'destructive',
 }: {
     children: ReactNode
     confirmLabel?: string
     description?: string
     onConfirm: () => void
     title?: string
+    variant?: 'default' | 'destructive'
 }) {
     return (
         <AlertDialog>
@@ -41,9 +43,7 @@ export function ConfirmDialog({
                     <AlertDialogCancel>
                         {t('dashboard.confirm.cancel')}
                     </AlertDialogCancel>
-                    <AlertDialogAction
-                        onClick={onConfirm}
-                        variant="destructive">
+                    <AlertDialogAction onClick={onConfirm} variant={variant}>
                         {confirmLabel}
                     </AlertDialogAction>
                 </AlertDialogFooter>
