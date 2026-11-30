@@ -31,7 +31,8 @@ export function SiteHeader(): ReactElement {
                             alt={t('common.appName')}
                             className="h-11 w-auto object-cover"
                             height={LOGO_HEIGHT}
-                            priority
+                            loading="eager"
+                            sizes="110px"
                             src={HEADER_LOGO_PATH}
                             width={Math.round(
                                 (LOGO_HEIGHT * LOGO_SIZE.width) /

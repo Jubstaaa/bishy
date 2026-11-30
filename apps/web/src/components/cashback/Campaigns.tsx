@@ -46,6 +46,7 @@ export function Campaigns({
                                         alt={cashback.title}
                                         className="bg-background absolute top-0 left-1/2 z-10 size-14 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full p-3"
                                         height={100}
+                                        sizes="56px"
                                         src={cashback.lightImageUrl.thumbnail}
                                         width={100}
                                     />

@@ -39,6 +39,7 @@ export function StoreBadges({
                             alt={badge.name}
                             className={badgeClassName}
                             height={badge.height}
+                            sizes="181px"
                             src={badge.src}
                             width={badge.width}
                         />

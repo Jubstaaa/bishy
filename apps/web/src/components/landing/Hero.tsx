@@ -2,13 +2,10 @@ import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 import { buttonVariants } from '@heroui/styles'
-import { preload } from 'react-dom'
 
 import { HeroSequence } from '@/components/landing/HeroSequence'
 import { HeroStage } from '@/components/landing/HeroStage'
-import { DESKTOP_QUERY, MOBILE_QUERY } from '@/config/heroMedia'
 import { SITE_SETTINGS } from '@/config/siteSettings'
-import { posterSrc } from '@/lib/sequence'
 
 const ACTION = buttonVariants({
     className: 'rounded-xl md:h-10',
@@ -32,16 +29,6 @@ const CTA = [
 
 export function Hero(): ReactElement {
     const t = getTranslator()
-    preload(posterSrc('desktop'), {
-        as: 'image',
-        fetchPriority: 'high',
-        media: DESKTOP_QUERY,
-    })
-    preload(posterSrc('mobile'), {
-        as: 'image',
-        fetchPriority: 'high',
-        media: MOBILE_QUERY,
-    })
     const storeButtons = [
         {
             href: SITE_SETTINGS.stores.appStore,

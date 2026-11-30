@@ -55,6 +55,7 @@ function GetApp(): ReactElement {
                     alt={t('home.getApp.qrAlt')}
                     className="size-[250px]"
                     height={500}
+                    sizes="250px"
                     src="/images/qr.png"
                     width={500}
                 />
@@ -91,6 +92,7 @@ function Highlights(): ReactElement {
                     alt={t('home.highlights.cashbackAlt')}
                     className="relative top-0 right-0 h-auto lg:absolute"
                     height={500}
+                    sizes="(min-width: 1024px) 500px, 90vw"
                     src="/images/cashback_mockup.webp"
                     width={500}
                 />
@@ -108,6 +110,7 @@ function Highlights(): ReactElement {
                         alt={t('home.highlights.aboutAlt')}
                         className="h-auto w-1/2 rotate-12"
                         height={500}
+                        sizes="(min-width: 1024px) 250px, 50vw"
                         src="/images/hero.webp"
                         width={500}
                     />
@@ -149,6 +152,7 @@ function Security(): ReactElement {
                     alt=""
                     className="w-full"
                     height={1000}
+                    sizes="(min-width: 768px) 768px, 90vw"
                     src="/images/lock.png"
                     width={1000}
                 />
@@ -157,6 +161,7 @@ function Security(): ReactElement {
                 alt=""
                 className="size-16 lg:size-24"
                 height={200}
+                sizes="96px"
                 src="/images/secure_star.png"
                 width={200}
             />

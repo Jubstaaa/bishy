@@ -53,6 +53,7 @@ export default async function BishyCardPage(): Promise<ReactElement> {
                     <Image
                         alt=""
                         className="h-auto w-full"
+                        fetchPriority="high"
                         height={2822}
                         priority
                         sizes="(min-width: 768px) 25vw, 192px"

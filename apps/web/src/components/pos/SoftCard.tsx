@@ -29,6 +29,7 @@ export function SoftCard({
                         alt={image.alt}
                         className={`${SIDE_IMAGE} ${image.className}`}
                         height={1920}
+                        sizes="(min-width: 1024px) 30vw, 50vw"
                         src={image.src}
                         width={1920}
                     />

@@ -103,6 +103,7 @@ export default function PayWithLinkPage(): ReactElement {
                         alt={t('payLink.cost.imageAlt')}
                         className="aspect-square h-full w-full object-cover object-center lg:aspect-auto"
                         height={1920}
+                        sizes="(min-width: 1024px) 50vw, 90vw"
                         src="/images/pay_with_link-2.webp"
                         width={1920}
                     />

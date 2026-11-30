@@ -110,6 +110,7 @@ export default function VposPage(): ReactElement {
                         alt={t('vpos.cost.imageAlt')}
                         className="aspect-square h-full w-full object-cover object-right lg:aspect-auto"
                         height={1920}
+                        sizes="(min-width: 1024px) 50vw, 90vw"
                         src="/images/vpos-2.jpg"
                         width={1920}
                     />

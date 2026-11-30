@@ -63,6 +63,7 @@ export function CashbackStrip({
                                             }
                                             className="h-auto w-full"
                                             height={300}
+                                            sizes="128px"
                                             src={logo.src}
                                             width={300}
                                         />

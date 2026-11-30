@@ -51,6 +51,7 @@ export function CardCarousel({
                                         alt={cardType.name}
                                         className="mx-auto h-auto w-1/2 -rotate-y-30 rotate-x-12 rounded-xl object-cover shadow-lg transition-all duration-700 hover:rotate-x-0 hover:rotate-y-0"
                                         height={320}
+                                        sizes="(min-width: 1200px) 17vw, (min-width: 750px) 25vw, 50vw"
                                         src={cardType.imageUrl.large ?? ''}
                                         width={500}
                                     />

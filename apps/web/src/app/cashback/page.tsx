@@ -75,8 +75,10 @@ export default async function CashbackPage(): Promise<ReactElement> {
                         <Image
                             alt={t('cashback.hero.imageAlt')}
                             className="h-auto rounded-3xl"
+                            fetchPriority="high"
                             height={2000}
                             priority
+                            sizes="(min-width: 768px) 40vw, 90vw"
                             src="/images/cashback.webp"
                             width={500}
                         />

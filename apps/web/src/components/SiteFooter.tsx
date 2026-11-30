@@ -33,6 +33,7 @@ export function SiteFooter(): ReactElement {
                                 alt={t('common.appName')}
                                 className="h-[51px] w-auto object-cover"
                                 height={LOGO_HEIGHT}
+                                sizes="128px"
                                 src={HEADER_LOGO_PATH}
                                 width={Math.round(
                                     (LOGO_HEIGHT * LOGO_SIZE.width) /
@@ -93,6 +94,7 @@ function FooterBottom(): ReactElement {
                     alt={t('footer.etbis')}
                     className="h-7 w-auto"
                     height={28}
+                    sizes="24px"
                     src="/images/bishy-etbis-kaydi.png"
                     width={24}
                 />
@@ -100,6 +102,7 @@ function FooterBottom(): ReactElement {
                     alt={t('footer.mastercard')}
                     className="h-7 w-auto"
                     height={28}
+                    sizes="46px"
                     src="/images/mastercard.png"
                     width={46}
                 />
