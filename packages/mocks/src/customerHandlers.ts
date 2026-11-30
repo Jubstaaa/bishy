@@ -1,8 +1,8 @@
 import { http, type HttpHandler } from 'msw'
 
-import { accountHandlers } from './accountHandlers'
 import type { MockApiState } from './state'
 
+import { accountHandlers } from './accountHandlers'
 import { bankHandlers } from './bankHandlers'
 import {
     accountLimits,

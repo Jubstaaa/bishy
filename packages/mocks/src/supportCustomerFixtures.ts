@@ -3,9 +3,9 @@ import type {
     EmployeeGetFeedbackByIdForCustomerViewModel,
 } from '@bishy/api'
 
-export const FEEDBACK_TEMPLATE_ID = 'fe000000-0000-4000-8000-000000000001'
+const FEEDBACK_TEMPLATE_ID = 'fe000000-0000-4000-8000-000000000001'
 export const ANSWERED_FEEDBACK_ID = 'f2000000-0000-4000-8000-000000000001'
-export const OPEN_FEEDBACK_ID = 'f2000000-0000-4000-8000-000000000002'
+const OPEN_FEEDBACK_ID = 'f2000000-0000-4000-8000-000000000002'
 export const ACTIVE_CALL_REQUEST_ERROR = 'Aktif bir aranma talebin var.'
 
 export const customerFeedbackTemplates: CustomerGetFeedbackTemplatesForCustomerViewModel[] =
