@@ -9,8 +9,13 @@ import {
     zCustomerTransactionGetTransactionsResponse,
     zCustomerUserGetUserProfileResponse,
     zEmployeeAccountGetAccountsResponse,
+    zEmployeeBankBinGetBankBinByIdResponse,
+    zEmployeeBankGetBankByIdResponse,
+    zEmployeeBrandGetBrandByIdResponse,
     zEmployeeCallRequestGetCallRequestsResponse,
     zEmployeeContactGetContactsResponse,
+    zEmployeeContractedBankAccountGetContractedBankAccountByIdResponse,
+    zEmployeeCorporateGetCorporateByIdResponse,
     zEmployeeCurrencyGetCurrenciesResponse,
     zEmployeeCustomerGetCustomerByIdResponse,
     zEmployeeCustomerGetCustomersResponse,
@@ -18,11 +23,14 @@ import {
     zEmployeeFaqGetFaqByIdResponse,
     zEmployeeFeedbackGetFeedbacksResponse,
     zEmployeeFeedbackTemplateGetFeedbackTemplateByIdResponse,
+    zEmployeeNotificationTemplateConfigGetNotificationTemplateConfigByIdResponse,
+    zEmployeeNotificationTemplateGetNotificationTemplateByIdResponse,
     zEmployeeReferenceCodeGetReferenceCodesResponse,
     zEmployeeReportGetDashboardInfoResponse,
     zEmployeeRoleGetPermissionsResponse,
     zEmployeeRoleGetRoleByIdResponse,
     zEmployeeSmsTemplateGetSmsTemplateByIdResponse,
+    zEmployeeTemplateParameterGetTemplateParameterByIdResponse,
     zEmployeeUserGetUserProfileResponse,
     zEmployeeVposApplyGetVposAppliesResponse,
 } from '@bishy/api/schemas'
@@ -50,11 +58,23 @@ import {
     referenceCodes,
 } from './fixtures'
 import {
+    bankBins,
+    banks,
+    brands,
+    contractedBankAccounts,
+    corporates,
+} from './masterFixtures'
+import {
     callRequests,
     contacts,
     feedbacks,
     vposApplies,
 } from './supportFixtures'
+import {
+    notificationTemplateConfigs,
+    notificationTemplates,
+    templateParameters,
+} from './templateFixtures'
 
 function page<T>(items: T[]) {
     return {
@@ -125,6 +145,38 @@ describe('fixtures against the generated response schemas', () => {
             'employee detail',
             zEmployeeEmployeeGetEmployeeByIdResponse,
             employees[0],
+        ],
+        [
+            'template parameter detail',
+            zEmployeeTemplateParameterGetTemplateParameterByIdResponse,
+            templateParameters[0],
+        ],
+        [
+            'notification config detail',
+            zEmployeeNotificationTemplateConfigGetNotificationTemplateConfigByIdResponse,
+            notificationTemplateConfigs[0],
+        ],
+        [
+            'notification template detail',
+            zEmployeeNotificationTemplateGetNotificationTemplateByIdResponse,
+            notificationTemplates[0],
+        ],
+        ['bank detail', zEmployeeBankGetBankByIdResponse, banks[0]],
+        [
+            'bank BIN detail',
+            zEmployeeBankBinGetBankBinByIdResponse,
+            bankBins[0],
+        ],
+        [
+            'contracted account detail',
+            zEmployeeContractedBankAccountGetContractedBankAccountByIdResponse,
+            contractedBankAccounts[0],
+        ],
+        ['brand detail', zEmployeeBrandGetBrandByIdResponse, brands[0]],
+        [
+            'corporate detail',
+            zEmployeeCorporateGetCorporateByIdResponse,
+            corporates[0],
         ],
         ['contacts', zEmployeeContactGetContactsResponse, page(contacts)],
         [

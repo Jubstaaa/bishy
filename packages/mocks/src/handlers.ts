@@ -30,12 +30,26 @@ import {
     type Path,
 } from './helpers'
 import {
+    bankBins,
+    banks,
+    brands,
+    contractedBankAccounts,
+    corporates,
+} from './masterFixtures'
+import { bankHandlers, partyHandlers } from './masterHandlers'
+import {
     callRequests,
     contacts,
     feedbacks,
     vposApplies,
 } from './supportFixtures'
 import { supportHandlers } from './supportHandlers'
+import {
+    notificationTemplateConfigs,
+    notificationTemplates,
+    templateParameters,
+} from './templateFixtures'
+import { templateHandlers } from './templateHandlers'
 
 export type { MockApiState } from './state'
 
@@ -50,15 +64,24 @@ const FAR_EXPIRE_DATE = '2030-01-01T00:00:00Z'
 export function createMockApi(baseUrl: string): MockApi {
     const initialState = (): MockApiState => ({
         accessExpired: false,
+        bankBins: structuredClone(bankBins),
+        banks: structuredClone(banks),
+        brands: structuredClone(brands),
         callRequests: structuredClone(callRequests),
         communication: { email: true, sms: false },
         contacts: structuredClone(contacts),
+        contractedBankAccounts: structuredClone(contractedBankAccounts),
+        corporates: structuredClone(corporates),
         employees: structuredClone(employees),
         expireDate: FAR_EXPIRE_DATE,
         faqs: structuredClone(faqs),
         feedbacks: structuredClone(feedbacks),
         feedbackTemplates: structuredClone(feedbackTemplates),
         notifications: [...notifications],
+        notificationTemplateConfigs: structuredClone(
+            notificationTemplateConfigs
+        ),
+        notificationTemplates: structuredClone(notificationTemplates),
         passwordRequired: false,
         permissions: [...employeeProfile.permissions],
         referenceCodes: [...referenceCodes],
@@ -68,6 +91,7 @@ export function createMockApi(baseUrl: string): MockApi {
         roles: structuredClone(roles),
         signedIn: false,
         smsTemplates: structuredClone(smsTemplates),
+        templateParameters: structuredClone(templateParameters),
         vposApplies: structuredClone(vposApplies),
     })
     const state = initialState()
@@ -88,6 +112,9 @@ export function createMockApi(baseUrl: string): MockApi {
             ...supportHandlers(path, guarded, state),
             ...contentHandlers(path, guarded, state),
             ...accessHandlers(path, guarded, state),
+            ...templateHandlers(path, guarded, state),
+            ...bankHandlers(path, guarded, state),
+            ...partyHandlers(path, guarded, state),
         ],
         reset: () => {
             Object.assign(state, initialState())

@@ -25,7 +25,7 @@ export function useResourceForm<TValues extends FieldValues>({
         },
         resolver: zodResolver(schemas[mode]) as unknown as Resolver<TValues>,
         ...(mode === 'create'
-            ? { defaultValues: createDefaults as never }
+            ? { defaultValues: { status: 0, ...createDefaults } as never }
             : {}),
     })
     return {
