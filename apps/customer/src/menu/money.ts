@@ -1,4 +1,11 @@
-import { HandCoins, Landmark, ReceiptText, Send, Wallet } from 'lucide-react'
+import {
+    FileText,
+    HandCoins,
+    Landmark,
+    ReceiptText,
+    Send,
+    Wallet,
+} from 'lucide-react'
 
 import type { MenuEntry } from '@/menu/types'
 
@@ -40,5 +47,13 @@ export const moneyEntries: MenuEntry[] = [
         id: 'transactions',
         label: t('customer.nav.transactions'),
         to: '/transactions',
+    },
+    {
+        areas: ['menu'],
+        description: t('customer.accountDetails.menuDescription'),
+        icon: FileText,
+        id: 'account-details',
+        label: t('customer.accountDetails.title'),
+        to: '/account/details',
     },
 ]

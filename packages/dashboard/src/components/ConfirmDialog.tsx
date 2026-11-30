@@ -18,6 +18,7 @@ export function ConfirmDialog({
     children,
     confirmLabel = t('dashboard.confirm.delete'),
     description = t('dashboard.confirm.deleteDescription'),
+    extra,
     onConfirm,
     title = t('dashboard.confirm.deleteTitle'),
     variant = 'destructive',
@@ -25,6 +26,7 @@ export function ConfirmDialog({
     children: ReactNode
     confirmLabel?: string
     description?: string
+    extra?: ReactNode
     onConfirm: () => void
     title?: string
     variant?: 'default' | 'destructive'
@@ -39,6 +41,7 @@ export function ConfirmDialog({
                         {description}
                     </AlertDialogDescription>
                 </AlertDialogHeader>
+                {extra}
                 <AlertDialogFooter>
                     <AlertDialogCancel>
                         {t('dashboard.confirm.cancel')}

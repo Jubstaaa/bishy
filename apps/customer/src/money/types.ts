@@ -32,6 +32,7 @@ export interface MoneyFlowProps {
     cancel: (token: string) => Promise<unknown>
     complete: (token: string) => Promise<unknown>
     copy: MoneyFlowCopy
+    onCompleted?: (result: unknown) => void
     renderReviewExtra?: (review: FlowReview) => ReactNode
     renderStart: (begin: (start: FlowReview | FlowSession) => void) => ReactNode
     updateAmount?: (

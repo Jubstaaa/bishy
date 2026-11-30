@@ -26,6 +26,7 @@ export function MoneyFlow({
     cancel,
     complete,
     copy,
+    onCompleted,
     renderReviewExtra,
     renderStart,
     updateAmount,
@@ -86,10 +87,12 @@ export function MoneyFlow({
                     }}
                     onConfirm={async () => {
                         try {
-                            await complete(stage.review.token)
+                            const result = await complete(stage.review.token)
                             await queryClient.invalidateQueries()
                             setError(null)
-                            setStage({ kind: 'done', review: stage.review })
+                            if (onCompleted) onCompleted(result)
+                            else
+                                setStage({ kind: 'done', review: stage.review })
                         } catch (failure) {
                             setError(messageOf(failure))
                         }
