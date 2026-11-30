@@ -1,8 +1,6 @@
 import type {
     EmployeeGetCustomerEventReportsViewModel,
     EmployeeGetCustomerReportsViewModel,
-    EmployeeGetNotificationsForEmployeeViewModel,
-    EmployeeGetSmsViewModel,
 } from '@bishy/api'
 
 import { customers } from './fixtures'
@@ -62,34 +60,3 @@ export const customerEventReports: EmployeeGetCustomerEventReportsViewModel[] =
             type: 4,
         },
     ]
-
-export const smsLogs: (EmployeeGetSmsViewModel & { id: string })[] = customers
-    .slice(0, 25)
-    .map((customer, index) => ({
-        content: `Doğrulama kodunuz ${String(100000 + index)}`,
-        createDate: customer.createDate,
-        email: customer.email,
-        id: customer.id,
-        name: customer.name,
-        phone: customer.phone,
-        status: 0,
-        surname: customer.surname,
-    }))
-
-export const notificationLogs: EmployeeGetNotificationsForEmployeeViewModel[] =
-    customers.slice(0, 25).map((customer, index) => ({
-        content: `Hesabına ${String(index + 1)} TL yatırıldı.`,
-        createDate: customer.createDate,
-        date: customer.createDate,
-        email: customer.email,
-        fiatBalance: 100,
-        id: customer.id,
-        isRead: index % 2 === 0,
-        name: customer.name,
-        phoneNumber: customer.phone,
-        pointBalance: 0,
-        status: 0,
-        surname: customer.surname,
-        title: `Hareket ${String(index + 1)}`,
-        type: 1,
-    }))

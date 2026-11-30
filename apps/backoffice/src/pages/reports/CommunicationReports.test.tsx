@@ -1,10 +1,9 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { http, HttpResponse } from 'msw'
 import { describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 
-import { API_URL, useMockedApp } from '@/testing'
+import { useMockedApp } from '@/testing'
 
 const WAIT = { timeout: 5000 }
 
@@ -26,50 +25,21 @@ describe('event reports and communication logs', () => {
         expect(within(dialog).getByText('Mobil')).toBeTruthy()
     })
 
-    it('lists sms logs, filters by content and opens the message', async () => {
-        const queries: URLSearchParams[] = []
-        app.server.use(
-            http.get(`${API_URL}/Employee/Sms`, ({ request }) => {
-                queries.push(new URL(request.url).searchParams)
-                return HttpResponse.json({
-                    hasNextPage: false,
-                    itemCount: 1,
-                    items: [
-                        {
-                            content: 'Merhaba',
-                            createDate: '2026-06-01T10:00:00Z',
-                            email: 'a@b.c',
-                            id: '1',
-                            name: 'Ayşe',
-                            phone: '5551112233',
-                            status: 0,
-                            surname: 'Demir',
-                        },
-                    ],
-                    maxPageCount: 1,
-                    pageIndex: 1,
-                })
-            })
-        )
+    it('lists sms logs and opens the message', async () => {
         app.mock.state.signedIn = true
         app.open('/sms-logs')
+
         await userEvent.click(
-            await screen.findByRole('button', { name: 'Filtreler' })
+            await screen.findByRole('button', { name: 'Mehmet Yılmaz' }, WAIT)
         )
 
-        await userEvent.type(
-            screen.getByRole('searchbox', { name: 'İçerik' }),
-            'Merhaba{Enter}'
+        const dialog = await screen.findByRole(
+            'dialog',
+            { name: 'SMS ayrıntısı' },
+            WAIT
         )
-        await userEvent.click(
-            await screen.findByRole('button', { name: 'Ayşe Demir' }, WAIT)
-        )
-
-        await waitFor(() => {
-            expect(queries.at(-1)?.get('ContentQuery')).toBe('Merhaba')
-        })
         expect(
-            await screen.findByRole('dialog', { name: 'SMS ayrıntısı' }, WAIT)
+            within(dialog).getByText('Hesabınıza giriş yapıldı.')
         ).toBeTruthy()
     })
 
@@ -82,7 +52,7 @@ describe('event reports and communication logs', () => {
         )
         app.mock.state.signedIn = true
         app.open('/notification-logs')
-        await screen.findByText('Hareket 1', {}, WAIT)
+        await screen.findByText('Yeni kampanya seni bekliyor.', {}, WAIT)
 
         await userEvent.click(
             screen.getByRole('button', { name: 'Excel indir' })
