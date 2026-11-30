@@ -6,12 +6,9 @@ import type {
     CustomerCardGetCardsResponses,
 } from './generated'
 
-import {
-    cardsResponseSchema,
-    limitsResponseSchema,
-} from './pendingBackendTyping'
+import { cardsResponseSchema, limitsResponseSchema } from './backendSchemas'
 
-describe('pendingBackendTyping', () => {
+describe('backendSchemas', () => {
     it('stays only while /Common/Accounts/Limits has no typed 200 response; typecheck fails once it is typed, then delete the stub', () => {
         expectTypeOf<
             CommonAccountGetAccountLimitsResponses[200]

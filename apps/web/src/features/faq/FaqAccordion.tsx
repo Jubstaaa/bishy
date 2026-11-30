@@ -1,9 +1,10 @@
 'use client'
 
-import type { Faq } from '@bishy/api'
 import type { ReactElement } from 'react'
 
 import { Accordion } from '@heroui/react'
+
+import type { Faq } from '@/lib/apiTypes'
 
 type Entry = Pick<Faq, 'answer' | 'id' | 'question'>
 

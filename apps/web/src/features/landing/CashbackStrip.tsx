@@ -1,8 +1,9 @@
-import type { Cashback } from '@bishy/api'
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 import Image from 'next/image'
+
+import type { Cashback } from '@/lib/apiTypes'
 
 const COPIES_OF_LIST = 5
 const SLIDE_SECONDS = 1

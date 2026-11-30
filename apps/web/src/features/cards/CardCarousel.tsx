@@ -1,12 +1,13 @@
 'use client'
 
-import type { CardType } from '@bishy/api'
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 import Autoplay from 'embla-carousel-autoplay'
 import useEmblaCarousel from 'embla-carousel-react'
 import Image from 'next/image'
+
+import type { CardType } from '@/lib/apiTypes'
 
 const AUTOPLAY = { delay: 3000, playOnInit: true, stopOnInteraction: false }
 const BUTTON =

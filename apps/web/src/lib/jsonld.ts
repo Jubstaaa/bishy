@@ -1,4 +1,3 @@
-import type { Faq } from '@bishy/api'
 import type {
     Article,
     BreadcrumbList,
@@ -10,6 +9,7 @@ import type {
 } from 'schema-dts'
 
 import type { Env } from '@/env'
+import type { Faq } from '@/lib/apiTypes'
 
 import { LOGO_PATH } from '@/site/site'
 import { SITE_SETTINGS } from '@/site/siteSettings'

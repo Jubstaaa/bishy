@@ -1,8 +1,9 @@
-import type { Cashback } from '@bishy/api'
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 import Image from 'next/image'
+
+import type { Cashback } from '@/lib/apiTypes'
 
 import { card } from '@/components/variants'
 import { formatDiscount } from '@/lib/format'
