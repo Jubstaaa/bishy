@@ -103,6 +103,14 @@ export const customerAccount = {
         phone: 'Telefon numarası',
         pin: 'PIN kodu',
         title: 'Bishy hesabına giriş',
+        unblock: {
+            cancel: 'Vazgeç',
+            confirm: 'Blokeyi kaldır',
+            description:
+                'Telefon hattın bloke görünüyor, bu yüzden SMS kodu gönderemiyoruz. Blokeyi kaldırıp tekrar giriş yapmayı deneyebilirsin.',
+            done: 'Blokeyi kaldırdık, tekrar giriş yapmayı dene.',
+            title: 'Hat blokesini kaldır',
+        },
     },
     profile: {
         details: {
@@ -119,15 +127,6 @@ export const customerAccount = {
             confirm: 'Çıkış yap',
             description: 'Hesabından çıkış yapmak istediğine emin misin?',
             title: 'Oturumu kapat',
-        },
-        photo: {
-            change: 'Fotoğrafı değiştir',
-            choose: 'Fotoğraf seç',
-            failed: 'Fotoğraf yüklenemedi.',
-            label: 'Profil fotoğrafı',
-            remove: 'Fotoğrafı kaldır',
-            removed: 'Fotoğrafın kaldırıldı.',
-            saved: 'Fotoğrafın güncellendi.',
         },
         title: 'Profil',
         verifyEmail: 'E-posta adresini doğrula',

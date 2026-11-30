@@ -1,9 +1,9 @@
 import {
     ConfirmDialog,
     DescriptionList,
-    imageUrlOf,
     LinkButton,
     PageHeader,
+    ProfileAvatarForm,
     PasswordForm,
     StatusBadge,
     useSignOut,
@@ -17,7 +17,6 @@ import { useNavigate } from 'react-router'
 
 import { t } from '@/copy'
 import { CommunicationSettings } from '@/pages/profile/CommunicationSettings'
-import { ProfilePhoto } from '@/pages/profile/ProfilePhoto'
 import { profileQuery } from '@/profileQuery'
 import { useServices } from '@/services'
 import { PageTitle } from '@/shell/PageTitle'
@@ -48,7 +47,10 @@ export function ProfilePage() {
                 <p role="alert">{t('customer.profile.error')}</p>
             ) : profile ? (
                 <>
-                    <ProfilePhoto url={imageUrlOf(profile.imageUrl)} />
+                    <ProfileAvatarForm
+                        imageUrl={profile.imageUrl}
+                        profileQueryKey={profileQuery().queryKey}
+                    />
                     <DescriptionList
                         items={[
                             {
