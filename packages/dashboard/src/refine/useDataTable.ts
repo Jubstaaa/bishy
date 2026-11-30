@@ -18,7 +18,7 @@ export function useDataTable<T extends BaseRecord>({
     resource: string
 }): Pick<
     DataTableProps<T>,
-    'isError' | 'isLoading' | 'onRetry' | 'table' | 'total'
+    'error' | 'isError' | 'isLoading' | 'onRetry' | 'table' | 'total'
 > {
     const filterOnlyIds = columns
         .filter(column => column.meta?.filterOnly === true)
@@ -34,6 +34,7 @@ export function useDataTable<T extends BaseRecord>({
             ),
         },
         refineCoreProps: {
+            errorNotification: false,
             filters: {
                 permanent: (permanentFilters ?? []).map(filter => ({
                     ...filter,
@@ -45,6 +46,7 @@ export function useDataTable<T extends BaseRecord>({
         },
     })
     return {
+        error: tableQuery.error,
         isError: tableQuery.isError,
         isLoading: tableQuery.isLoading,
         onRetry: () => {

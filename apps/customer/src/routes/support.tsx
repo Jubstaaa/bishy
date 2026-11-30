@@ -1,11 +1,28 @@
 import type { RouteObject } from 'react-router'
 
-import { FaqPage } from '@/pages/faq/FaqPage'
-import { NotificationsPage } from '@/pages/notifications/NotificationsPage'
-import { FeedbackDetailPage } from '@/pages/support/FeedbackDetailPage'
-import { FeedbackListPage } from '@/pages/support/FeedbackListPage'
-import { NewFeedbackPage } from '@/pages/support/NewFeedbackPage'
-import { SupportPage } from '@/pages/support/SupportPage'
+import { lazyPage } from '@bishy/dashboard'
+
+const FaqPage = lazyPage(() => import('@/pages/faq/FaqPage'), 'FaqPage')
+const NotificationsPage = lazyPage(
+    () => import('@/pages/notifications/NotificationsPage'),
+    'NotificationsPage'
+)
+const FeedbackDetailPage = lazyPage(
+    () => import('@/pages/support/FeedbackDetailPage'),
+    'FeedbackDetailPage'
+)
+const FeedbackListPage = lazyPage(
+    () => import('@/pages/support/FeedbackListPage'),
+    'FeedbackListPage'
+)
+const NewFeedbackPage = lazyPage(
+    () => import('@/pages/support/NewFeedbackPage'),
+    'NewFeedbackPage'
+)
+const SupportPage = lazyPage(
+    () => import('@/pages/support/SupportPage'),
+    'SupportPage'
+)
 
 export const supportRoutes: RouteObject[] = [
     { element: <NotificationsPage />, path: '/notifications' },

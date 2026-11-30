@@ -184,7 +184,6 @@ const FIELDS_BY_TYPE: Record<number, Field[]> = {
 }
 
 export function eventDetails(event: {
-    accountCode: string
     date: string
     entityData: unknown
     type: number

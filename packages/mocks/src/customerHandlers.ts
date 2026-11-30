@@ -71,7 +71,9 @@ function matchingTransactions(request: Request) {
     const end = query.get('EndDate')
     return transactions.filter(
         item =>
-            (item.title + item.description).toLowerCase().includes(search) &&
+            `${item.title}${item.description ?? ''}`
+                .toLowerCase()
+                .includes(search) &&
             (type === null || item.type === Number(type)) &&
             (sign === null || item.amount < 0 === (sign === '-')) &&
             (start === null || item.date >= new Date(start).toISOString()) &&

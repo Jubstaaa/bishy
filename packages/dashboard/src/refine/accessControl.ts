@@ -1,14 +1,15 @@
 import type { AccessControlProvider } from '@refinedev/core'
 
-import type { Action, ResourceMap } from './resources'
+import type { Action, ResourceLoader } from './resources'
 
 export function createAccessControlProvider(
-    resources: ResourceMap,
+    loadResources: ResourceLoader,
     getPermissions: () => Promise<unknown>
 ): AccessControlProvider {
     return {
         can: async ({ action, resource }) => {
             if (!resource) return { can: true }
+            const resources = await loadResources()
             const required =
                 resources[resource]?.permissions?.[action as Action]
             if (required === true) return { can: true }

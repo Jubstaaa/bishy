@@ -8,47 +8,52 @@ import type {
 import type {
     ListOperation,
     ResourceDefinition,
-    ResourceMap,
+    ResourceLoader,
 } from './resources'
 
 import { classifyError } from '../errors/classifyError'
 import { listQuery } from './listQuery'
 
 class ResourceError extends Error implements HttpError {
+    readonly errors: Record<string, string>
     readonly statusCode: number
 
-    constructor(message: string, statusCode: number) {
+    constructor(
+        message: string,
+        statusCode: number,
+        errors: Record<string, string>
+    ) {
         super(message)
         this.name = 'ResourceError'
+        this.errors = errors
         this.statusCode = statusCode
     }
 }
 
 export function createResourceDataProvider(
-    resources: ResourceMap,
+    loadResources: ResourceLoader,
     apiUrl: string
 ): DataProvider {
     return {
         create: ({ resource, variables }) =>
             run(async () => {
-                const { data: id } = await operation(
-                    resource,
-                    'create'
-                )({ body: variables as never, throwOnError: true })
+                const create = await operation(resource, 'create')
+                const { data: id } = await create({
+                    body: variables as never,
+                    throwOnError: true,
+                })
                 return { data: { id, ...variables } as never }
             }),
         deleteOne: ({ id, resource }) =>
             run(async () => {
-                await operation(
-                    resource,
-                    'remove'
-                )({ path: pathOf(id), throwOnError: true })
+                const remove = await operation(resource, 'remove')
+                await remove({ path: pathOf(id), throwOnError: true })
                 return { data: { id } as never }
             }),
         getApiUrl: () => apiUrl,
         getList: ({ filters, pagination, resource, sorters }) =>
             run(async () => {
-                const list = listOperation(resource)
+                const list = await listOperation(resource)
                 const { data } = await list.call({
                     query: listQuery(list, {
                         filters,
@@ -61,18 +66,17 @@ export function createResourceDataProvider(
             }),
         getOne: ({ id, resource }) =>
             run(async () => {
-                const { data } = await operation(
-                    resource,
-                    'one'
-                )({ path: pathOf(id), throwOnError: true })
+                const one = await operation(resource, 'one')
+                const { data } = await one({
+                    path: pathOf(id),
+                    throwOnError: true,
+                })
                 return { data: data as never }
             }),
         update: ({ id, resource, variables }) =>
             run(async () => {
-                await operation(
-                    resource,
-                    'update'
-                )({
+                const update = await operation(resource, 'update')
+                await update({
                     body: variables as never,
                     path: pathOf(id),
                     throwOnError: true,
@@ -81,24 +85,24 @@ export function createResourceDataProvider(
             }),
     }
 
-    function definition(resource: string): ResourceDefinition {
-        const found = resources[resource]
+    async function definition(resource: string): Promise<ResourceDefinition> {
+        const found = (await loadResources())[resource]
         if (!found) throw new Error(`Unknown resource "${resource}"`)
         return found
     }
 
-    function operation<K extends 'create' | 'one' | 'remove' | 'update'>(
+    async function operation<K extends 'create' | 'one' | 'remove' | 'update'>(
         resource: string,
         kind: K
-    ): NonNullable<ResourceDefinition[K]> {
-        const found = definition(resource)[kind]
+    ): Promise<NonNullable<ResourceDefinition[K]>> {
+        const found = (await definition(resource))[kind]
         if (!found)
             throw new Error(`Resource "${resource}" has no ${kind} operation`)
         return found
     }
 
-    function listOperation(resource: string): ListOperation {
-        const found = definition(resource).list
+    async function listOperation(resource: string): Promise<ListOperation> {
+        const found = (await definition(resource)).list
         if (!found)
             throw new Error(`Resource "${resource}" has no list operation`)
         return found
@@ -120,6 +124,8 @@ async function run<T extends { data: BaseRecord | BaseRecord[] }>(
 }
 
 function toHttpError(error: unknown): unknown {
-    const { kind, message, status } = classifyError(error)
-    return kind === 'unknown' ? error : new ResourceError(message, status)
+    const { fieldErrors, kind, message, status } = classifyError(error)
+    return kind === 'unknown'
+        ? error
+        : new ResourceError(message, status, fieldErrors)
 }

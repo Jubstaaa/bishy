@@ -277,7 +277,7 @@ export function receiptOf(
         createDate: item.date,
         currency: item.currency,
         date: item.date,
-        description: item.description,
+        description: item.description ?? '',
         fee: item.fee,
         id: item.id,
         number: item.number ?? '',

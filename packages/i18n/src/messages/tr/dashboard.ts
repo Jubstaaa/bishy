@@ -188,6 +188,7 @@ export const dashboard = {
         details: 'Kayıt ayrıntıları',
         edit: 'Düzenle',
     },
+    route: { loading: 'Sayfa yükleniyor' },
     shell: {
         actions: {
             create: 'Oluştur',

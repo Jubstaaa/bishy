@@ -1,3 +1,4 @@
+import { customerProfile } from '@bishy/mocks'
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
@@ -94,6 +95,26 @@ describe('friends', () => {
         ).toBeTruthy()
         expect((await axe(document.body)).violations).toEqual([])
     })
+
+    it.each(['/friends/invite', '/friends/qr'])(
+        'explains that the account code is missing on %s instead of drawing a QR',
+        async path => {
+            app.server.use(
+                http.get(`${API_URL}/Customer/Users/Profile`, () =>
+                    HttpResponse.json({ ...customerProfile, accountCode: null })
+                )
+            )
+            app.mock.state.signedIn = true
+            app.open(path)
+
+            expect(
+                await screen.findByText('Hesap kodun henüz oluşturulmadı')
+            ).toBeTruthy()
+            expect(screen.queryByRole('img')).toBeNull()
+            expect(screen.queryByText(/null/)).toBeNull()
+            expect((await axe(document.body)).violations).toEqual([])
+        }
+    )
 
     it('opens the send flow with the account code of a transfer link', async () => {
         app.mock.state.signedIn = true

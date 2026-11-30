@@ -72,10 +72,8 @@ describe('deposit result', () => {
         app.mock.state.signedIn = true
         app.open(`/deposit/result${query}`)
 
-        expect(await screen.findByRole('status')).toHaveProperty(
-            'textContent',
-            title
-        )
+        await screen.findByText(title)
+        expect(screen.getByRole('status')).toHaveProperty('textContent', title)
         expect((await axe(document.body)).violations).toEqual([])
     })
 

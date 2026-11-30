@@ -3,9 +3,9 @@ import type { ReactNode } from 'react'
 import { Skeleton } from '@bishy/ui/kit'
 import { type BaseRecord, useShow } from '@refinedev/core'
 
-import { t } from '../copy'
 import { type DescriptionItem, DescriptionList } from './DescriptionList'
 import { PageHeader } from './PageHeader'
+import { StateMessage } from './StateMessage'
 
 export function ShowPage<T extends BaseRecord>({
     actions,
@@ -22,9 +22,12 @@ export function ShowPage<T extends BaseRecord>({
     const record = query.data?.data
     if (query.isError)
         return (
-            <PageHeader
-                description={query.error.message}
-                title={t('dashboard.table.error')}
+            <StateMessage
+                error={query.error}
+                isError
+                onRetry={() => {
+                    void query.refetch()
+                }}
             />
         )
     if (!record)

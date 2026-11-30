@@ -8,6 +8,7 @@ export interface ChartDatum {
 
 export interface ChartSource {
     data: ChartDatum[] | undefined
+    error?: unknown
     isError: boolean
     onRetry: () => void
 }

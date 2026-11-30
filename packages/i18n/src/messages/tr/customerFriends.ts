@@ -56,6 +56,10 @@ export const customerFriends = {
         },
         loadMore: 'Daha fazla göster',
         menuDescription: 'Arkadaşlarını yönet, ekle ve davet et',
+        noAccountCode: {
+            hint: "Hesabın hazır olduğunda Bishy ID'n burada görünür. Bir süre sonra bu sayfayı yenileyebilirsin.",
+            title: 'Hesap kodun henüz oluşturulmadı',
+        },
         tip: 'Arkadaş listendekilere hızlı bir şekilde para transferi yapabilirsin.',
         title: 'Arkadaşlarım',
     },

@@ -19,6 +19,7 @@ export function ChartCard({
     children,
     data,
     description,
+    error,
     format,
     isError,
     onRetry,
@@ -28,7 +29,7 @@ export function ChartCard({
         <Card className="h-full" description={description} title={title}>
             <div aria-busy={!data && !isError}>
                 {isError ? (
-                    <StateMessage isError onRetry={onRetry} />
+                    <StateMessage error={error} isError onRetry={onRetry} />
                 ) : !data ? (
                     <Skeleton className="h-56 w-full rounded-lg" />
                 ) : !hasValues(data) ? (

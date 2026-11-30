@@ -1,8 +1,17 @@
 import type { RouteObject } from 'react-router'
 
-import { ChangeExpiredPinPage } from '@/pages/verify/ChangeExpiredPinPage'
-import { VerifyAddressPage } from '@/pages/verify/VerifyAddressPage'
+import { lazyPage } from '@bishy/dashboard'
+
 import { CHANGE_PIN_PATH, VERIFY_ADDRESS_PATH } from '@/shell/gatePaths'
+
+const ChangeExpiredPinPage = lazyPage(
+    () => import('@/pages/verify/ChangeExpiredPinPage'),
+    'ChangeExpiredPinPage'
+)
+const VerifyAddressPage = lazyPage(
+    () => import('@/pages/verify/VerifyAddressPage'),
+    'VerifyAddressPage'
+)
 
 export const gateRoutes: RouteObject[] = [
     { element: <ChangeExpiredPinPage />, path: CHANGE_PIN_PATH },

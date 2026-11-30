@@ -11,6 +11,7 @@ const SKELETON_ROWS = 6
 
 export interface DataListProps<T> {
     empty?: EmptyCopy
+    error?: unknown
     isError: boolean
     isLoading: boolean
     label: string
@@ -22,6 +23,7 @@ export interface DataListProps<T> {
 
 export function DataList<T>({
     empty,
+    error,
     isError,
     isLoading,
     label,
@@ -43,6 +45,7 @@ export function DataList<T>({
             ) : rows.length === 0 ? (
                 <StateMessage
                     {...(empty ? { empty } : {})}
+                    error={error}
                     isError={isError}
                     onRetry={onRetry}
                 />
