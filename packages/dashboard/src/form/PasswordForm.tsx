@@ -1,29 +1,34 @@
 import { commonUserChangePasswordMutation } from '@bishy/api/query'
 import { zUserChangePasswordModel } from '@bishy/api/schemas'
-import { TextFormField } from '@bishy/dashboard'
 import { Button, Card } from '@heroui/react'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useNotification } from '@refinedev/core'
 import { useMutation } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
-import { t } from '@/copy'
+import { t } from '../copy'
+import { notify } from '../notify'
+import { TextFormField } from './fields'
 
-const required = z.string().min(1, t('merchant.profile.password.required'))
+export type SecretKind = 'password' | 'pin'
 
-const schema = zUserChangePasswordModel
-    .extend({
+const required = z.string().min(1, t('dashboard.password.required'))
+const pin = z.string().regex(/^\d{6}$/, t('dashboard.pin.format'))
+
+const schemas = {
+    password: zUserChangePasswordModel.extend({
         currentPassword: required,
         newPassword: required,
         newPasswordVerify: required,
-    })
-    .refine(values => values.newPassword === values.newPasswordVerify, {
-        error: t('merchant.profile.password.mismatch'),
-        path: ['newPasswordVerify'],
-    })
+    }),
+    pin: zUserChangePasswordModel.extend({
+        currentPassword: pin,
+        newPassword: pin,
+        newPasswordVerify: pin,
+    }),
+} as const
 
-type Values = z.infer<typeof schema>
+type Values = z.infer<typeof zUserChangePasswordModel>
 
 const EMPTY: Values = {
     currentPassword: '',
@@ -31,9 +36,15 @@ const EMPTY: Values = {
     newPasswordVerify: '',
 }
 
-export function PasswordForm() {
-    const { open } = useNotification()
+export function PasswordForm({ kind = 'password' }: { kind?: SecretKind }) {
     const { mutateAsync } = useMutation(commonUserChangePasswordMutation())
+    const schema = schemas[kind].refine(
+        values => values.newPassword === values.newPasswordVerify,
+        {
+            error: t(`dashboard.${kind}.mismatch`),
+            path: ['newPasswordVerify'],
+        }
+    )
     const { control, formState, handleSubmit, reset } = useForm<Values>({
         defaultValues: EMPTY,
         resolver: zodResolver(schema),
@@ -42,22 +53,28 @@ export function PasswordForm() {
         try {
             await mutateAsync({ body: values })
             reset(EMPTY)
-            open?.({
-                message: t('merchant.profile.password.success'),
+            notify({
+                message: t(`dashboard.${kind}.success`),
                 type: 'success',
             })
         } catch (error) {
-            open?.({
+            notify({
                 message: error instanceof Error ? error.message : String(error),
                 type: 'error',
             })
         }
     })
+    const field = {
+        autoComplete: 'off',
+        control,
+        inputMode: kind === 'pin' ? ('numeric' as const) : ('text' as const),
+        type: 'password',
+    }
     return (
         <Card>
             <Card.Header>
                 <h2 className="text-lg font-semibold">
-                    {t('merchant.profile.password.title')}
+                    {t(`dashboard.${kind}.title`)}
                 </h2>
             </Card.Header>
             <Card.Content>
@@ -68,25 +85,22 @@ export function PasswordForm() {
                         void submit(event)
                     }}>
                     <TextFormField
-                        control={control}
-                        label={t('merchant.profile.password.current')}
+                        {...field}
+                        label={t(`dashboard.${kind}.current`)}
                         name="currentPassword"
-                        type="password"
                     />
                     <TextFormField
-                        control={control}
-                        label={t('merchant.profile.password.new')}
+                        {...field}
+                        label={t(`dashboard.${kind}.new`)}
                         name="newPassword"
-                        type="password"
                     />
                     <TextFormField
-                        control={control}
-                        label={t('merchant.profile.password.verify')}
+                        {...field}
+                        label={t(`dashboard.${kind}.verify`)}
                         name="newPasswordVerify"
-                        type="password"
                     />
                     <Button isPending={formState.isSubmitting} type="submit">
-                        {t('merchant.profile.password.submit')}
+                        {t(`dashboard.${kind}.submit`)}
                     </Button>
                 </form>
             </Card.Content>

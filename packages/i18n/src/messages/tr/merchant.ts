@@ -46,16 +46,6 @@ export const merchant = {
             name: 'Hesap yöneticisi',
             phone: 'Telefon',
         },
-        password: {
-            current: 'Mevcut şifre',
-            mismatch: 'Şifreler eşleşmiyor.',
-            new: 'Yeni şifre',
-            required: 'Bu alan zorunlu.',
-            submit: 'Şifreyi değiştir',
-            success: 'Şifren güncellendi.',
-            title: 'Şifreni değiştir',
-            verify: 'Yeni şifre (tekrar)',
-        },
         title: 'Profil',
     },
     resources: {

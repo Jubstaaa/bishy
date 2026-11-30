@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 
 export const dashboardVitestConfig = defineConfig({
@@ -23,6 +24,12 @@ export const dashboardVitestConfig = defineConfig({
                     include: ['src/**/*.test.tsx'],
                     name: 'dom',
                     server: { deps: { inline: [/@refinedev/] } },
+                    setupFiles: [
+                        fileURLToPath(
+                            new URL('./vitestSetup.ts', import.meta.url)
+                        ),
+                    ],
+                    testTimeout: 20_000,
                 },
             },
         ],

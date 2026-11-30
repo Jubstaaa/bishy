@@ -10,9 +10,10 @@ import type {
 
 export const OTP_CODE = '123456'
 export const WRONG_PASSWORD = 'wrong'
+export const WRONG_PIN = '000000'
 
 const EMPTY_IMAGE = {}
-const TRY_CURRENCY = {
+export const TRY_CURRENCY = {
     code: 'TRY',
     id: '6c0b7f3e-0000-4000-8000-000000000001',
     isSymbolOnRight: false,

@@ -1,0 +1,61 @@
+import { http, type HttpHandler } from 'msw'
+
+import {
+    accountLimits,
+    accountSummary,
+    cards,
+    cashbacks,
+    customerAccounts,
+    customerProfile,
+    DEFAULT_ACCOUNT_ID,
+    transactions,
+} from './customerFixtures'
+import { type Guarded, notFound, pageOf, type Path } from './helpers'
+
+export function customerHandlers(path: Path, guarded: Guarded): HttpHandler[] {
+    return [
+        http.get(path('/Customer/Users/Profile'), () =>
+            guarded(() => customerProfile)
+        ),
+        http.get(path('/Customer/Accounts'), () =>
+            guarded(() => customerAccounts)
+        ),
+        http.get(path('/Customer/Accounts/Summary'), () =>
+            guarded(() => accountSummary)
+        ),
+        http.get(path('/Customer/Accounts/Default/Limits'), () =>
+            guarded(() => accountLimits)
+        ),
+        http.get(path('/Customer/Cards'), ({ request }) =>
+            guarded(() => pageOf(cards, request))
+        ),
+        http.get(path('/Customer/Cards/:id'), ({ params }) => {
+            const card = cards.find(item => item.id === params.id)
+            return card ? guarded(() => card) : notFound()
+        }),
+        http.get(path('/Customer/Cashbacks'), ({ request }) =>
+            guarded(() => pageOf(cashbacks, request))
+        ),
+        http.get(path('/Customer/Transactions'), ({ request }) =>
+            guarded(() => pageOf(matchingTransactions(request), request))
+        ),
+    ]
+}
+
+function matchingTransactions(request: Request) {
+    const query = new URL(request.url).searchParams
+    if (query.get('AccountId') !== DEFAULT_ACCOUNT_ID) return []
+    const search = (query.get('SearchQuery') ?? '').toLowerCase()
+    const type = query.get('TransactionType')
+    const sign = query.get('Sign')
+    const start = query.get('StartDate')
+    const end = query.get('EndDate')
+    return transactions.filter(
+        item =>
+            (item.title + item.description).toLowerCase().includes(search) &&
+            (type === null || item.type === Number(type)) &&
+            (sign === null || item.amount < 0 === (sign === '-')) &&
+            (start === null || item.date >= new Date(start).toISOString()) &&
+            (end === null || item.date <= new Date(end).toISOString())
+    )
+}

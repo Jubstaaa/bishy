@@ -1,10 +1,9 @@
 import { brandUserGetUserProfileOptions } from '@bishy/api'
-import { DescriptionList, PageHeader } from '@bishy/dashboard'
+import { DescriptionList, PageHeader, PasswordForm } from '@bishy/dashboard'
 import { Skeleton } from '@heroui/react'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
-import { PasswordForm } from '@/pages/profile/PasswordForm'
 
 export function ProfilePage() {
     const { data: profile, isError } = useQuery(

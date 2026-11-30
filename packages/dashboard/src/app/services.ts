@@ -19,14 +19,17 @@ import type { ResourceMap } from '../refine/resources'
 
 import { createAccessControlProvider } from '../refine/accessControl'
 import { createResourceDataProvider } from '../refine/dataProvider'
+import { LOGIN_PATH } from '../session/paths'
 
 const HOME_PATH = '/'
-export const LOGIN_PATH = '/login'
 
-export interface DashboardServices {
+export interface DashboardServices extends SessionServices {
     accessControlProvider: AccessControlProvider
     authProvider: AuthProvider
     dataProvider: DataProvider
+}
+
+export interface SessionServices {
     dispose: () => void
     queryClient: QueryClient
     session: CookieSession
@@ -56,12 +59,10 @@ export function createDashboardServices<
     resources: ResourceMap
     userType: UserType
 }): DashboardServices {
-    const queryClient = new Client({
-        defaultOptions: {
-            queries: { refetchOnWindowFocus: false, retry: false },
-        },
+    const { dispose, queryClient, session } = createSessionServices({
+        apiUrl,
+        userType,
     })
-    const session = createCookieSession({ baseUrl: apiUrl, userType })
     const authProvider = createCookieAuthProvider({
         homePath: HOME_PATH,
         identityOf: identityOfProfile,
@@ -78,6 +79,26 @@ export function createDashboardServices<
         ),
         authProvider,
         dataProvider: createResourceDataProvider(resources, apiUrl),
+        dispose,
+        queryClient,
+        session,
+    }
+}
+
+export function createSessionServices({
+    apiUrl,
+    userType,
+}: {
+    apiUrl: string
+    userType: UserType
+}): SessionServices {
+    const queryClient = new Client({
+        defaultOptions: {
+            queries: { refetchOnWindowFocus: false, retry: false },
+        },
+    })
+    const session = createCookieSession({ baseUrl: apiUrl, userType })
+    return {
         dispose: () => {
             session.dispose()
             queryClient.clear()

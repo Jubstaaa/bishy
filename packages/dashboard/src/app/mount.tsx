@@ -2,11 +2,9 @@ import { type ComponentType, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { z } from 'zod'
 
-import type { DashboardServices } from './services'
-
 const envSchema = z.object({ VITE_API_URL: z.url() })
 
-export function mountDashboard<TServices extends DashboardServices>({
+export function mountDashboard<TServices extends object>({
     App,
     createServices,
     env,

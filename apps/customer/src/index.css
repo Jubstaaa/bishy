@@ -1,0 +1,17 @@
+@import '@bishy/dashboard/styles.css';
+
+@utility bg-hero {
+    background-image: linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--accent) 80%, black),
+        color-mix(in oklab, var(--accent) 45%, black)
+    );
+}
+
+@utility bg-card-physical {
+    background-image: linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--solution-purple) 55%, black),
+        color-mix(in oklab, var(--solution-purple) 20%, black)
+    );
+}
