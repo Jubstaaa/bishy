@@ -1,6 +1,13 @@
 'use client'
 
-import { m, type MotionValue, useScroll, useTransform } from 'motion/react'
+import {
+    domAnimation,
+    LazyMotion,
+    m,
+    type MotionValue,
+    useScroll,
+    useTransform,
+} from 'motion/react'
 import { type ReactElement, type ReactNode, useRef } from 'react'
 
 import { HeroLayout } from '@/components/landing/HeroLayout'
@@ -52,25 +59,27 @@ export function HeroStageMotion({
         target: ref,
     })
     return (
-        <HeroLayout
-            info={info}
-            intro={intro}
-            introRef={ref}
-            phones={
-                <>
-                    <Phone
-                        className={DESKTOP_CLASS}
-                        progress={scrollYProgress}
-                        values={DESKTOP}
-                    />
-                    <Phone
-                        className={MOBILE_CLASS}
-                        progress={scrollYProgress}
-                        values={MOBILE}
-                    />
-                </>
-            }
-        />
+        <LazyMotion features={domAnimation}>
+            <HeroLayout
+                info={info}
+                intro={intro}
+                introRef={ref}
+                phones={
+                    <>
+                        <Phone
+                            className={DESKTOP_CLASS}
+                            progress={scrollYProgress}
+                            values={DESKTOP}
+                        />
+                        <Phone
+                            className={MOBILE_CLASS}
+                            progress={scrollYProgress}
+                            values={MOBILE}
+                        />
+                    </>
+                }
+            />
+        </LazyMotion>
     )
 }
 
