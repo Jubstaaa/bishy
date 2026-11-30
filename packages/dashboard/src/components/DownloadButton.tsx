@@ -17,6 +17,7 @@ export function DownloadButton({
     query: Record<string, boolean | number | string>
 }) {
     const mutation = useMutation({
+        meta: { silent: true },
         mutationFn: async () => {
             const { data } = await call({
                 parseAs: 'blob',

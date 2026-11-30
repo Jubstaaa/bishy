@@ -20,6 +20,7 @@ export function SpreadsheetButton({
     rows: SpreadsheetRow[] | undefined
 }) {
     const mutation = useMutation({
+        meta: { silent: true },
         mutationFn: async () => {
             const { default: writeExcelFile } =
                 await import('write-excel-file/browser')
