@@ -54,6 +54,7 @@ export interface CookieSession {
     forgotPassword: (username: string) => Promise<void>
     logout: () => Promise<void>
     reauth: Reauth
+    resendVerifyCode: () => Promise<void>
     resetPassword: (password: string) => Promise<void>
     startLogin: (credentials: AuthLoginModel) => Promise<CookieToken>
     verifyForgotPassword: (otpCode: string) => Promise<void>

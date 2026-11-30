@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 import { apiErrorMessage } from '../form/apiErrorMessage'
 import { classifyError } from './classifyError'
+import { UserFacingError } from './userFacingError'
 
 function apiFailure(
     status: number,
@@ -141,6 +142,15 @@ describe('classifyError', () => {
     })
 })
 
+describe('programmer errors', () => {
+    it('does not call a render-time TypeError a network failure', () => {
+        const error = classifyError(
+            new TypeError("Cannot read properties of undefined (reading 'x')")
+        )
+        expect(error.kind).toBe('unknown')
+    })
+})
+
 describe('apiErrorMessage', () => {
     it('warns about an uncertain outcome in money flows only', () => {
         const failure = new TypeError('Failed to fetch')
@@ -154,5 +164,13 @@ describe('apiErrorMessage', () => {
         expect(
             apiErrorMessage(apiFailure(500, {}, { 'x-request-id': 'abc' }))
         ).toContain('Destek kodu: abc')
+    })
+})
+
+describe('UserFacingError', () => {
+    it('keeps its own Turkish message', () => {
+        expect(
+            classifyError(new UserFacingError('Sözleşmeyi onayla.'))
+        ).toMatchObject({ kind: 'validation', message: 'Sözleşmeyi onayla.' })
     })
 })

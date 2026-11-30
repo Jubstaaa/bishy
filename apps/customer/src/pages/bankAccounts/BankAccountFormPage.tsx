@@ -96,8 +96,14 @@ function BankAccountForm({
         notify({ message, type: 'success' })
         await navigate('/bank-accounts')
     }
-    const create = useMutation(customerBankAccountCreateBankAccountMutation())
-    const update = useMutation(customerBankAccountUpdateBankAccountMutation())
+    const create = useMutation({
+        ...customerBankAccountCreateBankAccountMutation(),
+        meta: { silent: true },
+    })
+    const update = useMutation({
+        ...customerBankAccountUpdateBankAccountMutation(),
+        meta: { silent: true },
+    })
     const remove = useMutation(customerBankAccountDeleteBankAccountMutation())
     const { control, handleSubmit } = useForm<
         BankAccountInput,

@@ -4,6 +4,7 @@ import type { InputMode } from '../form/fields'
 
 export interface ForgotApi {
     request: (username: string) => Promise<unknown>
+    resend: () => Promise<unknown>
     reset: (secret: string) => Promise<unknown>
     verify: (otpCode: string) => Promise<unknown>
 }

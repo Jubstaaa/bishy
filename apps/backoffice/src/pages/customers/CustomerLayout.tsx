@@ -4,7 +4,7 @@ import {
     employeeCallStartCall,
     employeeUserFortuneWheelCreateSpinTyrAgain,
 } from '@bishy/api'
-import { LinkButton, PageHeader, TabNav } from '@bishy/dashboard'
+import { LinkButton, PageHeader, StateMessage, TabNav } from '@bishy/dashboard'
 import { CanAccess, useOne } from '@refinedev/core'
 import { Outlet, useParams } from 'react-router'
 
@@ -33,9 +33,12 @@ export function CustomerLayout() {
     const customer = query.data?.data
     if (query.isError)
         return (
-            <PageHeader
-                description={query.error.message}
-                title={t('dashboard.table.error')}
+            <StateMessage
+                error={query.error}
+                isError
+                onRetry={() => {
+                    void query.refetch()
+                }}
             />
         )
     if (!customer)

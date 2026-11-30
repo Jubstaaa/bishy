@@ -5,6 +5,7 @@ import {
     customerTransferRequestGetTransferRequestsCustomerTransferRequestsByIdOptions,
 } from '@bishy/api'
 import { notify, PendingButton, StateMessage } from '@bishy/dashboard'
+import { apiErrorMessage } from '@bishy/dashboard/kit'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useParams } from 'react-router'
@@ -19,8 +20,14 @@ import { RequestRow } from '@/pages/requests/RequestRow'
 export function ApproveRequestPage() {
     const { id = '' } = useParams()
     const [addAsFriend, setAddAsFriend] = useState(false)
-    const complete = useMutation(customerTransferCompleteFiatTransferMutation())
-    const cancel = useMutation(customerTransferCancelFiatTransferMutation())
+    const complete = useMutation({
+        ...customerTransferCompleteFiatTransferMutation(),
+        meta: { silent: true },
+    })
+    const cancel = useMutation({
+        ...customerTransferCancelFiatTransferMutation(),
+        meta: { silent: true },
+    })
     return (
         <MoneyFlow
             cancel={token => cancel.mutateAsync({ query: { token } })}
@@ -63,9 +70,10 @@ function ApproveStart({
             { path: { id } }
         )
     )
-    const create = useMutation(
-        customerTransferCreateFiatTransferWithTransferRequestMutation()
-    )
+    const create = useMutation({
+        ...customerTransferCreateFiatTransferWithTransferRequestMutation(),
+        meta: { silent: true },
+    })
     if (isError)
         return (
             <StateMessage
@@ -93,10 +101,7 @@ function ApproveStart({
                         })
                         .catch((error: unknown) => {
                             notify({
-                                message:
-                                    error instanceof Error
-                                        ? error.message
-                                        : t('customer.money.error'),
+                                message: apiErrorMessage(error),
                                 type: 'error',
                             })
                         })

@@ -11,11 +11,18 @@ import { BankCardStep } from '@/pages/deposit/BankCardStep'
 import { openThreeDSecure } from '@/pages/deposit/threeDSecure'
 
 export function CardDepositPage() {
-    const update = useMutation(
-        customerTransferUpdateFiatDepositAmountMutation()
-    )
-    const complete = useMutation(customerTransferCompleteFiatDepositMutation())
-    const cancel = useMutation(customerTransferCancelFiatDepositMutation())
+    const update = useMutation({
+        ...customerTransferUpdateFiatDepositAmountMutation(),
+        meta: { silent: true },
+    })
+    const complete = useMutation({
+        ...customerTransferCompleteFiatDepositMutation(),
+        meta: { silent: true },
+    })
+    const cancel = useMutation({
+        ...customerTransferCancelFiatDepositMutation(),
+        meta: { silent: true },
+    })
     return (
         <MoneyFlow
             cancel={token => cancel.mutateAsync({ query: { token } })}

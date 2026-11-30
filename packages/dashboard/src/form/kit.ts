@@ -1,3 +1,4 @@
+export { UserFacingError } from '../errors/userFacingError'
 export { type Agreement, AgreementCheckboxes } from './AgreementCheckboxes'
 export { apiErrorMessage } from './apiErrorMessage'
 export {

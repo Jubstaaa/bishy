@@ -24,9 +24,10 @@ const schema = z.object({
 
 export function VerifyAddressPage() {
     const queryClient = useQueryClient()
-    const { mutateAsync } = useMutation(
-        customerVerificationAddressVerificationCustomerVerificationsAddressMutation()
-    )
+    const { mutateAsync } = useMutation({
+        ...customerVerificationAddressVerificationCustomerVerificationsAddressMutation(),
+        meta: { silent: true },
+    })
     const { control, formState, handleSubmit } = useForm({
         defaultValues: { identityNumber: '', serialNumber: '' },
         resolver: zodResolver(schema),

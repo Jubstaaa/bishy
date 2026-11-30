@@ -10,11 +10,18 @@ import { MoneyFlow } from '@/money/MoneyFlow'
 import { BankAccountStep } from '@/pages/withdraw/BankAccountStep'
 
 export function WithdrawPage() {
-    const update = useMutation(
-        customerTransferUpdateFiatWithdrawAmountMutation()
-    )
-    const complete = useMutation(customerTransferCompleteFiatWithdrawMutation())
-    const cancel = useMutation(customerTransferCancelFiatWithdrawMutation())
+    const update = useMutation({
+        ...customerTransferUpdateFiatWithdrawAmountMutation(),
+        meta: { silent: true },
+    })
+    const complete = useMutation({
+        ...customerTransferCompleteFiatWithdrawMutation(),
+        meta: { silent: true },
+    })
+    const cancel = useMutation({
+        ...customerTransferCancelFiatWithdrawMutation(),
+        meta: { silent: true },
+    })
     return (
         <MoneyFlow
             cancel={token => cancel.mutateAsync({ query: { token } })}

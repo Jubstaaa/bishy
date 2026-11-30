@@ -12,15 +12,18 @@ import { RecipientStep } from '@/money/RecipientStep'
 const METHODS = ['phone', 'email', 'accountCode'] as const
 
 export function NewRequestPage() {
-    const create = useMutation(
-        customerTransferRequestCreateTransferRequestMutation()
-    )
-    const update = useMutation(
-        customerTransferRequestUpdateTransferRequestAmountMutation()
-    )
-    const complete = useMutation(
-        customerTransferRequestCompleteTransferRequestMutation()
-    )
+    const create = useMutation({
+        ...customerTransferRequestCreateTransferRequestMutation(),
+        meta: { silent: true },
+    })
+    const update = useMutation({
+        ...customerTransferRequestUpdateTransferRequestAmountMutation(),
+        meta: { silent: true },
+    })
+    const complete = useMutation({
+        ...customerTransferRequestCompleteTransferRequestMutation(),
+        meta: { silent: true },
+    })
     return (
         <MoneyFlow
             cancel={() => Promise.resolve()}
