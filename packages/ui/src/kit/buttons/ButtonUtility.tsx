@@ -18,7 +18,7 @@ import { isReactComponent } from '../utils/isReactComponent'
 
 const styles = {
     secondary:
-        'bg-primary text-fg-quaternary shadow-xs-skeuomorphic ring-1 ring-primary ring-inset hover:bg-primary_hover hover:text-fg-quaternary_hover disabled:shadow-xs',
+        'bg-ui-primary text-fg-quaternary shadow-xs-skeuomorphic ring-1 ring-ui-primary ring-inset hover:bg-primary_hover hover:text-fg-quaternary_hover disabled:shadow-xs',
     tertiary:
         'text-fg-quaternary hover:bg-primary_hover hover:text-fg-quaternary_hover',
 }

@@ -12,8 +12,8 @@ import { Badge } from '../badges/Badges'
 import { cx } from '../utils/cx'
 
 const ROOT_CLASS =
-    'group relative flex max-h-9 w-full cursor-pointer items-center rounded-md bg-primary outline-focus-ring transition duration-100 ease-linear select-none hover:bg-primary_hover focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2'
-const SELECTED_CLASS = 'bg-secondary hover:bg-secondary_hover'
+    'group relative flex max-h-9 w-full cursor-pointer items-center rounded-md bg-ui-primary outline-focus-ring transition duration-100 ease-linear select-none hover:bg-primary_hover focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2'
+const SELECTED_CLASS = 'bg-ui-secondary hover:bg-secondary_hover'
 
 interface NavItemCommonProps {
     badge?: ReactNode
@@ -41,7 +41,7 @@ const NavLabel = ({
 }): ReactElement => (
     <span
         className={cx(
-            'flex-1 truncate text-sm font-semibold text-secondary transition-inherit-all group-hover/item:text-secondary_hover',
+            'flex-1 truncate text-sm font-semibold text-ui-secondary transition-inherit-all group-hover/item:text-secondary_hover',
             current && 'text-secondary_hover'
         )}>
         {children}

@@ -76,7 +76,7 @@ export const ComboBox = ({
                                 isInvalid,
                             }) =>
                                 cx(
-                                    'relative flex w-full items-center gap-2 rounded-lg bg-primary shadow-xs ring-1 ring-primary outline-hidden transition-shadow duration-100 ease-linear ring-inset',
+                                    'relative flex w-full items-center gap-2 rounded-lg bg-ui-primary shadow-xs ring-1 ring-ui-primary outline-hidden transition-shadow duration-100 ease-linear ring-inset',
                                     isDisabled &&
                                         'cursor-not-allowed opacity-50',
                                     isFocusWithin && 'ring-2 ring-brand',
@@ -96,7 +96,7 @@ export const ComboBox = ({
                             />
                             <AriaInput
                                 className={cx(
-                                    'w-full appearance-none bg-transparent text-primary placeholder:text-placeholder focus:outline-hidden disabled:cursor-not-allowed',
+                                    'w-full appearance-none bg-transparent text-ui-primary placeholder:text-placeholder focus:outline-hidden disabled:cursor-not-allowed',
                                     sizes[size].text
                                 )}
                                 placeholder={placeholder}

@@ -8,7 +8,7 @@ export const Skeleton = ({
 }: ComponentPropsWithRef<'div'>): ReactElement => (
     <div
         aria-hidden="true"
-        className={cx('animate-pulse rounded-md bg-secondary', className)}
+        className={cx('animate-pulse rounded-md bg-ui-secondary', className)}
         {...props}
     />
 )

@@ -44,7 +44,7 @@ export const Calendar = (
             <AriaCalendarGridHeader className="border-b-4 border-transparent">
                 {day => (
                     <AriaCalendarHeaderCell className="p-0">
-                        <div className="flex size-10 items-center justify-center text-sm font-medium text-secondary">
+                        <div className="flex size-10 items-center justify-center text-sm font-medium text-ui-secondary">
                             {day.slice(0, 2)}
                         </div>
                     </AriaCalendarHeaderCell>

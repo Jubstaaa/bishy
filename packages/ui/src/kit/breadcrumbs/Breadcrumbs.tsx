@@ -39,8 +39,8 @@ export const Breadcrumbs = ({
                         cx(
                             'rounded-sm font-medium outline-focus-ring',
                             isCurrent
-                                ? 'cursor-default text-secondary'
-                                : 'text-tertiary hover:text-secondary',
+                                ? 'cursor-default text-ui-secondary'
+                                : 'text-tertiary hover:text-ui-secondary',
                             isFocusVisible && 'outline-2 outline-offset-2'
                         )
                     }

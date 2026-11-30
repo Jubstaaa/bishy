@@ -111,7 +111,7 @@ const withPillTypes = {
                 addon: 'text-neutral-500',
                 addonButton:
                     'hover:bg-utility-neutral-100 text-utility-neutral-400 hover:text-utility-neutral-500',
-                root: 'bg-primary text-secondary ring-primary',
+                root: 'bg-ui-primary text-ui-secondary ring-ui-primary',
             },
         },
     },
@@ -127,7 +127,7 @@ const withBadgeTypes = {
         styles: filledColors,
     },
     [badgeTypes.badgeModern]: {
-        common: 'size-max flex items-center whitespace-nowrap rounded-md ring-1 ring-inset bg-primary text-secondary ring-primary shadow-xs',
+        common: 'size-max flex items-center whitespace-nowrap rounded-md ring-1 ring-inset bg-ui-primary text-ui-secondary ring-ui-primary shadow-xs',
         styles: addonOnlyColors,
     },
     [badgeTypes.pillColor]: {

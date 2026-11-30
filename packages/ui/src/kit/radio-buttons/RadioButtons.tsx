@@ -41,7 +41,7 @@ export const RadioButtonBase = ({
 }: RadioButtonBaseProps): ReactElement => (
     <div
         className={cx(
-            'mt-0.5 flex size-4 shrink-0 cursor-pointer appearance-none items-center justify-center rounded-full bg-primary ring-1 ring-primary ring-inset',
+            'mt-0.5 flex size-4 shrink-0 cursor-pointer appearance-none items-center justify-center rounded-full bg-ui-primary ring-1 ring-ui-primary ring-inset',
             size === 'md' && 'size-5',
             isSelected && 'bg-brand-solid ring-brand-solid',
             isDisabled && 'cursor-not-allowed opacity-50',

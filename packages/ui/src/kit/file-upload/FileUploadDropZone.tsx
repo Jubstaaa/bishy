@@ -200,9 +200,9 @@ export const FileUploadDropZone = ({
     return (
         <div
             className={cx(
-                'relative flex flex-col items-center gap-3 rounded-xl bg-primary px-6 py-4 text-tertiary ring-1 ring-secondary transition duration-100 ease-linear ring-inset',
+                'relative flex flex-col items-center gap-3 rounded-xl bg-ui-primary px-6 py-4 text-tertiary ring-1 ring-ui-secondary transition duration-100 ease-linear ring-inset',
                 isDraggingOver && 'ring-2 ring-brand',
-                isDisabled && 'cursor-not-allowed bg-secondary',
+                isDisabled && 'cursor-not-allowed bg-ui-secondary',
                 className
             )}
             data-dropzone

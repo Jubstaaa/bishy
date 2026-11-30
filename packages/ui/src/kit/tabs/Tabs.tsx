@@ -47,7 +47,7 @@ const getTabStyles = ({
             FOCUS,
             ICON,
             isFocusVisible && 'outline-2 -outline-offset-2',
-            isActive && cx('bg-primary_hover text-secondary', ACTIVE_ICON)
+            isActive && cx('bg-primary_hover text-ui-secondary', ACTIVE_ICON)
         ),
         'underline': cx(
             FOCUS,

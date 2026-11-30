@@ -30,11 +30,11 @@ export const MetricCard = ({
     return (
         <div
             className={cx(
-                'rounded-xl bg-primary p-5 shadow-xs ring-1 ring-secondary',
+                'rounded-xl bg-ui-primary p-5 shadow-xs ring-1 ring-ui-secondary',
                 className
             )}>
             <p className="text-sm font-medium text-tertiary">{label}</p>
-            <p className="mt-2 text-display-sm font-semibold text-primary">
+            <p className="mt-2 text-display-sm font-semibold text-ui-primary">
                 {value}
             </p>
             {(delta ?? hint) && (

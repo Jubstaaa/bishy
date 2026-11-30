@@ -28,7 +28,7 @@ export const EmptyState = ({
             className
         )}>
         <FeaturedIcon color="gray" icon={icon} size="xl" theme="modern" />
-        <h3 className="text-md font-semibold text-primary">{title}</h3>
+        <h3 className="text-md font-semibold text-ui-primary">{title}</h3>
         {description && (
             <p className="max-w-80 text-sm text-tertiary">{description}</p>
         )}

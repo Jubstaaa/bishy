@@ -104,7 +104,7 @@ const groupClassName = ({
     isInvalid: boolean
 }): string =>
     cx(
-        'group/input relative flex w-full flex-row place-content-center place-items-center rounded-lg bg-primary shadow-xs ring-1 ring-primary transition-shadow duration-100 ease-linear ring-inset',
+        'group/input relative flex w-full flex-row place-content-center place-items-center rounded-lg bg-ui-primary shadow-xs ring-1 ring-ui-primary transition-shadow duration-100 ease-linear ring-inset',
         isFocusWithin && !isDisabled && 'ring-2 ring-brand',
         isDisabled && 'cursor-not-allowed opacity-50',
         isInvalid && 'ring-error_subtle',
@@ -168,7 +168,7 @@ export const Input = ({
                         )}
                         <AriaInput
                             className={cx(
-                                'm-0 w-full bg-transparent text-primary ring-0 outline-hidden placeholder:text-placeholder autofill:rounded-lg autofill:text-primary disabled:cursor-not-allowed',
+                                'm-0 w-full bg-transparent text-ui-primary ring-0 outline-hidden placeholder:text-placeholder autofill:rounded-lg autofill:text-ui-primary disabled:cursor-not-allowed',
                                 styles.input,
                                 Icon && leadingPadding[size],
                                 (isInvalid || isPassword) && 'pr-9',

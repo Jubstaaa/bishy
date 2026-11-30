@@ -63,14 +63,14 @@ const styles = sortCx({
         },
         'secondary': {
             root: [
-                'bg-primary text-secondary shadow-xs-skeuomorphic ring-1 ring-primary ring-inset hover:bg-primary_hover hover:text-secondary_hover data-loading:bg-primary_hover',
+                'bg-ui-primary text-ui-secondary shadow-xs-skeuomorphic ring-1 ring-ui-primary ring-inset hover:bg-primary_hover hover:text-secondary_hover data-loading:bg-primary_hover',
 
                 '*:data-icon:text-fg-quaternary hover:*:data-icon:text-fg-quaternary_hover',
             ].join(' '),
         },
         'secondary-destructive': {
             root: [
-                'bg-primary text-error-primary shadow-xs-skeuomorphic ring-1 ring-error_subtle outline-error ring-inset hover:bg-error-primary hover:text-error-primary_hover data-loading:bg-error-primary',
+                'bg-ui-primary text-error-primary shadow-xs-skeuomorphic ring-1 ring-error_subtle outline-error ring-inset hover:bg-error-primary hover:text-error-primary_hover data-loading:bg-error-primary',
 
                 '*:data-icon:text-fg-error-secondary hover:*:data-icon:text-fg-error-primary',
             ].join(' '),

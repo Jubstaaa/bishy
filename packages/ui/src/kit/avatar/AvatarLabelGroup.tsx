@@ -46,7 +46,7 @@ export const AvatarLabelGroup = ({
             <figcaption className="min-w-0 flex-1">
                 <p
                     className={cx(
-                        'font-semibold text-primary',
+                        'font-semibold text-ui-primary',
                         styles[props.size].title
                     )}>
                     {title}

@@ -29,8 +29,8 @@ export const CalendarCell = ({
             {({ formattedDate, isDisabled, isFocusVisible, isSelected }) => (
                 <div
                     className={cx(
-                        'relative flex size-full items-center justify-center rounded-full text-sm text-secondary hover:text-secondary_hover',
-                        isDisabled && 'text-secondary/50',
+                        'relative flex size-full items-center justify-center rounded-full text-sm text-ui-secondary hover:text-secondary_hover',
+                        isDisabled && 'text-ui-secondary/50',
                         isFocusVisible &&
                             'outline-2 outline-offset-2 outline-focus-ring',
                         isSelected &&
@@ -41,7 +41,7 @@ export const CalendarCell = ({
                             'hover:bg-primary_hover hover:font-medium!',
                         !isSelected &&
                             isTodayDate &&
-                            'bg-secondary font-medium hover:bg-secondary_hover'
+                            'bg-ui-secondary font-medium hover:bg-secondary_hover'
                     )}>
                     {formattedDate}
                 </div>

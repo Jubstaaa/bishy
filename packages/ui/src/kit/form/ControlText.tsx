@@ -23,7 +23,7 @@ export const ControlLabel = ({
 }): ReactElement => (
     <span
         className={cx(
-            'text-secondary select-none',
+            'text-ui-secondary select-none',
             controlTextStyles[size].label
         )}>
         {children}

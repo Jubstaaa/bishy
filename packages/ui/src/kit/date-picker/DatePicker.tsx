@@ -78,7 +78,7 @@ export const DatePicker = ({
                 placement="bottom start">
                 <AriaDialog
                     aria-label={props['aria-label']}
-                    className="rounded-2xl bg-primary px-6 py-5 shadow-xl ring ring-secondary_alt">
+                    className="rounded-2xl bg-ui-primary px-6 py-5 shadow-xl ring ring-secondary_alt">
                     <Calendar />
                 </AriaDialog>
             </AriaPopover>

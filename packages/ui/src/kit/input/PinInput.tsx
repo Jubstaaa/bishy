@@ -34,7 +34,7 @@ const PinSlot = ({ invalid, mask, size, slot }: PinSlotProps): ReactElement => {
         <div
             aria-hidden="true"
             className={cx(
-                'relative flex items-center justify-center rounded-lg bg-primary font-medium text-primary shadow-xs ring-1 ring-primary transition-[box-shadow] duration-100 ease-linear ring-inset',
+                'relative flex items-center justify-center rounded-lg bg-ui-primary font-medium text-ui-primary shadow-xs ring-1 ring-ui-primary transition-[box-shadow] duration-100 ease-linear ring-inset',
                 slotStyles[size],
                 isActive && 'ring-2 ring-brand',
                 invalid && 'ring-2 ring-error_subtle'
@@ -84,7 +84,7 @@ export const PinInput = ({
     return (
         <div className="flex flex-col items-center gap-1.5">
             <label
-                className="self-stretch text-sm font-medium text-secondary"
+                className="self-stretch text-sm font-medium text-ui-secondary"
                 htmlFor={id}>
                 {label}
             </label>
