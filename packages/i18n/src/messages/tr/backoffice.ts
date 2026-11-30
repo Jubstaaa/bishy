@@ -3,12 +3,14 @@ import { backofficeContent } from './backofficeContent'
 import { backofficeImages } from './backofficeImages'
 import { backofficeLedger } from './backofficeLedger'
 import { backofficeMaster } from './backofficeMaster'
+import { backofficeReports } from './backofficeReports'
 import { backofficeSupport } from './backofficeSupport'
 import { backofficeTemplates } from './backofficeTemplates'
 
 export const backoffice = {
     ...backofficeImages,
     ...backofficeLedger,
+    ...backofficeReports,
     ...backofficeMaster,
     ...backofficeSupport,
     ...backofficeAccess,
@@ -155,6 +157,7 @@ export const backoffice = {
         contacts: 'İletişim mesajları',
         contractedBankAccounts: 'Anlaşmalı banka hesapları',
         corporates: 'Kurumsal hesaplar',
+        customerReports: 'Müşteri raporları',
         customers: 'Müşteriler',
         dashboard: 'Genel bakış',
         employees: 'Çalışanlar',

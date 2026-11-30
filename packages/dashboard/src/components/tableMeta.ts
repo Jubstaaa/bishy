@@ -2,8 +2,14 @@ import '@tanstack/react-table'
 
 export type FilterMeta =
     | { kind: 'date'; label: string }
-    | { kind: 'select'; label: string; options: FilterOption[] }
+    | { kind: 'number'; label: string }
+    | { kind: 'select'; label: string; options: FilterMetaOption[] }
     | { kind: 'text'; label: string }
+
+export interface FilterMetaOption {
+    label: string
+    value: boolean | number | string
+}
 
 export interface FilterOption {
     label: string

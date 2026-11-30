@@ -9,6 +9,11 @@ export const dashboard = {
         deleteDescription: 'Bu işlem geri alınamaz.',
         deleteTitle: 'Kaydı silmek istiyor musun?',
     },
+    download: {
+        error: 'Dosya indirilemedi. Tekrar dene.',
+        excel: 'Excel indir',
+        pending: 'İndiriliyor',
+    },
     forbidden: {
         description: 'Bu sayfayı görüntülemek için gerekli yetkin yok.',
         title: 'Yetkin yok',

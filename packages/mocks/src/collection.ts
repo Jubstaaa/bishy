@@ -88,6 +88,10 @@ export function contains(value: string, query: null | string): boolean {
     return value.toLowerCase().includes((query ?? '').toLowerCase())
 }
 
+export function matchesBoolean(value: boolean, query: null | string): boolean {
+    return query === null || value === (query === 'true')
+}
+
 export function matchesNumber(value: number, query: null | string): boolean {
     return query === null || value === Number(query)
 }
