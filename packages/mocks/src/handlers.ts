@@ -106,7 +106,7 @@ export function createMockApi(baseUrl: string): MockApi {
         faqs: structuredClone(faqs),
         feedbacks: structuredClone(feedbacks),
         feedbackTemplates: structuredClone(feedbackTemplates),
-        notifications: [...notifications],
+        notifications: structuredClone(notifications),
         notificationTemplateConfigs: structuredClone(
             notificationTemplateConfigs
         ),

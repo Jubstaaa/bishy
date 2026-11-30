@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router'
 
 import { t } from '@/copy'
 import { useServices } from '@/services'
+import { SignUpNote } from '@/shell/SignUpNote'
 import { rememberUnauthorizedAttempts } from '@/shell/unauthorizedAttempts'
 
 const fields: LoginFields = {
@@ -42,6 +43,7 @@ export function CustomerLogin() {
             }}
             description={t('customer.login.description')}
             fields={fields}
+            footer={<SignUpNote />}
             forgot={{
                 label: t('dashboard.forgot.link.pin'),
                 to: FORGOT_PATH,
