@@ -1,4 +1,5 @@
 export { DashboardApp } from './app/DashboardApp'
+export { lazyPage } from './app/lazyPage'
 export { mountDashboard } from './app/mount'
 export {
     createDashboardServices,
@@ -35,6 +36,7 @@ export { ProfileAvatarForm } from './components/ProfileAvatarForm'
 export { RecordActions } from './components/RecordActions'
 export { type ListScope, ResourceListPage } from './components/ResourceListPage'
 export { SectionTabs } from './components/SectionTabs'
+export { RouteBoundary } from './components/RouteBoundary'
 export { ShowPage } from './components/ShowPage'
 export { SpreadsheetButton } from './components/SpreadsheetButton'
 export { StateMessage } from './components/StateMessage'

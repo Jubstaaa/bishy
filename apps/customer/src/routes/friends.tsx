@@ -1,15 +1,35 @@
+import { lazyPage } from '@bishy/dashboard'
 import type { RouteObject } from 'react-router'
 
 import { Navigate } from 'react-router'
 
 import { TransferLink } from '@/friends/TransferLink'
-import { BlockedUserDetailPage } from '@/pages/blocked/BlockedUserDetailPage'
-import { BlockedUsersPage } from '@/pages/blocked/BlockedUsersPage'
-import { AddFriendPage } from '@/pages/friends/AddFriendPage'
-import { FriendsPage } from '@/pages/friends/FriendsPage'
-import { InviteFriendPage } from '@/pages/friends/InviteFriendPage'
-import { MyQrPage } from '@/pages/friends/MyQrPage'
-import { PayWithQrPage } from '@/pages/pay/PayWithQrPage'
+
+const BlockedUserDetailPage = lazyPage(
+    () => import('@/pages/blocked/BlockedUserDetailPage'),
+    'BlockedUserDetailPage'
+)
+const BlockedUsersPage = lazyPage(
+    () => import('@/pages/blocked/BlockedUsersPage'),
+    'BlockedUsersPage'
+)
+const AddFriendPage = lazyPage(
+    () => import('@/pages/friends/AddFriendPage'),
+    'AddFriendPage'
+)
+const FriendsPage = lazyPage(
+    () => import('@/pages/friends/FriendsPage'),
+    'FriendsPage'
+)
+const InviteFriendPage = lazyPage(
+    () => import('@/pages/friends/InviteFriendPage'),
+    'InviteFriendPage'
+)
+const MyQrPage = lazyPage(() => import('@/pages/friends/MyQrPage'), 'MyQrPage')
+const PayWithQrPage = lazyPage(
+    () => import('@/pages/pay/PayWithQrPage'),
+    'PayWithQrPage'
+)
 
 export const friendRoutes: RouteObject[] = [
     { element: <FriendsPage />, path: '/friends' },

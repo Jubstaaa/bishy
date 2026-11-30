@@ -1,12 +1,19 @@
 import type { RouteObject } from 'react-router'
 
-import { NotFoundPage } from '@bishy/dashboard'
+import { lazyPage, NotFoundPage } from '@bishy/dashboard'
 
 import { t } from '@/copy'
-import { HomePage } from '@/pages/home/HomePage'
-import { LimitsPage } from '@/pages/limits/LimitsPage'
-import { MenuPage } from '@/pages/menu/MenuPage'
-import { TransfersHubPage } from '@/pages/transfers/TransfersHubPage'
+
+const HomePage = lazyPage(() => import('@/pages/home/HomePage'), 'HomePage')
+const LimitsPage = lazyPage(
+    () => import('@/pages/limits/LimitsPage'),
+    'LimitsPage'
+)
+const MenuPage = lazyPage(() => import('@/pages/menu/MenuPage'), 'MenuPage')
+const TransfersHubPage = lazyPage(
+    () => import('@/pages/transfers/TransfersHubPage'),
+    'TransfersHubPage'
+)
 
 export const coreRoutes: RouteObject[] = [
     { element: <HomePage />, index: true },

@@ -15,7 +15,7 @@ import {
 } from '@bishy/auth'
 import { QueryClient as Client } from '@tanstack/react-query'
 
-import type { ResourceMap } from '../refine/resources'
+import type { ResourceLoader } from '../refine/resources'
 
 import { createAccessControlProvider } from '../refine/accessControl'
 import { createResourceDataProvider } from '../refine/dataProvider'
@@ -47,16 +47,16 @@ export function createDashboardServices<
     TKey extends QueryKey,
 >({
     apiUrl,
+    loadResources,
     permissionsOf,
     profileQuery,
-    resources,
     userType,
 }: Pick<
     CookieAuthProviderOptions<TProfile, TKey>,
     'permissionsOf' | 'profileQuery'
 > & {
     apiUrl: string
-    resources: ResourceMap
+    loadResources: ResourceLoader
     userType: UserType
 }): DashboardServices {
     const { dispose, queryClient, session } = createSessionServices({
@@ -74,11 +74,11 @@ export function createDashboardServices<
     })
     return {
         accessControlProvider: createAccessControlProvider(
-            resources,
+            loadResources,
             () => authProvider.getPermissions?.() ?? Promise.resolve([])
         ),
         authProvider,
-        dataProvider: createResourceDataProvider(resources, apiUrl),
+        dataProvider: createResourceDataProvider(loadResources, apiUrl),
         dispose,
         queryClient,
         session,
