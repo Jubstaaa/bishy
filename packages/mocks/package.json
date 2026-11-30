@@ -1,0 +1,21 @@
+{
+    "name": "@bishy/mocks",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "scripts": {
+        "lint": "eslint --max-warnings 0 .",
+        "test": "vitest run",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@bishy/api": "workspace:*",
+        "msw": "^3.0.8"
+    },
+    "devDependencies": {
+        "vitest": "^5.1.2"
+    }
+}

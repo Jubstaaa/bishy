@@ -1,0 +1,80 @@
+import {
+    type ColumnDef,
+    getCoreRowModel,
+    useReactTable,
+} from '@tanstack/react-table'
+import { render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+
+import { DataTable } from './DataTable'
+
+interface Row {
+    id: string
+    name: string
+}
+
+const columns: ColumnDef<Row>[] = [
+    {
+        accessorKey: 'name',
+        header: 'Ad',
+        meta: { filter: { kind: 'text', label: 'Ad filtresi' } },
+    },
+    {
+        accessorKey: 'id',
+        header: 'Durum',
+        meta: {
+            filter: {
+                kind: 'select',
+                label: 'Durum filtresi',
+                options: [{ label: 'Aktif', value: 0 }],
+            },
+        },
+    },
+]
+
+function Harness({
+    data,
+    isLoading = false,
+}: {
+    data: Row[]
+    isLoading?: boolean
+}) {
+    // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table returns functions the React compiler cannot memoize; the harness only renders it
+    const table = useReactTable({
+        columns,
+        data,
+        getCoreRowModel: getCoreRowModel(),
+        manualPagination: true,
+        pageCount: 1,
+    })
+    return (
+        <DataTable
+            isError={false}
+            isLoading={isLoading}
+            label="Kişiler"
+            onRetry={() => undefined}
+            rowHref={({ id }) => `/x/${id}`}
+            table={table}
+            total={data.length}
+        />
+    )
+}
+
+describe('DataTable', () => {
+    it('renders the rows', () => {
+        render(<Harness data={[{ id: '1', name: 'Zeynep' }]} />)
+        expect(screen.getByText('Zeynep')).toBeTruthy()
+    })
+
+    it('renders loading skeleton rows', () => {
+        render(<Harness data={[]} isLoading />)
+        expect(screen.getByRole('grid').getAttribute('aria-label')).toBe(
+            'Kişiler'
+        )
+    })
+
+    it('renders the empty state', () => {
+        render(<Harness data={[]} />)
+        expect(screen.getByText('Kayıt bulunamadı')).toBeTruthy()
+    })
+})

@@ -1,0 +1,105 @@
+import type { Plugin } from 'vite'
+
+interface Header {
+    key: string
+    value: string
+}
+
+interface HeaderRule {
+    headers: Header[]
+    source: string
+}
+
+const PERMISSIONS = [
+    'accelerometer',
+    'autoplay',
+    'camera',
+    'display-capture',
+    'geolocation',
+    'gyroscope',
+    'magnetometer',
+    'microphone',
+    'payment',
+    'usb',
+]
+    .map(feature => `${feature}=()`)
+    .join(', ')
+
+export function contentSecurityPolicy(apiOrigin: string): string {
+    return [
+        "default-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'none'",
+        "font-src 'self'",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob: https:",
+        `connect-src 'self' ${apiOrigin}`,
+        "script-src 'self'",
+        'upgrade-insecure-requests',
+    ].join('; ')
+}
+
+export function headerRules(apiOrigin: string): HeaderRule[] {
+    return [
+        {
+            headers: [
+                {
+                    key: 'Content-Security-Policy',
+                    value: contentSecurityPolicy(apiOrigin),
+                },
+                {
+                    key: 'Strict-Transport-Security',
+                    value: 'max-age=31536000; includeSubDomains',
+                },
+                { key: 'X-Content-Type-Options', value: 'nosniff' },
+                {
+                    key: 'Referrer-Policy',
+                    value: 'strict-origin-when-cross-origin',
+                },
+                { key: 'Permissions-Policy', value: PERMISSIONS },
+                { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+                { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
+                { key: 'X-Frame-Options', value: 'DENY' },
+                { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+            ],
+            source: '/*',
+        },
+        {
+            headers: [
+                {
+                    key: 'Cache-Control',
+                    value: 'public, max-age=31536000, immutable',
+                },
+            ],
+            source: '/assets/*',
+        },
+    ]
+}
+
+export function renderHeaders(rules: HeaderRule[]): string {
+    return rules
+        .map(({ headers, source }) =>
+            [
+                source,
+                ...headers.map(({ key, value }) => `  ${key}: ${value}`),
+            ].join('\n')
+        )
+        .join('\n\n')
+        .concat('\n')
+}
+
+export function securityHeaders(apiUrl: string): Plugin {
+    return {
+        apply: 'build',
+        generateBundle() {
+            this.emitFile({
+                fileName: '_headers',
+                source: renderHeaders(headerRules(new URL(apiUrl).origin)),
+                type: 'asset',
+            })
+        },
+        name: 'bishy-security-headers',
+    }
+}

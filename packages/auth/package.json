@@ -1,0 +1,26 @@
+{
+    "name": "@bishy/auth",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "scripts": {
+        "lint": "eslint --max-warnings 0 .",
+        "test": "vitest run",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@bishy/api": "workspace:*",
+        "@bishy/i18n": "workspace:*",
+        "@refinedev/core": "^5.0.12",
+        "@tanstack/react-query": "^5.108.4",
+        "zod": "^4.6.7"
+    },
+    "devDependencies": {
+        "@bishy/mocks": "workspace:*",
+        "msw": "^3.0.8",
+        "vitest": "^5.1.2"
+    }
+}

@@ -1,0 +1,33 @@
+import type { BaseRecord } from '@refinedev/core'
+
+export type Action = 'create' | 'delete' | 'edit' | 'list' | 'show'
+
+export interface ListOperation {
+    call: SdkCall<{ query: never }, ListPage>
+    filters?: Record<string, string>
+    sorts?: Record<string, string>
+}
+
+export interface ListPage {
+    itemCount: number
+    items: BaseRecord[]
+}
+
+export interface ResourceDefinition {
+    create?: SdkCall<{ body: never }, unknown>
+    list?: ListOperation
+    one?: SdkCall<{ path: { id: string } }, BaseRecord>
+    permissions?: Partial<Record<Action, string>>
+    remove?: SdkCall<{ path: { id: string } }, unknown>
+    update?: SdkCall<{ body: never; path: { id: string } }, unknown>
+}
+
+export type ResourceMap = Record<string, ResourceDefinition>
+
+type SdkCall<TOptions, TData> = (
+    options: TOptions & { throwOnError: true }
+) => PromiseLike<{ data: TData }>
+
+export function defineResources<T extends ResourceMap>(resources: T): T {
+    return resources
+}
