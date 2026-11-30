@@ -30,6 +30,9 @@ export function forgotHandlers(path: Path): HttpHandler[] {
                 return badRequest('Kullanıcı bulunamadı.')
             return HttpResponse.json(CODE_TOKEN)
         }),
+        http.post(path('/Auth/ResendVerifyCode'), () =>
+            HttpResponse.json(CODE_TOKEN)
+        ),
         http.post(path('/Auth/ForgotPassword/Verify'), async ({ request }) => {
             const { otpCode } = (await request.json()) as { otpCode: string }
             return otpCode === OTP_CODE
