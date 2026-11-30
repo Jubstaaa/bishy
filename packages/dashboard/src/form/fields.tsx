@@ -1,3 +1,4 @@
+import { Checkbox } from '@bishy/ui/components/checkbox'
 import {
     Field,
     FieldDescription,
@@ -41,6 +42,31 @@ export function CarriedFormField<T extends FieldValues>({
     name,
 }: Pick<FieldProps<T>, 'control' | 'name'>) {
     return <Controller control={control} name={name} render={() => <></>} />
+}
+
+export function CheckboxFormField<T extends FieldValues>({
+    control,
+    label,
+    name,
+}: FieldProps<T>) {
+    return (
+        <Controller
+            control={control}
+            name={name}
+            render={({ field }) => (
+                <Field orientation="horizontal">
+                    <Checkbox
+                        checked={field.value === true}
+                        id={field.name}
+                        onCheckedChange={checked => {
+                            field.onChange(checked === true)
+                        }}
+                    />
+                    <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
+                </Field>
+            )}
+        />
+    )
 }
 
 export function SelectFormField<T extends FieldValues>({

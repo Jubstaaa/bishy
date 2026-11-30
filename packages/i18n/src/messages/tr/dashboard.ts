@@ -95,6 +95,7 @@ export const dashboard = {
         otpDescription: 'E-posta adresine gönderilen doğrulama kodunu gir.',
         otpTitle: 'Doğrulama kodu',
         password: 'Şifre',
+        remember: 'Beni hatırla',
         required: 'Bu alan zorunlu.',
         submit: 'Devam et',
         username: 'E-posta',

@@ -10,18 +10,25 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link } from 'react-router'
+import { useLocalStorage } from 'usehooks-ts'
 import { z } from 'zod'
 
 import { PendingButton } from '../components/PendingButton'
 import { t } from '../copy'
 import { apiErrorMessage } from '../form/apiErrorMessage'
-import { TextFormField } from '../form/fields'
+import { CheckboxFormField, TextFormField } from '../form/fields'
 import { EMPLOYEE_LOGIN_FIELDS, type LoginFields } from './loginFields'
 
 interface Credentials {
     password: string
     username: string
 }
+
+interface LoginValues extends Credentials {
+    remember: boolean
+}
+
+const REMEMBERED_USERNAME_KEY = 'bishy.login.username'
 
 export function LoginPage({
     appName,
@@ -173,11 +180,20 @@ function CredentialsStep({
     onVerified: (credentials: Credentials) => void
     startLogin: (credentials: Credentials) => Promise<unknown>
 }) {
-    const { control, formState, handleSubmit } = useForm<Credentials>({
-        defaultValues: { password: '', username: '' },
+    const [remembered, setRemembered, forget] = useLocalStorage(
+        REMEMBERED_USERNAME_KEY,
+        ''
+    )
+    const { control, formState, handleSubmit } = useForm<LoginValues>({
+        defaultValues: {
+            password: '',
+            remember: remembered !== '',
+            username: remembered,
+        },
         resolver: zodResolver(
             z.object({
                 password: fields.password.schema,
+                remember: z.boolean(),
                 username: fields.username.schema,
             })
         ),
@@ -187,10 +203,12 @@ function CredentialsStep({
             className="flex flex-col gap-4"
             noValidate
             onSubmit={event => {
-                void handleSubmit(async values => {
+                void handleSubmit(async ({ remember, ...values }) => {
                     onError(undefined)
                     try {
                         await startLogin(values)
+                        if (remember) setRemembered(values.username)
+                        else forget()
                         onVerified(values)
                     } catch (error) {
                         onError(apiErrorMessage(error))
@@ -211,6 +229,11 @@ function CredentialsStep({
                 label={fields.password.label}
                 name="password"
                 type="password"
+            />
+            <CheckboxFormField
+                control={control}
+                label={t('dashboard.login.remember')}
+                name="remember"
             />
             <PendingButton isPending={formState.isSubmitting} type="submit">
                 {t('dashboard.login.submit')}
