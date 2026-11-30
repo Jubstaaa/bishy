@@ -71,7 +71,7 @@ describe('transactions', () => {
         app.mock.state.signedIn = true
         app.open('/transactions')
         await screen.findByRole('list', { name: 'İşlemler' })
-        await pickDate('Başlangıç tarihi', new Date(2026, 10, 25))
+        pickDate('Başlangıç tarihi', new Date(2026, 10, 25))
 
         await screen.findByText('Sayfa 1 / 1')
         const list = screen.getByRole('list', { name: 'İşlemler' })

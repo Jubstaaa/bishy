@@ -25,13 +25,13 @@ describe('date range filters', () => {
         )
         app.mock.state.signedIn = true
         app.open('/feedbacks')
-        await screen.findByRole('button', { name: /Başlangıç tarihi/ })
+        await screen.findByLabelText('Başlangıç tarihi')
         const today = new Date()
         const startDay = new Date(today.getFullYear(), today.getMonth(), 1)
         const endDay = new Date(today.getFullYear(), today.getMonth(), 28)
 
-        await pickDate('Başlangıç tarihi', startDay)
-        await pickDate('Bitiş tarihi', endDay)
+        pickDate('Başlangıç tarihi', startDay)
+        pickDate('Bitiş tarihi', endDay)
 
         await waitFor(() => {
             const last = queries.at(-1)
