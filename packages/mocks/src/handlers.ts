@@ -6,6 +6,7 @@ import type { MockApiState } from './state'
 
 import { notifications } from './brandFixtures'
 import { brandHandlers } from './brandHandlers'
+import { communicationHandlers } from './communicationHandlers'
 import { customerHandlers } from './customerHandlers'
 import {
     accounts,
@@ -46,6 +47,7 @@ export function createMockApi(baseUrl: string): MockApi {
     const initialState = (): MockApiState => ({
         accessExpired: false,
         callRequests: structuredClone(callRequests),
+        communication: { email: true, sms: false },
         contacts: structuredClone(contacts),
         expireDate: FAR_EXPIRE_DATE,
         feedbacks: structuredClone(feedbacks),
@@ -72,6 +74,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...employeeHandlers(path, guarded, state),
             ...brandHandlers(path, guarded, state),
             ...customerHandlers(path, guarded),
+            ...communicationHandlers(path, guarded, state),
             ...referenceCodeHandlers(path, state),
             ...supportHandlers(path, guarded, state),
         ],

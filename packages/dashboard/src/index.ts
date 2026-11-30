@@ -43,6 +43,7 @@ export {
     formatMoney,
     formatNumber,
 } from './format'
+export { notify } from './notify'
 export { type LoginFields } from './pages/loginFields'
 export { LoginPage } from './pages/LoginPage'
 export { NotFoundPage } from './pages/NotFoundPage'

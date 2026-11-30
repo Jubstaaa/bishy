@@ -14,6 +14,7 @@ import { LogOut } from 'lucide-react'
 import type { Services } from '@/services'
 
 import { t } from '@/copy'
+import { CommunicationSettings } from '@/pages/profile/CommunicationSettings'
 import { profileQuery } from '@/profileQuery'
 import { PageTitle } from '@/shell/PageTitle'
 
@@ -78,6 +79,7 @@ export function ProfilePage({ services }: { services: Services }) {
             ) : (
                 <Skeleton aria-busy="true" className="h-40 w-full rounded-xl" />
             )}
+            <CommunicationSettings />
             <PasswordForm kind="pin" />
         </div>
     )

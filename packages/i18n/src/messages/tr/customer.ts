@@ -27,6 +27,14 @@ export const customer = {
         title: 'Kartlarım',
         type: { physical: 'Fiziksel kart', virtual: 'Sanal kart' },
     },
+    communication: {
+        description: 'Bishy sana hangi kanaldan ulaşsın.',
+        email: 'E-posta ile bilgilendirme',
+        error: 'İletişim tercihlerin yüklenemedi.',
+        saved: 'Tercihin kaydedildi.',
+        sms: 'SMS ile bilgilendirme',
+        title: 'İletişim tercihleri',
+    },
     home: {
         accounts: 'Hesaplarım',
         availableBalance: 'Kullanılabilir {amount}',
@@ -106,6 +114,24 @@ export const customer = {
         limits: 'Limitler',
         profile: 'Profil',
         transactions: 'İşlemler',
+    },
+    notifications: {
+        bellUnread: 'Bildirimler, {count} okunmamış',
+        delete: 'Bildirimi sil',
+        deleteAll: 'Tümünü sil',
+        deleteAllDescription: 'Tüm bildirimlerin silinecek.',
+        deleteAllTitle: 'Bildirimler silinsin mi',
+        empty: {
+            hint: 'Yeni bildirimlerin burada görünür.',
+            title: 'Bildirimin yok',
+        },
+        markAllRead: 'Bu sayfayı okundu yap',
+        markRead: 'Okundu yap',
+        next: 'Sonraki',
+        pagination: 'Bildirim sayfaları',
+        previous: 'Önceki',
+        title: 'Bildirimler',
+        unread: 'Yeni',
     },
     profile: {
         details: {
