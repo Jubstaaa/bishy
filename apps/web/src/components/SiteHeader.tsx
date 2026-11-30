@@ -3,20 +3,13 @@ import type { ReactElement } from 'react'
 import { getTranslator } from '@bishy/i18n'
 import { buttonVariants } from '@heroui/styles'
 import Image from 'next/image'
-import dynamic from 'next/dynamic'
 import Link from 'next/link'
 
+import { DesktopMenus, MobileMenu } from '@/components/HeaderNav'
 import { HEADER_MENUS, POS_APPLY_HREF } from '@/config/navigation'
 import { HEADER_LOGO_PATH, LOGO_SIZE } from '@/config/site'
 
 const LOGO_HEIGHT = 44
-
-const DesktopMenus = dynamic(() =>
-    import('@/components/HeaderNav').then(module => module.DesktopMenus)
-)
-const MobileMenu = dynamic(() =>
-    import('@/components/HeaderNav').then(module => module.MobileMenu)
-)
 
 export function SiteHeader(): ReactElement {
     const t = getTranslator()
