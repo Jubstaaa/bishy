@@ -4,7 +4,8 @@ import { getTranslator } from '@bishy/i18n'
 import Image from 'next/image'
 
 import { AnimatedCard } from '@/components/AnimatedCard'
-import { FadeSpan, ScrollFade } from '@/components/landing/ScrollFade'
+import { FadeSpan } from '@/components/landing/FadeSpan'
+import { ScrollFade } from '@/components/landing/ScrollFade'
 import { SecurityStage } from '@/components/landing/SecurityStage'
 
 const GLOW =

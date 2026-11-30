@@ -31,16 +31,19 @@ describe('faq page', () => {
         expect(container.querySelector('h1')?.textContent).toBe(
             'Sormak istediğin bishy var mı?'
         )
-        expect(
-            [
-                ...container.querySelectorAll(
-                    '[data-slot="accordion-trigger"]'
-                ),
-            ].map(node => node.textContent)
-        ).toEqual(['a?', 'b?'])
-        expect(
-            container.querySelector('[data-slot="accordion"] > div')?.className
-        ).toContain('whitespace-pre-line')
+        await vi.waitFor(() => {
+            expect(
+                [
+                    ...container.querySelectorAll(
+                        '[data-slot="accordion-trigger"]'
+                    ),
+                ].map(node => node.textContent)
+            ).toEqual(['a?', 'b?'])
+            expect(
+                container.querySelector('[data-slot="accordion"] > div')
+                    ?.className
+            ).toContain('whitespace-pre-line')
+        })
         expect(metadata.title).toBe('SSS')
         expect(metadata.alternates?.canonical).toBe('/faq')
         expect(jsonLdTypes(container)).toEqual(['FAQPage', 'BreadcrumbList'])

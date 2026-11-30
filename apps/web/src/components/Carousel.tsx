@@ -1,70 +1,43 @@
 'use client'
 
-import 'swiper/css'
-
 import type { ReactElement, ReactNode } from 'react'
-import type { SwiperOptions } from 'swiper/types'
 
-import { Autoplay, Navigation } from 'swiper/modules'
-import { Swiper, SwiperSlide } from 'swiper/react'
+import { lazy, Suspense } from 'react'
 
-const PREVIOUS = '[data-carousel-previous]'
-const NEXT = '[data-carousel-next]'
-const NAV_BUTTON =
-    'mt-8 flex size-8 items-center justify-center rounded-full bg-[#D2D2D7]/60 text-black/60 shadow-md focus:outline-none'
+import type { CarouselSwiper } from '@/components/CarouselSwiper'
+
+import { useHydrated } from '@/lib/useHydrated'
+
+const Swiper = lazy(() =>
+    import('@/components/CarouselSwiper').then(module => ({
+        default: module.CarouselSwiper,
+    }))
+)
+
+type SwiperProps = Parameters<typeof CarouselSwiper>[0]
 
 export function Carousel({
-    breakpoints = { 1024: { slidesPerView: 4, spaceBetween: 100 } },
-    nextLabel,
-    previousLabel,
-    slides,
-    slidesPerView = 1.4,
-    spaceBetween = 60,
-}: {
-    breakpoints?: SwiperOptions['breakpoints']
-    nextLabel: string
-    previousLabel: string
-    slides: readonly ReactNode[]
-    slidesPerView?: number
-    spaceBetween?: number
+    slideClassName = 'w-[70%] lg:w-1/4',
+    spaceClassName = 'gap-[60px] lg:gap-[100px]',
+    ...props
+}: SwiperProps & {
+    slideClassName?: string
+    spaceClassName?: string
 }): ReactElement {
-    return (
-        <>
-            <Swiper
-                autoplay
-                breakpoints={breakpoints}
-                className="h-full w-full"
-                loop
-                modules={[Navigation, Autoplay]}
-                navigation={{ nextEl: NEXT, prevEl: PREVIOUS }}
-                slidesPerView={slidesPerView}
-                spaceBetween={spaceBetween}>
-                {slides.map((slide, index) => (
-                    <SwiperSlide key={index}>{slide}</SwiperSlide>
-                ))}
-            </Swiper>
-            <div className="z-10 flex items-center justify-end space-x-2">
-                <button
-                    aria-label={previousLabel}
-                    className={NAV_BUTTON}
-                    data-carousel-previous
-                    type="button">
-                    <span
-                        aria-hidden
-                        className="icon-[fa6-solid--chevron-left] size-4"
-                    />
-                </button>
-                <button
-                    aria-label={nextLabel}
-                    className={NAV_BUTTON}
-                    data-carousel-next
-                    type="button">
-                    <span
-                        aria-hidden
-                        className="icon-[fa6-solid--chevron-right] size-4"
-                    />
-                </button>
-            </div>
-        </>
+    const fallback = (
+        <div className={`flex overflow-hidden ${spaceClassName}`}>
+            {props.slides.map((slide: ReactNode, index: number) => (
+                <div className={`shrink-0 ${slideClassName}`} key={index}>
+                    {slide}
+                </div>
+            ))}
+        </div>
+    )
+    return useHydrated() ? (
+        <Suspense fallback={fallback}>
+            <Swiper {...props} />
+        </Suspense>
+    ) : (
+        fallback
     )
 }

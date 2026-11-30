@@ -1,18 +1,23 @@
 'use client'
 
+import type { ReactElement } from 'react'
+
 import { buttonVariants } from '@heroui/styles'
-import dynamic from 'next/dynamic'
-import { type ReactElement, useSyncExternalStore } from 'react'
+import { lazy, Suspense } from 'react'
 
 import type { HeaderMenu } from '@/components/HeaderNav'
 
-const DesktopMenusInteractive = dynamic(
-    () => import('@/components/HeaderNav').then(module => module.DesktopMenus),
-    { ssr: false }
+import { useHydrated } from '@/lib/useHydrated'
+
+const DesktopMenusInteractive = lazy(() =>
+    import('@/components/HeaderNav').then(module => ({
+        default: module.DesktopMenus,
+    }))
 )
-const MobileMenuInteractive = dynamic(
-    () => import('@/components/HeaderNav').then(module => module.MobileMenu),
-    { ssr: false }
+const MobileMenuInteractive = lazy(() =>
+    import('@/components/HeaderNav').then(module => ({
+        default: module.MobileMenu,
+    }))
 )
 
 const TRIGGER = 'text-default-500 text-base'
@@ -23,9 +28,7 @@ export function DesktopMenus({
 }: {
     menus: readonly HeaderMenu[]
 }): ReactElement {
-    return useHydrated() ? (
-        <DesktopMenusInteractive menus={menus} />
-    ) : (
+    const fallback = (
         <ul className="hidden items-center gap-10 lg:flex">
             {menus.map(menu => (
                 <li key={menu.label}>
@@ -34,6 +37,13 @@ export function DesktopMenus({
             ))}
         </ul>
     )
+    return useHydrated() ? (
+        <Suspense fallback={fallback}>
+            <DesktopMenusInteractive menus={menus} />
+        </Suspense>
+    ) : (
+        fallback
+    )
 }
 
 export function MobileMenu(props: {
@@ -41,9 +51,7 @@ export function MobileMenu(props: {
     openLabel: string
     title: string
 }): ReactElement {
-    return useHydrated() ? (
-        <MobileMenuInteractive {...props} />
-    ) : (
+    const fallback = (
         <div className="lg:hidden">
             <button
                 aria-expanded={false}
@@ -57,16 +65,11 @@ export function MobileMenu(props: {
             </button>
         </div>
     )
-}
-
-function subscribe(): () => void {
-    return () => undefined
-}
-
-function useHydrated(): boolean {
-    return useSyncExternalStore(
-        subscribe,
-        () => true,
-        () => false
+    return useHydrated() ? (
+        <Suspense fallback={fallback}>
+            <MobileMenuInteractive {...props} />
+        </Suspense>
+    ) : (
+        fallback
     )
 }

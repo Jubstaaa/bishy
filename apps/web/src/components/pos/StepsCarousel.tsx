@@ -13,14 +13,18 @@ const ACCENT_FROM = 2
 
 export function StepsCarousel({
     breakpoints,
+    slideClassName,
     slidesPerView,
     spaceBetween,
+    spaceClassName,
     steps,
     stretch = false,
 }: {
     breakpoints?: Parameters<typeof Carousel>[0]['breakpoints']
+    slideClassName?: string
     slidesPerView?: number
     spaceBetween?: number
+    spaceClassName?: string
     steps: readonly Step[]
     stretch?: boolean
 }): ReactElement {
@@ -30,6 +34,7 @@ export function StepsCarousel({
             breakpoints={breakpoints}
             nextLabel={t('common.next')}
             previousLabel={t('common.previous')}
+            slideClassName={slideClassName}
             slides={steps.map(step => (
                 <div
                     className={`flex flex-col gap-3 ${stretch ? 'h-full' : ''}`}
@@ -46,6 +51,7 @@ export function StepsCarousel({
             ))}
             slidesPerView={slidesPerView}
             spaceBetween={spaceBetween}
+            spaceClassName={spaceClassName}
         />
     )
 }
