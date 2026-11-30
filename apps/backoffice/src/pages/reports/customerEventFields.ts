@@ -205,9 +205,8 @@ export function eventDetails(event: {
 export function eventPersonName(entityData: unknown): string {
     const data = parse(entityData)
     const pick = (keys: string[]) =>
-        keys
-            .map(key => data[key])
-            .find(value => typeof value === 'string') ?? ''
+        keys.map(key => data[key]).find(value => typeof value === 'string') ??
+        ''
     return `${pick(NAME_KEYS)} ${pick(SURNAME_KEYS)}`.trim()
 }
 

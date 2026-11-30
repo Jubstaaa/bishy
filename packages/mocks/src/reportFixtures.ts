@@ -63,8 +63,9 @@ export const customerEventReports: EmployeeGetCustomerEventReportsViewModel[] =
         },
     ]
 
-export const smsLogs: (EmployeeGetSmsViewModel & { id: string })[] =
-    customers.slice(0, 25).map((customer, index) => ({
+export const smsLogs: (EmployeeGetSmsViewModel & { id: string })[] = customers
+    .slice(0, 25)
+    .map((customer, index) => ({
         content: `Doğrulama kodunuz ${String(100000 + index)}`,
         createDate: customer.createDate,
         email: customer.email,

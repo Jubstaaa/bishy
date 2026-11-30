@@ -12,7 +12,7 @@ import {
     XLSX_TYPE,
 } from './reportFixtures'
 
-type Rows = (query: URLSearchParams) => { createDate?: string }[]
+type Rows = (query: URLSearchParams) => unknown[]
 
 export function reportHandlers(path: Path, guarded: Guarded): HttpHandler[] {
     return [
