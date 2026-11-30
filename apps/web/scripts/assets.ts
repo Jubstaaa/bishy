@@ -55,10 +55,9 @@ function describe(path: string, key: string): AssetEntry {
 }
 
 function list(directory: string): string[] {
-    return readdirSync(directory).flatMap(name => {
-        const path = join(directory, name)
-        return statSync(path).isDirectory() ? list(path) : [path]
-    })
+    return readdirSync(directory, { recursive: true, withFileTypes: true })
+        .filter(entry => entry.isFile())
+        .map(entry => join(entry.parentPath, entry.name))
 }
 
 function referenced(key: string, code: string): boolean {

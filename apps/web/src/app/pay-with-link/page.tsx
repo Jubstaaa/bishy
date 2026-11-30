@@ -47,9 +47,7 @@ export default function PayWithLinkPage(): ReactElement {
                 title={t.rich('payLink.hero.title', { span: accentOnNewLine })}
             />
             <StepsCarousel
-                breakpoints={{ 1024: { slidesPerView: 3, spaceBetween: 20 } }}
                 slideClassName="w-2/3 lg:w-1/3"
-                slidesPerView={1.5}
                 spaceClassName="gap-[60px] lg:gap-5"
                 steps={STEPS.map(({ icon, key }) => ({
                     description: t(`payLink.steps.items.${key}.description`),

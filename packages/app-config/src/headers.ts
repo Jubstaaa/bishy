@@ -1,11 +1,11 @@
 import type { Plugin } from 'vite'
 
-interface Header {
+export interface Header {
     key: string
     value: string
 }
 
-interface HeaderRule {
+export interface HeaderRule {
     headers: Header[]
     source: string
 }
@@ -78,7 +78,7 @@ export function headerRules(apiOrigin: string): HeaderRule[] {
     ]
 }
 
-export function renderHeaders(rules: HeaderRule[]): string {
+export function renderHeaders(rules: readonly HeaderRule[]): string {
     return rules
         .map(({ headers, source }) =>
             [
