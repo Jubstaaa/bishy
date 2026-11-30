@@ -8,6 +8,7 @@
         "./dashboard.css": "./src/dashboard.css",
         "./kit": "./src/kit/index.ts",
         "./kit.css": "./src/kit/styles/kit.css",
+        "./kit-base.css": "./src/kit/styles/kit-base.css",
         "./kit/assets/*": "./src/kit/logo/assets/*",
         "./components/*": "./src/generated/components/*.tsx",
         "./hooks/*": "./src/generated/hooks/*.ts",

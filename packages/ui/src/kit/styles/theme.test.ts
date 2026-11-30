@@ -57,7 +57,7 @@ describe('kit theme', () => {
     it('uses Inter and the class based dark variant', () => {
         expect(css).toMatch(/Inter Variable/)
         expect(
-            readFileSync(new URL('kit.css', import.meta.url), 'utf8')
+            readFileSync(new URL('kit-base.css', import.meta.url), 'utf8')
         ).toContain('@custom-variant dark (&:where(.dark, .dark *))')
     })
 })
