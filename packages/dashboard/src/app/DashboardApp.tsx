@@ -21,6 +21,7 @@ import { NotFoundPage } from '../pages/NotFoundPage'
 import { createI18nProvider } from '../refine/i18nProvider'
 import { createNotificationProvider } from '../refine/notificationProvider'
 import { RefineLayout, RefineLoginPage } from '../refine/RefineShell'
+import { IdleLogout } from '../session/IdleLogout'
 import { LOGIN_PATH } from '../session/paths'
 import { ReauthDialog } from '../session/ReauthDialog'
 
@@ -85,6 +86,7 @@ export function DashboardApp({
                                         <CatchAllNavigate to={LOGIN_PATH} />
                                     }
                                     key="protected">
+                                    <IdleLogout services={services} />
                                     <RefineLayout appName={appName}>
                                         <CanAccess fallback={<ForbiddenPage />}>
                                             <Outlet />

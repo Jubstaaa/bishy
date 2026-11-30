@@ -19,6 +19,13 @@ export const dashboard = {
         saving: 'Kaydediliyor',
         selectPlaceholder: 'Seçin',
     },
+    idle: {
+        description:
+            'Uzun süredir işlem yapmadın. {seconds} saniye içinde güvenliğin için oturumun kapanacak.',
+        signOut: 'Çıkış yap',
+        stay: 'Oturumu sürdür',
+        title: 'Oturumun kapanmak üzere',
+    },
     image: { none: '-', remove: 'Görseli kaldır' },
     kit: {
         agreements: 'Devam edebilmek için bütün anlaşmaları kabul etmelisin.',
