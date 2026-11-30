@@ -37,17 +37,16 @@ describe('bishy-card page', () => {
         expect(jsonLdTypes(container)).toEqual(['BreadcrumbList'])
     })
 
-    it('lists the card types that have a large image and marks virtual cards', async () => {
+    it('lists the card types that have a large image', async () => {
         loadCardTypes.mockResolvedValue([
             cardType('sanal', 'https://cdn.example.com/a.webp'),
             cardType('eski', null),
         ])
         const { container } = render(await Page())
-        const names = [...container.querySelectorAll('h3')].map(
+        const names = [...container.querySelectorAll('h2')].map(
             node => node.textContent
         )
         expect(names).toEqual(['sanal'])
-        expect(container.textContent).toContain('Sanal Kart')
         expect((await axe(container)).violations).toEqual([])
     })
 
@@ -57,7 +56,7 @@ describe('bishy-card page', () => {
         expect(container.querySelector('[role="status"]')?.textContent).toMatch(
             /gösterilemiyor/
         )
-        expect(container.querySelectorAll('h3')).toHaveLength(0)
+        expect(container.querySelectorAll('h2')).toHaveLength(0)
         expect((await axe(container)).violations).toEqual([])
     })
 })

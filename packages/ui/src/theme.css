@@ -3,6 +3,10 @@
 
 :root,
 [data-theme='light'] {
+    --background: #ffffff;
+    --foreground: #373737;
+    --surface: #fbfbfb;
+    --muted: #52525b;
     --brand: #008cff;
     --solution-green: #48bc51;
     --solution-orange: #ff9a72;
@@ -11,13 +15,35 @@
     --accent: #088cff;
     --accent-foreground: #ffffff;
     --focus: var(--accent);
+    --surface-shadow:
+        0 0 15px 0 rgb(0 0 0 / 0.03), 0 2px 30px 0 rgb(0 0 0 / 0.08),
+        0 0 1px 0 rgb(0 0 0 / 0.3);
+    --default-50: #fafafa;
+    --default-100: #f4f4f5;
+    --default-200: #e4e4e7;
+    --default-400: #a1a1aa;
+    --default-500: #71717a;
+    --default-600: #52525b;
 }
 
 .dark,
 [data-theme='dark'] {
+    --background: #000000;
+    --foreground: #f3f3f3;
+    --surface: #121212;
+    --muted: #a1a1aa;
     --accent: #006fee;
     --accent-foreground: #ffffff;
     --focus: var(--accent);
+    --surface-shadow:
+        0 0 15px 0 rgb(0 0 0 / 0.03), 0 2px 30px 0 rgb(0 0 0 / 0.08),
+        0 0 1px 0 rgb(255 255 255 / 0.15);
+    --default-50: #18181b;
+    --default-100: #27272a;
+    --default-200: #3f3f46;
+    --default-400: #71717a;
+    --default-500: #a1a1aa;
+    --default-600: #d4d4d8;
 }
 
 @theme inline {
@@ -26,7 +52,18 @@
     --color-solution-orange: var(--solution-orange);
     --color-solution-pink: var(--solution-pink);
     --color-solution-purple: var(--solution-purple);
+    --color-default-50: var(--default-50);
+    --color-default-100: var(--default-100);
+    --color-default-200: var(--default-200);
+    --color-default-400: var(--default-400);
+    --color-default-500: var(--default-500);
+    --color-default-600: var(--default-600);
     --font-sans:
         var(--font-maven-pro), var(--font-maven-pro-ext), ui-sans-serif,
         system-ui, sans-serif;
+    --radius-3xl: 0.875rem;
+    --shadow-dynamic:
+        0 0.8px 4px currentColor, 0 2.4px 12px currentColor,
+        0 6.38px 32px currentColor, 0 20px 100px currentColor;
+    --breakpoint-2xl: initial;
 }

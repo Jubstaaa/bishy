@@ -36,22 +36,28 @@
         "size": 8763
     },
     {
+        "contentType": "image/png",
+        "key": "images/bishy-etbis-kaydi.png",
+        "sha256": "8538000eac912b27e70362ddf29e5659849d2efc2dd3560161f567b7d33278a2",
+        "size": 34307
+    },
+    {
         "contentType": "image/webp",
         "key": "images/card.webp",
-        "sha256": "5b328ce7b6c867fe02cd43db7058fe54fb6c8befb303410f9548f7dd7f2900bc",
-        "size": 238782
+        "sha256": "c181718eb32235f8e25c9bd74d6e705c10706d5e13846bb847b8d84c3b47d085",
+        "size": 28978
     },
     {
         "contentType": "image/webp",
         "key": "images/cashback_mockup.webp",
-        "sha256": "29e07b4ea8125a78a94f0f884a39c4ae9dbd1c36c26bfc634b744f1b433af16e",
-        "size": 413990
+        "sha256": "7c93355d5765daef14b759732c4cc5d67867b46e0fa279b76f59fae03a85bc91",
+        "size": 70402
     },
     {
         "contentType": "image/webp",
         "key": "images/cashback.webp",
-        "sha256": "605a61817bb8448100e70cc27d87155affa652958477a008d17374a7c4f19af4",
-        "size": 191186
+        "sha256": "d8160c69636078f7d306bfddfc8a18512b44aa2ed9b971f44ce31270f8e5215f",
+        "size": 44786
     },
     {
         "contentType": "image/png",
@@ -74,14 +80,26 @@
     {
         "contentType": "image/webp",
         "key": "images/hero.webp",
-        "sha256": "3a504bd7f7744d8ebc4cfd52ce0b488ec2bdc3e1ff4b80775240109d48a89181",
-        "size": 262718
+        "sha256": "7daa80beeb123decc4bc1dc943cf7ee3098ba0b4b711c5a6afd107df7e8bb7aa",
+        "size": 80366
+    },
+    {
+        "contentType": "image/svg+xml",
+        "key": "images/icons/bar-chart-square-down.svg",
+        "sha256": "0d0ebe19e237583a09aa195bc729127fe8803a877a47fd0ac62ed6d1cd2f7ee9",
+        "size": 456
+    },
+    {
+        "contentType": "image/svg+xml",
+        "key": "images/icons/digital.svg",
+        "sha256": "1e589529b40990e39010b58496581c5b0cda43acd151a955d6c4acc8fcb915e3",
+        "size": 4429
     },
     {
         "contentType": "image/webp",
         "key": "images/landing_accounts.webp",
-        "sha256": "c0b54b4bbfb36a5e98fa2462255aba637ee3cfdc4a463e81de23fca4926a17f2",
-        "size": 249502
+        "sha256": "b29e3eb9a337f1da4f8bc1ebb398e8ba60436b6c30a4762f35aca5ffe096b70e",
+        "size": 89200
     },
     {
         "contentType": "image/webp",
@@ -102,6 +120,12 @@
         "size": 71912
     },
     {
+        "contentType": "image/png",
+        "key": "images/mastercard.png",
+        "sha256": "f0cb601de44cf4697cc738bdaf3e841248fcbc2a1ac88e9ed2e729d4a9f7e013",
+        "size": 16613
+    },
+    {
         "contentType": "image/webp",
         "key": "images/merchant.webp",
         "sha256": "05eb6a4f3561a9b3961e82610a8912867264f8339c4d27d09f0b34ed556bad40",
@@ -110,8 +134,8 @@
     {
         "contentType": "image/webp",
         "key": "images/pay_with_link_hero.webp",
-        "sha256": "b49213802a13ed5693ba8ac4db782862d28b7c52774e8b19be220d5d17da42dd",
-        "size": 206902
+        "sha256": "ef72c44ffd297c31741689f972a5212c0f2a0399c2678e2a6389dd8a318f8cee",
+        "size": 132016
     },
     {
         "contentType": "image/webp",

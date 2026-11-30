@@ -10,6 +10,7 @@
             "ignoreDependencies": [
                 "eslint-config-next",
                 "@fontsource-variable/maven-pro",
+                "@iconify-json/*",
                 "remark-frontmatter",
                 "remark-mdx-frontmatter"
             ],

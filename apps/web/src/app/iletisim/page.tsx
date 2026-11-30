@@ -21,9 +21,13 @@ export const metadata: Metadata = pageMetadata({
 export default function ContactPage(): ReactElement {
     const env = getEnv()
     return (
-        <section className="py-12">
-            <h1 className="mb-6 text-3xl font-bold">{t('contact.title')}</h1>
-            <ContactForm apiUrl={env.API_URL} />
+        <div className="container relative mx-auto grid grid-cols-2 gap-6">
+            <div className="flex flex-col gap-7 p-11">
+                <h1 className="pb-2 text-center text-3xl font-bold">
+                    {t('contact.title')}
+                </h1>
+                <ContactForm apiUrl={env.API_URL} />
+            </div>
             <ContactDetails />
             <JsonLd
                 data={breadcrumbJsonLd(env, [
@@ -31,6 +35,6 @@ export default function ContactPage(): ReactElement {
                     { name: t('nav.contact'), path: '/iletisim' },
                 ])}
             />
-        </section>
+        </div>
     )
 }

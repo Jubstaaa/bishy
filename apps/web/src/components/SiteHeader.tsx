@@ -1,39 +1,64 @@
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
+import { buttonVariants } from '@heroui/styles'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { HEADER_LINKS } from '@/config/navigation'
-import { HEADER_LOGO_PATH } from '@/config/site'
+import { DesktopMenus, MobileMenu } from '@/components/HeaderMenus'
+import { HEADER_MENUS, POS_APPLY_HREF } from '@/config/navigation'
+import { HEADER_LOGO_PATH, LOGO_SIZE } from '@/config/site'
+
+const LOGO_HEIGHT = 44
 
 export function SiteHeader(): ReactElement {
     const t = getTranslator()
+    const menus = HEADER_MENUS.map(menu => ({
+        label: t(menu.label),
+        links: menu.links.map(link => ({
+            href: link.href,
+            label: t(link.label),
+        })),
+    }))
     return (
-        <header className="border-separator border-b">
-            <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
-                <Link className="shrink-0" href="/">
-                    <Image
-                        alt={t('common.appName')}
-                        className="h-8 w-auto"
-                        height={32}
-                        priority
-                        src={HEADER_LOGO_PATH}
-                        width={80}
+        <header className="bg-background sticky top-0 z-[950] mb-10 h-20 w-full transition-colors duration-500 lg:mb-20">
+            <nav
+                aria-label={t('nav.label')}
+                className="flex h-full w-full items-center justify-between gap-4 px-4 py-4 lg:px-20">
+                <div className="flex items-center gap-10">
+                    <Link href="/">
+                        <Image
+                            alt={t('common.appName')}
+                            className="h-11 w-auto object-cover"
+                            height={LOGO_HEIGHT}
+                            loading="eager"
+                            sizes="110px"
+                            src={HEADER_LOGO_PATH}
+                            width={Math.round(
+                                (LOGO_HEIGHT * LOGO_SIZE.width) /
+                                    LOGO_SIZE.height
+                            )}
+                        />
+                    </Link>
+                    <DesktopMenus menus={menus} />
+                </div>
+                <div className="flex items-center gap-4">
+                    <Link
+                        className={buttonVariants({
+                            className:
+                                'border-accent text-accent rounded-xl border md:h-10',
+                            variant: 'outline',
+                        })}
+                        href={POS_APPLY_HREF}>
+                        {t('nav.posApply')}
+                    </Link>
+                    <MobileMenu
+                        menus={menus}
+                        openLabel={t('nav.menu')}
+                        title={t('nav.menu')}
                     />
-                </Link>
-                <nav aria-label={t('nav.label')}>
-                    <ul className="flex flex-wrap justify-end gap-x-6 gap-y-2">
-                        {HEADER_LINKS.map(link => (
-                            <li key={link.href}>
-                                <Link href={link.href}>
-                                    {t(`nav.${link.label}`)}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                </nav>
-            </div>
+                </div>
+            </nav>
         </header>
     )
 }

@@ -21,16 +21,25 @@ const BADGES = [
     },
 ] as const
 
-export function StoreBadges(): ReactElement {
+export function StoreBadges({
+    badgeClassName = 'h-12 w-auto',
+    className = 'flex flex-wrap items-center gap-4',
+}: {
+    badgeClassName?: string
+    className?: string
+}): ReactElement {
     return (
-        <ul className="flex flex-wrap items-center gap-4">
+        <ul className={className}>
             {BADGES.map(badge => (
-                <li key={badge.key}>
-                    <a href={SITE_SETTINGS.stores[badge.key]}>
+                <li className="h-full" key={badge.key}>
+                    <a
+                        className="block h-full"
+                        href={SITE_SETTINGS.stores[badge.key]}>
                         <Image
                             alt={badge.name}
-                            className="h-12 w-auto"
+                            className={badgeClassName}
                             height={badge.height}
+                            sizes="181px"
                             src={badge.src}
                             width={badge.width}
                         />

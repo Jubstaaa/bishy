@@ -1,10 +1,16 @@
+'use client'
+
 import type { Limits } from '@bishy/api'
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
+import { Tabs } from '@heroui/react'
 
 import { card } from '@/components/styles'
 import { formatAmount } from '@/lib/format'
+
+const PANEL = 'w-full px-4'
+const CARD = card.base({ className: 'p-4' })
 
 export function FeesAndLimits({ data }: { data: Limits }): ReactElement {
     const t = getTranslator()
@@ -16,73 +22,86 @@ export function FeesAndLimits({ data }: { data: Limits }): ReactElement {
         )
     }
     return (
-        <>
-            {data.fees.length > 0 && (
-                <section aria-labelledby="fees" className="py-8">
-                    <h2 className="mb-6 text-2xl font-semibold" id="fees">
+        <Tabs className="w-full" variant="secondary">
+            <Tabs.ListContainer>
+                <Tabs.List
+                    aria-label={t('fees.title')}
+                    className="border-separator relative w-full gap-6 rounded-none border-b p-0">
+                    <Tabs.Tab className="h-12 max-w-fit px-0" id="fees">
                         {t('fees.process')}
-                    </h2>
-                    <ul className="space-y-4">
-                        {data.fees.map(fee => (
-                            <li
-                                className={`${card.base()} gap-2 p-5`}
-                                key={`${fee.title}-${fee.currency.code}`}>
-                                <h3 className="text-lg font-semibold">
-                                    {fee.title}
-                                </h3>
-                                <div className="flex items-center justify-between gap-4">
-                                    <p className="text-muted text-sm">
-                                        {fee.description}
-                                    </p>
-                                    <p className="shrink-0 font-semibold">
-                                        {amountLabel(
-                                            fee.amount,
-                                            fee.currency.symbol
-                                        )}
-                                    </p>
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-            )}
-            {data.limits.length > 0 && (
-                <section aria-labelledby="limits" className="py-8">
-                    <h2 className="mb-6 text-2xl font-semibold" id="limits">
+                        <Tabs.Indicator />
+                    </Tabs.Tab>
+                    <Tabs.Tab className="h-12 max-w-fit px-0" id="limits">
                         {t('fees.limits')}
-                    </h2>
-                    <ul className="space-y-4">
-                        {data.limits.map(limit => (
-                            <li
-                                className={`${card.base()} gap-4 p-5`}
-                                key={`${limit.title}-${limit.currency.code}`}>
-                                <h3 className="text-lg font-semibold">
-                                    {limit.title}
-                                </h3>
-                                <dl className="space-y-3">
+                        <Tabs.Indicator />
+                    </Tabs.Tab>
+                </Tabs.List>
+            </Tabs.ListContainer>
+            <Tabs.Panel className={PANEL} id="fees">
+                <ul className="mt-4 space-y-4">
+                    {data.fees.map(fee => (
+                        <li
+                            className={CARD}
+                            key={`${fee.title}-${fee.currency.code}`}>
+                            <h2 className="text-accent mb-2 text-lg font-semibold">
+                                {fee.title}
+                            </h2>
+                            <div className="flex items-center justify-between gap-2">
+                                <p className="text-default-600 mb-2 text-sm">
+                                    {fee.description}
+                                </p>
+                                <Amount
+                                    symbol={fee.currency.symbol}
+                                    value={fee.amount}
+                                />
+                            </div>
+                        </li>
+                    ))}
+                </ul>
+            </Tabs.Panel>
+            <Tabs.Panel className={PANEL} id="limits">
+                <ul className="mt-4 space-y-4">
+                    {data.limits.map(limit => (
+                        <li
+                            className={CARD}
+                            key={`${limit.title}-${limit.currency.code}`}>
+                            <h2 className="text-accent mb-4 text-lg font-semibold">
+                                {limit.title}
+                            </h2>
+                            <dl className="space-y-4">
+                                <Row
+                                    label={t('fees.monthly')}
+                                    symbol={limit.currency.symbol}
+                                    value={limit.monthly}
+                                />
+                                {limit.daily !== limit.monthly && (
                                     <Row
-                                        label={t('fees.monthly')}
-                                        value={amountLabel(
-                                            limit.monthly,
-                                            limit.currency.symbol
-                                        )}
+                                        label={t('fees.daily')}
+                                        symbol={limit.currency.symbol}
+                                        value={limit.daily}
                                     />
-                                    {limit.daily !== limit.monthly && (
-                                        <Row
-                                            label={t('fees.daily')}
-                                            value={amountLabel(
-                                                limit.daily,
-                                                limit.currency.symbol
-                                            )}
-                                        />
-                                    )}
-                                </dl>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-            )}
-        </>
+                                )}
+                            </dl>
+                        </li>
+                    ))}
+                </ul>
+            </Tabs.Panel>
+        </Tabs>
+    )
+}
+
+function Amount({
+    symbol,
+    value,
+}: {
+    symbol: string
+    value: null | number | undefined
+}): ReactElement {
+    const tone = value === 0 ? 'text-success' : 'text-accent'
+    return (
+        <p className={`shrink-0 text-right font-semibold ${tone}`}>
+            {amountLabel(value, symbol)}
+        </p>
     )
 }
 
@@ -99,11 +118,22 @@ function amountLabel(
         : formatAmount(amount, symbol)
 }
 
-function Row({ label, value }: { label: string; value: string }): ReactElement {
+function Row({
+    label,
+    symbol,
+    value,
+}: {
+    label: string
+    symbol: string
+    value: null | number | undefined
+}): ReactElement {
+    const tone = value === 0 || value === null ? 'text-success' : 'text-accent'
     return (
-        <div className="flex items-center justify-between gap-4">
-            <dt className="text-muted text-sm">{label}</dt>
-            <dd className="font-semibold">{value}</dd>
+        <div className="flex items-center justify-between">
+            <dt className="text-default-600 text-sm">{label}</dt>
+            <dd className={`font-semibold ${tone}`}>
+                {amountLabel(value, symbol)}
+            </dd>
         </div>
     )
 }

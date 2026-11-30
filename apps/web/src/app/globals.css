@@ -1,4 +1,6 @@
 @import '@bishy/ui/theme.css';
+@plugin "@iconify/tailwind4";
+@plugin "@tailwindcss/typography";
 
 :focus-visible {
     top: 1rem;

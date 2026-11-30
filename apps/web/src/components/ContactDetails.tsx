@@ -1,59 +1,80 @@
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
-import { Mail, MapPin, Phone } from 'lucide-react'
+import { buttonVariants } from '@heroui/styles'
 
-import { SocialLinks } from '@/components/SocialLinks'
 import { card } from '@/components/styles'
+import { SOCIAL_LINKS } from '@/config/navigation'
 
 const t = getTranslator()
 
 const MAP_URL = 'https://maps.app.goo.gl/7dei9fmyjD2nLHfN9'
+const LINK = 'text-lg text-center'
+const SOCIAL_BUTTON = buttonVariants({
+    className: 'size-8 min-w-8 rounded-full bg-black p-0 md:size-8',
+    isIconOnly: true,
+    size: 'sm',
+})
+const SOCIAL_ICONS: Record<string, string> = {
+    Facebook: 'icon-[fa6-brands--facebook-f]',
+    Instagram: 'icon-[fa6-brands--instagram]',
+    LinkedIn: 'icon-[fa6-brands--linkedin-in]',
+    X: 'icon-[fa6-brands--x-twitter]',
+    YouTube: 'icon-[fa6-brands--youtube]',
+}
 
 export function ContactDetails(): ReactElement {
-    const items = [
-        {
-            href: `tel:${t('contact.phoneNumber').replaceAll(' ', '')}`,
-            icon: Phone,
-            label: t('contact.phone'),
-            text: t('contact.phoneNumber'),
-        },
-        {
-            href: `mailto:${t('contact.emailAddress')}`,
-            icon: Mail,
-            label: t('contact.email'),
-            text: t('contact.emailAddress'),
-        },
-        {
-            href: MAP_URL,
-            icon: MapPin,
-            label: t('contact.addressLabel'),
-            text: t('contact.address'),
-        },
-    ]
     return (
-        <section aria-labelledby="reach" className="mt-12">
-            <h2 className="mb-6 text-2xl font-semibold" id="reach">
-                {t('contact.reach')}
-            </h2>
-            <address className="not-italic">
-                <ul className="space-y-4">
-                    {items.map(({ href, icon: Icon, label, text }) => (
-                        <li className={`${card.base()} p-5`} key={href}>
+        <aside
+            aria-labelledby="reach"
+            className={card.base({ className: 'p-11' })}>
+            <div className="flex flex-col items-start justify-start gap-5 lg:gap-6">
+                <h2
+                    className="w-full pb-2 text-center text-3xl font-bold"
+                    id="reach">
+                    {t('contact.reach')}
+                </h2>
+                <address className="flex flex-col items-center gap-3 not-italic">
+                    <a
+                        className={`${LINK} font-bold`}
+                        href={`tel:${t('contact.phoneNumber').replaceAll(' ', '')}`}
+                        rel="noreferrer"
+                        target="_blank">
+                        {t('contact.phoneNumber')}
+                    </a>
+                    <a
+                        className={`${LINK} font-bold`}
+                        href={`mailto:${t('contact.emailAddress')}`}
+                        rel="noreferrer"
+                        target="_blank">
+                        {t('contact.emailAddress')}
+                    </a>
+                    <a
+                        className={`${LINK} font-medium`}
+                        href={MAP_URL}
+                        rel="noreferrer"
+                        target="_blank">
+                        {t('contact.address')}
+                    </a>
+                </address>
+                <ul className="flex w-full items-center justify-center gap-1.5">
+                    {SOCIAL_LINKS.map(item => (
+                        <li key={item.name}>
                             <a
-                                aria-label={`${label}: ${text}`}
-                                className="text-accent flex items-center gap-3 font-semibold underline"
-                                href={href}>
-                                <Icon aria-hidden className="size-6 shrink-0" />
-                                <span>{text}</span>
+                                aria-label={item.name}
+                                className={SOCIAL_BUTTON}
+                                href={item.href}
+                                rel="noreferrer"
+                                target="_blank">
+                                <span
+                                    aria-hidden
+                                    className={`${SOCIAL_ICONS[item.name] ?? ''} size-4 text-white`}
+                                />
                             </a>
                         </li>
                     ))}
                 </ul>
-            </address>
-            <div className="mt-6">
-                <SocialLinks />
             </div>
-        </section>
+        </aside>
     )
 }

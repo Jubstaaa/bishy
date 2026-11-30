@@ -4,6 +4,9 @@ import type { ReactElement } from 'react'
 import { getTranslator } from '@bishy/i18n'
 import Image from 'next/image'
 
+const COPIES_OF_LIST = 5
+const SLIDE_SECONDS = 1
+
 export function CashbackStrip({
     cashbacks,
 }: {
@@ -24,10 +27,13 @@ export function CashbackStrip({
     if (logos.length === 0) {
         return null
     }
+    const duration = `${String(logos.length * COPIES_OF_LIST * SLIDE_SECONDS)}s`
     return (
-        <section aria-labelledby="cashback-strip" className="py-12">
+        <section
+            aria-labelledby="cashback-strip"
+            className="flex flex-col gap-10">
             <h2
-                className="text-center text-3xl font-medium lg:text-5xl"
+                className="text-foreground relative block text-center text-4xl font-medium lg:text-5xl"
                 id="cashback-strip">
                 {t.rich('home.cashbackStrip', {
                     span: chunks => (
@@ -35,24 +41,35 @@ export function CashbackStrip({
                     ),
                 })}
             </h2>
-            <div className="mt-10 overflow-hidden">
-                <div className="animate-marquee flex w-max motion-reduce:animate-none">
+            <div className="overflow-hidden">
+                <div
+                    className="animate-marquee flex w-max motion-reduce:animate-none"
+                    style={{ animationDuration: duration }}>
                     {[false, true].map(hidden => (
                         <ul
                             aria-hidden={hidden || undefined}
-                            className="flex min-w-[100vw] shrink-0 items-center justify-around gap-12 pe-12"
+                            className="flex shrink-0 gap-[50px] pe-[50px]"
                             key={String(hidden)}>
-                            {logos.map(logo => (
-                                <li className="shrink-0" key={logo.id}>
-                                    <Image
-                                        alt={hidden ? '' : logo.title}
-                                        className="size-28 object-contain"
-                                        height={112}
-                                        src={logo.src}
-                                        width={112}
-                                    />
-                                </li>
-                            ))}
+                            {Array.from({ length: COPIES_OF_LIST }, (_, copy) =>
+                                logos.map(logo => (
+                                    <li
+                                        className="flex size-32 flex-none shrink-0 justify-center"
+                                        key={`${String(copy)}-${logo.id}`}>
+                                        <Image
+                                            alt={
+                                                hidden || copy > 0
+                                                    ? ''
+                                                    : logo.title
+                                            }
+                                            className="h-auto w-full"
+                                            height={300}
+                                            sizes="128px"
+                                            src={logo.src}
+                                            width={300}
+                                        />
+                                    </li>
+                                ))
+                            )}
                         </ul>
                     ))}
                 </div>

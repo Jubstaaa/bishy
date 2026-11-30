@@ -2,10 +2,8 @@ import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
-import { FileText } from 'lucide-react'
 
 import { JsonLd } from '@/components/JsonLd'
-import { card } from '@/components/styles'
 import { getEnv } from '@/env'
 import { breadcrumbJsonLd } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/metadata'
@@ -14,17 +12,14 @@ const t = getTranslator()
 
 const DOCUMENTS = [
     {
-        format: 'docx',
         href: '/docs/internet-sitesinde-alacak-bilgilendirme-metni-.docx',
         key: 'info',
     },
     {
-        format: 'docx',
         href: '/docs/birseysel-musteri-hakem-heyetine-iliskin-esas-ve-usulleri-hakkinda-yonetmelik-.docx',
         key: 'regulation',
     },
     {
-        format: 'pdf',
         href: '/docs/hakem-heyeti-brosur.pdf',
         key: 'brochure',
     },
@@ -39,22 +34,25 @@ export const metadata: Metadata = pageMetadata({
 export default function ArbitrationBoardPage(): ReactElement {
     const env = getEnv()
     return (
-        <section className="py-12">
-            <h1 className="mb-8 text-4xl font-bold">{t('hakem.title')}</h1>
-            <ul aria-label={t('hakem.listLabel')} className="space-y-4">
+        <div className="container mx-auto px-4 lg:px-0">
+            <div className="mb-12">
+                <h1 className="text-foreground mb-4 text-4xl font-bold">
+                    {t('hakem.title')}
+                </h1>
+            </div>
+            <ul
+                aria-label={t('hakem.listLabel')}
+                className="flex flex-col gap-6 font-semibold">
                 {DOCUMENTS.map(document => (
-                    <li className={`${card.base()} p-5`} key={document.key}>
+                    <li key={document.key}>
                         <a
-                            className="flex items-center gap-3 font-semibold"
+                            className="flex items-center gap-1"
                             href={document.href}>
-                            <FileText
+                            <span
                                 aria-hidden
-                                className="text-accent size-7 shrink-0"
+                                className="icon-[mdi--file-document] text-accent size-7"
                             />
-                            <span>{t(`hakem.${document.key}`)}</span>
-                            <span className="text-muted text-sm font-normal">
-                                ({t(`hakem.${document.format}`)})
-                            </span>
+                            {t(`hakem.${document.key}`)}
                         </a>
                     </li>
                 ))}
@@ -65,6 +63,6 @@ export default function ArbitrationBoardPage(): ReactElement {
                     { name: t('nav.hakem'), path: '/todeb-hakem-heyeti' },
                 ])}
             />
-        </section>
+        </div>
     )
 }

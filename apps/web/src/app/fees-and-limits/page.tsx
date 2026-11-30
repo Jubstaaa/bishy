@@ -22,9 +22,8 @@ export default async function FeesAndLimitsPage(): Promise<ReactElement> {
     const env = getEnv()
     const data = await loadLimits(env.API_URL)
     return (
-        <section className="py-12">
-            <h1 className="mb-4 text-4xl font-bold">{t('fees.title')}</h1>
-            <p className="text-muted mb-8">{t('meta.feesDescription')}</p>
+        <section className="container relative mx-auto">
+            <h1 className="sr-only">{t('fees.title')}</h1>
             <FeesAndLimits data={data} />
             <JsonLd
                 data={breadcrumbJsonLd(env, [

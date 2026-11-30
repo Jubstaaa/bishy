@@ -28,7 +28,7 @@ function readConsent(): Consent {
 }
 
 function readServerConsent(): Consent {
-    return 'declined'
+    return 'unset'
 }
 
 function subscribe(listener: () => void): () => void {

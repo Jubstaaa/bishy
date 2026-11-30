@@ -6,13 +6,14 @@ import { getTranslator } from '@bishy/i18n'
 import { JsonLd } from '@/components/JsonLd'
 import { getEnv } from '@/env'
 import { breadcrumbJsonLd, type Crumb } from '@/lib/jsonld'
-import { PROSE } from '@/mdx-components'
+import { DOCUMENT_PROSE } from '@/mdx-components'
 
 interface Props {
     components?: MDXComponents
     Content: ComponentType<{ components?: MDXComponents }>
     crumbs: readonly Crumb[]
     notice?: ReactNode
+    plain?: boolean
     title: string
 }
 
@@ -21,13 +22,22 @@ export function DocumentPage({
     Content,
     crumbs,
     notice,
+    plain = false,
     title,
 }: Props): ReactElement {
     const t = getTranslator()
     return (
-        <article aria-label={title} className={`py-12 ${PROSE}`}>
+        <article
+            aria-label={title}
+            className={
+                plain
+                    ? 'container mx-auto flex flex-col gap-5 px-4 lg:px-0'
+                    : 'bg-surface container mx-auto min-h-screen p-4 text-start'
+            }>
             {notice}
-            <Content components={components} />
+            <div className={plain ? 'contents' : DOCUMENT_PROSE}>
+                <Content components={components} />
+            </div>
             <JsonLd
                 data={breadcrumbJsonLd(getEnv(), [
                     { name: t('nav.home'), path: '/' },

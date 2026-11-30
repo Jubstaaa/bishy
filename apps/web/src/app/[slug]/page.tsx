@@ -40,6 +40,7 @@ export default async function LegalPage({
         <DocumentPage
             Content={Content}
             crumbs={[{ name: frontmatter.title, path: `/${slug}` }]}
+            plain
             title={frontmatter.title}
         />
     )

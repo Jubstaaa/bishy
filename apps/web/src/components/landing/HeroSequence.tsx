@@ -18,7 +18,8 @@ import {
 
 const IDLE_DELAY_MS = 500
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
-const STAGE = 'sticky top-0 h-dvh w-dvw object-cover lg:object-contain'
+const STAGE =
+    'sticky top-0 h-dvh w-dvw object-cover pt-[80px] lg:object-contain'
 
 export function HeroSequence(): ReactElement {
     const container = useRef<HTMLDivElement>(null)
@@ -87,13 +88,14 @@ export function HeroSequence(): ReactElement {
     return (
         <div
             aria-hidden
-            className="relative h-[700vh] motion-reduce:!h-dvh lg:h-[300vh]"
+            className="relative -mt-32 h-[700vh] motion-reduce:!h-dvh lg:-mt-44 lg:h-[300vh]"
             ref={container}>
             <picture ref={poster}>
                 <source media={DESKTOP_QUERY} srcSet={posterSrc('desktop')} />
                 <img
                     alt=""
                     className={STAGE}
+                    decoding="sync"
                     fetchPriority="high"
                     height={HERO_SIZE.mobile.height}
                     src={posterSrc('mobile')}
