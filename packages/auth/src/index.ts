@@ -8,3 +8,4 @@ export {
     createCookieSession,
     type UserType,
 } from './session'
+export { signOut } from './signOut'

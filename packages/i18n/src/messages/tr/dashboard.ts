@@ -37,6 +37,7 @@ export const dashboard = {
             list: 'Liste',
             show: 'Detay',
         },
+        bottomNavigation: 'Alt gezinme',
         breadcrumbs: 'Sayfa yolu',
         closeMenu: 'Menüyü kapat',
         logout: 'Çıkış yap',

@@ -13,13 +13,12 @@ import routerProvider, {
 import { type ReactNode, useMemo } from 'react'
 import { BrowserRouter, Outlet, Route, Routes } from 'react-router'
 
-import { DashboardLayout } from '../components/DashboardLayout'
 import { DashboardProviders } from '../components/DashboardProviders'
 import { ForbiddenPage } from '../pages/ForbiddenPage'
-import { LoginPage } from '../pages/LoginPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { createI18nProvider } from '../refine/i18nProvider'
 import { createNotificationProvider } from '../refine/notificationProvider'
+import { RefineLayout, RefineLoginPage } from '../refine/RefineShell'
 import { type DashboardServices, LOGIN_PATH } from './services'
 
 const notificationProvider = createNotificationProvider()
@@ -83,11 +82,11 @@ export function DashboardApp({
                                         <CatchAllNavigate to={LOGIN_PATH} />
                                     }
                                     key="protected">
-                                    <DashboardLayout appName={appName}>
+                                    <RefineLayout appName={appName}>
                                         <CanAccess fallback={<ForbiddenPage />}>
                                             <Outlet />
                                         </CanAccess>
-                                    </DashboardLayout>
+                                    </RefineLayout>
                                 </Authenticated>
                             }>
                             {routes}
@@ -106,7 +105,7 @@ export function DashboardApp({
                             }>
                             <Route
                                 element={
-                                    <LoginPage
+                                    <RefineLoginPage
                                         description={loginDescription}
                                         startLogin={services.session.startLogin}
                                         title={loginTitle}

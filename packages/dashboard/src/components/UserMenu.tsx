@@ -1,17 +1,20 @@
 import { Avatar, Dropdown, Label } from '@heroui/react'
-import { useGetIdentity, useLogout } from '@refinedev/core'
 import { LogOut } from 'lucide-react'
 
 import { t } from '../copy'
 
-interface Identity {
+export interface UserIdentity {
     avatar?: string
     name: string
 }
 
-export function UserMenu() {
-    const { data: identity } = useGetIdentity<Identity>()
-    const { mutate: logout } = useLogout()
+export function UserMenu({
+    identity,
+    onLogout,
+}: {
+    identity: undefined | UserIdentity
+    onLogout: () => void
+}) {
     const name = identity?.name ?? ''
     return (
         <Dropdown>
@@ -29,10 +32,7 @@ export function UserMenu() {
                 </span>
             </Dropdown.Trigger>
             <Dropdown.Popover placement="bottom end">
-                <Dropdown.Menu
-                    onAction={() => {
-                        logout()
-                    }}>
+                <Dropdown.Menu onAction={onLogout}>
                     <Dropdown.Item
                         id="logout"
                         textValue={t('dashboard.shell.logout')}>

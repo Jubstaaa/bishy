@@ -5,11 +5,11 @@ import { render } from '@testing-library/react'
 import { setupServer, type SetupServer } from 'msw/node'
 import { afterAll, afterEach, beforeAll, beforeEach } from 'vitest'
 
-import type { DashboardServices } from './app/services'
+import type { SessionServices } from './app/services'
 
 export const MOCK_API_URL = 'http://localhost:3000'
 
-export function useMockedApp<TServices extends DashboardServices>({
+export function useMockedApp<TServices extends SessionServices>({
     App,
     createServices,
 }: {

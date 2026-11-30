@@ -16,6 +16,8 @@ import {
 
 import { t } from '../copy'
 
+export type InputMode = 'decimal' | 'email' | 'numeric' | 'tel' | 'text'
+
 export interface SelectOption {
     label: string
     value: number | string
@@ -109,6 +111,7 @@ export function SwitchFormField<T extends FieldValues>({
 }
 
 export function TextFormField<T extends FieldValues>({
+    autoComplete,
     control,
     inputMode,
     label,
@@ -116,7 +119,8 @@ export function TextFormField<T extends FieldValues>({
     type = 'text',
     variant,
 }: FieldProps<T> & {
-    inputMode?: 'decimal' | 'email' | 'tel'
+    autoComplete?: string | undefined
+    inputMode?: InputMode
     type?: string
     variant?: 'primary' | 'secondary'
 }) {
@@ -139,6 +143,7 @@ export function TextFormField<T extends FieldValues>({
                     <Label>{label}</Label>
                     <Input
                         ref={field.ref}
+                        {...(autoComplete ? { autoComplete } : {})}
                         {...(inputMode ? { inputMode } : {})}
                         {...(variant ? { variant } : {})}
                     />
