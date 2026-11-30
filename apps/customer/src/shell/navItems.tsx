@@ -1,6 +1,6 @@
 import type { NavItem } from '@bishy/dashboard'
 
-import { CreditCard, Gauge, House, ReceiptText, UserRound } from 'lucide-react'
+import { ArrowLeftRight, House, Menu, UserRound } from 'lucide-react'
 
 import { t } from '@/copy'
 
@@ -13,19 +13,14 @@ export const navItems: NavItem[] = [
         to: '/',
     },
     {
-        icon: <CreditCard size={ICON_SIZE} />,
-        label: t('customer.nav.cards'),
-        to: '/cards',
+        icon: <ArrowLeftRight size={ICON_SIZE} />,
+        label: t('customer.nav.transfers'),
+        to: '/transfers',
     },
     {
-        icon: <ReceiptText size={ICON_SIZE} />,
-        label: t('customer.nav.transactions'),
-        to: '/transactions',
-    },
-    {
-        icon: <Gauge size={ICON_SIZE} />,
-        label: t('customer.nav.limits'),
-        to: '/limits',
+        icon: <Menu size={ICON_SIZE} />,
+        label: t('customer.nav.menu'),
+        to: '/menu',
     },
     {
         icon: <UserRound size={ICON_SIZE} />,

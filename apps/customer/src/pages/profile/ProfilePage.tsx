@@ -13,16 +13,15 @@ import { useQuery } from '@tanstack/react-query'
 import { LogOut } from 'lucide-react'
 import { useNavigate } from 'react-router'
 
-import type { Services } from '@/services'
-
 import { t } from '@/copy'
 import { CommunicationSettings } from '@/pages/profile/CommunicationSettings'
 import { profileQuery } from '@/profileQuery'
+import { useServices } from '@/services'
 import { PageTitle } from '@/shell/PageTitle'
 
-export function ProfilePage({ services }: { services: Services }) {
+export function ProfilePage() {
     const { data: profile, isError } = useQuery(profileQuery())
-    const signOut = useSignOut(services)
+    const signOut = useSignOut(useServices())
     const navigate = useNavigate()
     return (
         <div className="flex max-w-3xl flex-col gap-6">
