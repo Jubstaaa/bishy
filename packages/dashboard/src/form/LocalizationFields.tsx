@@ -10,6 +10,7 @@ import { z } from 'zod'
 
 import { t } from '../copy'
 import { CarriedFormField, TextFormField } from './fields'
+import { ImageFormField } from './ImageFormField'
 
 const rowSchema = z.object({
     fieldKey: z.string(),
@@ -18,6 +19,7 @@ const rowSchema = z.object({
 })
 
 export interface LocalizedField {
+    image?: boolean
     label: string
     multiline?: boolean
     name: string
@@ -66,17 +68,26 @@ export function LocalizationFields<T extends FieldValues>({
                                 }
                             />
                         ))}
-                        {fields.map(field => (
-                            <TextFormField
-                                control={control}
-                                key={field.name}
-                                label={field.label}
-                                multiline={field.multiline === true}
-                                name={
-                                    `${name}.${String(index)}.${field.name}` as FieldPath<T>
-                                }
-                            />
-                        ))}
+                        {fields.map(field => {
+                            const fieldName =
+                                `${name}.${String(index)}.${field.name}` as FieldPath<T>
+                            return field.image === true ? (
+                                <ImageFormField
+                                    control={control}
+                                    key={field.name}
+                                    label={field.label}
+                                    name={fieldName}
+                                />
+                            ) : (
+                                <TextFormField
+                                    control={control}
+                                    key={field.name}
+                                    label={field.label}
+                                    multiline={field.multiline === true}
+                                    name={fieldName}
+                                />
+                            )
+                        })}
                         {removable ? (
                             <Button
                                 className="self-start"

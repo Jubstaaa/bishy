@@ -1,6 +1,7 @@
 import { accessRoutes } from '@/routeGroups/access'
 import { contentRoutes } from '@/routeGroups/content'
 import { coreRoutes } from '@/routeGroups/core'
+import { imagesRoutes } from '@/routeGroups/images'
 import { ledgerRoutes } from '@/routeGroups/ledger'
 import { masterRoutes } from '@/routeGroups/master'
 import { supportRoutes } from '@/routeGroups/support'
@@ -15,5 +16,6 @@ export const resourceRoutes = (
         {accessRoutes}
         {masterRoutes}
         {ledgerRoutes}
+        {imagesRoutes}
     </>
 )

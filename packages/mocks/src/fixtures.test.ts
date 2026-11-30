@@ -13,6 +13,7 @@ import {
     zEmployeeBankGetBankByIdResponse,
     zEmployeeBrandGetBrandByIdResponse,
     zEmployeeCallRequestGetCallRequestsResponse,
+    zEmployeeCardTypeGetCardTypeByIdResponse,
     zEmployeeContactGetContactsResponse,
     zEmployeeContractedBankAccountGetContractedBankAccountByIdResponse,
     zEmployeeCorporateGetCorporateByIdResponse,
@@ -25,6 +26,8 @@ import {
     zEmployeeFeedbackTemplateGetFeedbackTemplateByIdResponse,
     zEmployeeNotificationTemplateConfigGetNotificationTemplateConfigByIdResponse,
     zEmployeeNotificationTemplateGetNotificationTemplateByIdResponse,
+    zEmployeeOrganizationCategoryGetOrganizationCategoryByIdResponse,
+    zEmployeeOrganizationGetOrganizationByIdResponse,
     zEmployeeReferenceCodeGetReferenceCodesResponse,
     zEmployeeReportGetDashboardInfoResponse,
     zEmployeeRoleGetPermissionsResponse,
@@ -39,6 +42,11 @@ import { describe, expect, it } from 'vitest'
 
 import { employees, permissionGroups, roles } from './accessFixtures'
 import { brandProfile, notifications } from './brandFixtures'
+import {
+    cardTypes,
+    organizationCategories,
+    organizations,
+} from './catalogFixtures'
 import { faqs, feedbackTemplates, smsTemplates } from './contentFixtures'
 import {
     accountLimits,
@@ -184,6 +192,21 @@ describe('fixtures against the generated response schemas', () => {
             'transactions',
             zEmployeeTransactionGetTransactionsResponse,
             page(ledgerTransactions),
+        ],
+        [
+            'organization category detail',
+            zEmployeeOrganizationCategoryGetOrganizationCategoryByIdResponse,
+            organizationCategories[0],
+        ],
+        [
+            'organization detail',
+            zEmployeeOrganizationGetOrganizationByIdResponse,
+            organizations[0],
+        ],
+        [
+            'card type detail',
+            zEmployeeCardTypeGetCardTypeByIdResponse,
+            cardTypes[0],
         ],
         ['contacts', zEmployeeContactGetContactsResponse, page(contacts)],
         [
