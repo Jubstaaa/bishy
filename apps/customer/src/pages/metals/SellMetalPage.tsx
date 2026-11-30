@@ -9,18 +9,22 @@ import { useMutation } from '@tanstack/react-query'
 import { MetalFlow } from '@/pages/metals/MetalFlow'
 
 export function SellMetalPage() {
-    const create = useMutation(
-        customerTransferCreatePreciousMetalSellMutation()
-    )
-    const update = useMutation(
-        customerTransferUpdatePreciousMetalSellAmountMutation()
-    )
-    const complete = useMutation(
-        customerTransferCompletePreciousMetalSellMutation()
-    )
-    const cancel = useMutation(
-        customerTransferCancelPreciousMetalSellMutation()
-    )
+    const create = useMutation({
+        ...customerTransferCreatePreciousMetalSellMutation(),
+        meta: { silent: true },
+    })
+    const update = useMutation({
+        ...customerTransferUpdatePreciousMetalSellAmountMutation(),
+        meta: { silent: true },
+    })
+    const complete = useMutation({
+        ...customerTransferCompletePreciousMetalSellMutation(),
+        meta: { silent: true },
+    })
+    const cancel = useMutation({
+        ...customerTransferCancelPreciousMetalSellMutation(),
+        meta: { silent: true },
+    })
     return (
         <MetalFlow
             operations={{

@@ -14,12 +14,22 @@ import { RecipientStep } from '@/money/RecipientStep'
 
 export function SendMoneyPage() {
     const [addAsFriend, setAddAsFriend] = useState(false)
-    const create = useMutation(customerTransferCreateFiatTransferMutation())
-    const update = useMutation(
-        customerTransferUpdateFiatTransferAmountMutation()
-    )
-    const complete = useMutation(customerTransferCompleteFiatTransferMutation())
-    const cancel = useMutation(customerTransferCancelFiatTransferMutation())
+    const create = useMutation({
+        ...customerTransferCreateFiatTransferMutation(),
+        meta: { silent: true },
+    })
+    const update = useMutation({
+        ...customerTransferUpdateFiatTransferAmountMutation(),
+        meta: { silent: true },
+    })
+    const complete = useMutation({
+        ...customerTransferCompleteFiatTransferMutation(),
+        meta: { silent: true },
+    })
+    const cancel = useMutation({
+        ...customerTransferCancelFiatTransferMutation(),
+        meta: { silent: true },
+    })
     return (
         <MoneyFlow
             cancel={token => cancel.mutateAsync({ query: { token } })}

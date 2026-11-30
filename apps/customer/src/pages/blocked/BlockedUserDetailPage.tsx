@@ -10,6 +10,7 @@ import {
     PageHeader,
     StateMessage,
 } from '@bishy/dashboard'
+import { apiErrorMessage } from '@bishy/dashboard/kit'
 import { Button } from '@bishy/ui/components/button'
 import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -29,7 +30,7 @@ export function BlockedUserDetailPage() {
     )
     const done = {
         onError: (error: Error) => {
-            notify({ message: error.message, type: 'error' })
+            notify({ message: apiErrorMessage(error), type: 'error' })
         },
         onSuccess: async () => {
             notify({

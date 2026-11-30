@@ -24,8 +24,14 @@ export function ChangeEmailPage() {
     const { data: profile } = useSuspenseQuery(profileQuery())
     const queryClient = useQueryClient()
     const navigate = useNavigate()
-    const change = useMutation(customerUserChangeEmailMutation())
-    const verify = useMutation(customerUserChangeEmailVerifyMutation())
+    const change = useMutation({
+        ...customerUserChangeEmailMutation(),
+        meta: { silent: true },
+    })
+    const verify = useMutation({
+        ...customerUserChangeEmailVerifyMutation(),
+        meta: { silent: true },
+    })
     return (
         <ChangeContactWizard
             onDone={() => {

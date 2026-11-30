@@ -1,11 +1,9 @@
 import type { ReactNode } from 'react'
 
 import { ConfirmDialog, notify, PendingButton } from '@bishy/dashboard'
+import { apiErrorMessage } from '@bishy/dashboard/kit'
 import { CanAccess } from '@refinedev/core'
 import { useMutation } from '@tanstack/react-query'
-import { z } from 'zod'
-
-const errorSchema = z.object({ error: z.string() })
 
 export function CustomerAction({
     children,
@@ -23,11 +21,7 @@ export function CustomerAction({
     const { isPending, mutate } = useMutation({
         mutationFn: run,
         onError: error => {
-            const parsed = errorSchema.safeParse(error)
-            notify({
-                message: parsed.success ? parsed.data.error : error.message,
-                type: 'error',
-            })
+            notify({ message: apiErrorMessage(error), type: 'error' })
         },
         onSuccess: () => {
             notify({ message: success, type: 'success' })

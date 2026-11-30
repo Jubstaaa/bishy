@@ -20,8 +20,14 @@ const schema = z.object({ value: phoneSchema })
 export function ChangePhonePage() {
     const { data: profile } = useSuspenseQuery(profileQuery())
     const signOut = useSignOut(useServices())
-    const change = useMutation(customerUserChangePhoneNumberMutation())
-    const verify = useMutation(customerUserChangePhoneNumberVerifyMutation())
+    const change = useMutation({
+        ...customerUserChangePhoneNumberMutation(),
+        meta: { silent: true },
+    })
+    const verify = useMutation({
+        ...customerUserChangePhoneNumberVerifyMutation(),
+        meta: { silent: true },
+    })
     return (
         <ChangeContactWizard
             onDone={signOut}

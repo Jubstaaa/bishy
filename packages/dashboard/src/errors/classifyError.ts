@@ -5,6 +5,7 @@ import type { AppError, AppErrorKind } from './appError'
 import { t } from '../copy'
 import { parseBody } from './responseBody'
 import { supportCodeOf } from './supportCode'
+import { UserFacingError } from './userFacingError'
 
 const BUSINESS_MESSAGE_KINDS: ReadonlySet<AppErrorKind> = new Set([
     'blocked',
@@ -21,6 +22,8 @@ const UNCERTAIN_STATUSES: ReadonlySet<number> = new Set([502, 504])
 
 export function classifyError(error: unknown): AppError {
     if (error instanceof ApiError) return fromApiError(error)
+    if (error instanceof UserFacingError)
+        return build('validation', 0, { message: error.message })
     if (isTimeout(error)) return build('timeout', 0)
     if (error instanceof TypeError) return build('network', 0)
     return build('unknown', 0)
