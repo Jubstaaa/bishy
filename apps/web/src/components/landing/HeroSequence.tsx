@@ -95,6 +95,7 @@ export function HeroSequence(): ReactElement {
                 <img
                     alt=""
                     className={STAGE}
+                    decoding="sync"
                     fetchPriority="high"
                     height={HERO_SIZE.mobile.height}
                     src={posterSrc('mobile')}

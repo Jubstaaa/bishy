@@ -47,6 +47,7 @@ export function PosHero({
             <Image
                 alt={imageAlt}
                 className="relative right-0 -bottom-10 z-0 block h-auto w-auto max-w-full lg:absolute lg:bottom-0 lg:z-10 lg:h-[120%]"
+                decoding="sync"
                 height={1920}
                 priority
                 src={imageSrc}
