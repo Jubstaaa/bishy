@@ -35,24 +35,33 @@ Validated with Zod when the build starts (`apps/web/src/env.ts`); only public id
 | `SITE_URL`   | Canonical origin of this deployment                         | `https://bishy.com.tr`     |
 | `DEPLOY_ENV` | `production` is indexable, `dev` sends `noindex` everywhere | `dev`                      |
 
+The backoffice reads one variable, validated with Zod at start (`apps/backoffice/src/env.ts`); the modes `development`, `dev` and `production` have a committed `.env.<mode>` file.
+
+| Variable       | Purpose                                                               | Example                    |
+| -------------- | --------------------------------------------------------------------- | -------------------------- |
+| `VITE_API_URL` | Backend base URL; also the `connect-src` origin written to `_headers` | `https://api.bishy.com.tr` |
+
 `apps/web/.env.production` and `apps/web/.env.dev` hold the non-secret values of each deployment and are committed; they are read at build time only, because the deployed site has no runtime.
 
 ## Usage
 
-| Command                             | What it does                                                            |
-| ----------------------------------- | ----------------------------------------------------------------------- |
-| `bun run dev`                       | Start every app in watch mode                                           |
-| `bun run build`                     | Build every workspace                                                   |
-| `bun run lint`                      | ESLint with type information, zero warnings                             |
-| `bun run typecheck`                 | TypeScript in every workspace                                           |
-| `bun run test`                      | Vitest in every workspace, including axe checks                         |
-| `bun run knip`                      | Unused files, exports and dependencies                                  |
-| `bun run jscpd`                     | Duplicate code, at most 3 percent                                       |
-| `bun run depcruise`                 | Layering rules                                                          |
-| `bun run api:sync`                  | Fetch the backend spec and regenerate the client (needs secrets)        |
-| `bun run content:manifest`          | Rewrite `content.manifest.json` after a deliberate content edit         |
-| `bun run --cwd apps/web preview`    | Serve `out/` with `wrangler dev`, honouring `_headers` and `_redirects` |
-| `bun run --cwd apps/web lighthouse` | Lighthouse CI with budgets against `out/` (needs a build and Chrome)    |
+| Command                                   | What it does                                                            |
+| ----------------------------------------- | ----------------------------------------------------------------------- |
+| `bun run dev`                             | Start every app in watch mode                                           |
+| `bun run build`                           | Build every workspace                                                   |
+| `bun run lint`                            | ESLint with type information, zero warnings                             |
+| `bun run typecheck`                       | TypeScript in every workspace                                           |
+| `bun run test`                            | Vitest in every workspace, including axe checks                         |
+| `bun run knip`                            | Unused files, exports and dependencies                                  |
+| `bun run jscpd`                           | Duplicate code, at most 3 percent                                       |
+| `bun run depcruise`                       | Layering rules                                                          |
+| `bun run api:sync`                        | Fetch the backend spec and regenerate the client (needs secrets)        |
+| `bun run content:manifest`                | Rewrite `content.manifest.json` after a deliberate content edit         |
+| `bun run --cwd apps/web preview`          | Serve `out/` with `wrangler dev`, honouring `_headers` and `_redirects` |
+| `bun run --cwd apps/backoffice dev:mock`  | Backoffice on port 5174 with a mock API on port 5100, no credentials    |
+| `bun run --cwd apps/backoffice build:dev` | Build the backoffice with `.env.dev` (the dev deployment)               |
+| `bun run --cwd apps/backoffice preview`   | Serve `dist/` with `wrangler dev` after a build, honouring `_headers`   |
+| `bun run --cwd apps/web lighthouse`       | Lighthouse CI with budgets against `out/` (needs a build and Chrome)    |
 
 ## Development
 
@@ -65,7 +74,7 @@ Apps import packages by workspace name and reach their own code through the `@/`
 
 ### Backoffice
 
-Run it against the mock API, which needs no credentials (`bun run --cwd apps/backoffice dev:mock`, then open `http://localhost:5174`; sign in with any e-mail and password, the one time code is `123456`). Against a real backend, put its URL in `apps/backoffice/.env.local` (`VITE_API_URL`, see `.env.example`) and run `bun run --cwd apps/backoffice dev`. The backend must list the dev origin in its CORS and CSRF allow lists. `bun run dev` starts every app, the backoffice on port 5174.
+Run it against the mock API, which needs no credentials (`bun run --cwd apps/backoffice dev:mock`, then open `http://localhost:5174`; sign in with any e-mail and password, the one time code is `123456`). The session cookies are host-only and `SameSite=Strict`, so a real backend works only when it runs on `localhost` too and lists `http://localhost:5174` in its CORS and CSRF allow lists; then put its URL in `apps/backoffice/.env.local` (`VITE_API_URL`) and run `bun run --cwd apps/backoffice dev`. Against `api.bishy.com.tr` the browser would treat the calls as cross-site and drop the cookies, so the deployed dev environment needs its own hostname first. `bun run dev` starts every app, the backoffice on port 5174.
 
 The app contains only its resource map (`src/resources.ts`), its pages and its routes. Adding a resource is an entry in the map (operation, filter and sort parameters, permissions), an entry in `src/refineResources.tsx` (route and menu label) and the pages.
 
@@ -97,7 +106,7 @@ customers: {
 
 #### Gaps and next steps
 
-- The generated client predates cookie mode: it has no `/Auth/Cookie/*` operations and types the login answer as a `Token` with tokens, which cookie mode does not send. `packages/auth` calls the cookie endpoints through the generated client and parses the body with a small schema; the next `bun run api:sync` against the backend that serves them removes the gap.
+- The published spec does not contain cookie mode yet: the committed client has no `/Auth/Cookie/*` operations and types the login answer as a `Token` with tokens, which cookie mode does not send (the backend branch with the cookie filter is not deployed). `packages/auth` calls the cookie endpoints through the generated client and parses the answer with a small schema; once the backend publishes them, `bun run api:sync` removes the gap.
 - A session cookie is host-only and `SameSite=Strict`, so the dev deployment can sign in only once it has a hostname under `bishy.com.tr` (`testemployee.bishy.com.tr`), which must also be in the backend CORS and CSRF allow lists with credentials. No route or hostname is attached yet.
 - `GET /Employee/Transactions` needs an `AccountId`; transactions belong on the account page as a nested table, not in the menu. Account details have no owner or currency name.
 - Sorting is enabled only on `CreateDate`, the one property every entity has; other columns need their entity property names confirmed with the backend.

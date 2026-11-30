@@ -114,7 +114,12 @@ export function TextFormField<T extends FieldValues>({
     label,
     name,
     type = 'text',
-}: FieldProps<T> & { inputMode?: 'decimal' | 'email' | 'tel'; type?: string }) {
+    variant,
+}: FieldProps<T> & {
+    inputMode?: 'decimal' | 'email' | 'tel'
+    type?: string
+    variant?: 'primary' | 'secondary'
+}) {
     return (
         <Controller
             control={control}
@@ -135,6 +140,7 @@ export function TextFormField<T extends FieldValues>({
                     <Input
                         ref={field.ref}
                         {...(inputMode ? { inputMode } : {})}
+                        {...(variant ? { variant } : {})}
                     />
                     <FieldError>{fieldState.error?.message}</FieldError>
                 </TextField>

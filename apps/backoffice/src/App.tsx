@@ -92,7 +92,7 @@ export function App({ services }: { services: Services }) {
 
 function documentTitle({ resource }: { resource?: { name: string } }) {
     const appName = t('backoffice.appName')
-    return resource
+    return resource?.name
         ? `${i18nProvider.translate(`${resource.name}.${resource.name}`)} | ${appName}`
         : appName
 }

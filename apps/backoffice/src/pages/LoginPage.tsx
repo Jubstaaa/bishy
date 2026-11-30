@@ -33,13 +33,13 @@ export function LoginPage({
         <main className="grid min-h-dvh place-items-center bg-background p-4 text-foreground">
             <Card className="w-full max-w-sm">
                 <Card.Header>
-                    <Card.Title>
+                    <h1 className="text-lg font-semibold">
                         {t(
                             credentials
                                 ? 'backoffice.login.otpTitle'
                                 : 'backoffice.login.title'
                         )}
-                    </Card.Title>
+                    </h1>
                     <Card.Description>
                         {t(
                             credentials
@@ -115,6 +115,7 @@ function CodeStep({
                 inputMode="decimal"
                 label={t('backoffice.login.otpCode')}
                 name="otpCode"
+                variant="secondary"
             />
             <div className="flex gap-2">
                 <Button isPending={formState.isSubmitting} type="submit">
@@ -161,12 +162,14 @@ function CredentialsStep({
                 inputMode="email"
                 label={t('backoffice.login.username')}
                 name="username"
+                variant="secondary"
             />
             <TextFormField
                 control={control}
                 label={t('backoffice.login.password')}
                 name="password"
                 type="password"
+                variant="secondary"
             />
             <Button isPending={formState.isSubmitting} type="submit">
                 {t('backoffice.login.submit')}
