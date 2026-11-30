@@ -2,7 +2,7 @@ import {
     customerBankAccountGetBankAccountsOptions,
     customerTransferCreateFiatWithdrawMutation,
 } from '@bishy/api'
-import { StateMessage } from '@bishy/dashboard'
+import { LinkButton, StateMessage } from '@bishy/dashboard'
 import { Button } from '@bishy/ui/components/button'
 import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useMutation, useQuery } from '@tanstack/react-query'
@@ -37,14 +37,19 @@ export function BankAccountStep({
         return <Skeleton aria-busy="true" className="h-24 w-full rounded-2xl" />
     if (data.items.length === 0)
         return (
-            <StateMessage
-                empty={{
-                    hint: t('customer.withdraw.empty.hint'),
-                    title: t('customer.withdraw.empty.title'),
-                }}
-                isError={false}
-                onRetry={() => undefined}
-            />
+            <div className="flex flex-col items-center gap-4">
+                <StateMessage
+                    empty={{
+                        hint: t('customer.withdraw.empty.hint'),
+                        title: t('customer.withdraw.empty.title'),
+                    }}
+                    isError={false}
+                    onRetry={() => undefined}
+                />
+                <LinkButton to="/bank-accounts/new" variant="default">
+                    {t('customer.bankAccounts.addFromWithdraw')}
+                </LinkButton>
+            </div>
         )
     return (
         <div className="flex flex-col gap-3">
@@ -94,6 +99,9 @@ export function BankAccountStep({
                 ))}
             </ul>
             {error ? <p role="alert">{error}</p> : null}
+            <LinkButton to="/bank-accounts/new">
+                {t('customer.bankAccounts.addFromWithdraw')}
+            </LinkButton>
         </div>
     )
 }

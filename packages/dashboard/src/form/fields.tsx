@@ -1,4 +1,4 @@
-import { Input, Select, TextArea, Toggle } from '@bishy/ui/kit'
+import { Checkbox, Input, Select, TextArea, Toggle } from '@bishy/ui/kit'
 import {
     type Control,
     Controller,
@@ -27,6 +27,28 @@ export function CarriedFormField<T extends FieldValues>({
     name,
 }: Pick<FieldProps<T>, 'control' | 'name'>) {
     return <Controller control={control} name={name} render={() => <></>} />
+}
+
+export function CheckboxFormField<T extends FieldValues>({
+    control,
+    label,
+    name,
+}: FieldProps<T>) {
+    return (
+        <Controller
+            control={control}
+            name={name}
+            render={({ field }) => (
+                <Checkbox
+                    isSelected={field.value === true}
+                    label={label}
+                    name={field.name}
+                    onBlur={field.onBlur}
+                    onChange={field.onChange}
+                />
+            )}
+        />
+    )
 }
 
 export function SelectFormField<T extends FieldValues>({

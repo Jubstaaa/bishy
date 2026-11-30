@@ -2,13 +2,17 @@ import { OTP_CODE, WRONG_PASSWORD } from '@bishy/mocks'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
 
 import { API_URL, useMockedApp } from '@/testing'
 
 describe('login', () => {
     const app = useMockedApp()
+
+    afterEach(() => {
+        localStorage.clear()
+    })
 
     async function submitCredentials(password: string) {
         await userEvent.type(
@@ -71,6 +75,44 @@ describe('login', () => {
         await userEvent.click(screen.getByRole('button', { name: 'Giriş yap' }))
 
         expect(await screen.findByText('Doğrulama kodu hatalı.')).toBeTruthy()
+    })
+
+    it('returns to the page the visitor came from after signing in', async () => {
+        app.open('/customers')
+        await submitCredentials('secret')
+        await userEvent.type(
+            await screen.findByLabelText('Doğrulama kodu'),
+            OTP_CODE
+        )
+        await userEvent.click(screen.getByRole('button', { name: 'Giriş yap' }))
+
+        expect(await screen.findByText('musteri0@bishy.example')).toBeTruthy()
+        expect(window.location.pathname).toBe('/customers')
+    })
+
+    it('prefills the e-mail address when remember me was ticked', async () => {
+        app.open('/login')
+        await userEvent.click(await screen.findByLabelText('Beni hatırla'))
+        await submitCredentials('secret')
+        await userEvent.click(
+            await screen.findByRole('button', { name: 'Geri dön' })
+        )
+
+        expect(
+            (await screen.findByLabelText<HTMLInputElement>('E-posta')).value
+        ).toBe('ayse.demir@bishy.example')
+    })
+
+    it('forgets the e-mail address when remember me is not ticked', async () => {
+        app.open('/login')
+        await submitCredentials('secret')
+        await userEvent.click(
+            await screen.findByRole('button', { name: 'Geri dön' })
+        )
+
+        expect(
+            (await screen.findByLabelText<HTMLInputElement>('E-posta')).value
+        ).toBe('')
     })
 
     it('signs out from the user menu', async () => {

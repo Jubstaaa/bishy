@@ -2,14 +2,14 @@ import { sizeLimit } from '@jubstaa/config/size-limit'
 
 export default sizeLimit({
     backoffice: {
-        limit: '520 kB',
+        limit: '550 kB',
         path: [
             'apps/backoffice/dist/assets/*.js',
             'apps/backoffice/dist/assets/*.css',
         ],
     },
     customer: {
-        limit: '500 kB',
+        limit: '580 kB',
         path: [
             'apps/customer/dist/assets/*.js',
             'apps/customer/dist/assets/*.css',

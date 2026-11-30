@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 
 import {
     Button,
@@ -15,6 +15,7 @@ export function ConfirmDialog({
     children,
     confirmLabel = t('dashboard.confirm.delete'),
     description = t('dashboard.confirm.deleteDescription'),
+    extra,
     onConfirm,
     title = t('dashboard.confirm.deleteTitle'),
     variant = 'destructive',
@@ -22,6 +23,7 @@ export function ConfirmDialog({
     children: ComponentProps<typeof Pressable>['children']
     confirmLabel?: string
     description?: string
+    extra?: ReactNode
     onConfirm: () => void
     title?: string
     variant?: 'default' | 'destructive'
@@ -42,6 +44,7 @@ export function ConfirmDialog({
                                         {description}
                                     </p>
                                 </div>
+                                {extra}
                                 <div className="grid grid-cols-2 gap-3">
                                     <Button
                                         color="secondary"

@@ -4,12 +4,14 @@ import { flexRender, type Table as TanstackTable } from '@tanstack/react-table'
 export function DataTableBody<T>({
     columnCount,
     isLoading,
+    onRowSelect,
     rowHref,
     skeletonRows,
     table,
 }: {
     columnCount: number
     isLoading: boolean
+    onRowSelect?: ((row: T) => void) | undefined
     rowHref?: ((row: T) => string) | undefined
     skeletonRows: number
     table: TanstackTable<T>
@@ -35,10 +37,19 @@ export function DataTableBody<T>({
         <Table.Body key="rows">
             {table.getRowModel().rows.map(row => (
                 <Table.Row
-                    className={rowHref ? 'cursor-pointer' : undefined}
+                    className={
+                        rowHref || onRowSelect ? 'cursor-pointer' : undefined
+                    }
                     href={rowHref?.(row.original)}
                     id={row.id}
-                    key={row.id}>
+                    key={row.id}
+                    onAction={
+                        onRowSelect && !rowHref
+                            ? () => {
+                                  onRowSelect(row.original)
+                              }
+                            : undefined
+                    }>
                     {row.getVisibleCells().map(cell => (
                         <Table.Cell
                             className="whitespace-nowrap text-ui-primary"

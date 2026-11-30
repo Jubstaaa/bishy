@@ -1,8 +1,13 @@
 import type { RouteObject } from 'react-router'
 
+import { AccountDetailsPage } from '@/pages/account/AccountDetailsPage'
+import { CardDepositPage } from '@/pages/deposit/CardDepositPage'
 import { DepositPage } from '@/pages/deposit/DepositPage'
+import { DepositResultPage } from '@/pages/deposit/DepositResultPage'
+import { TransferDepositPage } from '@/pages/deposit/TransferDepositPage'
 import { ApproveRequestPage } from '@/pages/requests/ApproveRequestPage'
 import { NewRequestPage } from '@/pages/requests/NewRequestPage'
+import { RequestDetailPage } from '@/pages/requests/RequestDetailPage'
 import { RequestsPage } from '@/pages/requests/RequestsPage'
 import { SendMoneyPage } from '@/pages/send/SendMoneyPage'
 import { TransactionDetailPage } from '@/pages/transactions/TransactionDetailPage'
@@ -17,5 +22,10 @@ export const moneyRoutes: RouteObject[] = [
     { element: <ApproveRequestPage />, path: '/requests/:id/approve' },
     { element: <SendMoneyPage />, path: '/send' },
     { element: <DepositPage />, path: '/deposit' },
+    { element: <TransferDepositPage />, path: '/deposit/transfer' },
+    { element: <CardDepositPage />, path: '/deposit/card' },
+    { element: <DepositResultPage />, path: '/deposit/result' },
+    { element: <RequestDetailPage />, path: '/requests/:id' },
+    { element: <AccountDetailsPage />, path: '/account/details' },
     { element: <WithdrawPage />, path: '/withdraw' },
 ]
