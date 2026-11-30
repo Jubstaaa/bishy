@@ -68,7 +68,6 @@ import {
     templateParameters,
 } from './templateFixtures'
 import { templateHandlers } from './templateHandlers'
-import { unblockHandlers } from './unblockHandlers'
 
 export type { MockApiState } from './state'
 
@@ -101,7 +100,6 @@ export function createMockApi(baseUrl: string): MockApi {
         faqs: structuredClone(faqs),
         feedbacks: structuredClone(feedbacks),
         feedbackTemplates: structuredClone(feedbackTemplates),
-        lineUnblocked: false,
         notifications: [...notifications],
         notificationTemplateConfigs: structuredClone(
             notificationTemplateConfigs
@@ -131,7 +129,6 @@ export function createMockApi(baseUrl: string): MockApi {
 
     return {
         handlers: [
-            ...unblockHandlers(path, state),
             ...authHandlers(path, state),
             ...customerTabsHandlers(path, guarded),
             ...forgotHandlers(path),
