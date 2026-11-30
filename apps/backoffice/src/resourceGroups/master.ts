@@ -1,0 +1,138 @@
+import {
+    employeeBankBinCreateBankBin,
+    employeeBankBinDeleteBankBin,
+    employeeBankBinGetBankBinById,
+    employeeBankBinGetBankBins,
+    employeeBankBinUpdateBankBin,
+    employeeBankCreateBank,
+    employeeBankDeleteBank,
+    employeeBankGetBankById,
+    employeeBankGetBanks,
+    employeeBankUpdateBank,
+    employeeBrandCreateBrand,
+    employeeBrandDeleteBrand,
+    employeeBrandGetBrandById,
+    employeeBrandGetBrands,
+    employeeBrandUpdateBrand,
+    employeeContractedBankAccountCreateContractedBankAccount,
+    employeeContractedBankAccountDeleteContractedBankAccount,
+    employeeContractedBankAccountGetContractedBankAccountById,
+    employeeContractedBankAccountGetContractedBankAccounts,
+    employeeContractedBankAccountUpdateContractedBankAccount,
+    employeeCorporateCreateCorporate,
+    employeeCorporateDeleteCorporate,
+    employeeCorporateGetCorporateById,
+    employeeCorporateGetCorporates,
+    employeeCorporateUpdateCorporate,
+} from '@bishy/api'
+import { defineResources } from '@bishy/dashboard'
+
+import { CREATED_FIRST } from '@/resourceGroups/createdFirst'
+
+export const masterResources = defineResources({
+    bankBins: {
+        create: employeeBankBinCreateBankBin,
+        list: {
+            call: employeeBankBinGetBankBins,
+            filters: { bin: 'BinQuery', status: 'Status' },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeBankBinGetBankBinById,
+        permissions: {
+            create: 'CreateBankBin',
+            delete: 'DeleteBankBin',
+            edit: 'UpdateBankBin',
+            list: 'DisplayBankBin',
+            show: 'DisplayBankBinDetail',
+        },
+        remove: employeeBankBinDeleteBankBin,
+        update: employeeBankBinUpdateBankBin,
+    },
+    banks: {
+        create: employeeBankCreateBank,
+        list: {
+            call: employeeBankGetBanks,
+            filters: { code: 'CodeQuery', name: 'NameQuery', status: 'Status' },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeBankGetBankById,
+        permissions: {
+            create: 'CreateBank',
+            delete: 'DeleteBank',
+            edit: 'UpdateBank',
+            list: 'DisplayBank',
+            show: 'DisplayBankDetail',
+        },
+        remove: employeeBankDeleteBank,
+        update: employeeBankUpdateBank,
+    },
+    brands: {
+        create: employeeBrandCreateBrand,
+        list: {
+            call: employeeBrandGetBrands,
+            filters: {
+                name: 'FullNameQuery',
+                role: 'RoleNameQuery',
+                status: 'Status',
+                title: 'TitleQuery',
+            },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeBrandGetBrandById,
+        permissions: {
+            create: 'CreateBrand',
+            delete: 'DeleteBrand',
+            edit: 'UpdateBrand',
+            list: 'DisplayBrand',
+            show: 'DisplayBrandDetail',
+        },
+        remove: employeeBrandDeleteBrand,
+        update: employeeBrandUpdateBrand,
+    },
+    contractedBankAccounts: {
+        create: employeeContractedBankAccountCreateContractedBankAccount,
+        list: {
+            call: employeeContractedBankAccountGetContractedBankAccounts,
+            filters: {
+                accountHolder: 'AccountHolderQuery',
+                iban: 'IbanQuery',
+                status: 'Status',
+            },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeContractedBankAccountGetContractedBankAccountById,
+        permissions: {
+            create: 'CreateContractedBankAccount',
+            delete: 'DeleteContractedBankAccount',
+            edit: 'UpdateContractedBankAccount',
+            list: 'DisplayContractedBankAccount',
+            show: 'DisplayContractedBankAccountDetail',
+        },
+        remove: employeeContractedBankAccountDeleteContractedBankAccount,
+        update: employeeContractedBankAccountUpdateContractedBankAccount,
+    },
+    corporates: {
+        create: employeeCorporateCreateCorporate,
+        list: {
+            call: employeeCorporateGetCorporates,
+            filters: {
+                accountCode: 'AccountCodeQuery',
+                displayName: 'DisplayNameQuery',
+                name: 'NameQuery',
+                role: 'RoleNameQuery',
+                status: 'Status',
+            },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeCorporateGetCorporateById,
+        permissions: {
+            create: 'CreateCorporate',
+            delete: 'DeleteCorporate',
+            edit: 'UpdateCorporate',
+            list: 'DisplayCorporate',
+            show: 'DisplayCorporateDetail',
+        },
+        remove: employeeCorporateDeleteCorporate,
+        update: employeeCorporateUpdateCorporate,
+    },
+})

@@ -19,6 +19,7 @@ export const dashboard = {
         saving: 'Kaydediliyor',
         selectPlaceholder: 'Seçin',
     },
+    image: { none: '-', remove: 'Görseli kaldır' },
     localization: {
         add: '{language} içerik ekle',
         en: 'İngilizce',
