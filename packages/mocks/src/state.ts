@@ -5,9 +5,12 @@ import type {
     EmployeeGetFaqByIdViewModel,
     EmployeeGetFeedbackByIdViewModel,
     EmployeeGetFeedbackTemplateByIdViewModel,
+    EmployeeGetNotificationTemplateByIdViewModel,
+    EmployeeGetNotificationTemplateConfigByIdViewModel,
     EmployeeGetReferenceCodesViewModel,
     EmployeeGetRoleByIdViewModel,
     EmployeeGetSmsTemplateByIdViewModel,
+    EmployeeGetTemplateParameterByIdViewModel,
     EmployeeGetVposApplyByIdViewModel,
 } from '@bishy/api'
 
@@ -25,6 +28,8 @@ export interface MockApiState {
     feedbackTemplates: EmployeeGetFeedbackTemplateByIdViewModel[]
     notifications: CommonGetNotificationsViewModel[]
     passwordRequired: boolean
+    notificationTemplateConfigs: EmployeeGetNotificationTemplateConfigByIdViewModel[]
+    notificationTemplates: EmployeeGetNotificationTemplateByIdViewModel[]
     permissions: string[]
     referenceCodes: EmployeeGetReferenceCodesViewModel[]
     refreshable: boolean
@@ -33,5 +38,6 @@ export interface MockApiState {
     roles: EmployeeGetRoleByIdViewModel[]
     signedIn: boolean
     smsTemplates: EmployeeGetSmsTemplateByIdViewModel[]
+    templateParameters: EmployeeGetTemplateParameterByIdViewModel[]
     vposApplies: EmployeeGetVposApplyByIdViewModel[]
 }

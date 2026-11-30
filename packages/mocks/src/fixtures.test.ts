@@ -18,11 +18,14 @@ import {
     zEmployeeFaqGetFaqByIdResponse,
     zEmployeeFeedbackGetFeedbacksResponse,
     zEmployeeFeedbackTemplateGetFeedbackTemplateByIdResponse,
+    zEmployeeNotificationTemplateConfigGetNotificationTemplateConfigByIdResponse,
+    zEmployeeNotificationTemplateGetNotificationTemplateByIdResponse,
     zEmployeeReferenceCodeGetReferenceCodesResponse,
     zEmployeeReportGetDashboardInfoResponse,
     zEmployeeRoleGetPermissionsResponse,
     zEmployeeRoleGetRoleByIdResponse,
     zEmployeeSmsTemplateGetSmsTemplateByIdResponse,
+    zEmployeeTemplateParameterGetTemplateParameterByIdResponse,
     zEmployeeUserGetUserProfileResponse,
     zEmployeeVposApplyGetVposAppliesResponse,
 } from '@bishy/api/schemas'
@@ -55,6 +58,11 @@ import {
     feedbacks,
     vposApplies,
 } from './supportFixtures'
+import {
+    notificationTemplateConfigs,
+    notificationTemplates,
+    templateParameters,
+} from './templateFixtures'
 
 function page<T>(items: T[]) {
     return {
@@ -125,6 +133,21 @@ describe('fixtures against the generated response schemas', () => {
             'employee detail',
             zEmployeeEmployeeGetEmployeeByIdResponse,
             employees[0],
+        ],
+        [
+            'template parameter detail',
+            zEmployeeTemplateParameterGetTemplateParameterByIdResponse,
+            templateParameters[0],
+        ],
+        [
+            'notification config detail',
+            zEmployeeNotificationTemplateConfigGetNotificationTemplateConfigByIdResponse,
+            notificationTemplateConfigs[0],
+        ],
+        [
+            'notification template detail',
+            zEmployeeNotificationTemplateGetNotificationTemplateByIdResponse,
+            notificationTemplates[0],
         ],
         ['contacts', zEmployeeContactGetContactsResponse, page(contacts)],
         [

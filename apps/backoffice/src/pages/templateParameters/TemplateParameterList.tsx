@@ -1,0 +1,83 @@
+import type { EmployeeGetTemplateParametersViewModel } from '@bishy/api'
+
+import {
+    formatDateTime,
+    ResourceListPage,
+    StatusChip,
+    statusFilter,
+} from '@bishy/dashboard'
+import { createColumnHelper } from '@tanstack/react-table'
+
+import { t } from '@/copy'
+import { FIELD_TYPES } from '@/enumOptions'
+import { OptionLabel } from '@/OptionLabel'
+
+type Row = EmployeeGetTemplateParametersViewModel
+
+const column = createColumnHelper<Row>()
+
+const columns = [
+    column.accessor('tag', {
+        enableSorting: false,
+        header: t('backoffice.templateParameters.columns.tag'),
+        meta: {
+            filter: {
+                kind: 'text',
+                label: t('backoffice.templateParameters.filters.tag'),
+            },
+        },
+    }),
+    column.accessor('name', {
+        enableSorting: false,
+        header: t('backoffice.templateParameters.columns.name'),
+        meta: {
+            filter: {
+                kind: 'text',
+                label: t('backoffice.templateParameters.filters.name'),
+            },
+        },
+    }),
+    column.accessor('fieldType', {
+        cell: info => (
+            <OptionLabel options={FIELD_TYPES} value={info.getValue()} />
+        ),
+        enableSorting: false,
+        header: t('backoffice.templateParameters.columns.fieldType'),
+    }),
+    column.accessor('isAutomated', {
+        cell: info =>
+            t(
+                info.getValue()
+                    ? 'backoffice.common.yes'
+                    : 'backoffice.common.no'
+            ),
+        enableSorting: false,
+        header: t('backoffice.templateParameters.columns.isAutomated'),
+    }),
+    column.accessor('status', {
+        cell: info => <StatusChip status={info.getValue()} />,
+        enableSorting: false,
+        header: t('backoffice.templateParameters.columns.status'),
+        meta: {
+            filter: statusFilter(
+                t('backoffice.templateParameters.filters.status')
+            ),
+        },
+    }),
+    column.accessor('createDate', {
+        cell: info => formatDateTime(info.getValue()),
+        header: t('backoffice.templateParameters.columns.createDate'),
+    }),
+]
+
+export function TemplateParameterList() {
+    return (
+        <ResourceListPage<Row>
+            basePath="/template-parameters"
+            columns={columns}
+            creatable
+            resource="templateParameters"
+            title={t('backoffice.templateParameters.title')}
+        />
+    )
+}
