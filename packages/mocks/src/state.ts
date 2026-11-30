@@ -3,6 +3,7 @@ import type {
     EmployeeGetBankByIdViewModel,
     EmployeeGetBrandByIdViewModel,
     EmployeeGetCallRequestByIdViewModel,
+    EmployeeGetCardTypeByIdViewModel,
     EmployeeGetContactByIdViewModel,
     EmployeeGetContractedBankAccountByIdViewModel,
     EmployeeGetCorporateByIdViewModel,
@@ -11,6 +12,8 @@ import type {
     EmployeeGetFeedbackTemplateByIdViewModel,
     EmployeeGetNotificationTemplateByIdViewModel,
     EmployeeGetNotificationTemplateConfigByIdViewModel,
+    EmployeeGetOrganizationByIdViewModel,
+    EmployeeGetOrganizationCategoryByIdViewModel,
     EmployeeGetReferenceCodesViewModel,
     EmployeeGetRoleByIdViewModel,
     EmployeeGetSmsTemplateByIdViewModel,
@@ -28,6 +31,7 @@ export interface MockApiState {
     banks: EmployeeGetBankByIdViewModel[]
     brands: EmployeeGetBrandByIdViewModel[]
     callRequests: EmployeeGetCallRequestByIdViewModel[]
+    cardTypes: EmployeeGetCardTypeByIdViewModel[]
     communication: { email: boolean; sms: boolean }
     contacts: EmployeeGetContactByIdViewModel[]
     contractedBankAccounts: EmployeeGetContractedBankAccountByIdViewModel[]
@@ -40,6 +44,8 @@ export interface MockApiState {
     notifications: CommonGetNotificationsViewModel[]
     notificationTemplateConfigs: EmployeeGetNotificationTemplateConfigByIdViewModel[]
     notificationTemplates: EmployeeGetNotificationTemplateByIdViewModel[]
+    organizationCategories: EmployeeGetOrganizationCategoryByIdViewModel[]
+    organizations: EmployeeGetOrganizationByIdViewModel[]
     passwordRequired: boolean
     permissions: string[]
     referenceCodes: EmployeeGetReferenceCodesViewModel[]

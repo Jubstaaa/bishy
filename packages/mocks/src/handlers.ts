@@ -8,6 +8,12 @@ import { employees, roles } from './accessFixtures'
 import { accessHandlers } from './accessHandlers'
 import { notifications } from './brandFixtures'
 import { brandHandlers } from './brandHandlers'
+import {
+    cardTypes,
+    organizationCategories,
+    organizations,
+} from './catalogFixtures'
+import { catalogHandlers } from './catalogHandlers'
 import { communicationHandlers } from './communicationHandlers'
 import { faqs, feedbackTemplates, smsTemplates } from './contentFixtures'
 import { contentHandlers } from './contentHandlers'
@@ -70,6 +76,7 @@ export function createMockApi(baseUrl: string): MockApi {
         banks: structuredClone(banks),
         brands: structuredClone(brands),
         callRequests: structuredClone(callRequests),
+        cardTypes: structuredClone(cardTypes),
         communication: { email: true, sms: false },
         contacts: structuredClone(contacts),
         contractedBankAccounts: structuredClone(contractedBankAccounts),
@@ -84,6 +91,8 @@ export function createMockApi(baseUrl: string): MockApi {
             notificationTemplateConfigs
         ),
         notificationTemplates: structuredClone(notificationTemplates),
+        organizationCategories: structuredClone(organizationCategories),
+        organizations: structuredClone(organizations),
         passwordRequired: false,
         permissions: [...employeeProfile.permissions],
         referenceCodes: [...referenceCodes],
@@ -116,6 +125,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...contentHandlers(path, guarded, state),
             ...accessHandlers(path, guarded, state),
             ...ledgerHandlers(path, guarded, state),
+            ...catalogHandlers(path, guarded, state),
             ...templateHandlers(path, guarded, state),
             ...bankHandlers(path, guarded, state),
             ...partyHandlers(path, guarded, state),
