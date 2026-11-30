@@ -58,6 +58,7 @@ import {
 import { bankHandlers, partyHandlers } from './masterHandlers'
 import { metalHandlers } from './metalHandlers'
 import { reportHandlers } from './reportHandlers'
+import { customerFeedbacks } from './supportCustomerFixtures'
 import {
     callRequests,
     contacts,
@@ -88,6 +89,7 @@ export function createMockApi(baseUrl: string): MockApi {
         bankBins: structuredClone(bankBins),
         banks: structuredClone(banks),
         brands: structuredClone(brands),
+        callRequested: false,
         callRequests: structuredClone(callRequests),
         cardTypes: structuredClone(cardTypes),
         communication: { email: true, sms: false },
@@ -98,6 +100,7 @@ export function createMockApi(baseUrl: string): MockApi {
         customerBankCards: structuredClone(bankCards),
         customerCards: structuredClone(cards),
         customerCardTypes: structuredClone(customerCardTypes),
+        customerFeedbacks: structuredClone(customerFeedbacks),
         employees: structuredClone(employees),
         expireDate: FAR_EXPIRE_DATE,
         faqs: structuredClone(faqs),
@@ -138,7 +141,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...employeeHandlers(path, guarded, state),
             ...brandHandlers(path, guarded, state),
             ...instrumentHandlers(path, guarded, state),
-            ...customerHandlers(path, guarded),
+            ...customerHandlers(path, guarded, state),
             ...depositHandlers(path, guarded),
             ...metalHandlers(path, guarded),
             ...communicationHandlers(path, guarded, state),
