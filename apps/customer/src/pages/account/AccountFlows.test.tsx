@@ -104,6 +104,16 @@ describe('account', () => {
         ).toBeTruthy()
     })
 
+    it('sends the account deletion request to the support feedback form', async () => {
+        await open('/profile/account', 'Hesap ayarları')
+
+        expect(
+            screen
+                .getByRole('link', { name: 'Hesap silme talebi oluştur' })
+                .getAttribute('href')
+        ).toBe('/support/feedback/new')
+    })
+
     it('lists the agreements', async () => {
         await open('/profile/agreements', 'Sözleşmeler')
 
