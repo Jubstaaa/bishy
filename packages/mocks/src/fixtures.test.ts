@@ -31,6 +31,7 @@ import {
     zEmployeeRoleGetRoleByIdResponse,
     zEmployeeSmsTemplateGetSmsTemplateByIdResponse,
     zEmployeeTemplateParameterGetTemplateParameterByIdResponse,
+    zEmployeeTransactionGetTransactionsResponse,
     zEmployeeUserGetUserProfileResponse,
     zEmployeeVposApplyGetVposAppliesResponse,
 } from '@bishy/api/schemas'
@@ -57,6 +58,7 @@ import {
     employeeProfile,
     referenceCodes,
 } from './fixtures'
+import { transactions as ledgerTransactions } from './ledgerFixtures'
 import {
     bankBins,
     banks,
@@ -177,6 +179,11 @@ describe('fixtures against the generated response schemas', () => {
             'corporate detail',
             zEmployeeCorporateGetCorporateByIdResponse,
             corporates[0],
+        ],
+        [
+            'transactions',
+            zEmployeeTransactionGetTransactionsResponse,
+            page(ledgerTransactions),
         ],
         ['contacts', zEmployeeContactGetContactsResponse, page(contacts)],
         [

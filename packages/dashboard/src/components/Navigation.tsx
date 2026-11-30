@@ -11,6 +11,7 @@ import { NavLink, useMatch } from 'react-router'
 import { t } from '../copy'
 
 export interface NavItem {
+    badge?: ReactNode
     icon: ReactNode
     label: string
     to: string
@@ -43,7 +44,7 @@ export function Navigation({
 }
 
 export function NavigationLink({
-    item: { icon, label, to },
+    item: { badge, icon, label, to },
     variant = 'sidebar',
 }: {
     item: NavItem
@@ -56,6 +57,7 @@ export function NavigationLink({
                 <NavLink className={BOTTOM_LINK} end={to === '/'} to={to}>
                     {icon}
                     {label}
+                    {badge}
                 </NavLink>
             </li>
         )
@@ -65,6 +67,7 @@ export function NavigationLink({
                 <NavLink end={to === '/'} to={to}>
                     {icon}
                     <span>{label}</span>
+                    {badge}
                 </NavLink>
             </SidebarMenuButton>
         </SidebarMenuItem>

@@ -82,3 +82,18 @@ export const NOTIFICATION_TYPES = [
     { label: t('backoffice.notificationTypes.transferRequest'), value: 7 },
     { label: t('backoffice.notificationTypes.fortuneWheelSpin'), value: 8 },
 ]
+
+export const TRANSACTION_TYPES = [
+    { label: t('backoffice.transactionTypes.none'), value: 0 },
+    { label: t('backoffice.transactionTypes.cancel'), value: 1 },
+    { label: t('backoffice.transactionTypes.withdraw'), value: 2 },
+    { label: t('backoffice.transactionTypes.payment'), value: 3 },
+    { label: t('backoffice.transactionTypes.deposit'), value: 4 },
+    { label: t('backoffice.transactionTypes.cashback'), value: 5 },
+    { label: t('backoffice.transactionTypes.transfer'), value: 6 },
+    { label: t('backoffice.transactionTypes.refund'), value: 7 },
+    { label: t('backoffice.transactionTypes.reward'), value: 8 },
+    { label: t('backoffice.transactionTypes.fee'), value: 9 },
+    { label: t('backoffice.transactionTypes.buy'), value: 10 },
+    { label: t('backoffice.transactionTypes.sell'), value: 11 },
+]

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 
 import {
     CanAccess,
@@ -7,6 +7,7 @@ import {
     useLogout,
     useMenu,
 } from '@refinedev/core'
+import { z } from 'zod'
 
 import type { NavVariant } from '../components/Navigation'
 
@@ -57,14 +58,30 @@ function RefineNavigation({ variant }: { variant: NavVariant }) {
     const { menuItems } = useMenu()
     return (
         <NavigationList variant={variant}>
-            {menuItems.map(({ icon, key, label, name, route }) => (
+            {menuItems.map(({ icon, key, label, meta, name, route }) => (
                 <CanAccess action="list" key={key} resource={name}>
                     <NavigationLink
-                        item={{ icon, label: label ?? name, to: route ?? '/' }}
+                        item={{
+                            badge: badgeOf(meta),
+                            icon,
+                            label: label ?? name,
+                            to: route ?? '/',
+                        }}
                         variant={variant}
                     />
                 </CanAccess>
             ))}
         </NavigationList>
     )
+}
+
+const badgeMetaSchema = z.object({
+    badge: z.custom<ComponentType>(value => typeof value === 'function'),
+})
+
+function badgeOf(meta: unknown): ReactNode {
+    const parsed = badgeMetaSchema.safeParse(meta)
+    if (!parsed.success) return null
+    const Badge = parsed.data.badge
+    return <Badge />
 }

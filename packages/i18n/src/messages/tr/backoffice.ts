@@ -1,10 +1,12 @@
 import { backofficeAccess } from './backofficeAccess'
 import { backofficeContent } from './backofficeContent'
+import { backofficeLedger } from './backofficeLedger'
 import { backofficeMaster } from './backofficeMaster'
 import { backofficeSupport } from './backofficeSupport'
 import { backofficeTemplates } from './backofficeTemplates'
 
 export const backoffice = {
+    ...backofficeLedger,
     ...backofficeMaster,
     ...backofficeSupport,
     ...backofficeAccess,
@@ -162,6 +164,7 @@ export const backoffice = {
         roles: 'Roller',
         smsTemplates: 'SMS şablonları',
         templateParameters: 'Şablon parametreleri',
+        transactions: 'Hesap hareketleri',
         vposApplies: 'VPOS başvuruları',
     },
     userTypes: {

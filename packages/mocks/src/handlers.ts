@@ -29,6 +29,8 @@ import {
     paginate,
     type Path,
 } from './helpers'
+import { transactions } from './ledgerFixtures'
+import { ledgerHandlers } from './ledgerHandlers'
 import {
     bankBins,
     banks,
@@ -92,6 +94,7 @@ export function createMockApi(baseUrl: string): MockApi {
         signedIn: false,
         smsTemplates: structuredClone(smsTemplates),
         templateParameters: structuredClone(templateParameters),
+        transactions: structuredClone(transactions),
         vposApplies: structuredClone(vposApplies),
     })
     const state = initialState()
@@ -112,6 +115,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...supportHandlers(path, guarded, state),
             ...contentHandlers(path, guarded, state),
             ...accessHandlers(path, guarded, state),
+            ...ledgerHandlers(path, guarded, state),
             ...templateHandlers(path, guarded, state),
             ...bankHandlers(path, guarded, state),
             ...partyHandlers(path, guarded, state),

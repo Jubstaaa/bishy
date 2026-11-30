@@ -9,10 +9,12 @@ const DEFAULT_PAGE_SIZE = 20
 
 export function useDataTable<T extends BaseRecord>({
     columns,
+    permanentFilters,
     resource,
 }: {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- TanStack Table types column arrays that mix value types with any
     columns: ColumnDef<T, any>[]
+    permanentFilters?: { field: string; value: string }[]
     resource: string
 }): Pick<
     DataTableProps<T>,
@@ -24,6 +26,12 @@ export function useDataTable<T extends BaseRecord>({
     } = useTable<T>({
         columns,
         refineCoreProps: {
+            filters: {
+                permanent: (permanentFilters ?? []).map(filter => ({
+                    ...filter,
+                    operator: 'eq' as const,
+                })),
+            },
             pagination: { currentPage: 1, pageSize: DEFAULT_PAGE_SIZE },
             resource,
         },

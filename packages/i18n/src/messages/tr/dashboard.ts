@@ -82,6 +82,7 @@ export const dashboard = {
     },
     record: {
         back: 'Listeye dön',
+        backToPrevious: 'Geri dön',
         create: 'Yeni kayıt',
         delete: 'Sil',
         edit: 'Düzenle',

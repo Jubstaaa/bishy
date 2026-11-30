@@ -1,4 +1,4 @@
-import type { HttpHandler } from 'msw'
+import { http, type HttpHandler } from 'msw'
 
 import type { Guarded, Path } from './helpers'
 import type { MockApiState } from './state'
@@ -12,6 +12,21 @@ export function supportHandlers(
 ): HttpHandler[] {
     const common = { guarded, path }
     return [
+        http.get(path('/Employee/Feedbacks/Unresolved/Count'), () =>
+            guarded(
+                () =>
+                    state.feedbacks.filter(row => row.feedbackStatus === 0)
+                        .length
+            )
+        ),
+        http.get(path('/Employee/CallRequests/New/Count'), () =>
+            guarded(
+                () =>
+                    state.callRequests.filter(
+                        row => row.callRequestStatus === 0
+                    ).length
+            )
+        ),
         ...collectionHandlers(
             {
                 ...common,

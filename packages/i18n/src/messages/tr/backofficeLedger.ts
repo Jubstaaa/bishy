@@ -1,0 +1,38 @@
+export const backofficeLedger = {
+    badges: {
+        callRequests: 'Yeni arama talebi',
+        feedbacks: 'Yanıt bekleyen geri bildirim',
+    },
+    transactions: {
+        columns: {
+            amount: 'Tutar',
+                date: 'Tarih',
+            description: 'Açıklama',
+            fee: 'Komisyon',
+            parties: 'Gönderen ve alıcı',
+            receiver: 'Alıcı',
+            receiverBalance: 'Alıcı bakiyesi',
+            sender: 'Gönderen',
+            senderBalance: 'Gönderen bakiyesi',
+            status: 'Durum',
+            type: 'İşlem tipi',
+        },
+        filters: { search: 'Ara', type: 'İşlem tipi' },
+        show: { title: 'İşlem detayı' },
+        title: 'Hesap hareketleri',
+    },
+    transactionTypes: {
+        buy: 'Alım',
+        cancel: 'İptal',
+        cashback: 'Cashback',
+        deposit: 'Para yatırma',
+        fee: 'Komisyon',
+        none: 'Diğer',
+        payment: 'Ödeme',
+        refund: 'İade',
+        reward: 'Ödül',
+        sell: 'Satım',
+        transfer: 'Transfer',
+        withdraw: 'Para çekme',
+    },
+} as const
