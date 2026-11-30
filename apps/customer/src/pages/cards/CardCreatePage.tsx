@@ -5,7 +5,7 @@ import {
     StateMessage,
 } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Skeleton } from '@bishy/ui/kit'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 
@@ -68,7 +68,7 @@ export function CardCreatePage() {
                         </legend>
                         {types.data.items.map(type => (
                             <label
-                                className="grid cursor-pointer grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-xl p-4 ring-1 ring-foreground/10 has-checked:ring-2 has-checked:ring-primary has-focus-visible:ring-2 has-focus-visible:ring-ring"
+                                className="grid cursor-pointer grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-xl p-4 ring-1 ring-ui-secondary has-checked:ring-2 has-checked:ring-brand has-focus-visible:ring-2 has-focus-visible:outline-2 focus-visible:outline-focus-ring"
                                 htmlFor={`card-type-${type.id}`}
                                 key={type.id}>
                                 <input
@@ -83,7 +83,7 @@ export function CardCreatePage() {
                                     value={type.id}
                                 />
                                 <span className="font-medium">{type.name}</span>
-                                <span className="text-sm text-muted-foreground">
+                                <span className="text-sm text-tertiary">
                                     {type.description}
                                 </span>
                             </label>

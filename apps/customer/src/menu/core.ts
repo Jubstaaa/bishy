@@ -1,4 +1,4 @@
-import { Gauge } from 'lucide-react'
+import { Speedometer01 } from '@untitledui/icons'
 
 import type { MenuEntry } from '@/menu/types'
 
@@ -8,7 +8,7 @@ export const coreEntries: MenuEntry[] = [
     {
         areas: ['home', 'menu'],
         description: t('customer.limits.menuDescription'),
-        icon: Gauge,
+        icon: Speedometer01,
         id: 'limits',
         label: t('customer.nav.limits'),
         to: '/limits',

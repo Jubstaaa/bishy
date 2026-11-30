@@ -202,16 +202,26 @@ function CredentialsStep({
                 name="username"
                 size="lg"
             />
-            <InputField
-                autoComplete={fields.password.autoComplete}
-                control={control}
-                inputMode={fields.password.inputMode}
-                label={fields.password.label}
-                name="password"
-                passwordToggle={passwordToggleLabels}
-                size="lg"
-                type="password"
-            />
+            {fields.password.pin ? (
+                <PinInputField
+                    control={control}
+                    kind="pin"
+                    label={fields.password.label}
+                    name="password"
+                    size="lg"
+                />
+            ) : (
+                <InputField
+                    autoComplete={fields.password.autoComplete}
+                    control={control}
+                    inputMode={fields.password.inputMode}
+                    label={fields.password.label}
+                    name="password"
+                    passwordToggle={passwordToggleLabels}
+                    size="lg"
+                    type="password"
+                />
+            )}
             <CheckboxFormField
                 control={control}
                 label={t('dashboard.login.remember')}

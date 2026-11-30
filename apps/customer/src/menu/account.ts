@@ -1,4 +1,4 @@
-import { FileText, MailCheck, UserCog } from 'lucide-react'
+import { File06, Mail01, UsersEdit } from '@untitledui/icons'
 
 import type { MenuEntry } from '@/menu/types'
 
@@ -8,7 +8,7 @@ export const accountEntries: MenuEntry[] = [
     {
         areas: ['menu'],
         description: t('customer.account.hub.menuDescription'),
-        icon: UserCog,
+        icon: UsersEdit,
         id: 'account-settings',
         label: t('customer.account.hub.title'),
         to: '/profile/account',
@@ -16,7 +16,7 @@ export const accountEntries: MenuEntry[] = [
     {
         areas: ['home', 'menu'],
         description: t('customer.verifyEmail.description'),
-        icon: MailCheck,
+        icon: Mail01,
         id: 'verify-email',
         label: t('customer.verifyEmail.title'),
         to: '/profile/verify-email',
@@ -25,7 +25,7 @@ export const accountEntries: MenuEntry[] = [
     {
         areas: ['menu'],
         description: t('customer.account.agreements.menuDescription'),
-        icon: FileText,
+        icon: File06,
         id: 'agreements',
         label: t('customer.account.agreements.title'),
         to: '/profile/agreements',

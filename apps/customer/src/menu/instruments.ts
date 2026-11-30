@@ -1,4 +1,4 @@
-import { CreditCard, Landmark, Wallet } from 'lucide-react'
+import { Bank, CreditCard01, Wallet01 } from '@untitledui/icons'
 
 import type { MenuEntry } from '@/menu/types'
 
@@ -8,7 +8,7 @@ export const instrumentEntries: MenuEntry[] = [
     {
         areas: ['home', 'menu'],
         description: t('customer.cards.menuDescription'),
-        icon: CreditCard,
+        icon: CreditCard01,
         id: 'cards',
         label: t('customer.nav.cards'),
         to: '/cards',
@@ -16,7 +16,7 @@ export const instrumentEntries: MenuEntry[] = [
     {
         areas: ['menu'],
         description: t('customer.bankAccounts.menuDescription'),
-        icon: Landmark,
+        icon: Bank,
         id: 'bank-accounts',
         label: t('customer.bankAccounts.title'),
         to: '/bank-accounts',
@@ -24,7 +24,7 @@ export const instrumentEntries: MenuEntry[] = [
     {
         areas: ['menu'],
         description: t('customer.bankCards.menuDescription'),
-        icon: Wallet,
+        icon: Wallet01,
         id: 'bank-cards',
         label: t('customer.bankCards.title'),
         to: '/bank-cards',

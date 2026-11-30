@@ -1,6 +1,6 @@
 import { StateMessage } from '@bishy/dashboard'
-import { Skeleton } from '@bishy/ui/components/skeleton'
-import { ChevronRight, CreditCard } from 'lucide-react'
+import { Skeleton } from '@bishy/ui/kit'
+import { ChevronRight, CreditCard01 } from '@untitledui/icons'
 import { Link } from 'react-router'
 
 import { maskedNumber, useCards } from '@/cards'
@@ -37,25 +37,25 @@ export function CardsSummary() {
                     {data.items.map(card => (
                         <li key={card.id}>
                             <Link
-                                className="flex items-center gap-3 rounded-2xl bg-surface p-3 ring-1 ring-foreground/10 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                                className="flex items-center gap-3 rounded-2xl bg-ui-primary p-3 ring-1 ring-ui-secondary outline-none transition-colors hover:bg-primary_hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                                 to={`/cards/${card.id}`}>
                                 <span
                                     aria-hidden="true"
-                                    className="grid size-10 shrink-0 place-items-center rounded-full bg-muted">
-                                    <CreditCard size={20} />
+                                    className="grid size-10 shrink-0 place-items-center rounded-full bg-ui-secondary">
+                                    <CreditCard01 size={20} />
                                 </span>
                                 <span className="min-w-0 flex-1">
                                     <span className="block truncate font-medium">
                                         {card.name}
                                     </span>
-                                    <span className="block text-sm tabular-nums text-muted-foreground">
+                                    <span className="block text-sm tabular-nums text-tertiary">
                                         {maskedNumber(card.lastFour)}
                                     </span>
                                 </span>
                                 <CardStatus card={card} />
                                 <ChevronRight
                                     aria-hidden="true"
-                                    className="text-muted-foreground"
+                                    className="text-tertiary"
                                     size={18}
                                 />
                             </Link>
