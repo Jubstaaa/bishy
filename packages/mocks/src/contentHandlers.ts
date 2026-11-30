@@ -3,13 +3,15 @@ import type { HttpHandler } from 'msw'
 import type { Guarded, Path } from './helpers'
 import type { MockApiState } from './state'
 
-import { collectionHandlers, contains, matchesNumber } from './collection'
+import {
+    collectionHandlers,
+    contains,
+    matchesNumber,
+    stampedRecord,
+    withDefaultLanguage,
+} from './collection'
 
 const ALL_OPERATIONS = ['create', 'remove', 'update'] as const
-
-interface Localized {
-    languageCode: string
-}
 
 export function contentHandlers(
     path: Path,
@@ -82,29 +84,4 @@ export function contentHandlers(
             ALL_OPERATIONS
         ),
     ]
-}
-
-function stampedRecord<T extends { localizations: Localized[] }>(
-    body: T,
-    id: string
-) {
-    const stamp = { createDate: new Date().toISOString(), status: 0 }
-    return {
-        ...body,
-        ...stamp,
-        id,
-        localizations: body.localizations.map(item => ({
-            ...item,
-            ...stamp,
-            id: crypto.randomUUID(),
-        })),
-    }
-}
-
-function withDefaultLanguage<T extends Localized>(localizations: T[]): T {
-    const found =
-        localizations.find(item => item.languageCode === 'tr') ??
-        localizations.at(0)
-    if (!found) throw new Error('A record without localizations')
-    return found
 }

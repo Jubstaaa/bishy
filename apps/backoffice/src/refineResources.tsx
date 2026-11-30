@@ -9,8 +9,10 @@ import {
     MessageSquare,
     MessageSquareText,
     PhoneCall,
+    ShieldCheck,
     Smartphone,
     Store,
+    UserCog,
     Users,
 } from 'lucide-react'
 
@@ -127,5 +129,27 @@ export const refineResources: ResourceProps[] = [
         },
         name: 'feedbackTemplates',
         show: '/feedback-templates/show/:id',
+    },
+    {
+        create: '/employees/create',
+        edit: '/employees/edit/:id',
+        list: '/employees',
+        meta: {
+            icon: <UserCog size={ICON_SIZE} />,
+            label: t('backoffice.resources.employees'),
+        },
+        name: 'employees',
+        show: '/employees/show/:id',
+    },
+    {
+        create: '/roles/create',
+        edit: '/roles/edit/:id',
+        list: '/roles',
+        meta: {
+            icon: <ShieldCheck size={ICON_SIZE} />,
+            label: t('backoffice.resources.roles'),
+        },
+        name: 'roles',
+        show: '/roles/show/:id',
     },
 ]

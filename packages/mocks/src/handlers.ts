@@ -4,6 +4,8 @@ import { http, type HttpHandler, HttpResponse } from 'msw'
 
 import type { MockApiState } from './state'
 
+import { employees, roles } from './accessFixtures'
+import { accessHandlers } from './accessHandlers'
 import { notifications } from './brandFixtures'
 import { brandHandlers } from './brandHandlers'
 import { faqs, feedbackTemplates, smsTemplates } from './contentFixtures'
@@ -47,6 +49,7 @@ export function createMockApi(baseUrl: string): MockApi {
         accessExpired: false,
         callRequests: structuredClone(callRequests),
         contacts: structuredClone(contacts),
+        employees: structuredClone(employees),
         faqs: structuredClone(faqs),
         feedbacks: structuredClone(feedbacks),
         feedbackTemplates: structuredClone(feedbackTemplates),
@@ -54,6 +57,7 @@ export function createMockApi(baseUrl: string): MockApi {
         permissions: [...employeeProfile.permissions],
         referenceCodes: [...referenceCodes],
         refreshable: true,
+        roles: structuredClone(roles),
         signedIn: false,
         smsTemplates: structuredClone(smsTemplates),
         vposApplies: structuredClone(vposApplies),
@@ -74,6 +78,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...referenceCodeHandlers(path, state),
             ...supportHandlers(path, guarded, state),
             ...contentHandlers(path, guarded, state),
+            ...accessHandlers(path, guarded, state),
         ],
         reset: () => {
             Object.assign(state, initialState())

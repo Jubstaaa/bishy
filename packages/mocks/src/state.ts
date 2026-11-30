@@ -6,14 +6,18 @@ import type {
     EmployeeGetFeedbackByIdViewModel,
     EmployeeGetFeedbackTemplateByIdViewModel,
     EmployeeGetReferenceCodesViewModel,
+    EmployeeGetRoleByIdViewModel,
     EmployeeGetSmsTemplateByIdViewModel,
     EmployeeGetVposApplyByIdViewModel,
 } from '@bishy/api'
+
+import type { EmployeeRow } from './accessFixtures'
 
 export interface MockApiState {
     accessExpired: boolean
     callRequests: EmployeeGetCallRequestByIdViewModel[]
     contacts: EmployeeGetContactByIdViewModel[]
+    employees: EmployeeRow[]
     faqs: EmployeeGetFaqByIdViewModel[]
     feedbacks: EmployeeGetFeedbackByIdViewModel[]
     feedbackTemplates: EmployeeGetFeedbackTemplateByIdViewModel[]
@@ -21,6 +25,7 @@ export interface MockApiState {
     permissions: string[]
     referenceCodes: EmployeeGetReferenceCodesViewModel[]
     refreshable: boolean
+    roles: EmployeeGetRoleByIdViewModel[]
     signedIn: boolean
     smsTemplates: EmployeeGetSmsTemplateByIdViewModel[]
     vposApplies: EmployeeGetVposApplyByIdViewModel[]
