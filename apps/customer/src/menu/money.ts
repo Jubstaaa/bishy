@@ -1,13 +1,13 @@
 import {
-    Coins,
-    FileText,
-    HandCoins,
-    Landmark,
-    Layers,
-    ReceiptText,
-    Send,
-    Wallet,
-} from 'lucide-react'
+    Bank,
+    Coins01,
+    CoinsHand,
+    File06,
+    LayersThree01,
+    Receipt,
+    Send01,
+    Wallet01,
+} from '@untitledui/icons'
 
 import type { MenuEntry } from '@/menu/types'
 
@@ -17,28 +17,28 @@ import { t } from '@/copy'
 export const moneyEntries: MenuEntry[] = [
     {
         areas: ['home', 'transfers'],
-        icon: Send,
+        icon: Send01,
         id: 'send',
         label: t('customer.send.title'),
         to: '/send',
     },
     {
         areas: ['home', 'transfers'],
-        icon: HandCoins,
+        icon: CoinsHand,
         id: 'requests',
         label: t('customer.requests.title'),
         to: '/requests',
     },
     {
         areas: ['home', 'transfers'],
-        icon: Landmark,
+        icon: Bank,
         id: 'deposit',
         label: t('customer.deposit.title'),
         to: '/deposit',
     },
     {
         areas: ['home', 'transfers'],
-        icon: Wallet,
+        icon: Wallet01,
         id: 'withdraw',
         label: t('customer.withdraw.title'),
         to: '/withdraw',
@@ -46,7 +46,7 @@ export const moneyEntries: MenuEntry[] = [
     {
         areas: ['home', 'menu'],
         description: t('customer.transactions.menuDescription'),
-        icon: ReceiptText,
+        icon: Receipt,
         id: 'transactions',
         label: t('customer.nav.transactions'),
         to: '/transactions',
@@ -54,7 +54,7 @@ export const moneyEntries: MenuEntry[] = [
     {
         areas: ['menu'],
         description: t('customer.accountDetails.menuDescription'),
-        icon: FileText,
+        icon: File06,
         id: 'account-details',
         label: t('customer.accountDetails.title'),
         to: '/account/details',
@@ -62,7 +62,7 @@ export const moneyEntries: MenuEntry[] = [
     {
         areas: ['menu'],
         description: t('customer.accounts.menuDescription'),
-        icon: Layers,
+        icon: LayersThree01,
         id: 'accounts',
         label: t('customer.accounts.title'),
         to: '/accounts',
@@ -70,7 +70,7 @@ export const moneyEntries: MenuEntry[] = [
     {
         areas: ['transfers'],
         description: t('customer.metals.buy.description'),
-        icon: Coins,
+        icon: Coins01,
         id: 'metals-buy',
         label: t('customer.metals.buy.title'),
         to: '/metals/buy',
@@ -80,7 +80,7 @@ export const moneyEntries: MenuEntry[] = [
     {
         areas: ['transfers'],
         description: t('customer.metals.sell.description'),
-        icon: Coins,
+        icon: Coins01,
         id: 'metals-sell',
         label: t('customer.metals.sell.title'),
         to: '/metals/sell',

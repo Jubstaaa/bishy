@@ -1,12 +1,10 @@
 import { PageHeader } from '@bishy/dashboard'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight } from '@untitledui/icons'
 import { Link } from 'react-router'
 
 import { t } from '@/copy'
 import { useMenuEntries } from '@/menu/useMenuEntries'
 import { PageTitle } from '@/shell/PageTitle'
-
-const ICON_SIZE = 22
 
 export function MenuPage() {
     const entries = useMenuEntries('menu')
@@ -21,23 +19,26 @@ export function MenuPage() {
                 {entries.map(({ description, icon: Icon, id, label, to }) => (
                     <li key={id}>
                         <Link
-                            className="flex items-center gap-4 rounded-2xl bg-surface p-4 ring-1 ring-foreground/10 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                            className="flex items-center gap-4 rounded-2xl bg-ui-primary p-4 ring-1 ring-ui-secondary outline-none transition-colors hover:bg-primary_hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                             to={to}>
-                            <span aria-hidden="true" className="text-primary">
-                                <Icon size={ICON_SIZE} />
+                            <span
+                                aria-hidden="true"
+                                className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-solid/10 text-fg-brand-primary">
+                                <Icon className="size-5" />
                             </span>
                             <span className="flex flex-1 flex-col gap-0.5">
-                                <span className="font-medium">{label}</span>
+                                <span className="font-medium text-ui-primary">
+                                    {label}
+                                </span>
                                 {description ? (
-                                    <span className="text-sm text-muted-foreground">
+                                    <span className="text-sm text-tertiary">
                                         {description}
                                     </span>
                                 ) : null}
                             </span>
                             <ChevronRight
                                 aria-hidden="true"
-                                className="text-muted-foreground"
-                                size={ICON_SIZE}
+                                className="size-5 text-fg-quaternary"
                             />
                         </Link>
                     </li>

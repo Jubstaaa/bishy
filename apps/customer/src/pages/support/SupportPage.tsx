@@ -36,13 +36,13 @@ export function SupportPage() {
                 description={t('customer.support.description')}
                 title={t('customer.support.title')}
             />
-            <ul className="flex flex-col divide-y divide-foreground/10 rounded-2xl bg-surface ring-1 ring-foreground/10">
+            <ul className="flex flex-col divide-y divide-foreground/10 rounded-2xl bg-ui-primary ring-1 ring-ui-secondary">
                 {contacts.map(({ href, label, value }) => (
                     <li key={label}>
                         <a
-                            className="flex flex-col gap-0.5 rounded-2xl p-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="flex flex-col gap-0.5 rounded-2xl p-4 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                             href={href}>
-                            <span className="text-sm text-muted-foreground">
+                            <span className="text-sm text-tertiary">
                                 {label}
                             </span>
                             <span className="font-medium">{value}</span>
@@ -51,7 +51,7 @@ export function SupportPage() {
                 ))}
             </ul>
             {active > 0 ? (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-tertiary">
                     {t('customer.support.activeCount', {
                         count: String(active),
                     })}

@@ -71,6 +71,7 @@ export const customerFriends = {
         cameraUnavailable:
             'Kamera açılamadı. QR kodunun fotoğrafını yükleyebilirsin.',
         image: {
+            hint: 'PNG veya JPG fotoğraf',
             label: 'QR fotoğrafı yükle',
             notFound: 'Fotoğrafta QR kodu bulunamadı.',
         },

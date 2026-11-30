@@ -5,8 +5,8 @@ import type {
 import type { ReactNode } from 'react'
 
 import { StateMessage } from '@bishy/dashboard'
-import { Button } from '@bishy/ui/components/button'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Button } from '@bishy/ui/kit'
+import { Skeleton } from '@bishy/ui/kit'
 
 import { t } from '@/copy'
 
@@ -59,11 +59,11 @@ export function PagedList<T extends { id: string }>({
             {hasNextPage ? (
                 <Button
                     className="self-center"
-                    disabled={isFetchingNextPage}
+                    color="secondary"
+                    isDisabled={isFetchingNextPage}
                     onClick={() => {
                         void fetchNextPage()
-                    }}
-                    variant="outline">
+                    }}>
                     {t('customer.friends.loadMore')}
                 </Button>
             ) : null}

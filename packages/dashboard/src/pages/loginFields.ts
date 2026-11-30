@@ -6,7 +6,7 @@ import { t } from '../copy'
 
 export interface LoginFields {
     otp: Omit<LoginField, 'autoComplete'> & { description: string }
-    password: LoginField
+    password: LoginField & { pin?: boolean }
     username: LoginField
 }
 

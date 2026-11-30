@@ -2,7 +2,7 @@ import type {
     CurrencyType,
     CustomerGetCustomerUserByTokenViewModel,
 } from '@bishy/api'
-import type { LucideIcon } from 'lucide-react'
+import type { IconComponent } from '@bishy/ui/kit'
 
 export type MenuArea = 'home' | 'menu' | 'transfers'
 
@@ -14,7 +14,7 @@ export interface MenuContext {
 export interface MenuEntry {
     areas: readonly MenuArea[]
     description?: string
-    icon: LucideIcon
+    icon: IconComponent
     id: string
     label: string
     to: string

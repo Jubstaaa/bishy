@@ -1,6 +1,6 @@
 import { customerFaqGetFaqsForCustomerOptions } from '@bishy/api'
 import { PageHeader, StateMessage } from '@bishy/dashboard'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Skeleton } from '@bishy/ui/kit'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
@@ -36,11 +36,11 @@ export function FaqPage() {
                         .sort((a, b) => a.sequence - b.sequence)
                         .map(item => (
                             <li key={item.id}>
-                                <details className="rounded-2xl bg-surface p-4 ring-1 ring-foreground/10">
+                                <details className="rounded-2xl bg-ui-primary p-4 ring-1 ring-ui-secondary">
                                     <summary className="cursor-pointer font-medium">
                                         {item.question}
                                     </summary>
-                                    <p className="mt-2 text-muted-foreground">
+                                    <p className="mt-2 text-tertiary">
                                         {item.answer}
                                     </p>
                                 </details>

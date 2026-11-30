@@ -9,10 +9,9 @@ import {
     useSignOut,
 } from '@bishy/dashboard'
 import { formatDateTime } from '@bishy/dashboard'
-import { Button } from '@bishy/ui/components/button'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Button, Skeleton } from '@bishy/ui/kit'
 import { useQuery } from '@tanstack/react-query'
-import { LogOut } from 'lucide-react'
+import { LogOut01 } from '@untitledui/icons'
 import { useNavigate } from 'react-router'
 
 import { t } from '@/copy'
@@ -35,8 +34,7 @@ export function ProfilePage() {
                         description={t('customer.profile.logout.description')}
                         onConfirm={signOut}
                         title={t('customer.profile.logout.title')}>
-                        <Button variant="outline">
-                            <LogOut aria-hidden="true" />
+                        <Button color="secondary" iconLeading={LogOut01}>
                             {t('dashboard.shell.logout')}
                         </Button>
                     </ConfirmDialog>
@@ -111,10 +109,10 @@ export function ProfilePage() {
             <LinkButton to="/faq">{t('customer.faq.title')}</LinkButton>
             <Button
                 className="self-start"
+                color="secondary"
                 onClick={() => {
                     void navigate('/', { state: { tour: true } })
-                }}
-                variant="outline">
+                }}>
                 {t('customer.tour.restart')}
             </Button>
             <PasswordForm kind="pin" />
