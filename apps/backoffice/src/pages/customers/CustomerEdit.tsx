@@ -19,14 +19,13 @@ export function CustomerEdit() {
     const {
         control,
         handleSubmit,
-        refineCore: { formLoading, mutation, onFinish, query },
+        refineCore: { formLoading, onFinish, query },
     } = useForm<BaseRecord, HttpError, Values>({
         refineCoreProps: { redirect: 'show', resource: 'customers' },
         resolver: zodResolver(zEmployeeUpdateCustomerModel),
     })
     return (
         <FormPage
-            errorMessage={mutation.error?.message}
             isLoading={query?.isLoading ?? false}
             isPending={formLoading}
             onSubmit={handleSubmit(onFinish)}

@@ -1,6 +1,6 @@
 import type { ReactNode, SubmitEvent } from 'react'
 
-import { Alert, Skeleton } from '@heroui/react'
+import { Skeleton } from '@heroui/react'
 import { useBack } from '@refinedev/core'
 
 import { PageHeader } from '../components/PageHeader'
@@ -8,14 +8,12 @@ import { FormActions } from './FormActions'
 
 export function FormPage({
     children,
-    errorMessage,
     isLoading,
     isPending,
     onSubmit,
     title,
 }: {
     children: ReactNode
-    errorMessage?: string
     isLoading: boolean
     isPending: boolean
     onSubmit: (event: SubmitEvent<HTMLFormElement>) => Promise<unknown>
@@ -34,15 +32,6 @@ export function FormPage({
                     onSubmit={event => {
                         onSubmit(event).catch(() => undefined)
                     }}>
-                    {errorMessage ? (
-                        <Alert status="danger">
-                            <Alert.Content>
-                                <Alert.Description>
-                                    {errorMessage}
-                                </Alert.Description>
-                            </Alert.Content>
-                        </Alert>
-                    ) : null}
                     {children}
                     <FormActions isPending={isPending} onCancel={back} />
                 </form>

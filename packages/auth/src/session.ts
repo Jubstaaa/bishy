@@ -9,6 +9,7 @@ import { z } from 'zod'
 
 import { configureCookieClient } from './cookieClient'
 import { getDeviceId } from './deviceId'
+import { ApiError } from './errors'
 import { retryOnceAfterRefresh } from './refresh'
 
 export const USER_TYPES = {
@@ -57,6 +58,8 @@ export function createCookieSession({
         'User-Type': USER_TYPES[userType],
     })
 
+    const postLogout = () => client.post({ url: `${COOKIE_PATH}/Logout` })
+
     const refresh = async (): Promise<void> => {
         await client.post({
             body: {},
@@ -81,7 +84,19 @@ export function createCookieSession({
             disposeClient()
         },
         logout: async () => {
-            await client.post({ url: `${COOKIE_PATH}/Logout` })
+            try {
+                await postLogout()
+                return
+            } catch (error) {
+                if (!hasStatus(error, [401])) throw error
+            }
+            try {
+                await refresh()
+            } catch (error) {
+                if (hasStatus(error, [401, 403])) return
+                throw error
+            }
+            await postLogout()
         },
         startLogin: async body => {
             const { data } = await authLogin({
@@ -92,4 +107,8 @@ export function createCookieSession({
             return cookieTokenSchema.parse(data)
         },
     }
+}
+
+function hasStatus(error: unknown, statuses: number[]): boolean {
+    return error instanceof ApiError && statuses.includes(error.status)
 }

@@ -1,5 +1,6 @@
 import {
     createI18nProvider,
+    createNotificationProvider,
     DashboardLayout,
     DashboardProviders,
 } from '@bishy/dashboard'
@@ -20,6 +21,8 @@ import { refineResources } from '@/refineResources'
 import { resourceRoutes } from '@/routes'
 import { LOGIN_PATH, type Services } from '@/services'
 
+const notificationProvider = createNotificationProvider()
+
 const i18nProvider = createI18nProvider(
     Object.fromEntries(
         refineResources.map(({ meta, name }) => [
@@ -38,6 +41,7 @@ export function App({ services }: { services: Services }) {
                     authProvider={services.authProvider}
                     dataProvider={services.dataProvider}
                     i18nProvider={i18nProvider}
+                    notificationProvider={notificationProvider}
                     options={{
                         reactQuery: { clientConfig: services.queryClient },
                         syncWithLocation: true,

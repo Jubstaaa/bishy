@@ -1,9 +1,10 @@
 import { OTP_CODE, WRONG_PASSWORD } from '@bishy/mocks'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
 
-import { useMockedApp } from '@/testing'
+import { API_URL, useMockedApp } from '@/testing'
 
 describe('login', () => {
     const app = useMockedApp()
@@ -79,5 +80,28 @@ describe('login', () => {
             })
         ).toBeTruthy()
         expect(app.mock.state.signedIn).toBe(false)
+    })
+
+    it('stays on the page and shows an error when the sign out fails', async () => {
+        app.server.use(
+            http.post(
+                `${API_URL}/Auth/Cookie/Logout`,
+                () => new HttpResponse(null, { status: 500 })
+            )
+        )
+        app.mock.state.signedIn = true
+        app.open('/')
+        await userEvent.click(
+            await screen.findByRole('button', { name: 'Kullanıcı menüsü' })
+        )
+        await userEvent.click(
+            await screen.findByRole('menuitem', { name: 'Çıkış yap' })
+        )
+
+        expect(
+            await screen.findByText('Çıkış yapılamadı, lütfen tekrar deneyin.')
+        ).toBeTruthy()
+        expect(window.location.pathname).toBe('/')
+        expect(app.mock.state.signedIn).toBe(true)
     })
 })

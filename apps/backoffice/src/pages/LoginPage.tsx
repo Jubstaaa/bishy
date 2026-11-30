@@ -99,15 +99,7 @@ function CodeStep({
             onSubmit={event => {
                 void handleSubmit(({ otpCode }) => {
                     onError(undefined)
-                    login(
-                        { otpCode, password: credentials.password },
-                        {
-                            onSuccess: result => {
-                                if (!result.success)
-                                    onError(result.error?.message)
-                            },
-                        }
-                    )
+                    login({ otpCode, password: credentials.password })
                 })(event)
             }}>
             <TextFormField

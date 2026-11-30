@@ -1,4 +1,5 @@
 import { about } from './about'
+import { auth } from './auth'
 import { backoffice } from './backoffice'
 import { cashback } from './cashback'
 import { dashboard } from './dashboard'
@@ -8,6 +9,7 @@ import { vpos } from './vpos'
 
 export const tr = {
     about,
+    auth,
     backoffice,
     blog: {
         description:

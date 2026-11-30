@@ -24,7 +24,7 @@ export function ReferenceCodeCreate() {
     const {
         control,
         handleSubmit,
-        refineCore: { formLoading, mutation, onFinish },
+        refineCore: { formLoading, onFinish },
     } = useForm<BaseRecord, HttpError, Values>({
         defaultValues: { userType: 0 },
         refineCoreProps: { redirect: 'list', resource: 'referenceCodes' },
@@ -37,7 +37,6 @@ export function ReferenceCodeCreate() {
     })
     return (
         <FormPage
-            errorMessage={mutation.error?.message}
             isLoading={false}
             isPending={formLoading}
             onSubmit={handleSubmit(onFinish)}

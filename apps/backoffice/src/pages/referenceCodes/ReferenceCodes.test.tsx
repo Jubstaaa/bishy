@@ -57,7 +57,9 @@ describe('reference codes', () => {
         await userEvent.click(
             await screen.findByRole('button', { name: 'Sil' })
         )
-        const dialog = await screen.findByRole('alertdialog')
+        const dialog = await screen.findByRole('alertdialog', {
+            name: 'Kaydı silmek istiyor musun?',
+        })
         await userEvent.click(
             within(dialog).getByRole('button', { name: 'Sil' })
         )

@@ -6,8 +6,11 @@ import type {
     QueryKey,
 } from '@tanstack/react-query'
 
+import { getTranslator } from '@bishy/i18n'
+
 import type { CookieSession } from './session'
 
+const t = getTranslator()
 const PROFILE_STALE_MS = 60_000
 
 export interface CookieAuthProviderOptions<TProfile, TKey extends QueryKey> {
@@ -68,7 +71,17 @@ export function createCookieAuthProvider<TProfile, TKey extends QueryKey>({
             }
         },
         logout: async () => {
-            await session.logout().catch(() => undefined)
+            try {
+                await session.logout()
+            } catch {
+                return {
+                    error: {
+                        message: t('auth.logoutFailed.description'),
+                        name: t('auth.logoutFailed.title'),
+                    },
+                    success: false,
+                }
+            }
             queryClient.clear()
             return { redirectTo: loginPath, success: true }
         },

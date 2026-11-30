@@ -156,6 +156,7 @@ The web app has no server code, so the backend project has to do what the remove
 - CORS: allow the origins `https://test.bishy.com.tr` and `https://bishy.com.tr` on `POST /Common/Contacts` and `POST /Common/VposApplies`, including the preflight (`Content-Type` and `Accept-Language` request headers). This is backend configuration, not code of this repository.
 - Turnstile: verify a token on the contact and Sanal POS endpoints through Cloudflare siteverify. The widgets `bishy-web-dev` and `bishy-web` exist in the bishy Cloudflare account and their site keys are in the Cloudflare dashboard. The web app adds the widget back, with a `turnstileToken` in the request body, once the backend accepts it.
 - Rate limiting: limit requests per IP on those two endpoints and answer `429` when the limit is hit; the forms show a "too many attempts" message for it.
+- Logout (backoffice and later apps): `POST /Auth/Cookie/Logout` must clear both cookies (`Max-Age=0`, same names, paths and attributes) even when the access token has expired, accepting the refresh cookie instead. The HttpOnly cookies cannot be removed by the client, so the app treats a logout as done only when the server confirms it (or when the refresh is refused too); any other failure keeps the user signed in with an error toast.
 - Errors: `400` and `422` make the forms ask the visitor to check their details (the generated `ErrorResponse` carries a single `error` string, so no field level errors are mapped); any other failure shows a "try again later" message.
 
 ## Deployment

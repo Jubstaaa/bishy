@@ -20,14 +20,13 @@ export function ReferenceCodeEdit() {
     const {
         control,
         handleSubmit,
-        refineCore: { formLoading, mutation, onFinish, query },
+        refineCore: { formLoading, onFinish, query },
     } = useForm<BaseRecord, HttpError, Values>({
         refineCoreProps: { redirect: 'show', resource: 'referenceCodes' },
         resolver: zodResolver(zEmployeeUpdateReferenceCodeModel),
     })
     return (
         <FormPage
-            errorMessage={mutation.error?.message}
             isLoading={query?.isLoading ?? false}
             isPending={formLoading}
             onSubmit={handleSubmit(onFinish)}

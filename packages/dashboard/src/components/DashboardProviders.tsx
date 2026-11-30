@@ -1,3 +1,4 @@
+import { Toast } from '@heroui/react'
 import { type ReactNode, useLayoutEffect } from 'react'
 import { I18nProvider } from 'react-aria-components'
 
@@ -14,5 +15,10 @@ export function DashboardProviders({ children }: { children: ReactNode }) {
         root.dataset.theme = theme
         root.style.colorScheme = theme
     }, [theme])
-    return <I18nProvider locale={LOCALE}>{children}</I18nProvider>
+    return (
+        <I18nProvider locale={LOCALE}>
+            {children}
+            <Toast.Provider />
+        </I18nProvider>
+    )
 }
