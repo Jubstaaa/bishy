@@ -1,4 +1,5 @@
 import { formatAmount, LinkButton, PageHeader } from '@bishy/dashboard'
+import { apiErrorMessage } from '@bishy/dashboard/kit'
 import { Alert, AlertDescription } from '@bishy/ui/components/alert'
 import { useQueryClient } from '@tanstack/react-query'
 import { CircleCheck } from 'lucide-react'
@@ -83,7 +84,7 @@ export function MoneyFlow({
                             setError(null)
                             setStage({ kind: 'review', review })
                         } catch (failure) {
-                            setError(messageOf(failure))
+                            setError(apiErrorMessage(failure))
                         }
                     }}
                     withNote={withNote}
@@ -104,7 +105,9 @@ export function MoneyFlow({
                             else
                                 setStage({ kind: 'done', review: stage.review })
                         } catch (failure) {
-                            setError(messageOf(failure))
+                            setError(
+                                apiErrorMessage(failure, { moneyFlow: true })
+                            )
                         }
                     }}
                     review={stage.review}>
@@ -149,8 +152,4 @@ function DoneStep({
             </div>
         </div>
     )
-}
-
-function messageOf(error: unknown): string {
-    return error instanceof Error ? error.message : t('customer.money.error')
 }

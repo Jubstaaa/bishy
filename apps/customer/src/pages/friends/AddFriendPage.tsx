@@ -6,6 +6,7 @@ import {
     SelectFormField,
     TextFormField,
 } from '@bishy/dashboard'
+import { apiErrorMessage } from '@bishy/dashboard/kit'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useForm, useWatch } from 'react-hook-form'
@@ -24,7 +25,10 @@ import { PageTitle } from '@/shell/PageTitle'
 export function AddFriendPage() {
     const navigate = useNavigate()
     const queryClient = useQueryClient()
-    const create = useMutation(customerFriendCreateFriendMutation())
+    const create = useMutation({
+        ...customerFriendCreateFriendMutation(),
+        meta: { silent: true },
+    })
     const { control, formState, handleSubmit, setValue } =
         useForm<FriendValues>({
             defaultValues: { method: 'accountCode', value: '' },
@@ -55,10 +59,7 @@ export function AddFriendPage() {
                             await navigate('/friends')
                         } catch (error) {
                             notify({
-                                message:
-                                    error instanceof Error
-                                        ? error.message
-                                        : t('customer.money.error'),
+                                message: apiErrorMessage(error),
                                 type: 'error',
                             })
                         }
