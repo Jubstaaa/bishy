@@ -5,17 +5,14 @@ import type {
     HttpError,
 } from '@refinedev/core'
 
-import { z } from 'zod'
-
 import type {
     ListOperation,
     ResourceDefinition,
     ResourceMap,
 } from './resources'
 
+import { classifyError } from '../errors/classifyError'
 import { listQuery } from './listQuery'
-
-const statusSchema = z.object({ status: z.number() })
 
 class ResourceError extends Error implements HttpError {
     readonly statusCode: number
@@ -122,10 +119,7 @@ async function run<T extends { data: BaseRecord | BaseRecord[] }>(
     }
 }
 
-function toHttpError(error: unknown): ResourceError {
-    const status = statusSchema.safeParse(error)
-    return new ResourceError(
-        error instanceof Error ? error.message : 'Request failed',
-        status.success ? status.data.status : 500
-    )
+function toHttpError(error: unknown): unknown {
+    const { kind, message, status } = classifyError(error)
+    return kind === 'unknown' ? error : new ResourceError(message, status)
 }

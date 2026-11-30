@@ -2,6 +2,7 @@ import { Toaster } from '@bishy/ui/components/sonner'
 import { TooltipProvider } from '@bishy/ui/components/tooltip'
 import { type ReactNode, useLayoutEffect } from 'react'
 
+import { OfflineBanner } from './OfflineBanner'
 import { useTheme } from './theme'
 
 export function DashboardProviders({ children }: { children: ReactNode }) {
@@ -15,6 +16,7 @@ export function DashboardProviders({ children }: { children: ReactNode }) {
     }, [theme])
     return (
         <TooltipProvider>
+            <OfflineBanner />
             {children}
             <Toaster closeButton={false} richColors theme={theme} />
         </TooltipProvider>

@@ -13,10 +13,10 @@ import {
     type Identity,
     type UserType,
 } from '@bishy/auth'
-import { QueryClient as Client } from '@tanstack/react-query'
 
 import type { ResourceMap } from '../refine/resources'
 
+import { createQueryClient } from '../errors/createQueryClient'
 import { createAccessControlProvider } from '../refine/accessControl'
 import { createResourceDataProvider } from '../refine/dataProvider'
 import { LOGIN_PATH } from '../session/paths'
@@ -92,11 +92,7 @@ export function createSessionServices({
     apiUrl: string
     userType: UserType
 }): SessionServices {
-    const queryClient = new Client({
-        defaultOptions: {
-            queries: { refetchOnWindowFocus: false, retry: false },
-        },
-    })
+    const queryClient = createQueryClient()
     const session = createCookieSession({
         baseUrl: apiUrl,
         onSessionEnded: () => {
