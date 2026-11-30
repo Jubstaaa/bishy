@@ -3,6 +3,7 @@ import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
+import { AccountCodeMissing } from '@/friends/AccountCodeMissing'
 import { transferUrl } from '@/friends/appLinks'
 import { QrCard } from '@/friends/QrCard'
 import { profileQuery } from '@/profileQuery'
@@ -24,7 +25,7 @@ export function MyQrPage() {
                         void refetch()
                     }}
                 />
-            ) : data ? (
+            ) : data?.accountCode ? (
                 <QrCard
                     copied={t('customer.qr.mine.copied')}
                     copy={t('customer.qr.mine.copy')}
@@ -37,6 +38,8 @@ export function MyQrPage() {
                     })}
                     url={transferUrl(data.accountCode)}
                 />
+            ) : data ? (
+                <AccountCodeMissing />
             ) : (
                 <Skeleton
                     aria-busy="true"

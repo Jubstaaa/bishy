@@ -84,8 +84,11 @@ export function collectionHandlers<T extends Row>(
     return handlers
 }
 
-export function contains(value: string, query: null | string): boolean {
-    return value.toLowerCase().includes((query ?? '').toLowerCase())
+export function contains(
+    value: null | string | undefined,
+    query: null | string
+): boolean {
+    return (value ?? '').toLowerCase().includes((query ?? '').toLowerCase())
 }
 
 export function matchesBoolean(value: boolean, query: null | string): boolean {

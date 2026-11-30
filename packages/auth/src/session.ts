@@ -40,7 +40,8 @@ const cookieTokenSchema = z.object({
     type: z.number(),
     unauthorizedAttempts: z
         .array(z.object({ date: z.string(), operatingSystem: z.string() }))
-        .default([]),
+        .nullish()
+        .transform(attempts => attempts ?? []),
 })
 
 export type CookieToken = z.infer<typeof cookieTokenSchema>
