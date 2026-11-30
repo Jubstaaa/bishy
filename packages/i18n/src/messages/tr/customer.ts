@@ -27,14 +27,6 @@ export const customer = {
         title: 'Kartlarım',
         type: { physical: 'Fiziksel kart', virtual: 'Sanal kart' },
     },
-    communication: {
-        description: 'Bishy sana hangi kanaldan ulaşsın.',
-        email: 'E-posta ile bilgilendirme',
-        error: 'İletişim tercihlerin yüklenemedi.',
-        saved: 'Tercihin kaydedildi.',
-        sms: 'SMS ile bilgilendirme',
-        title: 'İletişim tercihleri',
-    },
     cashback: {
         description: 'Şu an geçerli olan kampanyalar.',
         empty: {
@@ -46,6 +38,14 @@ export const customer = {
         terms: 'Kampanya koşulları',
         title: 'Kampanyalar',
         until: '{date} tarihine kadar',
+    },
+    communication: {
+        description: 'Bishy sana hangi kanaldan ulaşsın.',
+        email: 'E-posta ile bilgilendirme',
+        error: 'İletişim tercihlerin yüklenemedi.',
+        saved: 'Tercihin kaydedildi.',
+        sms: 'SMS ile bilgilendirme',
+        title: 'İletişim tercihleri',
     },
     faq: {
         description: 'Sık sorulan sorular ve cevapları.',

@@ -8,8 +8,8 @@ import {
     customerAccounts,
     customerProfile,
     DEFAULT_ACCOUNT_ID,
-    receiptOf,
     faqs,
+    receiptOf,
     transactions,
 } from './customerFixtures'
 import { type Guarded, notFound, pageOf, type Path } from './helpers'

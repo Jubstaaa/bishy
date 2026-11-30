@@ -72,7 +72,6 @@ export function App({ services }: { services: Services }) {
                                     element={<NotificationsPage />}
                                     path="/notifications"
                                 />
-                                />
                                 <Route
                                     element={<CashbackPage />}
                                     path="/cashback"

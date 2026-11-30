@@ -4,8 +4,8 @@ import type {
     CustomerGetCardByIdForCustomerViewModel,
     CustomerGetCashbacksForCustomerViewModel,
     CustomerGetCustomerUserByTokenViewModel,
-    CustomerGetTransactionReceiptByIdForCustomerViewModel,
     CustomerGetFaqsForCustomerViewModel,
+    CustomerGetTransactionReceiptByIdForCustomerViewModel,
     CustomerGetTransactionsForCustomerViewModel,
     TransactionType,
 } from '@bishy/api'
