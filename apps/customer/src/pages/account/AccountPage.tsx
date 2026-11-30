@@ -1,11 +1,7 @@
 import { LinkButton, PageHeader } from '@bishy/dashboard'
-import { Button } from '@bishy/ui/components/button'
 
 import { t } from '@/copy'
-import { landingUrl } from '@/landing'
 import { PageTitle } from '@/shell/PageTitle'
-
-const DELETE_ACCOUNT_PATH = '/tr/auth/delete-account'
 
 export function AccountPage() {
     return (
@@ -24,15 +20,9 @@ export function AccountPage() {
                 <LinkButton to="/profile/agreements">
                     {t('customer.account.agreements.title')}
                 </LinkButton>
-                <Button asChild variant="outline">
-                    <a
-                        href={landingUrl(DELETE_ACCOUNT_PATH)}
-                        rel="noreferrer"
-                        target="_blank">
-                        {t('customer.account.deleteAccount.title')}{' '}
-                        {t('customer.account.agreements.opensInNewTab')}
-                    </a>
-                </Button>
+                <LinkButton to="/support/feedback/new">
+                    {t('customer.account.deleteAccount.title')}
+                </LinkButton>
                 <p className="text-sm text-muted-foreground">
                     {t('customer.account.deleteAccount.description')}
                 </p>

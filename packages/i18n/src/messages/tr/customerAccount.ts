@@ -15,8 +15,9 @@ export const customerAccount = {
             title: 'Sözleşmeler',
         },
         deleteAccount: {
-            description: 'Hesabını kalıcı olarak silebilirsin.',
-            title: 'Hesabı sil',
+            description:
+                'Hesap silme talebini destek merkezi üzerinden oluşturabilirsin.',
+            title: 'Hesap silme talebi oluştur',
         },
         hub: {
             changeEmail: 'E-posta adresini değiştir',
