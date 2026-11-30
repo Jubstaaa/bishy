@@ -49,6 +49,7 @@ export interface MockApiState {
     faqs: EmployeeGetFaqByIdViewModel[]
     feedbacks: EmployeeGetFeedbackByIdViewModel[]
     feedbackTemplates: EmployeeGetFeedbackTemplateByIdViewModel[]
+    lineUnblocked: boolean
     notifications: CommonGetNotificationsViewModel[]
     notificationTemplateConfigs: EmployeeGetNotificationTemplateConfigByIdViewModel[]
     notificationTemplates: EmployeeGetNotificationTemplateByIdViewModel[]
