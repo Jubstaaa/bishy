@@ -1,7 +1,11 @@
 import type {
     CommonGetNotificationsViewModel,
+    EmployeeGetBankByIdViewModel,
+    EmployeeGetBrandByIdViewModel,
     EmployeeGetCallRequestByIdViewModel,
     EmployeeGetContactByIdViewModel,
+    EmployeeGetContractedBankAccountByIdViewModel,
+    EmployeeGetCorporateByIdViewModel,
     EmployeeGetFaqByIdViewModel,
     EmployeeGetFeedbackByIdViewModel,
     EmployeeGetFeedbackTemplateByIdViewModel,
@@ -15,11 +19,17 @@ import type {
 } from '@bishy/api'
 
 import type { EmployeeRow } from './accessFixtures'
+import type { BankBinRow } from './masterFixtures'
 
 export interface MockApiState {
     accessExpired: boolean
+    bankBins: BankBinRow[]
+    banks: EmployeeGetBankByIdViewModel[]
+    brands: EmployeeGetBrandByIdViewModel[]
     callRequests: EmployeeGetCallRequestByIdViewModel[]
     contacts: EmployeeGetContactByIdViewModel[]
+    contractedBankAccounts: EmployeeGetContractedBankAccountByIdViewModel[]
+    corporates: EmployeeGetCorporateByIdViewModel[]
     employees: EmployeeRow[]
     faqs: EmployeeGetFaqByIdViewModel[]
     feedbacks: EmployeeGetFeedbackByIdViewModel[]

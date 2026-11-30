@@ -9,8 +9,13 @@ import {
     zCustomerTransactionGetTransactionsResponse,
     zCustomerUserGetUserProfileResponse,
     zEmployeeAccountGetAccountsResponse,
+    zEmployeeBankBinGetBankBinByIdResponse,
+    zEmployeeBankGetBankByIdResponse,
+    zEmployeeBrandGetBrandByIdResponse,
     zEmployeeCallRequestGetCallRequestsResponse,
     zEmployeeContactGetContactsResponse,
+    zEmployeeContractedBankAccountGetContractedBankAccountByIdResponse,
+    zEmployeeCorporateGetCorporateByIdResponse,
     zEmployeeCurrencyGetCurrenciesResponse,
     zEmployeeCustomerGetCustomerByIdResponse,
     zEmployeeCustomerGetCustomersResponse,
@@ -52,6 +57,13 @@ import {
     employeeProfile,
     referenceCodes,
 } from './fixtures'
+import {
+    bankBins,
+    banks,
+    brands,
+    contractedBankAccounts,
+    corporates,
+} from './masterFixtures'
 import {
     callRequests,
     contacts,
@@ -148,6 +160,23 @@ describe('fixtures against the generated response schemas', () => {
             'notification template detail',
             zEmployeeNotificationTemplateGetNotificationTemplateByIdResponse,
             notificationTemplates[0],
+        ],
+        ['bank detail', zEmployeeBankGetBankByIdResponse, banks[0]],
+        [
+            'bank BIN detail',
+            zEmployeeBankBinGetBankBinByIdResponse,
+            bankBins[0],
+        ],
+        [
+            'contracted account detail',
+            zEmployeeContractedBankAccountGetContractedBankAccountByIdResponse,
+            contractedBankAccounts[0],
+        ],
+        ['brand detail', zEmployeeBrandGetBrandByIdResponse, brands[0]],
+        [
+            'corporate detail',
+            zEmployeeCorporateGetCorporateByIdResponse,
+            corporates[0],
         ],
         ['contacts', zEmployeeContactGetContactsResponse, page(contacts)],
         [

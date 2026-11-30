@@ -29,6 +29,14 @@ import {
     type Path,
 } from './helpers'
 import {
+    bankBins,
+    banks,
+    brands,
+    contractedBankAccounts,
+    corporates,
+} from './masterFixtures'
+import { bankHandlers, partyHandlers } from './masterHandlers'
+import {
     callRequests,
     contacts,
     feedbacks,
@@ -53,8 +61,13 @@ export interface MockApi {
 export function createMockApi(baseUrl: string): MockApi {
     const initialState = (): MockApiState => ({
         accessExpired: false,
+        bankBins: structuredClone(bankBins),
+        banks: structuredClone(banks),
+        brands: structuredClone(brands),
         callRequests: structuredClone(callRequests),
         contacts: structuredClone(contacts),
+        contractedBankAccounts: structuredClone(contractedBankAccounts),
+        corporates: structuredClone(corporates),
         employees: structuredClone(employees),
         faqs: structuredClone(faqs),
         feedbacks: structuredClone(feedbacks),
@@ -91,6 +104,8 @@ export function createMockApi(baseUrl: string): MockApi {
             ...contentHandlers(path, guarded, state),
             ...accessHandlers(path, guarded, state),
             ...templateHandlers(path, guarded, state),
+            ...bankHandlers(path, guarded, state),
+            ...partyHandlers(path, guarded, state),
         ],
         reset: () => {
             Object.assign(state, initialState())

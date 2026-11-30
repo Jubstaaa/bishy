@@ -1,9 +1,11 @@
 import { backofficeAccess } from './backofficeAccess'
 import { backofficeContent } from './backofficeContent'
+import { backofficeMaster } from './backofficeMaster'
 import { backofficeSupport } from './backofficeSupport'
 import { backofficeTemplates } from './backofficeTemplates'
 
 export const backoffice = {
+    ...backofficeMaster,
     ...backofficeSupport,
     ...backofficeAccess,
     ...backofficeContent,
@@ -141,8 +143,13 @@ export const backoffice = {
     },
     resources: {
         accounts: 'Hesaplar',
+        bankBins: "Banka BIN'leri",
+        banks: 'Bankalar',
+        brands: 'Markalar',
         callRequests: 'Arama talepleri',
         contacts: 'İletişim mesajları',
+        contractedBankAccounts: 'Anlaşmalı banka hesapları',
+        corporates: 'Kurumsal hesaplar',
         customers: 'Müşteriler',
         dashboard: 'Genel bakış',
         employees: 'Çalışanlar',
