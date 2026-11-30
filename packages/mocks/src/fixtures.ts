@@ -8,6 +8,8 @@ import type {
     EmployeeGetReferenceCodesViewModel,
 } from '@bishy/api'
 
+import { APP_CONTENT_PERMISSIONS } from './appContentPermissions'
+
 export const OTP_CODE = '123456'
 export const WRONG_PASSWORD = 'wrong'
 export const WRONG_PIN = '000000'
@@ -31,6 +33,7 @@ export const employeeProfile: EmployeeGetEmployeeUserByTokenViewModel = {
     imageUrl: EMPTY_IMAGE,
     name: 'Ayşe',
     permissions: [
+        ...APP_CONTENT_PERMISSIONS,
         'DisplayDashboardReports',
         'DisplayCustomer',
         'DisplayCustomerDetail',
