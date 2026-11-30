@@ -11,6 +11,7 @@ export function createAccessControlProvider(
             if (!resource) return { can: true }
             const required =
                 resources[resource]?.permissions?.[action as Action]
+            if (required === true) return { can: true }
             if (!required) return { can: false }
             const granted = await getPermissions()
             return { can: Array.isArray(granted) && granted.includes(required) }

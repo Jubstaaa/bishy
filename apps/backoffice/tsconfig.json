@@ -12,5 +12,5 @@
         "paths": { "@/*": ["./src/*"] },
         "types": ["bun", "node", "vite/client", "vitest/globals"]
     },
-    "include": ["src", "plugins", "scripts", "*.ts"]
+    "include": ["src", "scripts", "*.ts"]
 }

@@ -1,4 +1,3 @@
-import { TextFormField } from '@bishy/dashboard'
 import { Alert, Button, Card } from '@heroui/react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useLogin } from '@refinedev/core'
@@ -6,7 +5,8 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
-import { t } from '@/copy'
+import { t } from '../copy'
+import { TextFormField } from '../form/fields'
 
 interface Credentials {
     password: string
@@ -14,18 +14,22 @@ interface Credentials {
 }
 
 const credentialsSchema = z.object({
-    password: z.string().min(1, t('backoffice.login.required')),
-    username: z.string().min(1, t('backoffice.login.required')),
+    password: z.string().min(1, t('dashboard.login.required')),
+    username: z.string().min(1, t('dashboard.login.required')),
 })
 
 const codeSchema = z.object({
-    otpCode: z.string().min(1, t('backoffice.login.required')),
+    otpCode: z.string().min(1, t('dashboard.login.required')),
 })
 
 export function LoginPage({
+    description,
     startLogin,
+    title,
 }: {
+    description: string
     startLogin: (credentials: Credentials) => Promise<unknown>
+    title: string
 }) {
     const [credentials, setCredentials] = useState<Credentials>()
     const [error, setError] = useState<string>()
@@ -34,18 +38,12 @@ export function LoginPage({
             <Card className="w-full max-w-sm">
                 <Card.Header>
                     <h1 className="text-lg font-semibold">
-                        {t(
-                            credentials
-                                ? 'backoffice.login.otpTitle'
-                                : 'backoffice.login.title'
-                        )}
+                        {credentials ? t('dashboard.login.otpTitle') : title}
                     </h1>
                     <Card.Description>
-                        {t(
-                            credentials
-                                ? 'backoffice.login.otpDescription'
-                                : 'backoffice.login.description'
-                        )}
+                        {credentials
+                            ? t('dashboard.login.otpDescription')
+                            : description}
                     </Card.Description>
                 </Card.Header>
                 <Card.Content className="flex flex-col gap-4">
@@ -105,16 +103,16 @@ function CodeStep({
             <TextFormField
                 control={control}
                 inputMode="decimal"
-                label={t('backoffice.login.otpCode')}
+                label={t('dashboard.login.otpCode')}
                 name="otpCode"
                 variant="secondary"
             />
             <div className="flex gap-2">
                 <Button isPending={formState.isSubmitting} type="submit">
-                    {t('backoffice.login.verify')}
+                    {t('dashboard.login.verify')}
                 </Button>
                 <Button onPress={onBack} variant="tertiary">
-                    {t('backoffice.login.back')}
+                    {t('dashboard.login.back')}
                 </Button>
             </div>
         </form>
@@ -152,19 +150,19 @@ function CredentialsStep({
             <TextFormField
                 control={control}
                 inputMode="email"
-                label={t('backoffice.login.username')}
+                label={t('dashboard.login.username')}
                 name="username"
                 variant="secondary"
             />
             <TextFormField
                 control={control}
-                label={t('backoffice.login.password')}
+                label={t('dashboard.login.password')}
                 name="password"
                 type="password"
                 variant="secondary"
             />
             <Button isPending={formState.isSubmitting} type="submit">
-                {t('backoffice.login.submit')}
+                {t('dashboard.login.submit')}
             </Button>
         </form>
     )

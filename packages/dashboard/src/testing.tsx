@@ -1,36 +1,39 @@
-import { createMockApi, employeeProfile, type MockApi } from '@bishy/mocks'
+import type { ComponentType } from 'react'
+
+import { createMockApi, type MockApi } from '@bishy/mocks'
 import { render } from '@testing-library/react'
 import { setupServer, type SetupServer } from 'msw/node'
 import { afterAll, afterEach, beforeAll, beforeEach } from 'vitest'
 
-import { App } from '@/App'
-import { createServices, type Services } from '@/services'
+import type { DashboardServices } from './app/services'
 
-export const API_URL = 'http://localhost:3000'
+export const MOCK_API_URL = 'http://localhost:3000'
 
-export function useMockedApp(): {
+export function useMockedApp<TServices extends DashboardServices>({
+    App,
+    createServices,
+}: {
+    App: ComponentType<{ services: TServices }>
+    createServices: (apiUrl: string) => TServices
+}): {
     mock: MockApi
     open: (path: string) => void
     server: SetupServer
 } {
-    const mock = createMockApi(API_URL)
+    const mock = createMockApi(MOCK_API_URL)
     const server = setupServer(...mock.handlers)
-    let services: Services | undefined
+    let services: TServices | undefined
 
     beforeAll(() => {
         server.listen({ onUnhandledFrame: 'error' })
     })
     beforeEach(() => {
-        services = createServices(API_URL)
+        services = createServices(MOCK_API_URL)
     })
     afterEach(() => {
         services?.dispose()
         server.resetHandlers()
-        Object.assign(mock.state, {
-            accessExpired: false,
-            permissions: [...employeeProfile.permissions],
-            signedIn: false,
-        })
+        mock.reset()
     })
     afterAll(() => {
         server.close()

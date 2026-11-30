@@ -1,0 +1,101 @@
+import type {
+    AccessControlProvider,
+    AuthProvider,
+    DataProvider,
+} from '@refinedev/core'
+import type { QueryClient, QueryKey } from '@tanstack/react-query'
+
+import {
+    type CookieAuthProviderOptions,
+    type CookieSession,
+    createCookieAuthProvider,
+    createCookieSession,
+    type Identity,
+    type UserType,
+} from '@bishy/auth'
+import { QueryClient as Client } from '@tanstack/react-query'
+
+import type { ResourceMap } from '../refine/resources'
+
+import { createAccessControlProvider } from '../refine/accessControl'
+import { createResourceDataProvider } from '../refine/dataProvider'
+
+const HOME_PATH = '/'
+export const LOGIN_PATH = '/login'
+
+export interface DashboardServices {
+    accessControlProvider: AccessControlProvider
+    authProvider: AuthProvider
+    dataProvider: DataProvider
+    dispose: () => void
+    queryClient: QueryClient
+    session: CookieSession
+}
+
+interface ProfileIdentity {
+    id: string
+    imageUrl: { thumbnail?: null | string }
+    name: string
+    surname: string
+}
+
+export function createDashboardServices<
+    TProfile extends ProfileIdentity,
+    TKey extends QueryKey,
+>({
+    apiUrl,
+    permissionsOf,
+    profileQuery,
+    resources,
+    userType,
+}: Pick<
+    CookieAuthProviderOptions<TProfile, TKey>,
+    'permissionsOf' | 'profileQuery'
+> & {
+    apiUrl: string
+    resources: ResourceMap
+    userType: UserType
+}): DashboardServices {
+    const queryClient = new Client({
+        defaultOptions: {
+            queries: { refetchOnWindowFocus: false, retry: false },
+        },
+    })
+    const session = createCookieSession({ baseUrl: apiUrl, userType })
+    const authProvider = createCookieAuthProvider({
+        homePath: HOME_PATH,
+        identityOf: identityOfProfile,
+        loginPath: LOGIN_PATH,
+        permissionsOf,
+        profileQuery,
+        queryClient,
+        session,
+    })
+    return {
+        accessControlProvider: createAccessControlProvider(
+            resources,
+            () => authProvider.getPermissions?.() ?? Promise.resolve([])
+        ),
+        authProvider,
+        dataProvider: createResourceDataProvider(resources, apiUrl),
+        dispose: () => {
+            session.dispose()
+            queryClient.clear()
+        },
+        queryClient,
+        session,
+    }
+}
+
+function identityOfProfile({
+    id,
+    imageUrl,
+    name,
+    surname,
+}: ProfileIdentity): Identity {
+    return {
+        id,
+        name: `${name} ${surname}`,
+        ...(imageUrl.thumbnail ? { avatar: imageUrl.thumbnail } : {}),
+    }
+}

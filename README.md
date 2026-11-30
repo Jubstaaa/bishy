@@ -10,10 +10,12 @@ Web front end of Bishy, a Turkish multi-currency wallet: the marketing site and,
 - `packages/api`: typed client, Zod schemas and TanStack Query options generated from the committed OpenAPI snapshot.
 - `packages/content`: Turkish legal, campaign and contract documents as MDX with front matter (`title`, `slug`, optional `description` and `date`); blog, press and project posts use the same format and none exist yet.
 - `apps/backoffice`: the employee panel, a Vite and React 19 SPA on Refine (headless) with HeroUI v3 and TanStack Table, served as static assets by a Worker. Customers, accounts and reference codes are live; see [Backoffice](#backoffice).
-- `packages/dashboard`: the building blocks every dashboard app uses (app shell, server-side data table, form fields, confirm dialog, KPI card, theme switch) and the Refine providers (resource data provider, access control, Turkish labels).
+- `packages/dashboard`: the building blocks every dashboard app uses (`DashboardApp` with the Refine tree, routes, login and 404 pages, `createDashboardServices`, server-side data table, form fields, confirm dialog, KPI cards, theme switch, `mountDashboard`) and the Refine providers (resource data provider, access control, Turkish labels). `@bishy/dashboard/testing` holds the mocked app harness of the tests.
 - `packages/auth`: cookie-mode session logic on the generated client (login in two steps, refresh once on 401, logout, device id) and the Refine auth provider.
 - `packages/mocks`: MSW handlers and fixtures typed with the generated client, shared by the tests of every app.
-- `apps/customer` and `apps/merchant` are planned on the same stack as the backoffice. All apps authenticate through HttpOnly cookies set by the backend, so no app touches tokens.
+- `apps/merchant`: the brand panel on the same stack, built from the same shared packages; the brand API is small, so it has a dashboard of notification counts, notifications, the profile with the account manager and a password change; see [Merchant](#merchant).
+- `packages/app-config`: the Vite, Vitest and ESLint setup of the dashboard apps and the generated `_headers` (CSP and security headers).
+- `apps/customer` is planned on the same stack. All apps authenticate through HttpOnly cookies set by the backend, so no app touches tokens.
 
 ## Getting started
 
@@ -35,7 +37,7 @@ Validated with Zod when the build starts (`apps/web/src/env.ts`); only public id
 | `SITE_URL`   | Canonical origin of this deployment                         | `https://bishy.com.tr`     |
 | `DEPLOY_ENV` | `production` is indexable, `dev` sends `noindex` everywhere | `dev`                      |
 
-The backoffice reads one variable, validated with Zod at start (`apps/backoffice/src/env.ts`); the modes `development`, `dev` and `production` have a committed `.env.<mode>` file.
+The backoffice and the merchant app read one variable, validated with Zod at start (`mountDashboard` in `packages/dashboard`); the modes `development`, `dev` and `production` have a committed `.env.<mode>` file.
 
 | Variable       | Purpose                                                               | Example                    |
 | -------------- | --------------------------------------------------------------------- | -------------------------- |
@@ -60,6 +62,9 @@ The backoffice reads one variable, validated with Zod at start (`apps/backoffice
 | `bun run --cwd apps/web preview`          | Serve `out/` with `wrangler dev`, honouring `_headers` and `_redirects` |
 | `bun run --cwd apps/backoffice dev:mock`  | Backoffice on port 5174 with a mock API on port 5100, no credentials    |
 | `bun run --cwd apps/backoffice build:dev` | Build the backoffice with `.env.dev` (the dev deployment)               |
+| `bun run --cwd apps/merchant dev:mock`    | Merchant app on port 5175 with a mock API on port 5101, no credentials  |
+| `bun run --cwd apps/merchant build:dev`   | Build the merchant app with `.env.dev` (the dev deployment)             |
+| `bun run --cwd apps/merchant preview`     | Serve `dist/` with `wrangler dev` after a build, honouring `_headers`   |
 | `bun run --cwd apps/backoffice preview`   | Serve `dist/` with `wrangler dev` after a build, honouring `_headers`   |
 | `bun run --cwd apps/web lighthouse`       | Lighthouse CI with budgets against `out/` (needs a build and Chrome)    |
 
@@ -76,7 +81,7 @@ Apps import packages by workspace name and reach their own code through the `@/`
 
 Run it against the mock API, which needs no credentials (`bun run --cwd apps/backoffice dev:mock`, then open `http://localhost:5174`; sign in with any e-mail and password, the one time code is `123456`). The session cookies are host-only and `SameSite=Strict`, so a real backend works only when it runs on `localhost` too and lists `http://localhost:5174` in its CORS and CSRF allow lists; then put its URL in `apps/backoffice/.env.local` (`VITE_API_URL`) and run `bun run --cwd apps/backoffice dev`. Against `api.bishy.com.tr` the browser would treat the calls as cross-site and drop the cookies, so the deployed dev environment needs its own hostname first. `bun run dev` starts every app, the backoffice on port 5174.
 
-The app contains only its resource map (`src/resources.ts`), its pages and its routes. Adding a resource is an entry in the map (operation, filter and sort parameters, permissions), an entry in `src/refineResources.tsx` (route and menu label) and the pages.
+The app contains only its resource map (`src/resources.ts`), its pages, its routes and its login copy; the Refine tree, services, login page, 404 page, bootstrap, Vite, Vitest and ESLint setup and the `_headers` plugin live in `packages/dashboard` and `packages/app-config`. Adding a resource is an entry in the map (operation, filter and sort parameters, permissions), an entry in `src/refineResources.tsx` (route and menu label) and the pages.
 
 ```ts
 customers: {
@@ -112,6 +117,31 @@ customers: {
 - Sorting is enabled only on `CreateDate`, the one property every entity has; other columns need their entity property names confirmed with the backend.
 - Remaining resources (roles, employees, cashbacks, cards, banks, notifications, SMS, feedback, reports) are map entries plus pages; forms with images and localization lists need an image field and a repeater in `packages/dashboard`.
 - The bundle is one 1.3 MB chunk; route level `lazy()` and a split of the HeroUI chunk are the first optimization.
+
+### Merchant
+
+Run it against the mock API, which needs no credentials (`bun run --cwd apps/merchant dev:mock`, then open `http://localhost:5175`; sign in with any e-mail and password, the one time code is `123456`). The cookie constraints of the [backoffice](#backoffice) apply: a real backend works only on `localhost` with `http://localhost:5175` in its CORS and CSRF allow lists, `VITE_API_URL` in `apps/merchant/.env.local`, `bun run --cwd apps/merchant dev`. It is a second app on the shared packages: `src/resources.ts` (resource map), `src/refineResources.tsx` (routes and menu), `src/routes.tsx`, three pages and the brand copy (`merchant` namespace of `packages/i18n`). Hostnames come later (`testbrand.bishy.com.tr`, `brand.bishy.com.tr`); no route is attached.
+
+#### What the brand API looks like
+
+- `/Brand/*` is tiny: two operations in the generated client, `GET /Brand/Users/Profile` (`brandUserGetUserProfile`) and `POST /Brand/BrandExcels` (`brandBrandExcelImportBrandByExcel`), both `[Authorize(Policy = Access, Roles = Brand)]`. There is no brand report, dashboard, campaign, branch, sales or transaction operation, and the `/Customer/*` and `/Employee/*` operations are role gated, so a brand user cannot call them.
+- Sign in is the employee flow: `POST /Auth/Login` with `User-Type: 2` (`LoginCommand` takes the non-customer branch: a six digit code is e-mailed, the user name is the e-mail address), then `POST /Auth/Login/Verify`, with the same `/Auth/Cookie/*` refresh and logout. `packages/auth` already knows the `brand` user type. The password is asked again at refresh once the access token is more than 10 minutes expired, like employees (`RefreshTokenCommand`).
+- The profile (`GetBrandUserByTokenViewModel`) has id, name, surname, title, e-mail, phone, image and the account manager (`employee`: name, surname, e-mail, phone). It has no `permissions`, although the query loads `Role.RolePermissions`; `permissionsOf` therefore returns an empty list.
+- Usable `/Common/*` operations (only `[Authorize(Policy = Access)]`, scoped by the user type of the token): `GET /Common/Notifications` (`PageIndex`, `PageSize`, `SortBy`, `IsDescending`, `TitleQuery`, `ContentQuery`, `StartDate`, `EndDate`, `Status`; entity sort properties are `CreateDate`, `IsRead`), `GET /Common/Notifications/UnreadCount`, `PUT /Common/Notifications/UpdateAsRead` (array of ids), `DELETE /Common/Notifications/{id}`, `DELETE /Common/Notifications` and `PUT /Common/Users/Password` (current password and new password twice).
+
+#### Delivered
+
+- Shell with the permission-gated menu, dashboard, notifications and profile pages. A resource opts in to "every signed-in brand user" with `permissions: { list: true }` in the resource map; an unmapped action is still denied, and a permission key works as in the backoffice once the profile returns permissions.
+- Dashboard: the unread and total notification counts. The backoffice's KPI cards come from `/Employee/Reports/Dashboard`; no brand equivalent exists, so these two numbers are all the API offers.
+- Notifications: server-side pagination, title and content filters, sorting by date and read state, mark one or every unread row of the page as read, delete one (confirmation) or delete all (confirmation). There is no `GET /Common/Notifications/{id}`, so there is no show page; the row already carries the whole notification.
+- Profile: the user and the account manager, and the password form (the new password is typed twice and checked before the request; the API message is shown when the current password is wrong).
+
+#### Gaps and next steps
+
+- Backend asks, in order of value: (1) the brand profile returns `permissions` (the view model drops them); (2) read operations a merchant needs (campaigns or cashbacks of the brand, branches, sales or transactions, users of the brand) under `/Brand/*`, with the usual list conventions; (3) the payment file import is unfinished: the controller never assigns `Model` to the command, nothing calls `SaveChanges`, `FileUrl` is empty, the validator is empty, the model has a required `UploadProcessDate` while the command treats it as optional, and the published spec types the body as the model only, without the file, so the generated client cannot send it; there is also no operation to list uploads. No page was built on it.
+- `UpdateCommunicationSettings` and `CreateNotificationRequest` are listed as brand permissions, but their commands look up `context.Customers`, so they fail for a brand user; `GET /Common/CommunicationSettings` should work when a settings row exists, which makes a read-only page possible, and update needs the backend to resolve the brand. `PUT /Common/Users/Profile` only changes the picture (`image`), which needs the image field of the backoffice plan.
+- The notification list has no date range filter (`StartDate`, `EndDate`) because the shared table has text and select filters only; `NotificationType` has nine values whose names are not in the spec, so the type is not shown.
+- Hostnames: the session cookie is host-only, so the dev deployment can sign in only on `testbrand.bishy.com.tr`, which must be in the backend CORS and CSRF allow lists with credentials.
 
 ### Content
 
@@ -161,7 +191,7 @@ The web app has no server code, so the backend project has to do what the remove
 
 ## Deployment
 
-Environments run on Cloudflare (zone `bishy.com.tr`) as Workers static assets: `wrangler.jsonc` has an `assets` block (`directory: out`, `not_found_handling: 404-page`) and no `main`, so there is no Worker script, KV namespace or other binding. A merge to `main` builds with `.env.dev` and deploys `bishy-web-dev` on `test.bishy.com.tr`. The backoffice is a second assets-only Worker (`apps/backoffice/wrangler.jsonc`, `not_found_handling: single-page-application`, `_headers` written by the Vite build): `deploy-backoffice-dev.yml` deploys `bishy-backoffice-dev` on a push to `main` that touches the app or a package and on demand, `deploy-backoffice.yml` deploys `bishy-backoffice` on demand only, and neither has a route or custom domain yet. A release tag (cut by release-please, one version for the repository, manifest mode) builds with `.env.production`, uploads a version of `bishy-web` on `bishy.com.tr`, then promotes it to 100 percent in a job on the `production` GitHub environment, where required reviewers can be added. The Rollback workflow serves the previous production version or a given version id.
+Environments run on Cloudflare (zone `bishy.com.tr`) as Workers static assets: `wrangler.jsonc` has an `assets` block (`directory: out`, `not_found_handling: 404-page`) and no `main`, so there is no Worker script, KV namespace or other binding. A merge to `main` builds with `.env.dev` and deploys `bishy-web-dev` on `test.bishy.com.tr`. The backoffice is a second assets-only Worker (`apps/backoffice/wrangler.jsonc`, `not_found_handling: single-page-application`, `_headers` written by the Vite build through `packages/app-config`): `deploy-backoffice-dev.yml` deploys `bishy-backoffice-dev` on a push to `main` that touches the app or a package and on demand, `deploy-backoffice.yml` deploys `bishy-backoffice` on demand only, and neither has a route or custom domain yet. The merchant app is the third, the same way (`bishy-merchant-dev` through `deploy-merchant-dev.yml`, `bishy-merchant` through `deploy-merchant.yml`, no route or custom domain). A release tag (cut by release-please, one version for the repository, manifest mode) builds with `.env.production`, uploads a version of `bishy-web` on `bishy.com.tr`, then promotes it to 100 percent in a job on the `production` GitHub environment, where required reviewers can be added. The Rollback workflow serves the previous production version or a given version id.
 
 Deploy jobs are skipped until `CLOUDFLARE_DEPLOY` is `true`.
 

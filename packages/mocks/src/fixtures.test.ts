@@ -1,4 +1,6 @@
 import {
+    zBrandUserGetUserProfileResponse,
+    zCommonNotificationGetNotificationsResponse,
     zEmployeeAccountGetAccountsResponse,
     zEmployeeCurrencyGetCurrenciesResponse,
     zEmployeeCustomerGetCustomerByIdResponse,
@@ -9,6 +11,7 @@ import {
 } from '@bishy/api/schemas'
 import { describe, expect, it } from 'vitest'
 
+import { brandProfile, notifications } from './brandFixtures'
 import {
     accounts,
     currencies,
@@ -32,6 +35,12 @@ function page<T>(items: T[]) {
 describe('fixtures against the generated response schemas', () => {
     it.each([
         ['profile', zEmployeeUserGetUserProfileResponse, employeeProfile],
+        ['brand profile', zBrandUserGetUserProfileResponse, brandProfile],
+        [
+            'notifications',
+            zCommonNotificationGetNotificationsResponse,
+            page(notifications),
+        ],
         ['dashboard', zEmployeeReportGetDashboardInfoResponse, dashboardInfo],
         ['customers', zEmployeeCustomerGetCustomersResponse, page(customers)],
         [
