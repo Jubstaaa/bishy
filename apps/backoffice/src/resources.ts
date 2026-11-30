@@ -6,6 +6,7 @@ import { coreResources } from '@/resourceGroups/core'
 import { imagesResources } from '@/resourceGroups/images'
 import { ledgerResources } from '@/resourceGroups/ledger'
 import { masterResources } from '@/resourceGroups/master'
+import { reportsResources } from '@/resourceGroups/reports'
 import { supportResources } from '@/resourceGroups/support'
 import { templatesResources } from '@/resourceGroups/templates'
 
@@ -18,4 +19,5 @@ export const resources = defineResources({
     ...masterResources,
     ...ledgerResources,
     ...imagesResources,
+    ...reportsResources,
 })

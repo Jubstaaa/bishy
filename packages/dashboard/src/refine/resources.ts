@@ -2,8 +2,14 @@ import type { BaseRecord } from '@refinedev/core'
 
 export type Action = 'create' | 'delete' | 'edit' | 'list' | 'show'
 
+export interface DownloadOperation {
+    call: DownloadCall
+    fileName: string
+}
+
 export interface ListOperation {
     call: SdkCall<{ query: never }, ListPage>
+    download?: DownloadOperation
     filters?: Record<string, string>
     sorts?: Record<string, string>
 }
@@ -23,6 +29,12 @@ export interface ResourceDefinition {
 }
 
 export type ResourceMap = Record<string, ResourceDefinition>
+
+type DownloadCall = (options: {
+    parseAs: 'blob'
+    query: never
+    throwOnError: true
+}) => PromiseLike<{ data: unknown }>
 
 type SdkCall<TOptions, TData> = (
     options: TOptions & { throwOnError: true }

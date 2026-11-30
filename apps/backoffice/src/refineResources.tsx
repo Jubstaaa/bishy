@@ -6,6 +6,7 @@ import { coreMenu } from '@/menuGroups/core'
 import { imagesMenu } from '@/menuGroups/images'
 import { ledgerMenu } from '@/menuGroups/ledger'
 import { masterMenu } from '@/menuGroups/master'
+import { reportsMenu } from '@/menuGroups/reports'
 import { supportMenu } from '@/menuGroups/support'
 import { templatesMenu } from '@/menuGroups/templates'
 
@@ -18,4 +19,5 @@ export const refineResources: ResourceProps[] = [
     ...masterMenu,
     ...ledgerMenu,
     ...imagesMenu,
+    ...reportsMenu,
 ]

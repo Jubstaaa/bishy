@@ -45,6 +45,7 @@ import {
     corporates,
 } from './masterFixtures'
 import { bankHandlers, partyHandlers } from './masterHandlers'
+import { reportHandlers } from './reportHandlers'
 import {
     callRequests,
     contacts,
@@ -129,6 +130,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...templateHandlers(path, guarded, state),
             ...bankHandlers(path, guarded, state),
             ...partyHandlers(path, guarded, state),
+            ...reportHandlers(path, guarded),
         ],
         reset: () => {
             Object.assign(state, initialState())

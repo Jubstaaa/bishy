@@ -3,12 +3,14 @@ import { backofficeContent } from './backofficeContent'
 import { backofficeImages } from './backofficeImages'
 import { backofficeLedger } from './backofficeLedger'
 import { backofficeMaster } from './backofficeMaster'
+import { backofficeReports } from './backofficeReports'
 import { backofficeSupport } from './backofficeSupport'
 import { backofficeTemplates } from './backofficeTemplates'
 
 export const backoffice = {
     ...backofficeImages,
     ...backofficeLedger,
+    ...backofficeReports,
     ...backofficeMaster,
     ...backofficeSupport,
     ...backofficeAccess,
@@ -165,6 +167,7 @@ export const backoffice = {
         notificationTemplates: 'Bildirim şablonları',
         organizationCategories: 'Kurum kategorileri',
         organizations: 'Kurumlar',
+        customerReports: 'Müşteri raporları',
         referenceCodes: 'Referans kodları',
         roles: 'Roller',
         smsTemplates: 'SMS şablonları',
