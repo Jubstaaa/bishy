@@ -32,7 +32,7 @@ describe('reference codes', () => {
         await userEvent.type(screen.getByLabelText('Davet eden tutarı'), '50')
         await userEvent.type(screen.getByLabelText('Davet edilen tutarı'), '25')
         await userEvent.click(
-            screen.getByRole('combobox', { name: /Para birimi/ })
+            screen.getByRole('button', { name: /Para birimi/ })
         )
         await userEvent.click(
             await screen.findByRole('option', { name: 'Türk Lirası' })

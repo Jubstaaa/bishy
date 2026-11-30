@@ -34,7 +34,7 @@ describe('notification templates', () => {
         app.open('/notification-templates/create')
 
         await userEvent.click(
-            await screen.findByRole('combobox', { name: 'Şablon ayarı' })
+            await screen.findByRole('button', { name: /Şablon ayarı/ })
         )
         await userEvent.click(
             await screen.findByRole('option', { name: 'İşlem bildirimleri' })

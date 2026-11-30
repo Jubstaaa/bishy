@@ -16,6 +16,7 @@ interface FileUploadDropZoneProps {
     className?: string
     dropLabel: string
     hint: string
+    inputLabel?: string
     isDisabled?: boolean
     maxSize?: number
     onDropFiles?: (files: FileList) => void
@@ -78,6 +79,7 @@ interface DropZoneContentProps extends Pick<
     | 'browseLabel'
     | 'dropLabel'
     | 'hint'
+    | 'inputLabel'
     | 'isDisabled'
 > {
     inputRef: RefObject<HTMLInputElement | null>
@@ -91,6 +93,7 @@ const DropZoneContent = ({
     browseLabel,
     dropLabel,
     hint,
+    inputLabel,
     inputRef,
     isDisabled,
     isInvalid,
@@ -112,6 +115,7 @@ const DropZoneContent = ({
                 <div className="flex justify-center gap-1 text-center">
                     <input
                         accept={accept}
+                        aria-label={inputLabel}
                         className="peer sr-only"
                         disabled={isDisabled}
                         id={id}
@@ -150,6 +154,7 @@ export const FileUploadDropZone = ({
     className,
     dropLabel,
     hint,
+    inputLabel,
     isDisabled,
     maxSize,
     onDropFiles,
@@ -225,6 +230,7 @@ export const FileUploadDropZone = ({
                 browseLabel={browseLabel}
                 dropLabel={dropLabel}
                 hint={hint}
+                inputLabel={inputLabel}
                 inputRef={inputRef}
                 isDisabled={isDisabled}
                 isInvalid={isInvalid}

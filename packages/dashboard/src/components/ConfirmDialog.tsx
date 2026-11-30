@@ -50,7 +50,11 @@ export function ConfirmDialog({
                                         {t('dashboard.confirm.cancel')}
                                     </Button>
                                     <Button
-                                        color={variant === 'destructive' ? 'primary-destructive' : 'primary'}
+                                        color={
+                                            variant === 'destructive'
+                                                ? 'primary-destructive'
+                                                : 'primary'
+                                        }
                                         onClick={() => {
                                             close()
                                             onConfirm()

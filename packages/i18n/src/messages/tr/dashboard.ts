@@ -31,7 +31,7 @@ export const dashboard = {
         stay: 'Oturumu sürdür',
         title: 'Oturumun kapanmak üzere',
     },
-    image: { none: '-', remove: 'Görseli kaldır' },
+    image: { hint: 'PNG, JPG veya WebP', none: '-', remove: 'Görseli kaldır' },
     kit: {
         agreements: 'Devam edebilmek için bütün anlaşmaları kabul etmelisin.',
         amount: {

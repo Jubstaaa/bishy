@@ -35,12 +35,12 @@ export function DownloadButton({
                 </p>
             ) : null}
             <PendingButton
+                color="secondary"
+                iconLeading={mutation.isPending ? undefined : Download01}
                 isPending={mutation.isPending}
                 onClick={() => {
                     mutation.mutate()
-                }}
-                color="secondary"
-                iconLeading={mutation.isPending ? undefined : Download01}>
+                }}>
                 {mutation.isPending ? t('dashboard.download.pending') : label}
             </PendingButton>
         </div>

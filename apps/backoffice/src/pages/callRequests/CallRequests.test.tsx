@@ -33,7 +33,7 @@ describe('call requests', () => {
         const count = await screen.findByLabelText('Arama sayısı')
         await userEvent.clear(count)
         await userEvent.type(count, '1')
-        await userEvent.click(screen.getByRole('combobox', { name: 'Durum' }))
+        await userEvent.click(screen.getByRole('button', { name: /Durum/ }))
         await userEvent.click(
             await screen.findByRole('option', { name: 'Cevapsız' })
         )
