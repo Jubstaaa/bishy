@@ -4,7 +4,7 @@ import { axe } from 'vitest-axe'
 
 import { jsonLdTypes, stubSiteEnv } from '@/test/fixtures'
 
-vi.mock('@/components/ContactForm', () => ({
+vi.mock('@/features/contact/ContactForm', () => ({
     ContactForm: () => <form aria-label="İletişim Formu" />,
 }))
 

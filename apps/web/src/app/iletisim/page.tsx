@@ -3,10 +3,10 @@ import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 
-import { ContactDetails } from '@/components/ContactDetails'
-import { ContactForm } from '@/components/ContactForm'
-import { JsonLd } from '@/components/JsonLd'
+import { JsonLd } from '@/components/seo/JsonLd'
 import { getEnv } from '@/env'
+import { ContactDetails } from '@/features/contact/ContactDetails'
+import { ContactForm } from '@/features/contact/ContactForm'
 import { breadcrumbJsonLd } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/metadata'
 

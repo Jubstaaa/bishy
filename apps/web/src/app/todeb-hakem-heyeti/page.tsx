@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 
-import { JsonLd } from '@/components/JsonLd'
+import { JsonLd } from '@/components/seo/JsonLd'
 import { getEnv } from '@/env'
 import { breadcrumbJsonLd } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/metadata'

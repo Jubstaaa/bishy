@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 import { getTranslator } from '@bishy/i18n'
 import Link from 'next/link'
 
-import { primaryAction } from '@/components/styles'
+import { primaryAction } from '@/components/variants'
 
 export default function NotFound(): ReactElement {
     const t = getTranslator()

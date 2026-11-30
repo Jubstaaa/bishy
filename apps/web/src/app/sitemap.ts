@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 
-import { ROUTES } from '@/config/site'
 import { getEnv } from '@/env'
+import { ROUTES } from '@/site/site'
 
 export const dynamic = 'force-static'
 

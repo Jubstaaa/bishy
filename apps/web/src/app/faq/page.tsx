@@ -3,11 +3,11 @@ import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 
-import { Faqs } from '@/components/Faqs'
-import { JsonLd } from '@/components/JsonLd'
+import { JsonLd } from '@/components/seo/JsonLd'
 import { getEnv } from '@/env'
+import { Faqs } from '@/features/faq/Faqs'
+import { loadFaqs } from '@/features/landing/loaders'
 import { breadcrumbJsonLd, faqPageJsonLd } from '@/lib/jsonld'
-import { loadFaqs } from '@/lib/landing'
 import { pageMetadata } from '@/lib/metadata'
 
 const t = getTranslator()

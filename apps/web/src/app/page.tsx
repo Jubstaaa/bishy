@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 
-import { JsonLd } from '@/components/JsonLd'
-import { Landing } from '@/components/Landing'
+import { JsonLd } from '@/components/seo/JsonLd'
 import { getEnv } from '@/env'
+import { Landing } from '@/features/landing/Landing'
+import { loadCashbacks } from '@/features/landing/loaders'
 import { mobileApplicationJsonLd } from '@/lib/jsonld'
-import { loadCashbacks } from '@/lib/landing'
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = pageMetadata({ path: '/' })

@@ -3,11 +3,11 @@ import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 
-import { FeesAndLimits } from '@/components/fees/FeesAndLimits'
-import { JsonLd } from '@/components/JsonLd'
+import { JsonLd } from '@/components/seo/JsonLd'
 import { getEnv } from '@/env'
+import { FeesAndLimits } from '@/features/fees-and-limits/FeesAndLimits'
+import { loadLimits } from '@/features/landing/loaders'
 import { breadcrumbJsonLd } from '@/lib/jsonld'
-import { loadLimits } from '@/lib/landing'
 import { pageMetadata } from '@/lib/metadata'
 
 const t = getTranslator()
