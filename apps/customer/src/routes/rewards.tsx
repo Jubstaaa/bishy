@@ -22,10 +22,7 @@ const PurchaseHistoryPage = lazyPage(
     () => import('@/pages/market/PurchaseHistoryPage'),
     'PurchaseHistoryPage'
 )
-const WheelPage = lazyPage(
-    () => import('@/pages/wheel/WheelPage'),
-    'WheelPage'
-)
+const WheelPage = lazyPage(() => import('@/pages/wheel/WheelPage'), 'WheelPage')
 
 export const rewardRoutes: RouteObject[] = [
     { element: <CashbackPage />, path: '/cashback' },
