@@ -13,6 +13,7 @@ import type { NavVariant } from '../components/Navigation'
 
 import { DashboardLayout } from '../components/DashboardLayout'
 import { NavigationLink, NavigationList } from '../components/Navigation'
+import { NotificationBell } from '../components/NotificationBell'
 import { type UserIdentity, UserMenu } from '../components/UserMenu'
 import { LoginPage } from '../pages/LoginPage'
 import { Breadcrumb } from './Breadcrumb'
@@ -22,9 +23,13 @@ type LoginPageProps = Parameters<typeof LoginPage>[0]
 export function RefineLayout({
     appName,
     children,
+    notificationsPath,
+    profilePath,
 }: {
     appName: string
     children: ReactNode
+    notificationsPath?: string | undefined
+    profilePath?: string | undefined
 }) {
     const { data: identity } = useGetIdentity<UserIdentity>()
     const { mutate: logout } = useLogout()
@@ -34,12 +39,16 @@ export function RefineLayout({
             header={<Breadcrumb />}
             navigation={variant => <RefineNavigation variant={variant} />}
             userMenu={
-                <UserMenu
-                    identity={identity}
-                    onLogout={() => {
-                        logout()
-                    }}
-                />
+                <>
+                    <NotificationBell allPath={notificationsPath} />
+                    <UserMenu
+                        identity={identity}
+                        onLogout={() => {
+                            logout()
+                        }}
+                        profilePath={profilePath}
+                    />
+                </>
             }>
             {children}
         </DashboardLayout>
