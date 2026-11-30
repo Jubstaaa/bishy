@@ -43,11 +43,11 @@ export interface MockApiState {
     contacts: EmployeeGetContactByIdViewModel[]
     contractedBankAccounts: EmployeeGetContractedBankAccountByIdViewModel[]
     corporates: EmployeeGetCorporateByIdViewModel[]
+    currencies: EmployeeGetCurrencyByIdViewModel[]
     customerBankAccounts: CustomerGetBankAccountByIdForCustomerViewModel[]
     customerBankCards: CustomerGetBankCardByIdForCustomerViewModel[]
     customerCards: CustomerGetCardByIdForCustomerViewModel[]
     customerCardTypes: CustomerGetCardTypesForCustomerViewModel[]
-    currencies: EmployeeGetCurrencyByIdViewModel[]
     employees: EmployeeRow[]
     expireDate: string
     faqs: EmployeeGetFaqByIdViewModel[]
