@@ -18,10 +18,6 @@ export function hasValues(data: ChartDatum[]): boolean {
     return data.some(({ value }) => value > 0)
 }
 
-function seriesColor(index: number): string {
-    return `var(--chart-${String((index % SERIES_COLORS) + 1)})`
-}
-
 export function toChartConfig(data: ChartDatum[]): ChartConfig {
     return Object.fromEntries(
         data.map(({ key, label }, index) => [
@@ -33,4 +29,8 @@ export function toChartConfig(data: ChartDatum[]): ChartConfig {
 
 export function withFill(data: ChartDatum[]) {
     return data.map((datum, index) => ({ ...datum, fill: seriesColor(index) }))
+}
+
+function seriesColor(index: number): string {
+    return `var(--chart-${String((index % SERIES_COLORS) + 1)})`
 }
