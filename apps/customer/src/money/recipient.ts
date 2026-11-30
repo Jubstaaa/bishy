@@ -13,9 +13,9 @@ export const RECIPIENT_METHODS = [
     'iban',
 ] as const
 
-type Method = (typeof RECIPIENT_METHODS)[number]
+export type RecipientMethod = (typeof RECIPIENT_METHODS)[number]
 
-const validators: Record<Method, (value: string) => boolean> = {
+const validators: Record<RecipientMethod, (value: string) => boolean> = {
     accountCode: value => value.length > 0,
     email: value => z.email().safeParse(value).success,
     iban: value => isValidIBAN(value.replaceAll(' ', '').toUpperCase()),
@@ -33,14 +33,14 @@ export const recipientSchema = z
             context.addIssue({
                 code: 'custom',
                 message: t(
-                    `customer.send.recipient.invalid.${recipient.method}`
+                    `customer.money.recipient.invalid.${recipient.method}`
                 ),
                 path: ['value'],
             })
         if (recipient.method === 'iban' && recipient.holder === '')
             context.addIssue({
                 code: 'custom',
-                message: t('customer.send.recipient.holderRequired'),
+                message: t('customer.money.recipient.holderRequired'),
                 path: ['holder'],
             })
     })

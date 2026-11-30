@@ -1,0 +1,103 @@
+import {
+    customerTransferCancelFiatTransferMutation,
+    customerTransferCompleteFiatTransferMutation,
+    customerTransferCreateFiatTransferWithTransferRequestMutation,
+    customerTransferRequestGetIncomingTransferRequestsOptions,
+} from '@bishy/api'
+import { notify, PendingButton, StateMessage } from '@bishy/dashboard'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { useState } from 'react'
+import { useParams } from 'react-router'
+
+import type { FlowReview } from '@/money/types'
+
+import { t } from '@/copy'
+import { AddAsFriendField } from '@/money/AddAsFriendField'
+import { MoneyFlow } from '@/money/MoneyFlow'
+import { RequestRow } from '@/pages/requests/RequestRow'
+
+export function ApproveRequestPage() {
+    const { id = '' } = useParams()
+    const [addAsFriend, setAddAsFriend] = useState(false)
+    const complete = useMutation(customerTransferCompleteFiatTransferMutation())
+    const cancel = useMutation(customerTransferCancelFiatTransferMutation())
+    return (
+        <MoneyFlow
+            cancel={token => cancel.mutateAsync({ query: { token } })}
+            complete={token =>
+                complete.mutateAsync({ query: { addAsFriend, token } })
+            }
+            copy={{
+                confirm: t('customer.requests.approve.confirm'),
+                done: t('customer.requests.approve.done'),
+                doneHint: t('customer.requests.approve.doneHint'),
+                recipient: t('customer.requests.approve.recipient'),
+                title: t('customer.requests.approve.title'),
+            }}
+            renderReviewExtra={({ canAddAsFriend }) =>
+                canAddAsFriend ? (
+                    <AddAsFriendField
+                        checked={addAsFriend}
+                        onChange={setAddAsFriend}
+                    />
+                ) : null
+            }
+            renderStart={begin => <ApproveStart id={id} onStarted={begin} />}
+        />
+    )
+}
+
+function ApproveStart({
+    id,
+    onStarted,
+}: {
+    id: string
+    onStarted: (review: FlowReview) => void
+}) {
+    const { data, isError, refetch } = useQuery(
+        customerTransferRequestGetIncomingTransferRequestsOptions()
+    )
+    const create = useMutation(
+        customerTransferCreateFiatTransferWithTransferRequestMutation()
+    )
+    const request = data?.items.find(item => item.id === id)
+    if (isError || (data && !request))
+        return (
+            <StateMessage
+                isError
+                onRetry={() => {
+                    void refetch()
+                }}
+            />
+        )
+    if (!request) return null
+    return (
+        <div className="flex flex-col gap-4">
+            <RequestRow actions={null} request={request} />
+            <PendingButton
+                className="self-start"
+                isPending={create.isPending}
+                onClick={() => {
+                    void create
+                        .mutateAsync({ query: { TransferRequestId: id } })
+                        .then(created => {
+                            onStarted({
+                                ...created,
+                                label: `${created.name} ${created.surname}`,
+                            })
+                        })
+                        .catch((error: unknown) => {
+                            notify({
+                                message:
+                                    error instanceof Error
+                                        ? error.message
+                                        : t('customer.money.error'),
+                                type: 'error',
+                            })
+                        })
+                }}>
+                {t('customer.requests.approve.start')}
+            </PendingButton>
+        </div>
+    )
+}
