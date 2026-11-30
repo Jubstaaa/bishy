@@ -1,10 +1,8 @@
-import { screen, waitFor, within } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import { http, HttpResponse } from 'msw'
+import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
 
-import { API_URL, useMockedApp } from '@/testing'
+import { useMockedApp } from '@/testing'
 
 describe('splashes', () => {
     const app = useMockedApp()
