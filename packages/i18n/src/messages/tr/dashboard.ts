@@ -141,6 +141,7 @@ export const dashboard = {
         backToPrevious: 'Geri dön',
         create: 'Yeni kayıt',
         delete: 'Sil',
+        details: 'Kayıt ayrıntıları',
         edit: 'Düzenle',
     },
     shell: {
