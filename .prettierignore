@@ -7,3 +7,4 @@ packages/api/src/generated
 packages/content/src/**/*.mdx
 packages/content/content.manifest.json
 packages/content/content.source-text.json
+packages/ui/src/generated

@@ -2,10 +2,12 @@ import {
     DescriptionList,
     PageHeader,
     PasswordForm,
+    StatusBadge,
     useSignOut,
 } from '@bishy/dashboard'
 import { formatDateTime } from '@bishy/dashboard'
-import { Button, Chip, Skeleton } from '@heroui/react'
+import { Button } from '@bishy/ui/components/button'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
 import { LogOut } from 'lucide-react'
 
@@ -23,8 +25,8 @@ export function ProfilePage({ services }: { services: Services }) {
             <PageTitle title={t('customer.profile.title')} />
             <PageHeader
                 actions={
-                    <Button onPress={signOut} variant="secondary">
-                        <LogOut aria-hidden="true" size={16} />
+                    <Button onClick={signOut} variant="outline">
+                        <LogOut aria-hidden="true" />
                         {t('dashboard.shell.logout')}
                     </Button>
                 }
@@ -44,20 +46,18 @@ export function ProfilePage({ services }: { services: Services }) {
                             value: (
                                 <span className="flex flex-wrap items-center gap-2">
                                     {profile.email}
-                                    <Chip
-                                        color={
+                                    <StatusBadge
+                                        tone={
                                             profile.isEmailVerified
                                                 ? 'success'
                                                 : 'warning'
-                                        }
-                                        size="sm"
-                                        variant="soft">
+                                        }>
                                         {t(
                                             profile.isEmailVerified
                                                 ? 'customer.profile.details.emailVerified'
                                                 : 'customer.profile.details.emailUnverified'
                                         )}
-                                    </Chip>
+                                    </StatusBadge>
                                 </span>
                             ),
                         },

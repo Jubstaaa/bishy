@@ -1,5 +1,5 @@
 import { StateMessage } from '@bishy/dashboard'
-import { Skeleton } from '@heroui/react'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { ChevronRight, CreditCard } from 'lucide-react'
 import { Link } from 'react-router'
 
@@ -37,25 +37,25 @@ export function CardsSummary() {
                     {data.items.map(card => (
                         <li key={card.id}>
                             <Link
-                                className="flex items-center gap-3 rounded-2xl bg-surface p-3 shadow-surface outline-none transition-colors hover:bg-default focus-visible:ring-2 focus-visible:ring-focus"
+                                className="flex items-center gap-3 rounded-2xl bg-surface p-3 ring-1 ring-foreground/10 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
                                 to={`/cards/${card.id}`}>
                                 <span
                                     aria-hidden="true"
-                                    className="grid size-10 shrink-0 place-items-center rounded-full bg-default">
+                                    className="grid size-10 shrink-0 place-items-center rounded-full bg-muted">
                                     <CreditCard size={20} />
                                 </span>
                                 <span className="min-w-0 flex-1">
                                     <span className="block truncate font-medium">
                                         {card.name}
                                     </span>
-                                    <span className="block text-sm tabular-nums text-muted">
+                                    <span className="block text-sm tabular-nums text-muted-foreground">
                                         {maskedNumber(card.number)}
                                     </span>
                                 </span>
                                 <CardStatus card={card} />
                                 <ChevronRight
                                     aria-hidden="true"
-                                    className="text-muted"
+                                    className="text-muted-foreground"
                                     size={18}
                                 />
                             </Link>

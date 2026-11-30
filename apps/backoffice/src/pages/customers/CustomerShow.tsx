@@ -30,7 +30,7 @@ export function CustomerShow() {
                     <CanAccess action="edit" resource="customers">
                         <LinkButton
                             to={`/customers/edit/${id}`}
-                            variant="primary">
+                            variant="default">
                             {t('backoffice.common.edit')}
                         </LinkButton>
                     </CanAccess>

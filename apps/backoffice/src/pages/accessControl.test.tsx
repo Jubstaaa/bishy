@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { useMockedApp } from '@/testing'
@@ -12,10 +12,15 @@ describe('access control', () => {
         app.open('/customers')
 
         expect(await screen.findByText('Yetkin yok')).toBeTruthy()
+        const navigation = screen.getByRole('navigation', {
+            name: 'Ana gezinme',
+        })
         expect(
-            await screen.findByRole('link', { name: 'Hesaplar' })
+            await within(navigation).findByRole('link', { name: 'Hesaplar' })
         ).toBeTruthy()
-        expect(screen.queryByRole('link', { name: 'Müşteriler' })).toBeNull()
+        expect(
+            within(navigation).queryByRole('link', { name: 'Müşteriler' })
+        ).toBeNull()
         expect(screen.queryByText('musteri0@bishy.example')).toBeNull()
     })
 })

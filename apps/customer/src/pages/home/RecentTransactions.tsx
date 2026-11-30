@@ -1,5 +1,5 @@
 import { StateMessage } from '@bishy/dashboard'
-import { Skeleton } from '@heroui/react'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 
 import { useAccounts } from '@/accounts'
 import { t } from '@/copy'

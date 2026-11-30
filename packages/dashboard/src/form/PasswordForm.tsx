@@ -1,11 +1,17 @@
 import { commonUserChangePasswordMutation } from '@bishy/api/query'
 import { zUserChangePasswordModel } from '@bishy/api/schemas'
-import { Button, Card } from '@heroui/react'
+import {
+    Card,
+    CardContent,
+    CardHeader,
+    CardTitle,
+} from '@bishy/ui/components/card'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
+import { PendingButton } from '../components/PendingButton'
 import { t } from '../copy'
 import { notify } from '../notify'
 import { TextFormField } from './fields'
@@ -72,12 +78,10 @@ export function PasswordForm({ kind = 'password' }: { kind?: SecretKind }) {
     }
     return (
         <Card>
-            <Card.Header>
-                <h2 className="text-lg font-semibold">
-                    {t(`dashboard.${kind}.title`)}
-                </h2>
-            </Card.Header>
-            <Card.Content>
+            <CardHeader>
+                <CardTitle>{t(`dashboard.${kind}.title`)}</CardTitle>
+            </CardHeader>
+            <CardContent>
                 <form
                     className="flex max-w-sm flex-col gap-4"
                     noValidate
@@ -99,11 +103,14 @@ export function PasswordForm({ kind = 'password' }: { kind?: SecretKind }) {
                         label={t(`dashboard.${kind}.verify`)}
                         name="newPasswordVerify"
                     />
-                    <Button isPending={formState.isSubmitting} type="submit">
+                    <PendingButton
+                        className="self-start"
+                        isPending={formState.isSubmitting}
+                        type="submit">
                         {t(`dashboard.${kind}.submit`)}
-                    </Button>
+                    </PendingButton>
                 </form>
-            </Card.Content>
+            </CardContent>
         </Card>
     )
 }

@@ -46,15 +46,15 @@ export function TransactionRow({
 }) {
     const isIncoming = amount > 0
     return (
-        <div className="flex items-center gap-3 rounded-2xl bg-surface p-3 shadow-surface">
+        <div className="flex items-center gap-3 rounded-2xl bg-surface p-3 ring-1 ring-foreground/10">
             <span
                 aria-hidden="true"
-                className="grid size-10 shrink-0 place-items-center rounded-full bg-default text-foreground">
+                className="grid size-10 shrink-0 place-items-center rounded-full bg-muted text-foreground">
                 {ICONS[type]}
             </span>
             <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">{title}</p>
-                <p className="truncate text-sm text-muted">
+                <p className="truncate text-sm text-muted-foreground">
                     {t(`customer.transactions.types.${TYPE_KEYS[type]}`)} ·{' '}
                     {formatDateTime(date)}
                 </p>

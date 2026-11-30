@@ -1,18 +1,38 @@
-import { Breadcrumbs } from '@heroui/react'
+import {
+    BreadcrumbItem,
+    BreadcrumbLink,
+    BreadcrumbList,
+    BreadcrumbPage,
+    Breadcrumb as BreadcrumbRoot,
+    BreadcrumbSeparator,
+} from '@bishy/ui/components/breadcrumb'
 import { useBreadcrumb } from '@refinedev/core'
+import { Fragment } from 'react'
+import { Link } from 'react-router'
 
 import { t } from '../copy'
 
 export function Breadcrumb() {
     const { breadcrumbs } = useBreadcrumb()
-    if (breadcrumbs.length < 2) return null
+    if (breadcrumbs.length === 0) return null
     return (
-        <Breadcrumbs aria-label={t('dashboard.shell.breadcrumbs')}>
-            {breadcrumbs.map(({ href, label }) => (
-                <Breadcrumbs.Item key={label} {...(href ? { href } : {})}>
-                    {label}
-                </Breadcrumbs.Item>
-            ))}
-        </Breadcrumbs>
+        <BreadcrumbRoot aria-label={t('dashboard.shell.breadcrumbs')}>
+            <BreadcrumbList>
+                {breadcrumbs.map(({ href, label }, index) => (
+                    <Fragment key={label}>
+                        {index > 0 ? <BreadcrumbSeparator /> : null}
+                        <BreadcrumbItem>
+                            {href && index < breadcrumbs.length - 1 ? (
+                                <BreadcrumbLink asChild>
+                                    <Link to={href}>{label}</Link>
+                                </BreadcrumbLink>
+                            ) : (
+                                <BreadcrumbPage>{label}</BreadcrumbPage>
+                            )}
+                        </BreadcrumbItem>
+                    </Fragment>
+                ))}
+            </BreadcrumbList>
+        </BreadcrumbRoot>
     )
 }

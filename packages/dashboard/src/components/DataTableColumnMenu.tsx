@@ -1,6 +1,12 @@
 import type { Column, Table } from '@tanstack/react-table'
 
-import { Button, Dropdown, Label } from '@heroui/react'
+import { Button } from '@bishy/ui/components/button'
+import {
+    DropdownMenu,
+    DropdownMenuCheckboxItem,
+    DropdownMenuContent,
+    DropdownMenuTrigger,
+} from '@bishy/ui/components/dropdown-menu'
 import { Columns3 } from 'lucide-react'
 
 import { t } from '../copy'
@@ -10,36 +16,30 @@ export function DataTableColumnMenu<T>({ table }: { table: Table<T> }) {
         .getAllLeafColumns()
         .filter(column => column.getCanHide())
     if (columns.length === 0) return null
-    const visible = columns.filter(column => column.getIsVisible())
     return (
-        <Dropdown>
-            <Button variant="secondary">
-                <Columns3 size={16} />
-                {t('dashboard.table.columns')}
-            </Button>
-            <Dropdown.Popover>
-                <Dropdown.Menu
-                    onSelectionChange={keys => {
-                        const selected = new Set(
-                            keys === 'all' ? columns.map(c => c.id) : [...keys]
-                        )
-                        for (const column of columns)
-                            column.toggleVisibility(selected.has(column.id))
-                    }}
-                    selectedKeys={visible.map(column => column.id)}
-                    selectionMode="multiple">
-                    {columns.map(column => (
-                        <Dropdown.Item
-                            id={column.id}
-                            key={column.id}
-                            textValue={columnLabel(column)}>
-                            <Dropdown.ItemIndicator />
-                            <Label>{columnLabel(column)}</Label>
-                        </Dropdown.Item>
-                    ))}
-                </Dropdown.Menu>
-            </Dropdown.Popover>
-        </Dropdown>
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="outline">
+                    <Columns3 />
+                    {t('dashboard.table.columns')}
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+                {columns.map(column => (
+                    <DropdownMenuCheckboxItem
+                        checked={column.getIsVisible()}
+                        key={column.id}
+                        onCheckedChange={visible => {
+                            column.toggleVisibility(visible)
+                        }}
+                        onSelect={event => {
+                            event.preventDefault()
+                        }}>
+                        {columnLabel(column)}
+                    </DropdownMenuCheckboxItem>
+                ))}
+            </DropdownMenuContent>
+        </DropdownMenu>
     )
 }
 

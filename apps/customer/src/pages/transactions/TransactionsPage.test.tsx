@@ -87,7 +87,7 @@ describe('transactions', () => {
         app.open('/transactions')
         await screen.findByRole('list', { name: 'İşlemler' })
         await userEvent.click(
-            screen.getByRole('button', { name: /İşlem türü/ })
+            screen.getByRole('combobox', { name: /İşlem türü/ })
         )
         await userEvent.click(
             await screen.findByRole('option', { name: 'Para yatırma' })
@@ -101,7 +101,7 @@ describe('transactions', () => {
             )
         ).toHaveLength(6)
 
-        await userEvent.click(screen.getByRole('button', { name: /Yön/ }))
+        await userEvent.click(screen.getByRole('combobox', { name: /Yön/ }))
         await userEvent.click(
             await screen.findByRole('option', { name: 'Giden' })
         )

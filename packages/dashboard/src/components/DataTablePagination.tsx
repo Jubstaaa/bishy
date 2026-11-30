@@ -1,10 +1,10 @@
 import type { Table } from '@tanstack/react-table'
 
-import { Label, ListBox, Pagination, Select } from '@heroui/react'
+import { Button } from '@bishy/ui/components/button'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 import { t } from '../copy'
-
-const PAGE_SIZES = [10, 20, 50, 100]
+import { PageSizeSelect } from './PageSizeSelect'
 
 export function DataTablePagination<T>({
     table,
@@ -19,73 +19,43 @@ export function DataTablePagination<T>({
     return (
         <nav
             aria-label={t('dashboard.table.pagination')}
-            className="flex flex-wrap items-center justify-between gap-3">
-            <Pagination size="sm">
-                <Pagination.Summary>
-                    {t('dashboard.table.summary', {
-                        from: String(from),
-                        to: String(to),
-                        total: String(total),
-                    })}
-                </Pagination.Summary>
-                <Pagination.Content>
-                    <Pagination.Item>
-                        <Pagination.Previous
-                            isDisabled={!table.getCanPreviousPage()}
-                            onPress={() => {
-                                table.previousPage()
-                            }}>
-                            <Pagination.PreviousIcon />
-                            <span>{t('dashboard.table.previous')}</span>
-                        </Pagination.Previous>
-                    </Pagination.Item>
-                    <Pagination.Item>
-                        <span aria-live="polite" className="px-2 text-sm">
-                            {t('dashboard.table.pageOf', {
-                                count: String(
-                                    Math.max(table.getPageCount(), 1)
-                                ),
-                                page: String(pageIndex + 1),
-                            })}
-                        </span>
-                    </Pagination.Item>
-                    <Pagination.Item>
-                        <Pagination.Next
-                            isDisabled={!table.getCanNextPage()}
-                            onPress={() => {
-                                table.nextPage()
-                            }}>
-                            <span>{t('dashboard.table.next')}</span>
-                            <Pagination.NextIcon />
-                        </Pagination.Next>
-                    </Pagination.Item>
-                </Pagination.Content>
-            </Pagination>
-            <Select
-                className="w-40"
-                onChange={key => {
-                    table.setPageSize(Number(key))
-                }}
-                value={String(pageSize)}>
-                <Label>{t('dashboard.table.rowsPerPage')}</Label>
-                <Select.Trigger>
-                    <Select.Value />
-                    <Select.Indicator />
-                </Select.Trigger>
-                <Select.Popover>
-                    <ListBox>
-                        {PAGE_SIZES.map(size => (
-                            <ListBox.Item
-                                id={String(size)}
-                                key={size}
-                                textValue={String(size)}>
-                                {size}
-                                <ListBox.ItemIndicator />
-                            </ListBox.Item>
-                        ))}
-                    </ListBox>
-                </Select.Popover>
-            </Select>
+            className="flex flex-wrap items-center justify-between gap-3 text-sm">
+            <p className="text-muted-foreground">
+                {t('dashboard.table.summary', {
+                    from: String(from),
+                    to: String(to),
+                    total: String(total),
+                })}
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+                <PageSizeSelect table={table} />
+                <div className="flex items-center gap-2">
+                    <Button
+                        disabled={!table.getCanPreviousPage()}
+                        onClick={() => {
+                            table.previousPage()
+                        }}
+                        variant="outline">
+                        <ChevronLeft />
+                        {t('dashboard.table.previous')}
+                    </Button>
+                    <span aria-live="polite" className="px-1 tabular-nums">
+                        {t('dashboard.table.pageOf', {
+                            count: String(Math.max(table.getPageCount(), 1)),
+                            page: String(pageIndex + 1),
+                        })}
+                    </span>
+                    <Button
+                        disabled={!table.getCanNextPage()}
+                        onClick={() => {
+                            table.nextPage()
+                        }}
+                        variant="outline">
+                        {t('dashboard.table.next')}
+                        <ChevronRight />
+                    </Button>
+                </div>
+            </div>
         </nav>
     )
 }

@@ -38,10 +38,26 @@ export const customer = {
             points: 'Bu ay kazanılan puan',
             title: 'Cashback',
         },
+        flow: {
+            caption:
+                'Özet yalnızca kayıtlı hareketleri içerir, bakiyenden küçük görünebilir.',
+            incoming: 'Gelen',
+            outgoing: 'Giden',
+            title: 'Bu ayın para akışı',
+        },
         greeting: 'Merhaba, {name}',
         quickActions: 'Hızlı işlemler',
         recent: 'Son işlemler',
         seeAll: 'Tümünü gör',
+        spending: {
+            bills: 'Fatura ödemesi',
+            physicalCard: 'Fiziksel kart',
+            qr: 'QR ödeme',
+            title: 'Bu ay nereye harcadın',
+            transfer: 'Gönderilen para',
+            virtualCard: 'Sanal kart',
+            withdraw: 'Para çekme',
+        },
         subtitle: 'Hesabının bugünkü özeti.',
     },
     limits: {

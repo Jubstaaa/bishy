@@ -3,7 +3,8 @@ import {
     limitsResponseSchema,
 } from '@bishy/api'
 import { formatAmount, PageHeader, StateMessage } from '@bishy/dashboard'
-import { Card, Skeleton } from '@heroui/react'
+import { Card, CardContent } from '@bishy/ui/components/card'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
@@ -41,12 +42,12 @@ export function LimitsPage() {
                             {data.limits.map(limit => (
                                 <li key={limit.title}>
                                     <Card>
-                                        <Card.Content className="flex flex-col gap-3">
+                                        <CardContent className="flex flex-col gap-3">
                                             <div>
                                                 <p className="font-medium">
                                                     {limit.title}
                                                 </p>
-                                                <p className="text-sm text-muted">
+                                                <p className="text-sm text-muted-foreground">
                                                     {limit.description}
                                                 </p>
                                             </div>
@@ -66,7 +67,7 @@ export function LimitsPage() {
                                                     value={limit.monthly}
                                                 />
                                             </dl>
-                                        </Card.Content>
+                                        </CardContent>
                                     </Card>
                                 </li>
                             ))}
@@ -77,12 +78,12 @@ export function LimitsPage() {
                             {data.fees.map(fee => (
                                 <li key={fee.title}>
                                     <Card>
-                                        <Card.Content className="flex items-center justify-between gap-3">
+                                        <CardContent className="flex items-center justify-between gap-3">
                                             <div className="min-w-0">
                                                 <p className="font-medium">
                                                     {fee.title}
                                                 </p>
-                                                <p className="text-sm text-muted">
+                                                <p className="text-sm text-muted-foreground">
                                                     {fee.description}
                                                 </p>
                                             </div>
@@ -94,7 +95,7 @@ export function LimitsPage() {
                                                           fee.currency
                                                       )}
                                             </p>
-                                        </Card.Content>
+                                        </CardContent>
                                     </Card>
                                 </li>
                             ))}
@@ -117,7 +118,7 @@ function Amount({
 }) {
     return (
         <div>
-            <dt className="text-sm text-muted">{label}</dt>
+            <dt className="text-sm text-muted-foreground">{label}</dt>
             <dd className="font-semibold tabular-nums">
                 {value == null
                     ? t('customer.limits.unlimited')

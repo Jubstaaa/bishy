@@ -9,7 +9,7 @@ import {
     StateMessage,
     useQueryTable,
 } from '@bishy/dashboard'
-import { Skeleton } from '@heroui/react'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { useAccounts } from '@/accounts'

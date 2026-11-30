@@ -5,8 +5,18 @@
         "declaration": false,
         "declarationMap": false,
         "sourceMap": false,
-        "lib": ["ESNext", "DOM"],
-        "types": ["node"]
+        "lib": ["ESNext", "DOM", "DOM.Iterable"],
+        "types": ["node"],
+        "paths": {
+            "@bishy/ui/components": ["./src/generated/components"],
+            "@bishy/ui/components/*": ["./src/generated/components/*"],
+            "@bishy/ui/hooks": ["./src/generated/hooks"],
+            "@bishy/ui/hooks/*": ["./src/generated/hooks/*"],
+            "@bishy/ui/lib": ["./src/generated/lib"],
+            "@bishy/ui/lib/*": ["./src/generated/lib/*"]
+        },
+        "jsx": "react-jsx",
+        "exactOptionalPropertyTypes": false
     },
     "include": ["src", "*.ts"]
 }

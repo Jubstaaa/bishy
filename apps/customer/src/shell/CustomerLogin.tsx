@@ -49,6 +49,7 @@ export function CustomerLogin({
     const navigate = useNavigate()
     return (
         <LoginPage
+            appName={t('customer.appName')}
             completeLogin={async values => {
                 await session.completeLogin(values)
                 queryClient.clear()

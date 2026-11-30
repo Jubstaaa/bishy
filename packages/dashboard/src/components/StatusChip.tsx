@@ -1,18 +1,13 @@
-import { Chip } from '@heroui/react'
-
 import { t } from '../copy'
+import { StatusBadge, type StatusTone } from './StatusBadge'
 
 const STATUSES = [
-    { color: 'success', label: 'dashboard.status.active' },
-    { color: 'default', label: 'dashboard.status.passive' },
-    { color: 'danger', label: 'dashboard.status.deleted' },
-] as const
+    { label: 'dashboard.status.active', tone: 'success' },
+    { label: 'dashboard.status.passive', tone: 'neutral' },
+    { label: 'dashboard.status.deleted', tone: 'danger' },
+] as const satisfies { label: string; tone: StatusTone }[]
 
 export function StatusChip({ status }: { status: 0 | 1 | 2 }) {
-    const { color, label } = STATUSES[status]
-    return (
-        <Chip color={color} size="sm" variant="soft">
-            {t(label)}
-        </Chip>
-    )
+    const { label, tone } = STATUSES[status]
+    return <StatusBadge tone={tone}>{t(label)}</StatusBadge>
 }

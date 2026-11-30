@@ -1,20 +1,20 @@
 import type { ReactNode } from 'react'
 
-import { buttonVariants } from '@heroui/react'
-import { Link } from 'react-aria-components'
+import { Button } from '@bishy/ui/components/button'
+import { Link } from 'react-router'
 
 export function LinkButton({
     children,
     to,
-    variant = 'secondary',
+    variant = 'outline',
 }: {
     children: ReactNode
     to: string
-    variant?: 'primary' | 'secondary' | 'tertiary'
+    variant?: 'default' | 'ghost' | 'outline'
 }) {
     return (
-        <Link className={buttonVariants({ variant })} href={to}>
-            {children}
-        </Link>
+        <Button asChild variant={variant}>
+            <Link to={to}>{children}</Link>
+        </Button>
     )
 }

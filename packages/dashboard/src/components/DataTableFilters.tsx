@@ -1,16 +1,18 @@
 import type { Column, Table } from '@tanstack/react-table'
+import type { ReactNode } from 'react'
 
+import { Button } from '@bishy/ui/components/button'
+import { Input } from '@bishy/ui/components/input'
+import { Label } from '@bishy/ui/components/label'
 import {
-    Button,
-    Input,
-    Label,
-    ListBox,
-    SearchField,
     Select,
-    TextField,
-} from '@heroui/react'
-import { X } from 'lucide-react'
-import { useState } from 'react'
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@bishy/ui/components/select'
+import { Search, X } from 'lucide-react'
+import { useId, useState } from 'react'
 
 import type { FilterOption } from './tableMeta'
 
@@ -27,7 +29,7 @@ export function DataTableFilters<T>({ table }: { table: Table<T> }) {
     return (
         <div
             aria-label={t('dashboard.table.filters')}
-            className="flex flex-wrap items-end gap-3"
+            className="grid w-full grid-cols-2 items-end gap-3 sm:flex sm:w-auto sm:flex-wrap"
             role="group">
             {columns.map(column => (
                 <ColumnFilter
@@ -36,13 +38,13 @@ export function DataTableFilters<T>({ table }: { table: Table<T> }) {
                 />
             ))}
             <Button
-                isDisabled={table.getState().columnFilters.length === 0}
-                onPress={() => {
+                disabled={table.getState().columnFilters.length === 0}
+                onClick={() => {
                     table.resetColumnFilters()
                     setResetKey(key => key + 1)
                 }}
                 variant="ghost">
-                <X size={16} />
+                <X />
                 {t('dashboard.table.clearFilters')}
             </Button>
         </div>
@@ -73,18 +75,38 @@ function DateFilter<T>({
     column: Column<T>
     label: string
 }) {
+    const id = useId()
     const current = column.getFilterValue()
     return (
-        <TextField
-            name={column.id}
-            onChange={value => {
-                column.setFilterValue(value === '' ? undefined : value)
-            }}
-            type="date"
-            value={typeof current === 'string' ? current : ''}>
-            <Label>{label}</Label>
-            <Input className="w-44" />
-        </TextField>
+        <FilterField id={id} label={label}>
+            <Input
+                className="w-full sm:w-44"
+                id={id}
+                name={column.id}
+                onChange={event => {
+                    column.setFilterValue(event.target.value || undefined)
+                }}
+                type="date"
+                value={typeof current === 'string' ? current : ''}
+            />
+        </FilterField>
+    )
+}
+
+function FilterField({
+    children,
+    id,
+    label,
+}: {
+    children: ReactNode
+    id: string
+    label: string
+}) {
+    return (
+        <div className="flex flex-col gap-1.5">
+            <Label htmlFor={id}>{label}</Label>
+            {children}
+        </div>
     )
 }
 
@@ -97,45 +119,40 @@ function SelectFilter<T>({
     label: string
     options: FilterOption[]
 }) {
+    const id = useId()
     const current = column.getFilterValue()
     return (
-        <Select
-            className="w-44"
-            name={column.id}
-            onChange={key => {
-                const picked = options.find(
-                    option => String(option.value) === String(key)
-                )
-                column.setFilterValue(picked?.value)
-            }}
-            value={
-                typeof current === 'string' || typeof current === 'number'
-                    ? String(current)
-                    : ALL
-            }>
-            <Label>{label}</Label>
-            <Select.Trigger>
-                <Select.Value />
-                <Select.Indicator />
-            </Select.Trigger>
-            <Select.Popover>
-                <ListBox>
-                    <ListBox.Item id={ALL} textValue={t('dashboard.table.all')}>
+        <FilterField id={id} label={label}>
+            <Select
+                name={column.id}
+                onValueChange={value => {
+                    column.setFilterValue(
+                        options.find(option => String(option.value) === value)
+                            ?.value
+                    )
+                }}
+                value={
+                    typeof current === 'string' || typeof current === 'number'
+                        ? String(current)
+                        : ALL
+                }>
+                <SelectTrigger className="w-full sm:w-44" id={id}>
+                    <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value={ALL}>
                         {t('dashboard.table.all')}
-                        <ListBox.ItemIndicator />
-                    </ListBox.Item>
+                    </SelectItem>
                     {options.map(option => (
-                        <ListBox.Item
-                            id={String(option.value)}
+                        <SelectItem
                             key={option.value}
-                            textValue={option.label}>
+                            value={String(option.value)}>
                             {option.label}
-                            <ListBox.ItemIndicator />
-                        </ListBox.Item>
+                        </SelectItem>
                     ))}
-                </ListBox>
-            </Select.Popover>
-        </Select>
+                </SelectContent>
+            </Select>
+        </FilterField>
     )
 }
 
@@ -146,28 +163,35 @@ function TextFilter<T>({
     column: Column<T>
     label: string
 }) {
+    const id = useId()
     const current = column.getFilterValue()
     const [draft, setDraft] = useState<string>(
         typeof current === 'string' ? current : ''
     )
-    const commit = (value: string) => {
-        column.setFilterValue(value === '' ? undefined : value)
-    }
     return (
-        <SearchField
-            name={column.id}
-            onChange={setDraft}
-            onClear={() => {
-                commit('')
-            }}
-            onSubmit={commit}
-            value={draft}>
-            <Label>{label}</Label>
-            <SearchField.Group>
-                <SearchField.SearchIcon />
-                <SearchField.Input className="w-56" />
-                <SearchField.ClearButton />
-            </SearchField.Group>
-        </SearchField>
+        <form
+            onSubmit={event => {
+                event.preventDefault()
+                column.setFilterValue(draft === '' ? undefined : draft)
+            }}>
+            <FilterField id={id} label={label}>
+                <div className="relative">
+                    <Search
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
+                    />
+                    <Input
+                        className="w-full pl-8 sm:w-56"
+                        id={id}
+                        name={column.id}
+                        onChange={event => {
+                            setDraft(event.target.value)
+                        }}
+                        type="search"
+                        value={draft}
+                    />
+                </div>
+            </FilterField>
+        </form>
     )
 }

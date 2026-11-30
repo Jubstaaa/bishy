@@ -4,6 +4,7 @@ import {
     useReactTable,
 } from '@tanstack/react-table'
 import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 
 import { DataTable } from './DataTable'
@@ -48,15 +49,17 @@ function Harness({
         pageCount: 1,
     })
     return (
-        <DataTable
-            isError={false}
-            isLoading={isLoading}
-            label="Kişiler"
-            onRetry={() => undefined}
-            rowHref={({ id }) => `/x/${id}`}
-            table={table}
-            total={data.length}
-        />
+        <MemoryRouter>
+            <DataTable
+                isError={false}
+                isLoading={isLoading}
+                label="Kişiler"
+                onRetry={() => undefined}
+                rowHref={({ id }) => `/x/${id}`}
+                table={table}
+                total={data.length}
+            />
+        </MemoryRouter>
     )
 }
 
@@ -68,7 +71,7 @@ describe('DataTable', () => {
 
     it('renders loading skeleton rows', () => {
         render(<Harness data={[]} isLoading />)
-        expect(screen.getByRole('grid').getAttribute('aria-label')).toBe(
+        expect(screen.getByRole('table').getAttribute('aria-label')).toBe(
             'Kişiler'
         )
     })

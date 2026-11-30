@@ -1,0 +1,20 @@
+{
+    "$schema": "https://ui.shadcn.com/schema.json",
+    "style": "radix-nova",
+    "rsc": false,
+    "tsx": true,
+    "tailwind": {
+        "config": "",
+        "css": "src/dashboard.css",
+        "baseColor": "neutral",
+        "cssVariables": true
+    },
+    "iconLibrary": "lucide",
+    "aliases": {
+        "components": "@bishy/ui/components",
+        "utils": "@bishy/ui/lib/utils",
+        "hooks": "@bishy/ui/hooks",
+        "lib": "@bishy/ui/lib",
+        "ui": "@bishy/ui/components"
+    }
+}

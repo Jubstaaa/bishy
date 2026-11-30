@@ -1,25 +1,20 @@
-import {
-    customerAccountGetAccountSummaryOptions,
-    customerCashbackGetCashbacksOptions,
-} from '@bishy/api'
+import { customerCashbackGetCashbacksOptions } from '@bishy/api'
 import { formatAmount, formatNumber, KpiGrid } from '@bishy/dashboard'
 import { useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
 
 import { t } from '@/copy'
 import { Section } from '@/shell/Section'
+import { useMonthlySummary } from '@/summary'
 
 export function CashbackSummary() {
-    const [month] = useState(() => new Date().toISOString())
-    const summary = useQuery(
-        customerAccountGetAccountSummaryOptions({ query: { date: month } })
-    )
+    const summary = useMonthlySummary()
     const campaigns = useQuery(
         customerCashbackGetCashbacksOptions({ query: { pageSize: 1 } })
     )
     return (
         <Section title={t('customer.home.cashback.title')}>
             <KpiGrid
+                columns="grid-cols-2 sm:grid-cols-3"
                 isError={summary.isError || campaigns.isError}
                 items={
                     summary.data && campaigns.data

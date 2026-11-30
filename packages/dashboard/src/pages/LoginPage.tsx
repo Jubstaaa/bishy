@@ -1,9 +1,17 @@
-import { Alert, Button, Card } from '@heroui/react'
+import { Alert, AlertDescription } from '@bishy/ui/components/alert'
+import { Button } from '@bishy/ui/components/button'
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+} from '@bishy/ui/components/card'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
+import { PendingButton } from '../components/PendingButton'
 import { t } from '../copy'
 import { TextFormField } from '../form/fields'
 import { EMPLOYEE_LOGIN_FIELDS, type LoginFields } from './loginFields'
@@ -14,12 +22,14 @@ interface Credentials {
 }
 
 export function LoginPage({
+    appName,
     completeLogin,
     description,
     fields = EMPLOYEE_LOGIN_FIELDS,
     startLogin,
     title,
 }: {
+    appName: string
     completeLogin: (values: {
         otpCode: string
         password: string
@@ -32,45 +42,55 @@ export function LoginPage({
     const [credentials, setCredentials] = useState<Credentials>()
     const [error, setError] = useState<string>()
     return (
-        <main className="grid min-h-dvh place-items-center bg-background p-4 text-foreground">
-            <Card className="w-full max-w-sm">
-                <Card.Header>
-                    <h1 className="text-lg font-semibold">
-                        {credentials ? t('dashboard.login.otpTitle') : title}
-                    </h1>
-                    <Card.Description>
-                        {credentials ? fields.otp.description : description}
-                    </Card.Description>
-                </Card.Header>
-                <Card.Content className="flex flex-col gap-4">
-                    {error ? (
-                        <Alert status="danger">
-                            <Alert.Content>
-                                <Alert.Description>{error}</Alert.Description>
-                            </Alert.Content>
-                        </Alert>
-                    ) : null}
-                    {credentials ? (
-                        <CodeStep
-                            completeLogin={completeLogin}
-                            credentials={credentials}
-                            field={fields.otp}
-                            onBack={() => {
-                                setCredentials(undefined)
-                                setError(undefined)
-                            }}
-                            onError={setError}
-                        />
-                    ) : (
-                        <CredentialsStep
-                            fields={fields}
-                            onError={setError}
-                            onVerified={setCredentials}
-                            startLogin={startLogin}
-                        />
-                    )}
-                </Card.Content>
-            </Card>
+        <main className="grid min-h-dvh place-items-center bg-muted/40 p-4 text-foreground">
+            <div className="flex w-full max-w-sm flex-col gap-6">
+                <p className="flex items-center justify-center gap-2 text-lg font-semibold">
+                    <span
+                        aria-hidden="true"
+                        className="grid size-9 place-items-center rounded-xl bg-primary font-bold text-primary-foreground">
+                        {appName.charAt(0)}
+                    </span>
+                    {appName}
+                </p>
+                <Card>
+                    <CardHeader>
+                        <h1 className="text-xl leading-snug font-semibold">
+                            {credentials
+                                ? t('dashboard.login.otpTitle')
+                                : title}
+                        </h1>
+                        <CardDescription>
+                            {credentials ? fields.otp.description : description}
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent className="flex flex-col gap-4">
+                        {error ? (
+                            <Alert variant="destructive">
+                                <AlertDescription>{error}</AlertDescription>
+                            </Alert>
+                        ) : null}
+                        {credentials ? (
+                            <CodeStep
+                                completeLogin={completeLogin}
+                                credentials={credentials}
+                                field={fields.otp}
+                                onBack={() => {
+                                    setCredentials(undefined)
+                                    setError(undefined)
+                                }}
+                                onError={setError}
+                            />
+                        ) : (
+                            <CredentialsStep
+                                fields={fields}
+                                onError={setError}
+                                onVerified={setCredentials}
+                                startLogin={startLogin}
+                            />
+                        )}
+                    </CardContent>
+                </Card>
+            </div>
         </main>
     )
 }
@@ -118,13 +138,12 @@ function CodeStep({
                 inputMode={field.inputMode}
                 label={field.label}
                 name="otpCode"
-                variant="secondary"
             />
             <div className="flex gap-2">
-                <Button isPending={formState.isSubmitting} type="submit">
+                <PendingButton isPending={formState.isSubmitting} type="submit">
                     {t('dashboard.login.verify')}
-                </Button>
-                <Button onPress={onBack} variant="tertiary">
+                </PendingButton>
+                <Button onClick={onBack} type="button" variant="ghost">
                     {t('dashboard.login.back')}
                 </Button>
             </div>
@@ -173,7 +192,6 @@ function CredentialsStep({
                 inputMode={fields.username.inputMode}
                 label={fields.username.label}
                 name="username"
-                variant="secondary"
             />
             <TextFormField
                 autoComplete={fields.password.autoComplete}
@@ -182,11 +200,10 @@ function CredentialsStep({
                 label={fields.password.label}
                 name="password"
                 type="password"
-                variant="secondary"
             />
-            <Button isPending={formState.isSubmitting} type="submit">
+            <PendingButton isPending={formState.isSubmitting} type="submit">
                 {t('dashboard.login.submit')}
-            </Button>
+            </PendingButton>
         </form>
     )
 }

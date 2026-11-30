@@ -108,6 +108,7 @@ export function DashboardApp({
                             <Route
                                 element={
                                     <RefineLoginPage
+                                        appName={appName}
                                         description={loginDescription}
                                         startLogin={services.session.startLogin}
                                         title={loginTitle}
