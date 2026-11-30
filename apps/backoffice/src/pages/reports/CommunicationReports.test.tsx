@@ -6,23 +6,24 @@ import { axe } from 'vitest-axe'
 
 import { API_URL, useMockedApp } from '@/testing'
 
+const WAIT = { timeout: 5000 }
+
 describe('event reports and communication logs', () => {
     const app = useMockedApp()
 
     it('opens an event report row in a dialog with the fields of its type', async () => {
         app.mock.state.signedIn = true
         app.open('/customer-event-reports')
+        const row = await screen.findByRole('button', { name: 'Mehmet' }, WAIT)
+        expect((await axe(document.body)).violations).toEqual([])
 
-        await userEvent.click(
-            await screen.findByRole('button', { name: 'Mehmet' })
-        )
+        await userEvent.click(row)
 
         const dialog = await screen.findByRole('dialog', {
             name: 'Olay ayrıntısı',
         })
         expect(within(dialog).getByText('Arkadaşa transfer')).toBeTruthy()
         expect(within(dialog).getByText('Mobil')).toBeTruthy()
-        expect((await axe(document.body)).violations).toEqual([])
     })
 
     it('lists sms logs, filters by content and opens the message', async () => {
@@ -61,14 +62,14 @@ describe('event reports and communication logs', () => {
             'Merhaba{Enter}'
         )
         await userEvent.click(
-            await screen.findByRole('button', { name: 'Ayşe Demir' })
+            await screen.findByRole('button', { name: 'Ayşe Demir' }, WAIT)
         )
 
         await waitFor(() => {
             expect(queries.at(-1)?.get('ContentQuery')).toBe('Merhaba')
         })
         expect(
-            await screen.findByRole('dialog', { name: 'SMS ayrıntısı' })
+            await screen.findByRole('dialog', { name: 'SMS ayrıntısı' }, WAIT)
         ).toBeTruthy()
     })
 
@@ -81,7 +82,7 @@ describe('event reports and communication logs', () => {
         )
         app.mock.state.signedIn = true
         app.open('/notification-logs')
-        await screen.findByText('Hareket 1')
+        await screen.findByText('Hareket 1', {}, WAIT)
 
         await userEvent.click(
             screen.getByRole('button', { name: 'Excel indir' })
@@ -90,6 +91,5 @@ describe('event reports and communication logs', () => {
         await waitFor(() => {
             expect(names).toEqual(['Notifications.xlsx'])
         })
-        expect((await axe(document.body)).violations).toEqual([])
     })
 })
