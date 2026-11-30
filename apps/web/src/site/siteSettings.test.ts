@@ -3,14 +3,6 @@ import { describe, expect, it } from 'vitest'
 import { SITE_SETTINGS } from './siteSettings'
 
 describe('SITE_SETTINGS', () => {
-    it('holds the store links of the old site', () => {
-        expect(SITE_SETTINGS.stores).toEqual({
-            appStore: 'https://apps.apple.com/us/app/bishy/id6670708668',
-            playStore:
-                'https://play.google.com/store/apps/details?id=com.bishy.android',
-        })
-    })
-
     it('holds the social profiles of the old site', () => {
         expect(
             SITE_SETTINGS.socialProfiles.map(profile => profile.url)

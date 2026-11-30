@@ -7,7 +7,7 @@ import {
     CardHeader,
 } from '@bishy/ui/components/card'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link } from 'react-router'
 import { useLocalStorage } from 'usehooks-ts'
@@ -35,6 +35,7 @@ export function LoginPage({
     completeLogin,
     description,
     fields = EMPLOYEE_LOGIN_FIELDS,
+    footer,
     forgot,
     startLogin,
     title,
@@ -46,6 +47,7 @@ export function LoginPage({
     }) => Promise<unknown>
     description: string
     fields?: LoginFields
+    footer?: ReactNode
     forgot?: { label: string; to: string }
     startLogin: (credentials: Credentials) => Promise<unknown>
     title: string
@@ -108,6 +110,7 @@ export function LoginPage({
                         ) : null}
                     </CardContent>
                 </Card>
+                {credentials ? null : footer}
             </div>
         </main>
     )
