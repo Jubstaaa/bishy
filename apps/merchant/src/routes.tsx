@@ -1,10 +1,26 @@
+import { lazyPage } from '@bishy/dashboard'
 import { Route } from 'react-router'
 
-import { DashboardPage } from '@/pages/DashboardPage'
-import { NotificationList } from '@/pages/notifications/NotificationList'
-import { ProfilePage } from '@/pages/profile/ProfilePage'
-import { SupportPage } from '@/pages/support/SupportPage'
-import { TaxExemptionPage } from '@/pages/taxExemption/TaxExemptionPage'
+const DashboardPage = lazyPage(
+    () => import('@/pages/DashboardPage'),
+    'DashboardPage'
+)
+const NotificationList = lazyPage(
+    () => import('@/pages/notifications/NotificationList'),
+    'NotificationList'
+)
+const ProfilePage = lazyPage(
+    () => import('@/pages/profile/ProfilePage'),
+    'ProfilePage'
+)
+const SupportPage = lazyPage(
+    () => import('@/pages/support/SupportPage'),
+    'SupportPage'
+)
+const TaxExemptionPage = lazyPage(
+    () => import('@/pages/taxExemption/TaxExemptionPage'),
+    'TaxExemptionPage'
+)
 
 export const resourceRoutes = (
     <>
