@@ -28,7 +28,7 @@
         "source": "app/[locale]/(front)/(with-promo)/(terms)/privacy-policy/page.js"
     },
     "legal/cerez-politikasi": {
-        "sha256": "8a3862a336f96b4893e5eb1a357158598bf95821c39c7743ae6e32fe4d3661b6",
+        "sha256": "de8292fc1d1e1283ffa2652c421875f50c0d7e3a57c909815243494fc883d4b4",
         "source": "app/[locale]/(front)/(with-promo)/(terms)/cookie-policy/page.js"
     },
     "legal/complaint-and-satisfaction-policy": {
