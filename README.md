@@ -61,11 +61,8 @@ The backoffice and the merchant app read one variable, validated with Zod at sta
 | `bun run api:sync`                        | Fetch the backend spec and regenerate the client (needs secrets)        |
 | `bun run content:manifest`                | Rewrite `content.manifest.json` after a deliberate content edit         |
 | `bun run --cwd apps/web preview`          | Serve `out/` with `wrangler dev`, honouring `_headers` and `_redirects` |
-| `bun run --cwd apps/backoffice dev:mock`  | Backoffice on port 5174 with a mock API on port 5100, no credentials    |
 | `bun run --cwd apps/backoffice build:dev` | Build the backoffice with `.env.dev` (the dev deployment)               |
-| `bun run --cwd apps/merchant dev:mock`    | Merchant app on port 5175 with a mock API on port 5101, no credentials  |
 | `bun run --cwd apps/merchant build:dev`   | Build the merchant app with `.env.dev` (the dev deployment)             |
-| `bun run --cwd apps/customer dev:mock`    | Customer app on port 5176 with a mock API on port 5102, no credentials  |
 | `bun run --cwd apps/customer build:dev`   | Build the customer app with `.env.dev` (the dev deployment)             |
 | `bun run --cwd apps/merchant preview`     | Serve `dist/` with `wrangler dev` after a build, honouring `_headers`   |
 | `bun run --cwd apps/backoffice preview`   | Serve `dist/` with `wrangler dev` after a build, honouring `_headers`   |
@@ -84,7 +81,7 @@ Apps import packages by workspace name and reach their own code through the `@/`
 
 ### Backoffice
 
-Run it against the mock API, which needs no credentials (`bun run --cwd apps/backoffice dev:mock`, then open `http://localhost:5174`; sign in with any e-mail and password, the one time code is `123456`). The session cookies are host-only and `SameSite=Strict`, so a real backend works only when it runs on `localhost` too and lists `http://localhost:5174` in its CORS and CSRF allow lists; then put its URL in `apps/backoffice/.env.local` (`VITE_API_URL`) and run `bun run --cwd apps/backoffice dev`. Against `api.bishy.com.tr` the browser would treat the calls as cross-site and drop the cookies, so the deployed dev environment needs its own hostname first. `bun run dev` starts every app, the backoffice on port 5174.
+Develop against the real API (`https://api.bishy.com.tr`, a `test-api` host is planned): `bun run --cwd apps/backoffice dev`, port 5174. The auth cookies are host-only and `SameSite=Strict` on the API host, so sign-in works from the deployed test hostnames (`test-employee.bishy.com.tr`); on `localhost` the browser treats the API as cross-site and drops them. MSW handlers in `packages/mocks` are used by the tests only.
 
 The app contains only its resource map (`src/resources.ts`), its pages, its routes and its login copy; the Refine tree, services, login page, 404 page, bootstrap, Vite, Vitest and ESLint setup and the `_headers` plugin live in `packages/dashboard` and `packages/app-config`. Adding a resource is an entry in the map (operation, filter and sort parameters, permissions), an entry in `src/refineResources.tsx` (route and menu label) and the pages.
 
@@ -125,7 +122,7 @@ customers: {
 
 ### Merchant
 
-Run it against the mock API, which needs no credentials (`bun run --cwd apps/merchant dev:mock`, then open `http://localhost:5175`; sign in with any e-mail and password, the one time code is `123456`). The cookie constraints of the [backoffice](#backoffice) apply: a real backend works only on `localhost` with `http://localhost:5175` in its CORS and CSRF allow lists, `VITE_API_URL` in `apps/merchant/.env.local`, `bun run --cwd apps/merchant dev`. It is a second app on the shared packages: `src/resources.ts` (resource map), `src/refineResources.tsx` (routes and menu), `src/routes.tsx`, three pages and the brand copy (`merchant` namespace of `packages/i18n`). Hostnames come later (`test-brand.bishy.com.tr`, `brand.bishy.com.tr`); no route is attached.
+Develop against the real API (`https://api.bishy.com.tr`, a `test-api` host is planned): `bun run --cwd apps/merchant dev`, port 5175. The auth cookies are host-only and `SameSite=Strict` on the API host, so sign-in works from the deployed test hostnames (`test-brand.bishy.com.tr`); on `localhost` the browser treats the API as cross-site and drops them. MSW handlers in `packages/mocks` are used by the tests only. It is a second app on the shared packages: `src/resources.ts` (resource map), `src/refineResources.tsx` (routes and menu), `src/routes.tsx`, three pages and the brand copy (`merchant` namespace of `packages/i18n`). Hostnames come later (`test-brand.bishy.com.tr`, `brand.bishy.com.tr`); no route is attached.
 
 #### What the brand API looks like
 
@@ -150,7 +147,7 @@ Run it against the mock API, which needs no credentials (`bun run --cwd apps/mer
 
 ### Customer
 
-Run it against the mock API, which needs no credentials (`bun run --cwd apps/customer dev:mock`, then open `http://localhost:5176`; sign in with any valid Turkish mobile number such as `5551234567`, any six digit PIN except `000000`, which the mock rejects, and the SMS code `123456`). The cookie constraints of the [backoffice](#backoffice) apply (`VITE_API_URL` in `apps/customer/.env.local` for a real backend on `localhost`, `http://localhost:5176` in its CORS and CSRF allow lists). Hostnames come later (`test-app.bishy.com.tr`, `app.bishy.com.tr`); no route is attached.
+Develop against the real API (`https://api.bishy.com.tr`, a `test-api` host is planned): `bun run --cwd apps/customer dev`, port 5176. The auth cookies are host-only and `SameSite=Strict` on the API host, so sign-in works from the deployed test hostnames (`test-app.bishy.com.tr`); on `localhost` the browser treats the API as cross-site and drops them. MSW handlers in `packages/mocks` are used by the tests only. Hostnames come later (`test-app.bishy.com.tr`, `app.bishy.com.tr`); no route is attached.
 
 The app keeps its screens, routes, nav items and the `customer` copy namespace. It uses React Router 7 directly with the cookie session core of `packages/auth` (`userType: 'customer'`), TanStack Query with the generated `*Options`, and the shared shell, `DataList`, `useQueryTable`, filters, pagination, `PasswordForm` (PIN variant), `KpiGrid`, `PageHeader`, `StateMessage`, `GuestRoute` and `SessionRoute` of `packages/dashboard`. Refine is not used here: the backoffice and merchant shells now take their navigation, user menu and login completion as props, and `RefineShell` feeds them from Refine.
 

@@ -7,7 +7,7 @@
         "declarationMap": false,
         "sourceMap": false,
         "lib": ["ESNext", "DOM"],
-        "types": ["bun", "node"]
+        "types": ["node"]
     },
     "include": ["src", "scripts", "*.ts"]
 }
