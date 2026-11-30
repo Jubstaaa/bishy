@@ -1,14 +1,25 @@
 import { OTP_CODE, THROTTLED_PHONE, WRONG_PIN } from '@bishy/mocks'
-import { screen } from '@testing-library/react'
+import { act, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 
 import { API_URL, useMockedApp } from '@/testing'
 
+const CODE_TOKEN = {
+    expireDate: '2030-01-01T00:00:00Z',
+    refreshTokenExpireDate: '2030-01-08T00:00:00Z',
+    timezone: 'Europe/Istanbul',
+    type: 5,
+}
+
 describe('forgot PIN', () => {
     const app = useMockedApp()
+
+    afterEach(() => {
+        vi.useRealTimers()
+    })
 
     async function requestCode(phone: string) {
         app.open('/login')
@@ -137,5 +148,45 @@ describe('forgot PIN', () => {
             await screen.findByText('Bu PIN kodu kullanılamaz.')
         ).toBeTruthy()
         expect(await screen.findByLabelText('Telefon numarası')).toBeTruthy()
+    })
+
+    it('resends the code through the resend endpoint after the countdown', async () => {
+        let requests = 0
+        let resends = 0
+        app.server.use(
+            http.post(`${API_URL}/Auth/ForgotPassword`, () => {
+                requests += 1
+                return HttpResponse.json(CODE_TOKEN)
+            }),
+            http.post(`${API_URL}/Auth/ResendVerifyCode`, ({ request }) => {
+                resends += 1
+                expect(new URL(request.url).search).toBe('')
+                expect(request.headers.get('X-Auth-Mode')).toBe('cookie')
+                return HttpResponse.json(CODE_TOKEN)
+            })
+        )
+        vi.useFakeTimers({ shouldAdvanceTime: true })
+        await requestCode('5551234567')
+        const resend = await screen.findByRole('button', {
+            name: /tekrar gönder/iu,
+        })
+        expect((resend as HTMLButtonElement).disabled).toBe(true)
+        expect(resend.textContent).toContain('60')
+
+        for (let second = 0; second < 60; second += 1) {
+            await act(async () => {
+                await vi.advanceTimersByTimeAsync(1000)
+            })
+        }
+        expect((resend as HTMLButtonElement).disabled).toBe(false)
+        await userEvent.click(resend)
+
+        await waitFor(() => {
+            expect(resends).toBe(1)
+        })
+        expect(requests).toBe(1)
+        await waitFor(() => {
+            expect((resend as HTMLButtonElement).disabled).toBe(true)
+        })
     })
 })

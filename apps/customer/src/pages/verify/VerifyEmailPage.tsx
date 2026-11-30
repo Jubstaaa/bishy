@@ -20,12 +20,14 @@ import { PageTitle } from '@/shell/PageTitle'
 export function VerifyEmailPage() {
     const { data: profile } = useSuspenseQuery(profileQuery())
     const queryClient = useQueryClient()
-    const send = useMutation(
-        customerVerificationEmailVerificationCustomerVerificationsEmailMutation()
-    )
-    const complete = useMutation(
-        customerVerificationEmailVerificationVerifyCustomerVerificationsEmailCompleteMutation()
-    )
+    const send = useMutation({
+        ...customerVerificationEmailVerificationCustomerVerificationsEmailMutation(),
+        meta: { silent: true },
+    })
+    const complete = useMutation({
+        ...customerVerificationEmailVerificationVerifyCustomerVerificationsEmailCompleteMutation(),
+        meta: { silent: true },
+    })
     const [challenge, setChallenge] =
         useState<CustomerEmailVerificationViewModel>()
     const [done, setDone] = useState(false)

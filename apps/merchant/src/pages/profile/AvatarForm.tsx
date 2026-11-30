@@ -21,7 +21,10 @@ interface Values {
 
 export function AvatarForm({ imageUrl }: { imageUrl: unknown }) {
     const queryClient = useQueryClient()
-    const { mutateAsync } = useMutation(commonUserUpdateUserMutation())
+    const { mutateAsync } = useMutation({
+        ...commonUserUpdateUserMutation(),
+        meta: { silent: true },
+    })
     const { control, formState, handleSubmit, reset } = useForm<Values>({
         defaultValues: { image: undefined, imageUrl },
     })

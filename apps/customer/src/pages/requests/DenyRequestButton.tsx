@@ -1,5 +1,6 @@
 import { customerTransferRequestDenyTransferRequestMutation } from '@bishy/api'
 import { ConfirmDialog, notify } from '@bishy/dashboard'
+import { apiErrorMessage } from '@bishy/dashboard/kit'
 import { Button } from '@bishy/ui/components/button'
 import { Field, FieldLabel } from '@bishy/ui/components/field'
 import { Switch } from '@bishy/ui/components/switch'
@@ -21,7 +22,7 @@ export function DenyRequestButton({
     const deny = useMutation({
         ...customerTransferRequestDenyTransferRequestMutation(),
         onError: (error: Error) => {
-            notify({ message: error.message, type: 'error' })
+            notify({ message: apiErrorMessage(error), type: 'error' })
         },
         onSuccess: async () => {
             notify({

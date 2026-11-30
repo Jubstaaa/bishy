@@ -163,7 +163,10 @@ function EditBankCardForm({
     card: { id: string; lastFour: string; name: string }
 }) {
     const finish = useFinish()
-    const update = useMutation(customerBankCardUpdateBankCardMutation())
+    const update = useMutation({
+        ...customerBankCardUpdateBankCardMutation(),
+        meta: { silent: true },
+    })
     const remove = useMutation(customerBankCardDeleteBankCardMutation())
     const { control, handleSubmit } = useForm<
         BankCardRenameInput,

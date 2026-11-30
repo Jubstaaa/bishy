@@ -3,6 +3,7 @@ import {
     customerTransferCreateFiatWithdrawMutation,
 } from '@bishy/api'
 import { LinkButton, StateMessage } from '@bishy/dashboard'
+import { apiErrorMessage } from '@bishy/dashboard/kit'
 import { Button } from '@bishy/ui/components/button'
 import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useMutation, useQuery } from '@tanstack/react-query'
@@ -22,7 +23,10 @@ export function BankAccountStep({
     const { data, isError, isPending, refetch } = useQuery(
         customerBankAccountGetBankAccountsOptions()
     )
-    const create = useMutation(customerTransferCreateFiatWithdrawMutation())
+    const create = useMutation({
+        ...customerTransferCreateFiatWithdrawMutation(),
+        meta: { silent: true },
+    })
     const [error, setError] = useState<null | string>(null)
     if (isError)
         return (
@@ -81,11 +85,7 @@ export function BankAccountStep({
                                         })
                                     })
                                     .catch((failure: unknown) => {
-                                        setError(
-                                            failure instanceof Error
-                                                ? failure.message
-                                                : t('customer.money.error')
-                                        )
+                                        setError(apiErrorMessage(failure))
                                     })
                             }}
                             variant="outline">

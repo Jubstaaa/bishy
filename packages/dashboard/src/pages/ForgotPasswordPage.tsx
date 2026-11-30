@@ -24,7 +24,6 @@ export function ForgotPasswordPage({
     username: ForgotUsernameField
 }) {
     const [stage, setStage] = useState<Stage>('identity')
-    const [identity, setIdentity] = useState('')
     const [error, setError] = useState<string>()
     const run = async (action: () => Promise<unknown>, next?: Stage) => {
         setError(undefined)
@@ -59,12 +58,7 @@ export function ForgotPasswordPage({
                                 await run(
                                     () => api.request(value),
                                     'code'
-                                ).then(
-                                    () => {
-                                        setIdentity(value)
-                                    },
-                                    () => undefined
-                                )
+                                ).catch(() => undefined)
                             }}
                         />
                     ) : null}
@@ -72,9 +66,7 @@ export function ForgotPasswordPage({
                         <CodeStep
                             onBack={restart}
                             onResend={() =>
-                                run(() => api.request(identity)).catch(
-                                    () => undefined
-                                )
+                                run(api.resend).catch(() => undefined)
                             }
                             onSubmit={async code => {
                                 await run(

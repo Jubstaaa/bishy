@@ -104,6 +104,24 @@ describe('cookie session', () => {
         }
     )
 
+    it('resends the verify code without query or body in cookie mode', async () => {
+        let seen: Request | undefined
+        server.use(
+            http.post(`${BASE_URL}/Auth/ResendVerifyCode`, ({ request }) => {
+                seen = request
+                return HttpResponse.json({})
+            })
+        )
+
+        await session.resendVerifyCode()
+
+        expect(new URL(seen?.url ?? '').search).toBe('')
+        expect(seen?.headers.get('X-Auth-Mode')).toBe('cookie')
+        expect(seen?.headers.get('X-Auth-Audience')).toBe('employee')
+        expect(seen?.headers.get('Device-Id')).toBeTruthy()
+        expect(client.getConfig().credentials).toBe('include')
+    })
+
     it('reports the message of the error body', async () => {
         await expect(
             session.startLogin({ password: WRONG_PASSWORD, username: 'ayse' })

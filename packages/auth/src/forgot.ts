@@ -1,6 +1,7 @@
 import {
     authForgotPassword,
     authForgotPasswordVerify,
+    authResendVerifyCode,
     authResetPassword,
 } from '@bishy/api'
 
@@ -11,6 +12,7 @@ const skipResponseValidation = { responseValidator: () => Promise.resolve() }
 
 export interface ForgotApi {
     forgotPassword: (username: string) => Promise<void>
+    resendVerifyCode: () => Promise<void>
     resetPassword: (password: string) => Promise<void>
     verifyForgotPassword: (otpCode: string) => Promise<void>
 }
@@ -25,6 +27,12 @@ export function createForgotApi(userTypeId: number): ForgotApi {
                     'Platform-Type': WEB_PLATFORM,
                     'User-Type': userTypeId,
                 },
+                ...skipResponseValidation,
+            })
+        },
+        resendVerifyCode: async () => {
+            await authResendVerifyCode({
+                headers: { 'Device-Id': getDeviceId() },
                 ...skipResponseValidation,
             })
         },
