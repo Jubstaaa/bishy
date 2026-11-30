@@ -10,6 +10,14 @@ import type { SessionServices } from './app/services'
 
 export const MOCK_API_URL = 'http://localhost:3000'
 
+export function pickDate(label: string, date: Date): void {
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+    fireEvent.change(screen.getByLabelText(label), {
+        target: { value: `${String(date.getFullYear())}-${month}-${day}` },
+    })
+}
+
 export function useMockedApp<TServices extends SessionServices>({
     App,
     createServices,
@@ -57,12 +65,4 @@ export function useMockedApp<TServices extends SessionServices>({
         },
         server,
     }
-}
-
-export function pickDate(label: string, date: Date): void {
-    const month = String(date.getMonth() + 1).padStart(2, '0')
-    const day = String(date.getDate()).padStart(2, '0')
-    fireEvent.change(screen.getByLabelText(label), {
-        target: { value: `${String(date.getFullYear())}-${month}-${day}` },
-    })
 }
