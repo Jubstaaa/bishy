@@ -13,7 +13,7 @@ import { TRY_CURRENCY } from './fixtures'
 const EMPTY_IMAGE = {}
 const USER_ID = 'c1000000-0000-4000-8000-000000000001'
 
-export const POINT_CURRENCY = {
+const POINT_CURRENCY = {
     code: 'BSP',
     id: '6c0b7f3e-0000-4000-8000-000000000002',
     isSymbolOnRight: true,
@@ -23,9 +23,8 @@ export const POINT_CURRENCY = {
     type: 1,
 } as const
 
-export const CUSTOMER_PHONE = '+905551234567'
 export const DEFAULT_ACCOUNT_ID = 'a1000000-0000-4000-8000-000000000001'
-export const POINT_ACCOUNT_ID = 'a1000000-0000-4000-8000-000000000002'
+const POINT_ACCOUNT_ID = 'a1000000-0000-4000-8000-000000000002'
 
 export const customerProfile: CustomerGetCustomerUserByTokenViewModel = {
     accountCode: 'BSH-4821-7730',

@@ -4,6 +4,7 @@ import { zCustomerGetCardByIdForCustomerViewModel } from './generated/zod.gen'
 
 const currency = z.object({
     code: z.string(),
+    isSymbolOnRight: z.boolean().default(false),
     symbol: z.string(),
     title: z.string(),
 })

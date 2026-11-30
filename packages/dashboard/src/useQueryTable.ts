@@ -25,17 +25,21 @@ interface Page<T> {
     items: T[]
 }
 
-export function useQueryTable<T, TKey extends QueryKey>({
+export function useQueryTable<
+    TItem,
+    TPage extends Page<TItem>,
+    TKey extends QueryKey,
+>({
     columns,
     createQuery,
 }: {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- TanStack Table types column arrays that mix value types with any
-    columns: ColumnDef<T, any>[]
+    columns: ColumnDef<TItem, any>[]
     createQuery: (
         params: QueryTableParams
-    ) => UseQueryOptions<Page<T>, Error, Page<T>, TKey>
+    ) => UseQueryOptions<TPage, unknown, TPage, TKey>
 }): Pick<
-    DataTableProps<T>,
+    DataTableProps<TItem>,
     'isError' | 'isLoading' | 'onRetry' | 'table' | 'total'
 > {
     const [pagination, setPagination] = useState<PaginationState>({

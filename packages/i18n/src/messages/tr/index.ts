@@ -2,6 +2,7 @@ import { about } from './about'
 import { auth } from './auth'
 import { backoffice } from './backoffice'
 import { cashback } from './cashback'
+import { customer } from './customer'
 import { dashboard } from './dashboard'
 import { home } from './home'
 import { merchant } from './merchant'
@@ -61,6 +62,7 @@ export const tr = {
     contract: {
         notice: 'Bu belge, bağlantıdaki bilgilerle doldurulmuş bir bilgilendirme örneğidir; bağlayıcı sipariş sözleşmesi uygulama içinde size sunulandır.',
     },
+    customer,
     dashboard,
     faq: {
         empty: 'Sık sorulan sorular şu anda gösterilemiyor. Lütfen daha sonra tekrar deneyin.',

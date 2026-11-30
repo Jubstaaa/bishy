@@ -8,6 +8,7 @@ export {
 } from './app/services'
 export { ConfirmDialog } from './components/ConfirmDialog'
 export { DashboardLayout } from './components/DashboardLayout'
+export { DashboardProviders } from './components/DashboardProviders'
 export { DataList } from './components/DataList'
 export { DataTable } from './components/DataTable'
 export { DescriptionList } from './components/DescriptionList'
@@ -19,7 +20,8 @@ export { ShowPage } from './components/ShowPage'
 export { StateMessage } from './components/StateMessage'
 export { StatusChip } from './components/StatusChip'
 export { STATUS_OPTIONS, statusFilter } from './components/statusFilter'
-export { type UserIdentity, UserMenu } from './components/UserMenu'
+export { type FilterOption } from './components/tableMeta'
+export { UserMenu } from './components/UserMenu'
 export {
     CarriedFormField,
     SelectFormField,
@@ -29,15 +31,14 @@ export {
 export { FormPage } from './form/FormPage'
 export { PasswordForm } from './form/PasswordForm'
 export {
-    type CurrencyDisplay,
     formatAmount,
     formatDateTime,
     formatMoney,
     formatNumber,
 } from './format'
-export { notify } from './notify'
 export { type LoginFields } from './pages/loginFields'
 export { LoginPage } from './pages/LoginPage'
+export { NotFoundPage } from './pages/NotFoundPage'
 export { defineResources } from './refine/resources'
 export { useDataTable } from './refine/useDataTable'
 export { LOGIN_PATH } from './session/paths'

@@ -5,11 +5,12 @@ import { Skeleton } from '@heroui/react'
 
 import { DataTableFilters } from './DataTableFilters'
 import { DataTablePagination } from './DataTablePagination'
-import { StateMessage } from './StateMessage'
+import { type EmptyCopy, StateMessage } from './StateMessage'
 
 const SKELETON_ROWS = 6
 
 export interface DataListProps<T> {
+    empty?: EmptyCopy
     isError: boolean
     isLoading: boolean
     label: string
@@ -20,6 +21,7 @@ export interface DataListProps<T> {
 }
 
 export function DataList<T>({
+    empty,
     isError,
     isLoading,
     label,
@@ -39,7 +41,11 @@ export function DataList<T>({
                     ))}
                 </div>
             ) : rows.length === 0 ? (
-                <StateMessage isError={isError} onRetry={onRetry} />
+                <StateMessage
+                    {...(empty ? { empty } : {})}
+                    isError={isError}
+                    onRetry={onRetry}
+                />
             ) : (
                 <ul aria-label={label} className="flex flex-col gap-2">
                     {rows.map(row => (
