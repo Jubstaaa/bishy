@@ -1,3 +1,4 @@
+import { ApiError } from '@bishy/auth'
 import { describe, expect, it, vi } from 'vitest'
 
 import { createAccessControlProvider } from './accessControl'
@@ -176,13 +177,13 @@ describe('resource data provider', () => {
     it('turns a failed call into an error with the HTTP status', async () => {
         const { list, provider } = setup()
         list.mockRejectedValueOnce(
-            Object.assign(new Error('Kayıt bulunamadı.'), { status: 404 })
+            new ApiError(404, 'not found', { body: { error: 'x' } })
         )
 
         await expect(
             provider.getList({ resource: 'people' })
         ).rejects.toMatchObject({
-            message: 'Kayıt bulunamadı.',
+            message: 'Aradığın kayıt bulunamadı.',
             statusCode: 404,
         })
     })
