@@ -10,6 +10,7 @@ import { Outlet } from 'react-router'
 import type { Services } from '@/services'
 
 import { t } from '@/copy'
+import { NotificationBell } from '@/pages/notifications/NotificationBell'
 import { profileQuery } from '@/profileQuery'
 import { navItems } from '@/shell/navItems'
 
@@ -19,6 +20,7 @@ export function CustomerLayout({ services }: { services: Services }) {
     return (
         <DashboardLayout
             appName={t('customer.appName')}
+            header={<NotificationBell />}
             mobileNavigation="bottom"
             navigation={variant => (
                 <Navigation items={navItems} variant={variant} />

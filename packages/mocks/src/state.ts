@@ -10,6 +10,7 @@ import type {
 export interface MockApiState {
     accessExpired: boolean
     callRequests: EmployeeGetCallRequestByIdViewModel[]
+    communication: { email: boolean; sms: boolean }
     contacts: EmployeeGetContactByIdViewModel[]
     expireDate: string
     feedbacks: EmployeeGetFeedbackByIdViewModel[]

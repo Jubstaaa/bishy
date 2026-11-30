@@ -16,6 +16,7 @@ import { CardDetailPage } from '@/pages/cards/CardDetailPage'
 import { CardsPage } from '@/pages/cards/CardsPage'
 import { HomePage } from '@/pages/home/HomePage'
 import { LimitsPage } from '@/pages/limits/LimitsPage'
+import { NotificationsPage } from '@/pages/notifications/NotificationsPage'
 import { ProfilePage } from '@/pages/profile/ProfilePage'
 import { SendMoneyPage } from '@/pages/send/SendMoneyPage'
 import { TransactionDetailPage } from '@/pages/transactions/TransactionDetailPage'
@@ -64,6 +65,10 @@ export function App({ services }: { services: Services }) {
                                 <Route
                                     element={<TransactionDetailPage />}
                                     path="/transactions/:id"
+                                />
+                                <Route
+                                    element={<NotificationsPage />}
+                                    path="/notifications"
                                 />
                                 <Route
                                     element={<LimitsPage />}
