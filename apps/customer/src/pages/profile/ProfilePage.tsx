@@ -1,5 +1,6 @@
 import {
     DescriptionList,
+    LinkButton,
     PageHeader,
     PasswordForm,
     StatusBadge,
@@ -80,6 +81,7 @@ export function ProfilePage({ services }: { services: Services }) {
                 <Skeleton aria-busy="true" className="h-40 w-full rounded-xl" />
             )}
             <CommunicationSettings />
+            <LinkButton to="/faq">{t('customer.faq.title')}</LinkButton>
             <PasswordForm kind="pin" />
         </div>
     )

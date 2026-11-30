@@ -8,6 +8,7 @@ import {
     customerAccounts,
     customerProfile,
     DEFAULT_ACCOUNT_ID,
+    faqs,
     receiptOf,
     transactions,
 } from './customerFixtures'
@@ -47,6 +48,7 @@ export function customerHandlers(path: Path, guarded: Guarded): HttpHandler[] {
             const found = transactions.find(item => item.id === params.id)
             return found ? guarded(() => found) : notFound()
         }),
+        http.get(path('/Customer/Faqs'), () => guarded(() => faqs)),
         http.get(path('/Customer/Transactions'), ({ request }) =>
             guarded(() => pageOf(matchingTransactions(request), request))
         ),

@@ -27,6 +27,18 @@ export const customer = {
         title: 'Kartlarım',
         type: { physical: 'Fiziksel kart', virtual: 'Sanal kart' },
     },
+    cashback: {
+        description: 'Şu an geçerli olan kampanyalar.',
+        empty: {
+            hint: 'Yeni kampanyalar yayınlandığında burada görünür.',
+            title: 'Aktif kampanya yok',
+        },
+        maxDiscount: 'En fazla {amount}',
+        ongoing: 'Süresiz',
+        terms: 'Kampanya koşulları',
+        title: 'Kampanyalar',
+        until: '{date} tarihine kadar',
+    },
     communication: {
         description: 'Bishy sana hangi kanaldan ulaşsın.',
         email: 'E-posta ile bilgilendirme',
@@ -34,6 +46,10 @@ export const customer = {
         saved: 'Tercihin kaydedildi.',
         sms: 'SMS ile bilgilendirme',
         title: 'İletişim tercihleri',
+    },
+    faq: {
+        description: 'Sık sorulan sorular ve cevapları.',
+        title: 'Sıkça sorulan sorular',
     },
     home: {
         accounts: 'Hesaplarım',

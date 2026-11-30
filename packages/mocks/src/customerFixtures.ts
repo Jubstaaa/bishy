@@ -4,6 +4,7 @@ import type {
     CustomerGetCardByIdForCustomerViewModel,
     CustomerGetCashbacksForCustomerViewModel,
     CustomerGetCustomerUserByTokenViewModel,
+    CustomerGetFaqsForCustomerViewModel,
     CustomerGetTransactionReceiptByIdForCustomerViewModel,
     CustomerGetTransactionsForCustomerViewModel,
     TransactionType,
@@ -288,3 +289,20 @@ export function receiptOf(
         type: item.type,
     }
 }
+export const faqs: CustomerGetFaqsForCustomerViewModel[] = [
+    [
+        'Cashback ne zaman hesabıma geçer?',
+        'Harcamandan sonraki gün hesabına yatar.',
+    ],
+    [
+        'Kartımı kaybedersem ne yapmalıyım?',
+        'Uygulamadan kartını bloke edebilirsin.',
+    ],
+].map(([question, answer], index) => ({
+    answer: String(answer),
+    createDate: '2026-01-01T00:00:00Z',
+    id: `fa000000-0000-4000-8000-${String(index).padStart(12, '0')}`,
+    question: String(question),
+    sequence: 2 - index,
+    status: 0,
+}))
