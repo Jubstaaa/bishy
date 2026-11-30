@@ -17,30 +17,6 @@ const currency = {
 }
 const meta = { createDate: '2026-01-01T00:00:00Z', status: 1 as const }
 
-const reviews: LandingData['reviews'] = [
-    {
-        id: 'appStore-1',
-        source: 'appStore',
-        text: 'Harika bir uygulama.',
-        title: 'Çok iyi',
-        userName: 'ayse',
-    },
-    {
-        id: 'googlePlay-2',
-        source: 'googlePlay',
-        text: 'Cashback çok işime yaradı.',
-        title: '',
-        userName: 'mehmet',
-    },
-    {
-        id: 'googlePlay-3',
-        source: 'googlePlay',
-        text: 'Hızlı ve güvenli.',
-        title: '',
-        userName: 'zeynep',
-    },
-]
-
 const full: LandingData = {
     cashbacks: [
         {
@@ -61,10 +37,9 @@ const full: LandingData = {
             title: 'Nakit iade',
         },
     ],
-    reviews,
 }
 
-const empty: LandingData = { cashbacks: [], reviews: [] }
+const empty: LandingData = { cashbacks: [] }
 
 function page(data: LandingData) {
     return render(
@@ -122,29 +97,6 @@ describe('Landing', () => {
         ).toHaveLength(1)
     })
 
-    it('shows each store review once to assistive technology and repeats the rows as a decoration', () => {
-        const { container } = page(full)
-        const section = container.querySelector('[aria-labelledby="reviews"]')
-        expect(section?.querySelector('h2')?.textContent).toBe(
-            'Kullanıcılar Bishy diyor'
-        )
-        const readable = [
-            ...(section?.querySelectorAll('ul:not([aria-hidden]) li') ?? []),
-        ]
-        expect(readable).toHaveLength(3)
-        expect(
-            section?.querySelectorAll('ul[aria-hidden]').length
-        ).toBeGreaterThanOrEqual(2)
-        expect(readable[0]?.textContent).toContain('Çok iyi')
-        expect(readable[0]?.textContent).toContain('ayse')
-        expect(readable[1]?.querySelector('h3')?.textContent).toBe('mehmet')
-        expect(
-            readable[1]
-                ?.querySelector('[role="img"]')
-                ?.getAttribute('aria-label')
-        ).toBe('Google Play')
-    })
-
     it('does not list FAQs on the home page', () => {
         const { container } = page(full)
         expect(container.querySelector('#sss')).toBeNull()
@@ -168,7 +120,6 @@ describe('Landing', () => {
     it('keeps the static sections and drops the data sections when the API returned nothing', async () => {
         const { container } = page(empty)
         expect(container.querySelector('#cashback-strip')).toBeNull()
-        expect(container.querySelector('#reviews')).toBeNull()
         expect(container.querySelector('#solutions')).not.toBeNull()
         expect(
             container.querySelectorAll('a[href^="https://apps.apple.com"]')

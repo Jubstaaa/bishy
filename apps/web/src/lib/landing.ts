@@ -9,8 +9,6 @@ import {
     type Limits,
 } from '@bishy/api'
 
-import { fetchStoreReviews, type StoreReview } from '@/lib/storeReviews'
-
 const EMPTY_LIMITS: Limits = { fees: [], limits: [] }
 
 export function loadCardTypes(baseUrl: string): Promise<CardType[]> {
@@ -31,10 +29,6 @@ export function loadLimits(baseUrl: string): Promise<Limits> {
         () => fetchLimits({ baseUrl }),
         EMPTY_LIMITS
     )
-}
-
-export function loadReviews(): Promise<StoreReview[]> {
-    return section('store reviews', fetchStoreReviews, [])
 }
 
 async function section<Value>(
