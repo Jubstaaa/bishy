@@ -1,5 +1,6 @@
 import { http, type HttpHandler } from 'msw'
 
+import { accountHandlers } from './accountHandlers'
 import { bankHandlers } from './bankHandlers'
 import {
     accountLimits,
@@ -22,6 +23,7 @@ export function customerHandlers(path: Path, guarded: Guarded): HttpHandler[] {
         ...transferHandlers(path, guarded),
         ...requestHandlers(path, guarded),
         ...bankHandlers(path, guarded),
+        ...accountHandlers(path, guarded),
         http.get(path('/Customer/Users/Profile'), () =>
             guarded(() => customerProfile)
         ),
