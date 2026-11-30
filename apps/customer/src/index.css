@@ -15,3 +15,48 @@
         color-mix(in oklab, var(--chart-4) 35%, black)
     );
 }
+
+.driver-popover.bishy-tour {
+    background: var(--card);
+    color: var(--card-foreground);
+    border-radius: var(--radius-xl);
+    font-family: inherit;
+}
+
+.driver-popover.bishy-tour .driver-popover-title {
+    font-weight: 600;
+}
+
+.driver-popover.bishy-tour .driver-popover-description,
+.driver-popover.bishy-tour .driver-popover-progress-text {
+    color: var(--muted-foreground);
+}
+
+.driver-popover.bishy-tour .driver-popover-arrow-side-bottom,
+.driver-popover.bishy-tour .driver-popover-arrow-side-top,
+.driver-popover.bishy-tour .driver-popover-arrow-side-left,
+.driver-popover.bishy-tour .driver-popover-arrow-side-right {
+    border-color: var(--card);
+}
+
+.driver-popover.bishy-tour button {
+    border-radius: var(--radius-lg);
+    text-shadow: none;
+}
+
+.driver-popover.bishy-tour .driver-popover-next-btn {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+}
+
+.driver-popover.bishy-tour .driver-popover-prev-btn {
+    background: var(--card);
+    border-color: var(--border);
+    color: var(--card-foreground);
+}
+
+.driver-popover.bishy-tour button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}

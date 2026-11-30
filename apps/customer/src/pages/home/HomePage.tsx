@@ -10,12 +10,14 @@ import { QuickActions } from '@/pages/home/QuickActions'
 import { RecentTransactions } from '@/pages/home/RecentTransactions'
 import { profileQuery } from '@/profileQuery'
 import { PageTitle } from '@/shell/PageTitle'
+import { HomeTour } from '@/tour/HomeTour'
 
 export function HomePage() {
     const { data: profile } = useQuery(profileQuery())
     return (
         <div className="flex flex-col gap-6">
             <PageTitle title={t('customer.nav.home')} />
+            <HomeTour />
             <PageHeader
                 description={t('customer.home.subtitle')}
                 title={t('customer.home.greeting', {

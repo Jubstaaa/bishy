@@ -234,6 +234,19 @@ export const customer = {
         review: { recipient: 'Alıcı' },
         title: 'Para gönder',
     },
+    tour: {
+        done: 'Tamam',
+        next: 'İleri',
+        previous: 'Geri',
+        profile: {
+            description:
+                'Profil detaylarına ve ekstra menü seçeneklerine buradan ulaşabilirsin.',
+            title: 'Profilim',
+        },
+        progress: '{current} / {total}',
+        restart: 'Turu yeniden başlat',
+        skip: 'Turu atla',
+    },
     transactions: {
         description: 'Hesabındaki tüm hareketler.',
         detail: {

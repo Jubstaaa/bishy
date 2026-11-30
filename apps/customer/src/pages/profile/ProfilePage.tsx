@@ -11,6 +11,7 @@ import { Button } from '@bishy/ui/components/button'
 import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
 import { LogOut } from 'lucide-react'
+import { useNavigate } from 'react-router'
 
 import type { Services } from '@/services'
 
@@ -22,6 +23,7 @@ import { PageTitle } from '@/shell/PageTitle'
 export function ProfilePage({ services }: { services: Services }) {
     const { data: profile, isError } = useQuery(profileQuery())
     const signOut = useSignOut(services)
+    const navigate = useNavigate()
     return (
         <div className="flex max-w-3xl flex-col gap-6">
             <PageTitle title={t('customer.profile.title')} />
@@ -82,6 +84,14 @@ export function ProfilePage({ services }: { services: Services }) {
             )}
             <CommunicationSettings />
             <LinkButton to="/faq">{t('customer.faq.title')}</LinkButton>
+            <Button
+                className="self-start"
+                onClick={() => {
+                    void navigate('/', { state: { tour: true } })
+                }}
+                variant="outline">
+                {t('customer.tour.restart')}
+            </Button>
             <PasswordForm kind="pin" />
         </div>
     )
