@@ -19,7 +19,7 @@ export const USER_TYPES = {
     employee: 1,
 } as const
 
-export type UserType = keyof typeof USER_TYPES
+export type UserType = Exclude<keyof typeof USER_TYPES, 'corporate'>
 
 const WEB_PLATFORM = 1
 const COOKIE_PATH = '/Auth/Cookie'
@@ -51,7 +51,7 @@ export function createCookieSession({
     baseUrl,
     userType,
 }: CookieSessionOptions): CookieSession {
-    const disposeClient = configureCookieClient(baseUrl)
+    const disposeClient = configureCookieClient(baseUrl, userType)
     const headers = () => ({
         'Device-Id': getDeviceId(),
         'Platform-Type': WEB_PLATFORM,
