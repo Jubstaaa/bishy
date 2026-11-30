@@ -1,0 +1,42 @@
+{
+    "name": "@bishy/dashboard",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/index.tsx",
+        "./styles.css": "./src/styles.css"
+    },
+    "scripts": {
+        "lint": "eslint --max-warnings 0 .",
+        "test": "vitest run",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@bishy/i18n": "workspace:*",
+        "@bishy/ui": "workspace:*",
+        "@heroui/react": "^3.2.8",
+        "@heroui/styles": "^3.2.8",
+        "@hookform/resolvers": "^7.0.9",
+        "@refinedev/core": "^5.0.12",
+        "@refinedev/react-hook-form": "^5.0.4",
+        "@refinedev/react-table": "^6.0.1",
+        "@tanstack/react-table": "^8.21.3",
+        "lucide-react": "^1.84.0",
+        "next-themes": "^0.4.6",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "react-hook-form": "^7.92.0",
+        "tailwindcss": "^4.3.5"
+    },
+    "devDependencies": {
+        "@bishy/mocks": "workspace:*",
+        "@testing-library/jest-dom": "^6.9.1",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.13",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "happy-dom": "^21.0.4",
+        "vitest": "^5.1.2"
+    }
+}
