@@ -1,8 +1,8 @@
 import type { Control, FieldPath, FieldValues } from 'react-hook-form'
 
-import { TextFormField } from './fields'
+import { PinInputField } from '@bishy/ui/kit'
 
-const AUTOCOMPLETE = { otp: 'one-time-code', pin: 'new-password' } as const
+const PIN_KIND = { otp: 'sms', pin: 'pin' } as const
 
 export function CodeFormField<T extends FieldValues>({
     control,
@@ -11,18 +11,16 @@ export function CodeFormField<T extends FieldValues>({
     name,
 }: {
     control: Control<T>
-    kind: keyof typeof AUTOCOMPLETE
+    kind: keyof typeof PIN_KIND
     label: string
     name: FieldPath<T>
 }) {
     return (
-        <TextFormField
-            autoComplete={AUTOCOMPLETE[kind]}
+        <PinInputField
             control={control}
-            inputMode="numeric"
+            kind={PIN_KIND[kind]}
             label={label}
             name={name}
-            type={kind === 'pin' ? 'password' : 'text'}
         />
     )
 }

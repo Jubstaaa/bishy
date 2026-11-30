@@ -4,6 +4,7 @@ import { I18nProvider, RouterProvider } from 'react-aria-components'
 import { useHref, useNavigate } from 'react-router'
 
 import { t } from '../copy'
+import { OfflineBanner } from './OfflineBanner'
 import { useTheme } from './theme'
 
 export function DashboardProviders({ children }: { children: ReactNode }) {
@@ -23,6 +24,7 @@ export function DashboardProviders({ children }: { children: ReactNode }) {
                     void navigate(to, options)
                 }}
                 useHref={useHref}>
+                <OfflineBanner />
                 {children}
                 <Toaster
                     label={t('dashboard.kit.notifications')}

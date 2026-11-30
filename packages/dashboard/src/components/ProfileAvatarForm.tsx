@@ -29,8 +29,14 @@ export function ProfileAvatarForm({
     profileQueryKey: QueryKey
 }) {
     const queryClient = useQueryClient()
-    const upload = useMutation(commonUserUpdateUserMutation())
-    const remove = useMutation(commonUserDeleteUserProfileImageMutation())
+    const upload = useMutation({
+        ...commonUserUpdateUserMutation(),
+        meta: { silent: true },
+    })
+    const remove = useMutation({
+        ...commonUserDeleteUserProfileImageMutation(),
+        meta: { silent: true },
+    })
     const { control, formState, handleSubmit, reset } = useForm<Values>({
         defaultValues: { image: undefined, imageUrl },
     })

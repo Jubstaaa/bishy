@@ -1,4 +1,4 @@
-import { Button } from '@bishy/ui/components/button'
+import { Button } from '@bishy/ui/kit'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
@@ -56,16 +56,16 @@ export function CodeStep({
                 {t('dashboard.forgot.verify')}
             </PendingButton>
             <div className="flex flex-wrap items-center justify-between gap-2">
-                <Button onClick={onBack} type="button" variant="ghost">
+                <Button color="tertiary" onClick={onBack} type="button">
                     {t('dashboard.login.back')}
                 </Button>
                 <Button
-                    disabled={remaining > 0}
+                    color="secondary"
+                    isDisabled={remaining > 0}
                     onClick={() => {
                         void onResend().then(restart)
                     }}
-                    type="button"
-                    variant="outline">
+                    type="button">
                     {remaining > 0
                         ? t('dashboard.forgot.resendIn', {
                               seconds: String(remaining),

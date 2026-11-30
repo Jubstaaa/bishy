@@ -43,7 +43,10 @@ export function PasswordForm({
     kind?: SecretKind
     onSuccess?: () => void
 }) {
-    const { mutateAsync } = useMutation(commonUserChangePasswordMutation())
+    const { mutateAsync } = useMutation({
+        ...commonUserChangePasswordMutation(),
+        meta: { silent: true },
+    })
     const schema = schemas[kind].refine(
         values => values.newPassword === values.newPasswordVerify,
         {

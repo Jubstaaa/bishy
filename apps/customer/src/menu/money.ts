@@ -1,7 +1,9 @@
 import {
+    Coins,
     FileText,
     HandCoins,
     Landmark,
+    Layers,
     ReceiptText,
     Send,
     Wallet,
@@ -9,6 +11,7 @@ import {
 
 import type { MenuEntry } from '@/menu/types'
 
+import { CURRENCY_TYPE } from '@/accounts'
 import { t } from '@/copy'
 
 export const moneyEntries: MenuEntry[] = [
@@ -55,5 +58,33 @@ export const moneyEntries: MenuEntry[] = [
         id: 'account-details',
         label: t('customer.accountDetails.title'),
         to: '/account/details',
+    },
+    {
+        areas: ['menu'],
+        description: t('customer.accounts.menuDescription'),
+        icon: Layers,
+        id: 'accounts',
+        label: t('customer.accounts.title'),
+        to: '/accounts',
+    },
+    {
+        areas: ['transfers'],
+        description: t('customer.metals.buy.description'),
+        icon: Coins,
+        id: 'metals-buy',
+        label: t('customer.metals.buy.title'),
+        to: '/metals/buy',
+        when: ({ currencyTypes }) =>
+            currencyTypes.has(CURRENCY_TYPE.preciousMetal),
+    },
+    {
+        areas: ['transfers'],
+        description: t('customer.metals.sell.description'),
+        icon: Coins,
+        id: 'metals-sell',
+        label: t('customer.metals.sell.title'),
+        to: '/metals/sell',
+        when: ({ currencyTypes }) =>
+            currencyTypes.has(CURRENCY_TYPE.preciousMetal),
     },
 ]

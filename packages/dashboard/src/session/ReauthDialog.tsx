@@ -91,6 +91,7 @@ function PasswordStep({
     tries: number
 }) {
     const { error, isPending, mutateAsync, reset } = useMutation({
+        meta: { silent: true },
         mutationFn: submit,
     })
     const {

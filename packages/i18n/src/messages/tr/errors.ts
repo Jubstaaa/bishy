@@ -4,6 +4,8 @@ export const errors = {
     forbidden: 'Bu işlem için yetkin yok.',
     network: 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.',
     notFound: 'Aradığın kayıt bulunamadı.',
+    offline:
+        'İnternet bağlantın yok. Bağlantı gelince işlemlerin devam edecek.',
     rateLimited: 'Çok fazla deneme yaptın. Biraz bekleyip tekrar dene.',
     rateLimitedAfter:
         'Çok fazla deneme yaptın. {seconds} saniye sonra tekrar dene.',
