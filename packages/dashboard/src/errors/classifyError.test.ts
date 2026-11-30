@@ -142,6 +142,15 @@ describe('classifyError', () => {
     })
 })
 
+describe('programmer errors', () => {
+    it('does not call a render-time TypeError a network failure', () => {
+        const error = classifyError(
+            new TypeError("Cannot read properties of undefined (reading 'x')")
+        )
+        expect(error.kind).toBe('unknown')
+    })
+})
+
 describe('apiErrorMessage', () => {
     it('warns about an uncertain outcome in money flows only', () => {
         const failure = new TypeError('Failed to fetch')
