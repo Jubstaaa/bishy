@@ -1,4 +1,4 @@
-import { Send } from 'lucide-react'
+import { HandCoins, Send } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { t } from '@/copy'
@@ -13,6 +13,11 @@ const actions = [
         icon: <Send size={ICON_SIZE} />,
         label: t('customer.send.title'),
         to: '/send',
+    },
+    {
+        icon: <HandCoins size={ICON_SIZE} />,
+        label: t('customer.requests.title'),
+        to: '/requests',
     },
     ...navItems.filter(({ to }) => SHORTCUTS.has(to)),
 ]

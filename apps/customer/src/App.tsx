@@ -20,6 +20,9 @@ import { HomePage } from '@/pages/home/HomePage'
 import { LimitsPage } from '@/pages/limits/LimitsPage'
 import { NotificationsPage } from '@/pages/notifications/NotificationsPage'
 import { ProfilePage } from '@/pages/profile/ProfilePage'
+import { ApproveRequestPage } from '@/pages/requests/ApproveRequestPage'
+import { NewRequestPage } from '@/pages/requests/NewRequestPage'
+import { RequestsPage } from '@/pages/requests/RequestsPage'
 import { SendMoneyPage } from '@/pages/send/SendMoneyPage'
 import { TransactionDetailPage } from '@/pages/transactions/TransactionDetailPage'
 import { TransactionsPage } from '@/pages/transactions/TransactionsPage'
@@ -59,6 +62,18 @@ export function App({ services }: { services: Services }) {
                                 <Route
                                     element={<TransactionsPage />}
                                     path="/transactions"
+                                />
+                                <Route
+                                    element={<RequestsPage />}
+                                    path="/requests"
+                                />
+                                <Route
+                                    element={<NewRequestPage />}
+                                    path="/requests/new"
+                                />
+                                <Route
+                                    element={<ApproveRequestPage />}
+                                    path="/requests/:id/approve"
                                 />
                                 <Route
                                     element={<SendMoneyPage />}

@@ -1,19 +1,20 @@
 import {
     customerTransferCancelFiatTransferMutation,
     customerTransferCompleteFiatTransferMutation,
+    customerTransferCreateFiatTransferMutation,
     customerTransferUpdateFiatTransferAmountMutation,
 } from '@bishy/api'
-import { Field, FieldLabel } from '@bishy/ui/components/field'
-import { Switch } from '@bishy/ui/components/switch'
 import { useMutation } from '@tanstack/react-query'
 import { useState } from 'react'
 
 import { t } from '@/copy'
+import { AddAsFriendField } from '@/money/AddAsFriendField'
 import { MoneyFlow } from '@/money/MoneyFlow'
-import { RecipientStep } from '@/pages/send/RecipientStep'
+import { RecipientStep } from '@/money/RecipientStep'
 
 export function SendMoneyPage() {
     const [addAsFriend, setAddAsFriend] = useState(false)
+    const create = useMutation(customerTransferCreateFiatTransferMutation())
     const update = useMutation(
         customerTransferUpdateFiatTransferAmountMutation()
     )
@@ -34,19 +35,25 @@ export function SendMoneyPage() {
             }}
             renderReviewExtra={({ canAddAsFriend }) =>
                 canAddAsFriend ? (
-                    <Field orientation="horizontal">
-                        <Switch
-                            checked={addAsFriend}
-                            id="add-as-friend"
-                            onCheckedChange={setAddAsFriend}
-                        />
-                        <FieldLabel htmlFor="add-as-friend">
-                            {t('customer.send.addAsFriend')}
-                        </FieldLabel>
-                    </Field>
+                    <AddAsFriendField
+                        checked={addAsFriend}
+                        onChange={setAddAsFriend}
+                    />
                 ) : null
             }
-            renderStart={begin => <RecipientStep onStarted={begin} />}
+            renderStart={begin => (
+                <RecipientStep
+                    create={async query => {
+                        const created = await create.mutateAsync({ query })
+                        return {
+                            currency: created.currency,
+                            label: `${created.name} ${created.surname}`,
+                            token: created.token,
+                        }
+                    }}
+                    onStarted={begin}
+                />
+            )}
             updateAmount={async (token, { amount, description }) => {
                 const review = await update.mutateAsync({
                     body: { amount, description },

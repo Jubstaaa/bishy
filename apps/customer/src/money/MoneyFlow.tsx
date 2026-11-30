@@ -48,12 +48,16 @@ export function MoneyFlow({
                 </Alert>
             ) : null}
             {stage.kind === 'start'
-                ? renderStart(session => {
+                ? renderStart(start => {
                       setError(null)
-                      setStage({ kind: 'amount', session })
+                      setStage(
+                          'amount' in start
+                              ? { kind: 'review', review: start }
+                              : { kind: 'amount', session: start }
+                      )
                   })
                 : null}
-            {stage.kind === 'amount' ? (
+            {stage.kind === 'amount' && updateAmount ? (
                 <AmountStep
                     onBack={() => {
                         restart(stage.session.token)
