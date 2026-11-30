@@ -80,6 +80,30 @@ describe('cookie session', () => {
         expect(mock.state.signedIn).toBe(true)
     })
 
+    it.each([null, undefined])(
+        'treats unauthorized attempts of %s as an empty list',
+        async unauthorizedAttempts => {
+            server.use(
+                http.post(`${BASE_URL}/Auth/Login`, () =>
+                    HttpResponse.json({
+                        expireDate: '2030-01-01T00:00:00Z',
+                        refreshTokenExpireDate: '2030-01-08T00:00:00Z',
+                        timezone: 'Europe/Istanbul',
+                        type: 1,
+                        unauthorizedAttempts,
+                    })
+                )
+            )
+
+            const token = await session.startLogin({
+                password: 'secret',
+                username: 'ayse',
+            })
+
+            expect(token.unauthorizedAttempts).toEqual([])
+        }
+    )
+
     it('reports the message of the error body', async () => {
         await expect(
             session.startLogin({ password: WRONG_PASSWORD, username: 'ayse' })

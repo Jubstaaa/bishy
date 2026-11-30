@@ -3,6 +3,7 @@ import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
+import { AccountCodeMissing } from '@/friends/AccountCodeMissing'
 import { invitationUrl } from '@/friends/appLinks'
 import { QrCard } from '@/friends/QrCard'
 import { profileQuery } from '@/profileQuery'
@@ -10,7 +11,6 @@ import { PageTitle } from '@/shell/PageTitle'
 
 export function InviteFriendPage() {
     const { data, isError, refetch } = useQuery(profileQuery())
-    const url = data ? invitationUrl(data.accountCode) : ''
     return (
         <div className="flex max-w-3xl flex-col gap-6">
             <PageTitle title={t('customer.friends.invite.title')} />
@@ -25,15 +25,19 @@ export function InviteFriendPage() {
                         void refetch()
                     }}
                 />
-            ) : data ? (
+            ) : data?.accountCode ? (
                 <QrCard
                     copied={t('customer.friends.invite.copied')}
                     copy={t('customer.friends.invite.copy')}
                     label={t('customer.friends.invite.qrLabel')}
                     share={t('customer.friends.invite.share')}
-                    shareText={t('customer.friends.invite.message', { url })}
-                    url={url}
+                    shareText={t('customer.friends.invite.message', {
+                        url: invitationUrl(data.accountCode),
+                    })}
+                    url={invitationUrl(data.accountCode)}
                 />
+            ) : data ? (
+                <AccountCodeMissing />
             ) : (
                 <Skeleton
                     aria-busy="true"
