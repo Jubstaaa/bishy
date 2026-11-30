@@ -10,7 +10,7 @@ import {
 import { CalendarIcon } from 'lucide-react'
 import { useEffect } from 'react'
 import { TZDate } from 'react-day-picker'
-import { tr } from 'react-day-picker/locale'
+import { tr } from 'react-day-picker/locale/tr'
 import {
     type Control,
     type FieldPath,
