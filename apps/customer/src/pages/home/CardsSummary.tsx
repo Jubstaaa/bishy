@@ -49,7 +49,7 @@ export function CardsSummary() {
                                         {card.name}
                                     </span>
                                     <span className="block text-sm tabular-nums text-muted-foreground">
-                                        {maskedNumber(card.number)}
+                                        {maskedNumber(card.lastFour)}
                                     </span>
                                 </span>
                                 <CardStatus card={card} />

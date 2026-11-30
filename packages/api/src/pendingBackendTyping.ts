@@ -29,17 +29,34 @@ export const limitsResponseSchema = z.object({
     limits: z.array(limitSchema),
 })
 
+const LAST_DIGITS = 4
+
+function lastFourOnly<T extends { number: string }>({
+    number,
+    ...card
+}: T): Omit<T, 'number'> & { lastFour: string } {
+    return { ...card, lastFour: number.slice(-LAST_DIGITS) }
+}
+
+export const cardSchema = zCustomerGetCardByIdForCustomerViewModel
+    .omit({ cvv: true })
+    .transform(lastFourOnly)
+
 export const cardsResponseSchema = z.object({
     itemCount: z.number(),
     items: z.array(
-        zCustomerGetCardByIdForCustomerViewModel.pick({
-            id: true,
-            imageUrl: true,
-            isActive: true,
-            isBlocked: true,
-            isVirtual: true,
-            name: true,
-            number: true,
-        })
+        zCustomerGetCardByIdForCustomerViewModel
+            .pick({
+                id: true,
+                imageUrl: true,
+                isActive: true,
+                isBlocked: true,
+                isVirtual: true,
+                name: true,
+                number: true,
+            })
+            .transform(lastFourOnly)
     ),
 })
+
+export type CustomerCard = z.output<typeof cardSchema>
