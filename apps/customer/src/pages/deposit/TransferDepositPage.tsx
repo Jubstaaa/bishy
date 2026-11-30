@@ -1,10 +1,9 @@
 import { customerContractedBankAccountGetContractedBankAccountsforCustomerOptions } from '@bishy/api'
 import { DescriptionList, PageHeader, StateMessage } from '@bishy/dashboard'
 import { notify } from '@bishy/dashboard'
-import { Button } from '@bishy/ui/components/button'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Button, Skeleton } from '@bishy/ui/kit'
 import { useQuery } from '@tanstack/react-query'
-import { Copy } from 'lucide-react'
+import { Copy01 } from '@untitledui/icons'
 
 import { t } from '@/copy'
 import { PageTitle } from '@/shell/PageTitle'
@@ -17,9 +16,7 @@ export function TransferDepositPage() {
         <div className="flex max-w-3xl flex-col gap-6">
             <PageTitle title={t('customer.deposit.transferTitle')} />
             <PageHeader title={t('customer.deposit.transferTitle')} />
-            <p className="text-muted-foreground">
-                {t('customer.deposit.description')}
-            </p>
+            <p className="text-tertiary">{t('customer.deposit.description')}</p>
             {isError ? (
                 <StateMessage
                     isError
@@ -57,11 +54,11 @@ export function TransferDepositPage() {
                         />
                         <Button
                             className="self-start"
+                            color="secondary"
+                            iconLeading={Copy01}
                             onClick={() => {
                                 copyIban(bank.iban)
-                            }}
-                            variant="outline">
-                            <Copy aria-hidden="true" />
+                            }}>
                             {t('customer.deposit.copy', {
                                 bank: bank.bankName,
                             })}

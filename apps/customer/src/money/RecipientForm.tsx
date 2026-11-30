@@ -77,6 +77,7 @@ export function RecipientForm({
                 <PendingButton
                     disabled={disabled}
                     isPending={formState.isSubmitting}
+                    size="lg"
                     type="submit">
                     {t('customer.money.recipient.next')}
                 </PendingButton>

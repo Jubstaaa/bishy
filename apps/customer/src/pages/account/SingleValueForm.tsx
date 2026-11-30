@@ -3,7 +3,7 @@ import type { z } from 'zod'
 
 import { PendingButton } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Alert, AlertDescription } from '@bishy/ui/components/alert'
+import { Alert } from '@bishy/ui/kit'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { type Control, useForm } from 'react-hook-form'
@@ -42,15 +42,12 @@ export function SingleValueForm({
                     }
                 })(event)
             }}>
-            {error ? (
-                <Alert variant="destructive">
-                    <AlertDescription>{error}</AlertDescription>
-                </Alert>
-            ) : null}
+            {error ? <Alert tone="error">{error}</Alert> : null}
             {renderField(control)}
             <PendingButton
                 className="self-start"
                 isPending={formState.isSubmitting}
+                size="lg"
                 type="submit">
                 {submitLabel}
             </PendingButton>

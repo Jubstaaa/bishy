@@ -75,6 +75,7 @@ export function VerifyAddressPage() {
                 <PendingButton
                     className="self-start"
                     isPending={formState.isSubmitting}
+                    size="lg"
                     type="submit">
                     {t('customer.gates.address.submit')}
                 </PendingButton>

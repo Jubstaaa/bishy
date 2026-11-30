@@ -1,6 +1,6 @@
 import { PageHeader } from '@bishy/dashboard'
-import { Card, CardContent } from '@bishy/ui/components/card'
-import { CreditCard, Landmark } from 'lucide-react'
+import { Card } from '@bishy/ui/kit'
+import { Bank, CreditCard01 } from '@untitledui/icons'
 import { Link } from 'react-router'
 
 import { t } from '@/copy'
@@ -9,13 +9,13 @@ import { PageTitle } from '@/shell/PageTitle'
 const OPTIONS = [
     {
         description: t('customer.deposit.hub.transfer.description'),
-        icon: Landmark,
+        icon: Bank,
         title: t('customer.deposit.hub.transfer.title'),
         to: '/deposit/transfer',
     },
     {
         description: t('customer.deposit.hub.card.description'),
-        icon: CreditCard,
+        icon: CreditCard01,
         title: t('customer.deposit.hub.card.title'),
         to: '/deposit/card',
     },
@@ -30,14 +30,17 @@ export function DepositPage() {
                 {OPTIONS.map(({ description, icon: Icon, title, to }) => (
                     <li key={to}>
                         <Link className="block h-full" to={to}>
-                            <Card className="h-full">
-                                <CardContent className="flex flex-col gap-2">
-                                    <Icon aria-hidden="true" />
-                                    <p className="font-medium">{title}</p>
-                                    <p className="text-sm text-muted-foreground">
-                                        {description}
-                                    </p>
-                                </CardContent>
+                            <Card className="h-full gap-2">
+                                <Icon
+                                    aria-hidden="true"
+                                    className="size-6 text-fg-brand-primary"
+                                />
+                                <p className="font-medium text-ui-primary">
+                                    {title}
+                                </p>
+                                <p className="text-sm text-tertiary">
+                                    {description}
+                                </p>
                             </Card>
                         </Link>
                     </li>

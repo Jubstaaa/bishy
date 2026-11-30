@@ -5,7 +5,7 @@ import {
 } from '@bishy/api'
 import { ConfirmDialog, LinkButton, notify } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Button } from '@bishy/ui/components/button'
+import { Button } from '@bishy/ui/kit'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { CURRENCY_TYPE } from '@/accounts'
@@ -57,7 +57,7 @@ function CreateAccountButton({ account }: { account: Account }) {
                 create.mutate({ path: { currencyId: account.currency.id } })
             }}
             title={t('customer.accounts.createTitle')}>
-            <Button disabled={create.isPending} variant="outline">
+            <Button color="secondary" isDisabled={create.isPending}>
                 {t('customer.accounts.create')}
             </Button>
         </ConfirmDialog>
@@ -81,7 +81,8 @@ function NotifyButton({ account }: { account: Account }) {
     })
     return (
         <Button
-            disabled={account.isNotificationRequested || notifyMe.isPending}
+            color="secondary"
+            isDisabled={account.isNotificationRequested || notifyMe.isPending}
             onClick={() => {
                 notifyMe.mutate({
                     body: {
@@ -89,8 +90,7 @@ function NotifyButton({ account }: { account: Account }) {
                         value: account.currency.id,
                     },
                 })
-            }}
-            variant="outline">
+            }}>
             {account.isNotificationRequested
                 ? t('customer.accounts.notified')
                 : t('customer.accounts.notify')}

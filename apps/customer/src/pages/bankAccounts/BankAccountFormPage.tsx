@@ -12,11 +12,10 @@ import {
     TextFormField,
 } from '@bishy/dashboard'
 import { apiErrorMessage, IbanField } from '@bishy/dashboard/kit'
-import { Button } from '@bishy/ui/components/button'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Button, Skeleton } from '@bishy/ui/kit'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft } from '@untitledui/icons'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate, useParams } from 'react-router'
 
@@ -47,7 +46,7 @@ export function BankAccountFormPage() {
         <div className="flex max-w-xl flex-col gap-6">
             <PageTitle title={title} />
             <Link
-                className="flex w-fit items-center gap-2 rounded text-sm font-medium text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex w-fit items-center gap-2 rounded text-sm font-medium text-brand-secondary outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 to="/bank-accounts">
                 <ArrowLeft aria-hidden="true" size={16} />
                 {t('customer.bankAccounts.title')}
@@ -145,7 +144,10 @@ function BankAccountForm({
                 <p role="alert">{apiErrorMessage(failure.error)}</p>
             ) : null}
             <div className="flex flex-wrap gap-3">
-                <PendingButton isPending={saving.isPending} type="submit">
+                <PendingButton
+                    isPending={saving.isPending}
+                    size="lg"
+                    type="submit">
                     {t('customer.bankAccounts.form.save')}
                 </PendingButton>
                 {account ? (
@@ -167,7 +169,7 @@ function BankAccountForm({
                             )
                         }}
                         title={t('customer.bankAccounts.delete.title')}>
-                        <Button type="button" variant="outline">
+                        <Button color="secondary" type="button">
                             {t('customer.bankAccounts.delete.confirm')}
                         </Button>
                     </ConfirmDialog>

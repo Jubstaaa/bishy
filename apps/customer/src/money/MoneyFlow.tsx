@@ -1,8 +1,8 @@
 import { formatAmount, LinkButton, PageHeader } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Alert, AlertDescription } from '@bishy/ui/components/alert'
+import { Alert } from '@bishy/ui/kit'
 import { useQueryClient } from '@tanstack/react-query'
-import { CircleCheck } from 'lucide-react'
+import { CheckCircle } from '@untitledui/icons'
 import { useState } from 'react'
 
 import type {
@@ -54,11 +54,7 @@ export function MoneyFlow({
         <div className="flex max-w-xl flex-col gap-6">
             <PageTitle title={copy.title} />
             <PageHeader title={copy.title} />
-            {error ? (
-                <Alert variant="destructive">
-                    <AlertDescription role="alert">{error}</AlertDescription>
-                </Alert>
-            ) : null}
+            {error ? <Alert tone="error">{error}</Alert> : null}
             {stage.kind === 'start'
                 ? renderStart(start => {
                       setError(null)
@@ -134,14 +130,17 @@ function DoneStep({
 }) {
     return (
         <div className="flex flex-col items-center gap-3 py-6 text-center">
-            <CircleCheck aria-hidden="true" className="size-12 text-success" />
-            <p className="text-lg font-semibold" role="status">
+            <CheckCircle
+                aria-hidden="true"
+                className="size-12 text-success-primary"
+            />
+            <p className="text-lg font-semibold text-ui-primary" role="status">
                 {copy.done}
             </p>
-            <p className="text-muted-foreground">
+            <p className="text-tertiary">
                 {formatAmount(review.total, review.currency)} · {review.label}
             </p>
-            <p className="text-sm text-muted-foreground">{copy.doneHint}</p>
+            <p className="text-sm text-tertiary">{copy.doneHint}</p>
             <div className="mt-2 flex gap-3">
                 <LinkButton to="/" variant="default">
                     {t('customer.money.done.home')}
