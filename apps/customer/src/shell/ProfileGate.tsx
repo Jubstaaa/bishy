@@ -1,0 +1,28 @@
+import { useQuery } from '@tanstack/react-query'
+import { Navigate, Outlet, useLocation } from 'react-router'
+
+import { profileQuery } from '@/profileQuery'
+import { CHANGE_PIN_PATH, VERIFY_ADDRESS_PATH } from '@/shell/gatePaths'
+import { UnauthorizedAttemptsDialog } from '@/shell/UnauthorizedAttemptsDialog'
+
+const GATE_PATHS = new Set([CHANGE_PIN_PATH, VERIFY_ADDRESS_PATH])
+
+export function ProfileGate() {
+    const { data: profile } = useQuery(profileQuery())
+    const { pathname } = useLocation()
+    const required = profile?.isPasswordExpired
+        ? CHANGE_PIN_PATH
+        : profile?.isAddressVerified === false
+          ? VERIFY_ADDRESS_PATH
+          : undefined
+    if (required && pathname !== required)
+        return <Navigate replace to={required} />
+    if (!required && GATE_PATHS.has(pathname))
+        return <Navigate replace to="/" />
+    return (
+        <>
+            <Outlet />
+            {profile?.isPasswordExpired ? null : <UnauthorizedAttemptsDialog />}
+        </>
+    )
+}
