@@ -18,8 +18,8 @@ export interface MockApiState {
     callRequests: EmployeeGetCallRequestByIdViewModel[]
     communication: { email: boolean; sms: boolean }
     contacts: EmployeeGetContactByIdViewModel[]
-    expireDate: string
     employees: EmployeeRow[]
+    expireDate: string
     faqs: EmployeeGetFaqByIdViewModel[]
     feedbacks: EmployeeGetFeedbackByIdViewModel[]
     feedbackTemplates: EmployeeGetFeedbackTemplateByIdViewModel[]
