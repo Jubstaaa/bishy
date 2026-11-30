@@ -5,6 +5,9 @@ import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
 
+import { AvatarForm } from './AvatarForm'
+import { CommunicationSettings } from './CommunicationSettings'
+
 export function ProfilePage() {
     const { data: profile, isError } = useQuery(
         brandUserGetUserProfileOptions()
@@ -51,10 +54,12 @@ export function ProfilePage() {
                             },
                         ]}
                     />
+                    <AvatarForm imageUrl={profile.imageUrl} />
                 </>
             ) : isError ? null : (
                 <Skeleton aria-busy="true" className="h-40 w-full rounded-xl" />
             )}
+            <CommunicationSettings />
             <PasswordForm />
         </div>
     )

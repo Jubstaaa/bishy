@@ -3,7 +3,6 @@ import {
     commonNotificationGetUnreadNotificationCountOptions,
 } from '@bishy/api'
 import {
-    BarBreakdownCard,
     DonutBreakdownCard,
     formatNumber,
     KpiGrid,
@@ -60,16 +59,6 @@ export function DashboardPage() {
                         void total.refetch()
                     }}
                     title={t('merchant.dashboard.charts.notifications.title')}
-                />
-                <BarBreakdownCard
-                    data={[]}
-                    description={t(
-                        'merchant.dashboard.charts.sales.description'
-                    )}
-                    format={formatNumber}
-                    isError={false}
-                    onRetry={() => undefined}
-                    title={t('merchant.dashboard.charts.sales.title')}
                 />
             </div>
         </div>

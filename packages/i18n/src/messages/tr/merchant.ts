@@ -8,10 +8,6 @@ export const merchant = {
                 title: 'Bildirim durumu',
                 unread: 'Okunmamış',
             },
-            sales: {
-                description: 'Marka satışları için henüz bir rapor yok.',
-                title: 'Satış özeti',
-            },
         },
         description: 'Hesabının ve bildirimlerinin özeti.',
         kpis: {
@@ -47,6 +43,22 @@ export const merchant = {
         title: 'Bildirimler',
     },
     profile: {
+        avatar: {
+            current: 'Profil fotoğrafı',
+            error: 'Fotoğraf yüklenemedi.',
+            submit: 'Fotoğrafı kaydet',
+            success: 'Profil fotoğrafın güncellendi.',
+        },
+        communication: {
+            description:
+                'Bu tercihler şu an yalnızca görüntülenebilir; marka hesapları için değiştirme henüz desteklenmiyor.',
+            email: 'E-posta',
+            none: 'Bu hesap için kayıtlı bir iletişim tercihi yok.',
+            off: 'Kapalı',
+            on: 'Açık',
+            sms: 'SMS',
+            title: 'İletişim tercihleri',
+        },
         details: {
             email: 'E-posta',
             name: 'Ad soyad',
@@ -64,5 +76,31 @@ export const merchant = {
         dashboard: 'Genel bakış',
         notifications: 'Bildirimler',
         profile: 'Profil',
+        support: 'Destek',
+        taxExemption: 'Vergi muafiyeti',
+    },
+    support: {
+        corporate: {
+            email: 'kurumsaldestek@bishy.com.tr',
+            name: 'Bishy Payment',
+            phone: '444 27 49',
+            role: 'Bishy Payment Kurumsal Destek',
+        },
+        description: 'Hesap yöneticine ve kurumsal desteğe buradan ulaş.',
+        manager: 'Hesap yöneticin',
+        title: 'Destek',
+    },
+    taxExemption: {
+        description:
+            'Yemek bedelinin vergi muafiyetinden yıllık tasarrufunu hesapla. Hesap bu sayfada yapılır, hiçbir bilgi kaydedilmez.',
+        fields: {
+            dailyMealCost: 'Günlük yemek bedeli (TL)',
+            employeeCount: 'Çalışan sayısı',
+            exemptionPercent: 'Vergi muafiyeti (%)',
+            monthCount: 'Ay sayısı',
+            workingDays: 'Ayda çalışılan gün sayısı',
+        },
+        result: 'Yıllık tasarruf',
+        title: 'Vergi muafiyeti hesaplama',
     },
 } as const

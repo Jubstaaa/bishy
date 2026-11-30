@@ -26,4 +26,18 @@ describe('accessibility', () => {
         await screen.findByText('Pazarlama müdürü')
         expect((await axe(document.body)).violations).toEqual([])
     })
+
+    it('has no axe violations on the support page', async () => {
+        app.mock.state.signedIn = true
+        app.open('/support')
+        await screen.findByText('Ayşe Demir')
+        expect((await axe(document.body)).violations).toEqual([])
+    })
+
+    it('has no axe violations on the tax exemption calculator', async () => {
+        app.mock.state.signedIn = true
+        app.open('/tax-exemption')
+        await screen.findByLabelText('Ay sayısı')
+        expect((await axe(document.body)).violations).toEqual([])
+    })
 })
