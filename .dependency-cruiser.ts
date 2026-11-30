@@ -50,6 +50,7 @@ const config: IConfiguration = {
                 '[.]turbo',
                 '/out/',
                 '/generated/',
+                '[.]wasm[?]url$',
             ],
         },
         tsConfig: {
