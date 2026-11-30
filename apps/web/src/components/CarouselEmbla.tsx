@@ -1,53 +1,45 @@
 'use client'
 
-import 'swiper/css'
-
 import type { ReactElement, ReactNode } from 'react'
-import type { SwiperOptions } from 'swiper/types'
 
-import { Autoplay, Navigation } from 'swiper/modules'
-import { Swiper, SwiperSlide } from 'swiper/react'
+import Autoplay from 'embla-carousel-autoplay'
+import useEmblaCarousel from 'embla-carousel-react'
 
-const PREVIOUS = '[data-carousel-previous]'
-const NEXT = '[data-carousel-next]'
+import { CarouselSlides } from '@/components/CarouselSlides'
+
+const AUTOPLAY = { delay: 3000 }
 const NAV_BUTTON =
     'mt-8 flex size-8 items-center justify-center rounded-full bg-[#D2D2D7]/60 text-black/60 shadow-md focus:outline-none'
 
-export function CarouselSwiper({
-    breakpoints = { 1024: { slidesPerView: 4, spaceBetween: 100 } },
+export function CarouselEmbla({
     nextLabel,
     previousLabel,
+    slideClassName,
     slides,
-    slidesPerView = 1.4,
-    spaceBetween = 60,
+    spaceClassName,
 }: {
-    breakpoints?: SwiperOptions['breakpoints']
     nextLabel: string
     previousLabel: string
+    slideClassName: string
     slides: readonly ReactNode[]
-    slidesPerView?: number
-    spaceBetween?: number
+    spaceClassName: string
 }): ReactElement {
+    const [viewport, api] = useEmblaCarousel({ loop: true }, [
+        Autoplay(AUTOPLAY),
+    ])
     return (
         <>
-            <Swiper
-                autoplay
-                breakpoints={breakpoints}
-                className="h-full w-full"
-                loop
-                modules={[Navigation, Autoplay]}
-                navigation={{ nextEl: NEXT, prevEl: PREVIOUS }}
-                slidesPerView={slidesPerView}
-                spaceBetween={spaceBetween}>
-                {slides.map((slide, index) => (
-                    <SwiperSlide key={index}>{slide}</SwiperSlide>
-                ))}
-            </Swiper>
+            <CarouselSlides
+                slideClassName={slideClassName}
+                slides={slides}
+                spaceClassName={spaceClassName}
+                viewport={viewport}
+            />
             <div className="z-10 flex items-center justify-end space-x-2">
                 <button
                     aria-label={previousLabel}
                     className={NAV_BUTTON}
-                    data-carousel-previous
+                    onClick={() => api?.scrollPrev()}
                     type="button">
                     <span
                         aria-hidden
@@ -57,7 +49,7 @@ export function CarouselSwiper({
                 <button
                     aria-label={nextLabel}
                     className={NAV_BUTTON}
-                    data-carousel-next
+                    onClick={() => api?.scrollNext()}
                     type="button">
                     <span
                         aria-hidden

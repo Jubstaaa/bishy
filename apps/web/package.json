@@ -37,7 +37,6 @@
         "remark-frontmatter": "^5.0.0",
         "remark-mdx-frontmatter": "^6.0.0",
         "schema-dts": "^2.1.0",
-        "swiper": "^14.5.0",
         "tailwindcss": "^4.3.5",
         "zod": "^4.6.7"
     },

@@ -4,38 +4,44 @@ import type { ReactElement, ReactNode } from 'react'
 
 import { lazy, Suspense } from 'react'
 
-import type { CarouselSwiper } from '@/components/CarouselSwiper'
-
+import { CarouselSlides } from '@/components/CarouselSlides'
 import { useHydrated } from '@/lib/useHydrated'
 
-const Swiper = lazy(() =>
-    import('@/components/CarouselSwiper').then(module => ({
-        default: module.CarouselSwiper,
+const Embla = lazy(() =>
+    import('@/components/CarouselEmbla').then(module => ({
+        default: module.CarouselEmbla,
     }))
 )
 
-type SwiperProps = Parameters<typeof CarouselSwiper>[0]
-
 export function Carousel({
+    nextLabel,
+    previousLabel,
     slideClassName = 'w-[70%] lg:w-1/4',
+    slides,
     spaceClassName = 'gap-[60px] lg:gap-[100px]',
-    ...props
-}: SwiperProps & {
+}: {
+    nextLabel: string
+    previousLabel: string
     slideClassName?: string
+    slides: readonly ReactNode[]
     spaceClassName?: string
 }): ReactElement {
     const fallback = (
-        <div className={`flex overflow-hidden ${spaceClassName}`}>
-            {props.slides.map((slide: ReactNode, index: number) => (
-                <div className={`shrink-0 ${slideClassName}`} key={index}>
-                    {slide}
-                </div>
-            ))}
-        </div>
+        <CarouselSlides
+            slideClassName={slideClassName}
+            slides={slides}
+            spaceClassName={spaceClassName}
+        />
     )
     return useHydrated() ? (
         <Suspense fallback={fallback}>
-            <Swiper {...props} />
+            <Embla
+                nextLabel={nextLabel}
+                previousLabel={previousLabel}
+                slideClassName={slideClassName}
+                slides={slides}
+                spaceClassName={spaceClassName}
+            />
         </Suspense>
     ) : (
         fallback
