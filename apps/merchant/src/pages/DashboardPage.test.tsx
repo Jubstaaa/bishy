@@ -12,8 +12,9 @@ describe('dashboard', () => {
         app.open('/')
 
         const unread = (await screen.findByText('Okunmamış bildirim'))
-            .parentElement
-        const total = screen.getByText('Toplam bildirim').parentElement
+            .parentElement?.parentElement
+        const total =
+            screen.getByText('Toplam bildirim').parentElement?.parentElement
         expect(within(unread!).getByText('30')).toBeTruthy()
         expect(within(total!).getByText('45')).toBeTruthy()
     })

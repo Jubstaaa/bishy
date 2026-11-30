@@ -1,24 +1,17 @@
 import type { Column, Table } from '@tanstack/react-table'
-import type { ReactNode } from 'react'
 
-import { Button } from '@bishy/ui/components/button'
-import { Input } from '@bishy/ui/components/input'
-import { Label } from '@bishy/ui/components/label'
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from '@bishy/ui/components/select'
-import { ChevronDown, Search, X } from 'lucide-react'
+import { Button, DatePicker, Input, Select } from '@bishy/ui/kit'
+import { parseDate } from '@internationalized/date'
+import { ChevronDown, XClose } from '@untitledui/icons'
 import { useId, useState } from 'react'
+import { I18nProvider } from 'react-aria-components'
 
 import type { FilterMetaOption } from './tableMeta'
 
 import { t } from '../copy'
 
 const ALL = '__all'
+const LOCALE = 'tr-TR'
 
 export function DataTableFilters<T>({
     collapsed = false,
@@ -35,44 +28,46 @@ export function DataTableFilters<T>({
         .filter(column => column.columnDef.meta?.filter)
     if (columns.length === 0) return null
     return (
-        <div className="flex w-full flex-col gap-3 sm:w-auto">
-            {collapsed ? (
-                <Button
-                    aria-controls={panelId}
-                    aria-expanded={open}
-                    className="self-start"
-                    onClick={() => {
-                        setOpen(current => !current)
-                    }}
-                    variant="outline">
-                    <ChevronDown className={open ? 'rotate-180' : undefined} />
-                    {t('dashboard.table.filters')}
-                </Button>
-            ) : null}
-            <div
-                aria-label={t('dashboard.table.filters')}
-                className="grid w-full grid-cols-2 items-end gap-3 sm:flex sm:w-auto sm:flex-wrap"
-                hidden={!open}
-                id={panelId}
-                role="group">
-                {columns.map(column => (
-                    <ColumnFilter
-                        column={column}
-                        key={`${column.id}-${String(resetKey)}`}
-                    />
-                ))}
-                <Button
-                    disabled={table.getState().columnFilters.length === 0}
-                    onClick={() => {
-                        table.resetColumnFilters()
-                        setResetKey(key => key + 1)
-                    }}
-                    variant="ghost">
-                    <X />
-                    {t('dashboard.table.clearFilters')}
-                </Button>
+        <I18nProvider locale={LOCALE}>
+            <div className="flex w-full flex-col gap-3 sm:w-auto">
+                {collapsed ? (
+                    <Button
+                        aria-controls={panelId}
+                        aria-expanded={open}
+                        className="self-start"
+                        color="secondary"
+                        iconTrailing={ChevronDown}
+                        onClick={() => {
+                            setOpen(current => !current)
+                        }}>
+                        {t('dashboard.table.filters')}
+                    </Button>
+                ) : null}
+                <div
+                    aria-label={t('dashboard.table.filters')}
+                    className="grid w-full grid-cols-2 items-end gap-3 sm:flex sm:w-auto sm:flex-wrap"
+                    hidden={!open}
+                    id={panelId}
+                    role="group">
+                    {columns.map(column => (
+                        <ColumnFilter
+                            column={column}
+                            key={`${column.id}-${String(resetKey)}`}
+                        />
+                    ))}
+                    <Button
+                        color="tertiary"
+                        iconLeading={XClose}
+                        isDisabled={table.getState().columnFilters.length === 0}
+                        onClick={() => {
+                            table.resetColumnFilters()
+                            setResetKey(key => key + 1)
+                        }}>
+                        {t('dashboard.table.clearFilters')}
+                    </Button>
+                </div>
             </div>
-        </div>
+        </I18nProvider>
     )
 }
 
@@ -102,37 +97,21 @@ function DateFilter<T>({
     column: Column<T>
     label: string
 }) {
-    const id = useId()
     const current = column.getFilterValue()
     return (
-        <FilterField id={id} label={label}>
-            <Input
-                className="w-full sm:w-44"
-                id={id}
-                name={column.id}
-                onChange={event => {
-                    column.setFilterValue(event.target.value || undefined)
-                }}
-                type="date"
-                value={typeof current === 'string' ? current : ''}
-            />
-        </FilterField>
-    )
-}
-
-function FilterField({
-    children,
-    id,
-    label,
-}: {
-    children: ReactNode
-    id: string
-    label: string
-}) {
-    return (
         <div className="flex flex-col gap-1.5">
-            <Label htmlFor={id}>{label}</Label>
-            {children}
+            <span className="text-sm font-medium text-ui-secondary">
+                {label}
+            </span>
+            <DatePicker
+                aria-label={label}
+                name={column.id}
+                onChange={value => {
+                    column.setFilterValue(value?.toString())
+                }}
+                placeholder={t('dashboard.kit.datePlaceholder')}
+                value={typeof current === 'string' ? parseDate(current) : null}
+            />
         </div>
     )
 }
@@ -144,7 +123,6 @@ function NumberFilter<T>({
     column: Column<T>
     label: string
 }) {
-    const id = useId()
     const current = column.getFilterValue()
     const [draft, setDraft] = useState<string>(
         typeof current === 'number' ? String(current) : ''
@@ -159,19 +137,16 @@ function NumberFilter<T>({
                 event.preventDefault()
                 commit()
             }}>
-            <FilterField id={id} label={label}>
-                <Input
-                    className="w-full sm:w-36"
-                    id={id}
-                    name={column.id}
-                    onBlur={commit}
-                    onChange={event => {
-                        setDraft(event.target.value)
-                    }}
-                    type="number"
-                    value={draft}
-                />
-            </FilterField>
+            <Input
+                inputMode="numeric"
+                label={label}
+                name={column.id}
+                onBlur={commit}
+                onChange={setDraft}
+                size="sm"
+                value={draft}
+                wrapperClassName="w-full sm:w-36"
+            />
         </form>
     )
 }
@@ -185,40 +160,33 @@ function SelectFilter<T>({
     label: string
     options: FilterMetaOption[]
 }) {
-    const id = useId()
     const current = column.getFilterValue()
+    const items = [
+        { id: ALL, label: t('dashboard.table.all') },
+        ...options.map(option => ({
+            id: String(option.value),
+            label: option.label,
+        })),
+    ]
     return (
-        <FilterField id={id} label={label}>
-            <Select
-                name={column.id}
-                onValueChange={value => {
-                    column.setFilterValue(
-                        options.find(option => String(option.value) === value)
-                            ?.value
-                    )
-                }}
-                value={
-                    typeof current === 'string' || typeof current === 'number'
-                        ? String(current)
-                        : ALL
-                }>
-                <SelectTrigger className="w-full sm:w-44" id={id}>
-                    <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectItem value={ALL}>
-                        {t('dashboard.table.all')}
-                    </SelectItem>
-                    {options.map(option => (
-                        <SelectItem
-                            key={String(option.value)}
-                            value={String(option.value)}>
-                            {option.label}
-                        </SelectItem>
-                    ))}
-                </SelectContent>
-            </Select>
-        </FilterField>
+        <Select
+            className="w-full sm:w-44"
+            items={items}
+            label={label}
+            name={column.id}
+            onChange={key => {
+                column.setFilterValue(
+                    options.find(option => String(option.value) === key)?.value
+                )
+            }}
+            size="sm"
+            value={
+                typeof current === 'string' || typeof current === 'number'
+                    ? String(current)
+                    : ALL
+            }>
+            {item => <Select.Item {...item} />}
+        </Select>
     )
 }
 
@@ -229,7 +197,6 @@ function TextFilter<T>({
     column: Column<T>
     label: string
 }) {
-    const id = useId()
     const current = column.getFilterValue()
     const [draft, setDraft] = useState<string>(
         typeof current === 'string' ? current : ''
@@ -240,24 +207,15 @@ function TextFilter<T>({
                 event.preventDefault()
                 column.setFilterValue(draft === '' ? undefined : draft)
             }}>
-            <FilterField id={id} label={label}>
-                <div className="relative">
-                    <Search
-                        aria-hidden="true"
-                        className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
-                    />
-                    <Input
-                        className="w-full pl-8 sm:w-56"
-                        id={id}
-                        name={column.id}
-                        onChange={event => {
-                            setDraft(event.target.value)
-                        }}
-                        type="search"
-                        value={draft}
-                    />
-                </div>
-            </FilterField>
+            <Input
+                label={label}
+                name={column.id}
+                onChange={setDraft}
+                size="sm"
+                type="search"
+                value={draft}
+                wrapperClassName="w-full sm:w-56"
+            />
         </form>
     )
 }

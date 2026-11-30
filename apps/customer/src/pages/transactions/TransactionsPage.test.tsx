@@ -1,3 +1,4 @@
+import { pickDate } from '@bishy/dashboard/testing'
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
@@ -70,10 +71,7 @@ describe('transactions', () => {
         app.mock.state.signedIn = true
         app.open('/transactions')
         await screen.findByRole('list', { name: 'İşlemler' })
-        await userEvent.type(
-            screen.getByLabelText('Başlangıç tarihi'),
-            '2026-11-25'
-        )
+        await pickDate('Başlangıç tarihi', new Date(2026, 10, 25))
 
         await screen.findByText('Sayfa 1 / 1')
         const list = screen.getByRole('list', { name: 'İşlemler' })
@@ -87,7 +85,7 @@ describe('transactions', () => {
         app.open('/transactions')
         await screen.findByRole('list', { name: 'İşlemler' })
         await userEvent.click(
-            screen.getByRole('combobox', { name: /İşlem türü/ })
+            screen.getByRole('button', { name: /İşlem türü/ })
         )
         await userEvent.click(
             await screen.findByRole('option', { name: 'Para yatırma' })
@@ -101,7 +99,7 @@ describe('transactions', () => {
             )
         ).toHaveLength(6)
 
-        await userEvent.click(screen.getByRole('combobox', { name: /Yön/ }))
+        await userEvent.click(screen.getByRole('button', { name: /Yön/ }))
         await userEvent.click(
             await screen.findByRole('option', { name: 'Giden' })
         )

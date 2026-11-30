@@ -62,7 +62,9 @@ describe('notification list', () => {
         app.open('/notifications')
         await screen.findByText('Kayıt bulunamadı')
 
-        await userEvent.click(screen.getByRole('button', { name: 'Tarih' }))
+        await userEvent.click(
+            screen.getByRole('columnheader', { name: 'Tarih' })
+        )
 
         await waitFor(() => {
             expect(queries.at(-1)?.get('SortBy')).toBe('CreateDate')

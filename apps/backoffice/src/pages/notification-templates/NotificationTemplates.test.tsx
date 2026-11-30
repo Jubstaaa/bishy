@@ -13,7 +13,7 @@ describe('notification templates', () => {
         app.mock.state.signedIn = true
         app.open('/notification-templates')
         expect(await screen.findByText('Para yatırıldı')).toBeTruthy()
-        expect(screen.getByText('İşlem')).toBeTruthy()
+        expect(screen.getByRole('gridcell', { name: 'İşlem' })).toBeTruthy()
         expect((await axe(document.body)).violations).toEqual([])
     })
 

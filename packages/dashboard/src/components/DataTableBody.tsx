@@ -1,7 +1,5 @@
-import { Skeleton } from '@bishy/ui/components/skeleton'
-import { TableBody, TableCell, TableRow } from '@bishy/ui/components/table'
-import { flexRender, type Row, type Table } from '@tanstack/react-table'
-import { Link, useNavigate } from 'react-router'
+import { Skeleton, Table } from '@bishy/ui/kit'
+import { flexRender, type Table as TanstackTable } from '@tanstack/react-table'
 
 export function DataTableBody<T>({
     columnCount,
@@ -14,75 +12,45 @@ export function DataTableBody<T>({
     isLoading: boolean
     rowHref?: ((row: T) => string) | undefined
     skeletonRows: number
-    table: Table<T>
+    table: TanstackTable<T>
 }) {
     if (isLoading)
         return (
-            <TableBody>
+            <Table.Body key="loading">
                 {Array.from({ length: skeletonRows }, (_, row) => (
-                    <TableRow key={row}>
+                    <Table.Row id={`skeleton-${String(row)}`} key={row}>
                         {Array.from(
                             { length: columnCount },
                             (_cell, column) => (
-                                <TableCell key={column}>
+                                <Table.Cell key={column}>
                                     <Skeleton className="h-4 w-full" />
-                                </TableCell>
+                                </Table.Cell>
                             )
                         )}
-                    </TableRow>
+                    </Table.Row>
                 ))}
-            </TableBody>
+            </Table.Body>
         )
     return (
-        <TableBody>
+        <Table.Body key="rows">
             {table.getRowModel().rows.map(row => (
-                <DataTableRow
+                <Table.Row
+                    className={rowHref ? 'cursor-pointer' : undefined}
                     href={rowHref?.(row.original)}
-                    key={row.id}
-                    row={row}
-                />
+                    id={row.id}
+                    key={row.id}>
+                    {row.getVisibleCells().map(cell => (
+                        <Table.Cell
+                            className="whitespace-nowrap text-ui-primary"
+                            key={cell.id}>
+                            {flexRender(
+                                cell.column.columnDef.cell,
+                                cell.getContext()
+                            )}
+                        </Table.Cell>
+                    ))}
+                </Table.Row>
             ))}
-        </TableBody>
-    )
-}
-
-function DataTableRow<T>({
-    href,
-    row,
-}: {
-    href: string | undefined
-    row: Row<T>
-}) {
-    const navigate = useNavigate()
-    return (
-        <TableRow
-            className={href ? 'cursor-pointer' : undefined}
-            onClick={
-                href
-                    ? () => {
-                          void navigate(href)
-                      }
-                    : undefined
-            }>
-            {row.getVisibleCells().map((cell, index) => {
-                const content = flexRender(
-                    cell.column.columnDef.cell,
-                    cell.getContext()
-                )
-                return (
-                    <TableCell key={cell.id}>
-                        {href && index === 0 ? (
-                            <Link
-                                className="font-medium text-primary underline-offset-4 hover:underline"
-                                to={href}>
-                                {content}
-                            </Link>
-                        ) : (
-                            content
-                        )}
-                    </TableCell>
-                )
-            })}
-        </TableRow>
+        </Table.Body>
     )
 }

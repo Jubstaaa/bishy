@@ -6,6 +6,7 @@ import {
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
+import { axe } from 'vitest-axe'
 
 import { DataTable } from './DataTable'
 
@@ -71,7 +72,7 @@ describe('DataTable', () => {
 
     it('renders loading skeleton rows', () => {
         render(<Harness data={[]} isLoading />)
-        expect(screen.getByRole('table').getAttribute('aria-label')).toBe(
+        expect(screen.getByRole('grid').getAttribute('aria-label')).toBe(
             'Kişiler'
         )
     })
@@ -79,5 +80,12 @@ describe('DataTable', () => {
     it('renders the empty state', () => {
         render(<Harness data={[]} />)
         expect(screen.getByText('Kayıt bulunamadı')).toBeTruthy()
+    })
+
+    it('has no axe violations', async () => {
+        const { container } = render(
+            <Harness data={[{ id: '1', name: 'Zeynep' }]} />
+        )
+        expect((await axe(container)).violations).toEqual([])
     })
 })

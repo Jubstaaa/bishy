@@ -266,6 +266,7 @@
         "@bishy/i18n": "workspace:*",
         "@bishy/ui": "workspace:*",
         "@hookform/resolvers": "^7.0.9",
+        "@internationalized/date": "^3.12.4",
         "@refinedev/core": "^5.0.12",
         "@refinedev/react-hook-form": "^5.0.4",
         "@refinedev/react-router": "^2.0.4",
@@ -273,9 +274,12 @@
         "@tanstack/react-query": "^5.108.4",
         "@tanstack/react-table": "^8.21.3",
         "@untitledui/icons": "^0.0.23",
+<<<<<<< HEAD
         "card-validator": "^10.0.4",
         "ibantools": "^4.5.4",
         "libphonenumber-js": "^1.13.17",
+=======
+>>>>>>> 66fc959 (refactor(dashboard): render tables, filters, dialogs, KPIs and charts with the kit)
         "lucide-react": "^1.84.0",
         "react": "^19.3.1",
         "react-aria-components": "^1.22.1",
