@@ -70,7 +70,6 @@ export function createMockApi(baseUrl: string): MockApi {
         callRequests: structuredClone(callRequests),
         communication: { email: true, sms: false },
         contacts: structuredClone(contacts),
-        expireDate: FAR_EXPIRE_DATE,
         contractedBankAccounts: structuredClone(contractedBankAccounts),
         corporates: structuredClone(corporates),
         employees: structuredClone(employees),
@@ -79,11 +78,11 @@ export function createMockApi(baseUrl: string): MockApi {
         feedbacks: structuredClone(feedbacks),
         feedbackTemplates: structuredClone(feedbackTemplates),
         notifications: [...notifications],
-        passwordRequired: false,
         notificationTemplateConfigs: structuredClone(
             notificationTemplateConfigs
         ),
         notificationTemplates: structuredClone(notificationTemplates),
+        passwordRequired: false,
         permissions: [...employeeProfile.permissions],
         referenceCodes: [...referenceCodes],
         refreshable: true,

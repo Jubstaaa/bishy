@@ -29,7 +29,6 @@ export interface MockApiState {
     callRequests: EmployeeGetCallRequestByIdViewModel[]
     communication: { email: boolean; sms: boolean }
     contacts: EmployeeGetContactByIdViewModel[]
-    expireDate: string
     contractedBankAccounts: EmployeeGetContractedBankAccountByIdViewModel[]
     corporates: EmployeeGetCorporateByIdViewModel[]
     employees: EmployeeRow[]
@@ -38,9 +37,9 @@ export interface MockApiState {
     feedbacks: EmployeeGetFeedbackByIdViewModel[]
     feedbackTemplates: EmployeeGetFeedbackTemplateByIdViewModel[]
     notifications: CommonGetNotificationsViewModel[]
-    passwordRequired: boolean
     notificationTemplateConfigs: EmployeeGetNotificationTemplateConfigByIdViewModel[]
     notificationTemplates: EmployeeGetNotificationTemplateByIdViewModel[]
+    passwordRequired: boolean
     permissions: string[]
     referenceCodes: EmployeeGetReferenceCodesViewModel[]
     refreshable: boolean
