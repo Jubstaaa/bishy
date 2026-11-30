@@ -1,6 +1,10 @@
 import type { EmployeeGetCallRequestsViewModel } from '@bishy/api'
 
-import { formatDateTime, ResourceListPage } from '@bishy/dashboard'
+import {
+    dateRangeColumns,
+    formatDateTime,
+    ResourceListPage,
+} from '@bishy/dashboard'
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { t } from '@/copy'
@@ -57,6 +61,10 @@ const columns = [
     column.accessor('createDate', {
         cell: info => formatDateTime(info.getValue()),
         header: t('backoffice.callRequests.columns.createDate'),
+    }),
+    ...dateRangeColumns<CallRequest>({
+        from: t('dashboard.table.dateFrom'),
+        to: t('dashboard.table.dateTo'),
     }),
 ]
 

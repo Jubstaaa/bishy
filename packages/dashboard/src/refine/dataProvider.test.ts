@@ -19,7 +19,12 @@ function setup() {
             create,
             list: {
                 call: list,
-                filters: { name: 'NameQuery', status: 'Status' },
+                filters: {
+                    from: 'StartCreateDate',
+                    name: 'NameQuery',
+                    status: 'Status',
+                    to: 'EndCreateDate',
+                },
                 sorts: { createDate: 'CreateDate' },
             },
             one,
@@ -66,6 +71,28 @@ describe('resource data provider', () => {
             throwOnError: true,
         })
         expect(result).toEqual({ data: items, total: 42 })
+    })
+
+    it('turns the day of a date range filter into the start or the end of that day', async () => {
+        const { list, provider } = setup()
+        const dayStart = new Date('2026-06-01T00:00:00.000').toISOString()
+        const dayEnd = new Date('2026-06-30T23:59:59.999').toISOString()
+
+        await provider.getList({
+            filters: [
+                { field: 'from', operator: 'eq', value: '2026-06-01' },
+                { field: 'to', operator: 'eq', value: '2026-06-30' },
+            ],
+            resource: 'people',
+        })
+
+        expect(list).toHaveBeenCalledWith({
+            query: expect.objectContaining({
+                EndCreateDate: dayEnd,
+                StartCreateDate: dayStart,
+            }) as unknown,
+            throwOnError: true,
+        })
     })
 
     it('starts at the first page with the default size and caps the size at 100', async () => {

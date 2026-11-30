@@ -2,6 +2,7 @@ import type { EmployeeGetTransactionsViewModel } from '@bishy/api'
 
 import {
     DataTable,
+    dateRangeColumns,
     formatDateTime,
     formatMoney,
     useDataTable,
@@ -57,6 +58,10 @@ const columns = [
             formatMoney(info.getValue(), info.row.original.currency.code),
         enableSorting: false,
         header: t('backoffice.transactions.columns.amount'),
+    }),
+    ...dateRangeColumns<Transaction>({
+        from: t('dashboard.table.dateFrom'),
+        to: t('dashboard.table.dateTo'),
     }),
 ]
 

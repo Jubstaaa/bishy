@@ -10,7 +10,9 @@ export const ledgerResources = defineResources({
             call: employeeTransactionGetTransactions,
             filters: {
                 accountId: 'AccountId',
+                from: 'StartDate',
                 search: 'SearchQuery',
+                to: 'EndDate',
                 type: 'TransactionType',
             },
         },

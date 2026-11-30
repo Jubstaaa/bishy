@@ -37,9 +37,11 @@ export const coreResources = defineResources({
             call: employeeCustomerGetCustomers,
             filters: {
                 email: 'EmailQuery',
+                from: 'StartRegisterDate',
                 name: 'FullNameQuery',
                 phone: 'PhoneQuery',
                 status: 'Status',
+                to: 'EndRegisterDate',
             },
             sorts: CREATED_FIRST,
         },

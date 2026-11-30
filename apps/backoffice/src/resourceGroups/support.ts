@@ -21,8 +21,10 @@ export const supportResources = defineResources({
             call: employeeCallRequestGetCallRequests,
             filters: {
                 callRequestStatus: 'CallRequestStatus',
+                from: 'StartCreateDate',
                 name: 'FullNameQuery',
                 phone: 'PhoneQuery',
+                to: 'EndCreateDate',
             },
             sorts: CREATED_FIRST,
         },
@@ -39,8 +41,10 @@ export const supportResources = defineResources({
             call: employeeContactGetContacts,
             filters: {
                 email: 'EmailQuery',
+                from: 'StartDate',
                 name: 'FullNameQuery',
                 subject: 'SubjectQuery',
+                to: 'EndDate',
             },
             sorts: CREATED_FIRST,
         },
@@ -57,6 +61,8 @@ export const supportResources = defineResources({
                 accountCode: 'AccountCodeQuery',
                 customer: 'FullNameQuery',
                 feedbackStatus: 'FeedbackStatus',
+                from: 'StartCreateDate',
+                to: 'EndCreateDate',
             },
             sorts: { date: 'CreateDate' },
         },
@@ -73,7 +79,12 @@ export const supportResources = defineResources({
     vposApplies: {
         list: {
             call: employeeVposApplyGetVposApplies,
-            filters: { company: 'CompanyNameQuery', name: 'FullNameQuery' },
+            filters: {
+                company: 'CompanyNameQuery',
+                from: 'StartDate',
+                name: 'FullNameQuery',
+                to: 'EndDate',
+            },
             sorts: CREATED_FIRST,
         },
         one: employeeVposApplyGetVposApplyById,

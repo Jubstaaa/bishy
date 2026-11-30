@@ -111,6 +111,11 @@ export function createResourceDataProvider(
     }
 }
 
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/u
+const DATE_BOUND = /^(Start|End)\w*Date$/u
+const START_OF_DAY = 'T00:00:00.000'
+const END_OF_DAY = 'T23:59:59.999'
+
 function isBlank(value: unknown): boolean {
     return value === undefined || value === null || value === ''
 }
@@ -141,8 +146,11 @@ function listQuery(
     }
     for (const filter of filters) {
         if (!('field' in filter) || isBlank(filter.value)) continue
-        query[mapped(list.filters, filter.field, 'filter')] = filter.value as
-            boolean | number | string
+        const param = mapped(list.filters, filter.field, 'filter')
+        query[param] = toQueryValue(
+            param,
+            filter.value as boolean | number | string
+        )
     }
     return query
 }
@@ -177,4 +185,16 @@ function toHttpError(error: unknown): ResourceError {
         error instanceof Error ? error.message : 'Request failed',
         status.success ? status.data.status : 500
     )
+}
+
+function toQueryValue(
+    param: string,
+    value: boolean | number | string
+): boolean | number | string {
+    const bound = DATE_BOUND.exec(param)?.[1]
+    if (!bound || typeof value !== 'string' || !DATE_ONLY.test(value))
+        return value
+    return new Date(
+        `${value}${bound === 'Start' ? START_OF_DAY : END_OF_DAY}`
+    ).toISOString()
 }

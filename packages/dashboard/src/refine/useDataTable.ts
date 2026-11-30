@@ -20,11 +20,19 @@ export function useDataTable<T extends BaseRecord>({
     DataTableProps<T>,
     'isError' | 'isLoading' | 'onRetry' | 'table' | 'total'
 > {
+    const filterOnlyIds = columns
+        .filter(column => column.meta?.filterOnly === true)
+        .map(column => column.id ?? '')
     const {
         reactTable,
         refineCore: { tableQuery },
     } = useTable<T>({
         columns,
+        initialState: {
+            columnVisibility: Object.fromEntries(
+                filterOnlyIds.map(id => [id, false])
+            ),
+        },
         refineCoreProps: {
             filters: {
                 permanent: (permanentFilters ?? []).map(filter => ({
