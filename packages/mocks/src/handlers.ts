@@ -54,6 +54,7 @@ import {
     corporates,
 } from './masterFixtures'
 import { bankHandlers, partyHandlers } from './masterHandlers'
+import { registerHandlers } from './registerHandlers'
 import { reportHandlers } from './reportHandlers'
 import {
     callRequests,
@@ -132,6 +133,7 @@ export function createMockApi(baseUrl: string): MockApi {
     return {
         handlers: [
             ...unblockHandlers(path, state),
+            ...registerHandlers(path),
             ...authHandlers(path, state),
             ...customerTabsHandlers(path, guarded),
             ...forgotHandlers(path),

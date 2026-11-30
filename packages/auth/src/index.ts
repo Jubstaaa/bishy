@@ -1,3 +1,4 @@
+export { getDeviceId } from './deviceId'
 export {
     type CookieAuthProviderOptions,
     createCookieAuthProvider,

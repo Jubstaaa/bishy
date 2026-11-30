@@ -1,7 +1,7 @@
 import { FORGOT_PATH, type LoginFields, LoginPage } from '@bishy/dashboard'
 import { otpSchema, phoneSchema, pinSchema } from '@bishy/dashboard/kit'
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 
 import { t } from '@/copy'
 import { useServices } from '@/services'
@@ -75,6 +75,15 @@ export function CustomerLogin() {
                 }}
                 title={t('customer.login.title')}
             />
+            <nav
+                aria-label={t('customer.register.link')}
+                className="fixed inset-x-0 bottom-6 flex justify-center">
+                <Link
+                    className="rounded text-sm font-medium text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    to="/register">
+                    {t('customer.register.link')}
+                </Link>
+            </nav>
             {lockedPhone ? (
                 <UnblockSimDialog
                     onClose={() => {

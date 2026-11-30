@@ -14,6 +14,7 @@
     },
     "dependencies": {
         "@bishy/api": "workspace:*",
+        "@bishy/auth": "workspace:*",
         "@bishy/dashboard": "workspace:*",
         "@bishy/i18n": "workspace:*",
         "@bishy/ui": "workspace:*",
