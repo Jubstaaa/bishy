@@ -10,8 +10,9 @@ const resources = defineResources({
 })
 
 function can(granted: unknown, resource: string, action = 'list') {
-    return createAccessControlProvider(resources, () =>
-        Promise.resolve(granted)
+    return createAccessControlProvider(
+        () => Promise.resolve(resources),
+        () => Promise.resolve(granted)
     ).can({ action, resource })
 }
 

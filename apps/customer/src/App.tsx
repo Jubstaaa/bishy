@@ -1,4 +1,8 @@
-import { DashboardProviders, ReauthDialog } from '@bishy/dashboard'
+import {
+    DashboardProviders,
+    ReauthDialog,
+    RouteBoundary,
+} from '@bishy/dashboard'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter, useRoutes } from 'react-router'
 
@@ -21,5 +25,5 @@ export function App({ services }: { services: Services }) {
 }
 
 function AppRoutes() {
-    return useRoutes(appRoutes)
+    return <RouteBoundary>{useRoutes(appRoutes)}</RouteBoundary>
 }

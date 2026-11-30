@@ -38,7 +38,10 @@ function setup() {
         create,
         list,
         one,
-        provider: createResourceDataProvider(resources, 'https://api.test'),
+        provider: createResourceDataProvider(
+            () => Promise.resolve(resources),
+            'https://api.test'
+        ),
         remove,
         resources,
         update,
@@ -191,7 +194,7 @@ describe('resource data provider', () => {
     it('rejects an unknown resource and an operation the resource does not have', async () => {
         const { provider } = setup()
         const bare = createResourceDataProvider(
-            defineResources({ empty: {} }),
+            () => Promise.resolve(defineResources({ empty: {} })),
             'https://api.test'
         )
 
@@ -207,8 +210,9 @@ describe('resource data provider', () => {
 describe('access control provider', () => {
     it('allows an action only with the permission the resource names for it', async () => {
         const { resources } = setup()
-        const provider = createAccessControlProvider(resources, () =>
-            Promise.resolve(['DisplayPerson'])
+        const provider = createAccessControlProvider(
+            () => Promise.resolve(resources),
+            () => Promise.resolve(['DisplayPerson'])
         )
 
         expect(

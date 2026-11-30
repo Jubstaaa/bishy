@@ -1,13 +1,36 @@
 import type { RouteObject } from 'react-router'
 
-import { BankAccountFormPage } from '@/pages/bankAccounts/BankAccountFormPage'
-import { BankAccountsPage } from '@/pages/bankAccounts/BankAccountsPage'
-import { BankCardFormPage } from '@/pages/bankCards/BankCardFormPage'
-import { BankCardsPage } from '@/pages/bankCards/BankCardsPage'
-import { CardActivationPage } from '@/pages/cards/CardActivationPage'
-import { CardCreatePage } from '@/pages/cards/CardCreatePage'
-import { CardDetailPage } from '@/pages/cards/CardDetailPage'
-import { CardsPage } from '@/pages/cards/CardsPage'
+import { lazyPage } from '@bishy/dashboard'
+
+const BankAccountFormPage = lazyPage(
+    () => import('@/pages/bankAccounts/BankAccountFormPage'),
+    'BankAccountFormPage'
+)
+const BankAccountsPage = lazyPage(
+    () => import('@/pages/bankAccounts/BankAccountsPage'),
+    'BankAccountsPage'
+)
+const BankCardFormPage = lazyPage(
+    () => import('@/pages/bankCards/BankCardFormPage'),
+    'BankCardFormPage'
+)
+const BankCardsPage = lazyPage(
+    () => import('@/pages/bankCards/BankCardsPage'),
+    'BankCardsPage'
+)
+const CardActivationPage = lazyPage(
+    () => import('@/pages/cards/CardActivationPage'),
+    'CardActivationPage'
+)
+const CardCreatePage = lazyPage(
+    () => import('@/pages/cards/CardCreatePage'),
+    'CardCreatePage'
+)
+const CardDetailPage = lazyPage(
+    () => import('@/pages/cards/CardDetailPage'),
+    'CardDetailPage'
+)
+const CardsPage = lazyPage(() => import('@/pages/cards/CardsPage'), 'CardsPage')
 
 export const instrumentRoutes: RouteObject[] = [
     { element: <CardsPage />, path: '/cards' },
