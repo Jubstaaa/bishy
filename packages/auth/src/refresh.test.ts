@@ -51,6 +51,19 @@ afterAll(() => {
 const secondsFromNow = (seconds: number) =>
     new Date(Date.now() + seconds * 1000).toISOString()
 
+async function shareFromOtherTab(
+    otherTab: ReturnType<typeof createTokenExpiry>,
+    scope: UserType,
+    expireDate: string
+): Promise<void> {
+    const probe = createTokenExpiry(scope)
+    otherTab.set(expireDate)
+    await vi.waitFor(() => {
+        expect(probe.get()).toBe(expireDate)
+    })
+    probe.dispose()
+}
+
 async function signIn(
     userType: UserType,
     expireDate: string
@@ -67,19 +80,6 @@ async function signIn(
     mock.state.signedIn = true
     await session.completeLogin({ otpCode: OTP_CODE, password: 'secret' })
     return session
-}
-
-async function shareFromOtherTab(
-    otherTab: ReturnType<typeof createTokenExpiry>,
-    scope: UserType,
-    expireDate: string
-): Promise<void> {
-    const probe = createTokenExpiry(scope)
-    otherTab.set(expireDate)
-    await vi.waitFor(() => {
-        expect(probe.get()).toBe(expireDate)
-    })
-    probe.dispose()
 }
 
 const profile = () => employeeUserGetUserProfile({ throwOnError: true })
