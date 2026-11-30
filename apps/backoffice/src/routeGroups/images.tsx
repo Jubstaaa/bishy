@@ -1,14 +1,42 @@
+import { lazyPage } from '@bishy/dashboard'
 import { Route } from 'react-router'
 
-import { CardTypeForm } from '@/pages/card-types/CardTypeForm'
-import { CardTypeList } from '@/pages/card-types/CardTypeList'
-import { CardTypeShow } from '@/pages/card-types/CardTypeShow'
-import { OrganizationCategoryForm } from '@/pages/organization-categories/OrganizationCategoryForm'
-import { OrganizationCategoryList } from '@/pages/organization-categories/OrganizationCategoryList'
-import { OrganizationCategoryShow } from '@/pages/organization-categories/OrganizationCategoryShow'
-import { OrganizationForm } from '@/pages/organizations/OrganizationForm'
-import { OrganizationList } from '@/pages/organizations/OrganizationList'
-import { OrganizationShow } from '@/pages/organizations/OrganizationShow'
+const CardTypeForm = lazyPage(
+    () => import('@/pages/card-types/CardTypeForm'),
+    'CardTypeForm'
+)
+const CardTypeList = lazyPage(
+    () => import('@/pages/card-types/CardTypeList'),
+    'CardTypeList'
+)
+const CardTypeShow = lazyPage(
+    () => import('@/pages/card-types/CardTypeShow'),
+    'CardTypeShow'
+)
+const OrganizationCategoryForm = lazyPage(
+    () => import('@/pages/organization-categories/OrganizationCategoryForm'),
+    'OrganizationCategoryForm'
+)
+const OrganizationCategoryList = lazyPage(
+    () => import('@/pages/organization-categories/OrganizationCategoryList'),
+    'OrganizationCategoryList'
+)
+const OrganizationCategoryShow = lazyPage(
+    () => import('@/pages/organization-categories/OrganizationCategoryShow'),
+    'OrganizationCategoryShow'
+)
+const OrganizationForm = lazyPage(
+    () => import('@/pages/organizations/OrganizationForm'),
+    'OrganizationForm'
+)
+const OrganizationList = lazyPage(
+    () => import('@/pages/organizations/OrganizationList'),
+    'OrganizationList'
+)
+const OrganizationShow = lazyPage(
+    () => import('@/pages/organizations/OrganizationShow'),
+    'OrganizationShow'
+)
 
 export const imagesRoutes = (
     <>

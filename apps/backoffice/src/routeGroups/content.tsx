@@ -1,14 +1,33 @@
+import { lazyPage } from '@bishy/dashboard'
 import { Route } from 'react-router'
 
-import { FaqForm } from '@/pages/faqs/FaqForm'
-import { FaqList } from '@/pages/faqs/FaqList'
-import { FaqShow } from '@/pages/faqs/FaqShow'
-import { FeedbackTemplateForm } from '@/pages/feedbackTemplates/FeedbackTemplateForm'
-import { FeedbackTemplateList } from '@/pages/feedbackTemplates/FeedbackTemplateList'
-import { FeedbackTemplateShow } from '@/pages/feedbackTemplates/FeedbackTemplateShow'
-import { SmsTemplateForm } from '@/pages/smsTemplates/SmsTemplateForm'
-import { SmsTemplateList } from '@/pages/smsTemplates/SmsTemplateList'
-import { SmsTemplateShow } from '@/pages/smsTemplates/SmsTemplateShow'
+const FaqForm = lazyPage(() => import('@/pages/faqs/FaqForm'), 'FaqForm')
+const FaqList = lazyPage(() => import('@/pages/faqs/FaqList'), 'FaqList')
+const FaqShow = lazyPage(() => import('@/pages/faqs/FaqShow'), 'FaqShow')
+const FeedbackTemplateForm = lazyPage(
+    () => import('@/pages/feedbackTemplates/FeedbackTemplateForm'),
+    'FeedbackTemplateForm'
+)
+const FeedbackTemplateList = lazyPage(
+    () => import('@/pages/feedbackTemplates/FeedbackTemplateList'),
+    'FeedbackTemplateList'
+)
+const FeedbackTemplateShow = lazyPage(
+    () => import('@/pages/feedbackTemplates/FeedbackTemplateShow'),
+    'FeedbackTemplateShow'
+)
+const SmsTemplateForm = lazyPage(
+    () => import('@/pages/smsTemplates/SmsTemplateForm'),
+    'SmsTemplateForm'
+)
+const SmsTemplateList = lazyPage(
+    () => import('@/pages/smsTemplates/SmsTemplateList'),
+    'SmsTemplateList'
+)
+const SmsTemplateShow = lazyPage(
+    () => import('@/pages/smsTemplates/SmsTemplateShow'),
+    'SmsTemplateShow'
+)
 
 export const contentRoutes = (
     <>

@@ -1,6 +1,10 @@
+import { lazyPage } from '@bishy/dashboard'
 import { Route } from 'react-router'
 
-import { TransactionShow } from '@/pages/transactions/TransactionShow'
+const TransactionShow = lazyPage(
+    () => import('@/pages/transactions/TransactionShow'),
+    'TransactionShow'
+)
 
 export const ledgerRoutes = (
     <>
