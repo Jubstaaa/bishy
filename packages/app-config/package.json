@@ -5,6 +5,7 @@
     "type": "module",
     "exports": {
         "./eslint": "./src/eslint.ts",
+        "./headers": "./src/headers.ts",
         "./vite": "./src/vite.ts",
         "./vitest": "./src/vitest.ts"
     },

@@ -1,18 +1,10 @@
-import { CONTRACT_PATH } from './contract'
+import type { Header, HeaderRule } from '@bishy/app-config/headers'
 
-export interface Header {
-    key: string
-    value: string
-}
+import { CONTRACT_PATH } from './contract'
 
 export interface HeaderOptions {
     apiOrigin?: string
     deployEnv: 'dev' | 'production'
-}
-
-export interface HeaderRule {
-    headers: Header[]
-    source: string
 }
 
 const PIXEL_SCRIPTS = 'https://connect.facebook.net'
