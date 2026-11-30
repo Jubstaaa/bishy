@@ -26,19 +26,6 @@ export function classifyError(error: unknown): AppError {
     return build('unknown', 0)
 }
 
-function kindOfStatus(status: number): AppErrorKind {
-    if (status === 400 || status === 422) return 'validation'
-    if (status === 401) return 'unauthorized'
-    if (status === 403) return 'forbidden'
-    if (status === 404) return 'notFound'
-    if (status === 408) return 'timeout'
-    if (status === 409) return 'conflict'
-    if (status === 423) return 'blocked'
-    if (status === 429) return 'rateLimited'
-    if (status >= 500) return 'server'
-    return 'unknown'
-}
-
 function build(
     kind: AppErrorKind,
     status: number,
@@ -87,6 +74,19 @@ function isTimeout(error: unknown): boolean {
         error instanceof DOMException &&
         (error.name === 'TimeoutError' || error.name === 'AbortError')
     )
+}
+
+function kindOfStatus(status: number): AppErrorKind {
+    if (status === 400 || status === 422) return 'validation'
+    if (status === 401) return 'unauthorized'
+    if (status === 403) return 'forbidden'
+    if (status === 404) return 'notFound'
+    if (status === 408) return 'timeout'
+    if (status === 409) return 'conflict'
+    if (status === 423) return 'blocked'
+    if (status === 429) return 'rateLimited'
+    if (status >= 500) return 'server'
+    return 'unknown'
 }
 
 function retryAfterOf(headers: Headers | undefined): number | undefined {
