@@ -4,6 +4,7 @@ import { backoffice } from './backoffice'
 import { cashback } from './cashback'
 import { dashboard } from './dashboard'
 import { home } from './home'
+import { merchant } from './merchant'
 import { payLink } from './payLink'
 import { vpos } from './vpos'
 
@@ -92,6 +93,7 @@ export const tr = {
     landing: {
         faqs: 'SSS',
     },
+    merchant,
     meta: {
         cardDescription:
             'Bishy Kart ile güzel günlerde harcamanın keyfini çıkar; sanal ve fiziksel kart türlerini incele.',

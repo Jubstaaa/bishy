@@ -23,7 +23,6 @@
       "dependencies": {
         "@bishy/api": "workspace:*",
         "@bishy/dashboard": "workspace:*",
-        "@bishy/edge": "workspace:*",
         "@bishy/i18n": "workspace:*",
         "@heroui/react": "^3.2.8",
         "@hookform/resolvers": "^7.0.9",
@@ -40,14 +39,52 @@
         "zod": "^4.6.7",
       },
       "devDependencies": {
+        "@bishy/app-config": "workspace:*",
         "@bishy/mocks": "workspace:*",
-        "@tailwindcss/vite": "^4.3.5",
         "@testing-library/react": "^16.3.3",
         "@testing-library/user-event": "^14.6.13",
         "@types/bun": "^1.4.5",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
-        "@vitejs/plugin-react": "^6.3.0",
+        "concurrently": "^9.2.1",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "eslint-plugin-react-refresh": "^0.5.8",
+        "happy-dom": "^21.0.4",
+        "msw": "^3.0.8",
+        "vite": "^8.4.0",
+        "vitest": "^5.1.2",
+        "vitest-axe": "^0.1.0",
+        "wrangler": "^4.169.1",
+      },
+    },
+    "apps/merchant": {
+      "name": "@bishy/merchant",
+      "version": "0.0.0",
+      "dependencies": {
+        "@bishy/api": "workspace:*",
+        "@bishy/dashboard": "workspace:*",
+        "@bishy/i18n": "workspace:*",
+        "@heroui/react": "^3.2.8",
+        "@hookform/resolvers": "^7.0.9",
+        "@refinedev/core": "^5.0.12",
+        "@tanstack/react-query": "^5.108.4",
+        "@tanstack/react-table": "^8.21.3",
+        "lucide-react": "^1.84.0",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "react-hook-form": "^7.92.0",
+        "react-router": "^7.18.7",
+        "tailwindcss": "^4.3.5",
+        "zod": "^4.6.7",
+      },
+      "devDependencies": {
+        "@bishy/app-config": "workspace:*",
+        "@bishy/mocks": "workspace:*",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.13",
+        "@types/bun": "^1.4.5",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
         "concurrently": "^9.2.1",
         "eslint-plugin-react-hooks": "^7.1.1",
         "eslint-plugin-react-refresh": "^0.5.8",
@@ -111,6 +148,18 @@
       },
       "devDependencies": {
         "@hey-api/openapi-ts": "^0.99.0",
+        "vitest": "^5.1.2",
+      },
+    },
+    "packages/app-config": {
+      "name": "@bishy/app-config",
+      "version": "0.0.0",
+      "dependencies": {
+        "@tailwindcss/vite": "^4.3.5",
+        "@vitejs/plugin-react": "^6.3.0",
+        "vite": "^8.4.0",
+      },
+      "devDependencies": {
         "vitest": "^5.1.2",
       },
     },
@@ -186,14 +235,6 @@
         "eslint-plugin-react-refresh": "^0.5.8",
         "happy-dom": "^21.0.4",
         "msw": "^3.0.8",
-        "vitest": "^5.1.2",
-      },
-    },
-    "packages/edge": {
-      "name": "@bishy/edge",
-      "version": "0.0.0",
-      "devDependencies": {
-        "vite": "^8.4.0",
         "vitest": "^5.1.2",
       },
     },
@@ -279,6 +320,8 @@
 
     "@bishy/api": ["@bishy/api@workspace:packages/api"],
 
+    "@bishy/app-config": ["@bishy/app-config@workspace:packages/app-config"],
+
     "@bishy/auth": ["@bishy/auth@workspace:packages/auth"],
 
     "@bishy/backoffice": ["@bishy/backoffice@workspace:apps/backoffice"],
@@ -287,9 +330,9 @@
 
     "@bishy/dashboard": ["@bishy/dashboard@workspace:packages/dashboard"],
 
-    "@bishy/edge": ["@bishy/edge@workspace:packages/edge"],
-
     "@bishy/i18n": ["@bishy/i18n@workspace:packages/i18n"],
+
+    "@bishy/merchant": ["@bishy/merchant@workspace:apps/merchant"],
 
     "@bishy/mocks": ["@bishy/mocks@workspace:packages/mocks"],
 
