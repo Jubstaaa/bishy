@@ -9,6 +9,7 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { Link } from 'react-router'
 import { z } from 'zod'
 
 import { PendingButton } from '../components/PendingButton'
@@ -27,6 +28,7 @@ export function LoginPage({
     completeLogin,
     description,
     fields = EMPLOYEE_LOGIN_FIELDS,
+    forgot,
     startLogin,
     title,
 }: {
@@ -37,6 +39,7 @@ export function LoginPage({
     }) => Promise<unknown>
     description: string
     fields?: LoginFields
+    forgot?: { label: string; to: string }
     startLogin: (credentials: Credentials) => Promise<unknown>
     title: string
 }) {
@@ -89,6 +92,13 @@ export function LoginPage({
                                 startLogin={startLogin}
                             />
                         )}
+                        {forgot && !credentials ? (
+                            <Link
+                                className="self-center rounded text-sm font-medium text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                to={forgot.to}>
+                                {forgot.label}
+                            </Link>
+                        ) : null}
                     </CardContent>
                 </Card>
             </div>

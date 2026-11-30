@@ -29,6 +29,7 @@ import {
     OTP_CODE,
     referenceCodes,
 } from './fixtures'
+import { forgotHandlers } from './forgotHandlers'
 import {
     type Guarded,
     isWrongSecret,
@@ -119,6 +120,7 @@ export function createMockApi(baseUrl: string): MockApi {
         handlers: [
             ...authHandlers(path, state),
             ...customerTabsHandlers(path, guarded),
+            ...forgotHandlers(path),
             ...employeeHandlers(path, guarded, state),
             ...brandHandlers(path, guarded, state),
             ...customerHandlers(path, guarded),

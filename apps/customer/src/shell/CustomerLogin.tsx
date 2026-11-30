@@ -1,4 +1,4 @@
-import { type LoginFields, LoginPage } from '@bishy/dashboard'
+import { FORGOT_PATH, type LoginFields, LoginPage } from '@bishy/dashboard'
 import { otpSchema, phoneSchema, pinSchema } from '@bishy/dashboard/kit'
 import { useNavigate } from 'react-router'
 
@@ -42,6 +42,10 @@ export function CustomerLogin() {
             }}
             description={t('customer.login.description')}
             fields={fields}
+            forgot={{
+                label: t('dashboard.forgot.link.pin'),
+                to: FORGOT_PATH,
+            }}
             startLogin={session.startLogin}
             title={t('customer.login.title')}
         />
