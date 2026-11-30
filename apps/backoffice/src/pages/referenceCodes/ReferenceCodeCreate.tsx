@@ -6,19 +6,13 @@ import { useForm } from '@refinedev/react-hook-form'
 import { z } from 'zod'
 
 import { t } from '@/copy'
+import { USER_TYPES } from '@/enumOptions'
 
 const schema = zEmployeeCreateReferenceCodeModel.extend({
     code: z.string().min(1),
 })
 
 type Values = z.infer<typeof schema>
-
-const USER_TYPES = [
-    { label: t('backoffice.userTypes.customer'), value: 0 },
-    { label: t('backoffice.userTypes.employee'), value: 1 },
-    { label: t('backoffice.userTypes.brand'), value: 2 },
-    { label: t('backoffice.userTypes.corporate'), value: 3 },
-]
 
 export function ReferenceCodeCreate() {
     const {
