@@ -31,7 +31,7 @@ export default defineConfig({
         {
             name: '@hey-api/sdk',
             operations: { strategy: 'flat' },
-            validator: true,
+            validator: { request: true, response: false },
         },
         { compatibilityVersion: 4, name: 'zod' },
         {
