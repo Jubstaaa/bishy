@@ -1,5 +1,6 @@
 import { formatAmount, LinkButton, PageHeader } from '@bishy/dashboard'
 import { Alert, AlertDescription } from '@bishy/ui/components/alert'
+import { useQueryClient } from '@tanstack/react-query'
 import { CircleCheck } from 'lucide-react'
 import { useState } from 'react'
 
@@ -31,6 +32,7 @@ export function MoneyFlow({
 }: MoneyFlowProps) {
     const [stage, setStage] = useState<Stage>({ kind: 'start' })
     const [error, setError] = useState<null | string>(null)
+    const queryClient = useQueryClient()
     const restart = (token: string) => {
         void cancel(token).catch(() => undefined)
         setError(null)
@@ -79,6 +81,7 @@ export function MoneyFlow({
                     onConfirm={async () => {
                         try {
                             await complete(stage.review.token)
+                            await queryClient.invalidateQueries()
                             setError(null)
                             setStage({ kind: 'done', review: stage.review })
                         } catch (failure) {

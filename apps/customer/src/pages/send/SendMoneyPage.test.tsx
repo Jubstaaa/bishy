@@ -1,4 +1,4 @@
-import { TRANSFER_IBAN, TRANSFER_PHONE } from '@bishy/mocks'
+import { customerAccounts, TRANSFER_IBAN, TRANSFER_PHONE } from '@bishy/mocks'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
@@ -48,7 +48,15 @@ describe('send money', () => {
                 return HttpResponse.json({})
             })
         )
+        let balanceReads = 0
+        app.server.use(
+            http.get(`${API_URL}/Customer/Accounts`, () => {
+                balanceReads += 1
+                return HttpResponse.json(customerAccounts)
+            })
+        )
         await reachReview('10')
+        const readsBefore = balanceReads
         const confirm = screen.getByRole('button', {
             name: 'Onayla ve gönder',
         })
@@ -56,6 +64,7 @@ describe('send money', () => {
 
         expect(await screen.findByText('Paran gönderildi.')).toBeTruthy()
         expect(completed).toBe(1)
+        expect(balanceReads).toBeGreaterThan(readsBefore)
     })
 
     it('says so when the recipient does not exist', async () => {
