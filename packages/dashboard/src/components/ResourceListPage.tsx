@@ -18,11 +18,6 @@ export interface ListScope {
     value: string
 }
 
-/**
- * A server-side list of one resource. `basePath` makes rows link to its show
- * page; `scope` pins one filter (the rows of one customer) and `embedded`
- * drops the page header, for a list that sits inside another page.
- */
 export function ResourceListPage<T extends BaseRecord>({
     basePath,
     columns,
