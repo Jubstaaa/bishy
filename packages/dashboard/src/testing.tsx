@@ -1,7 +1,7 @@
+import type { QueryClient } from '@tanstack/react-query'
 import type { ComponentType } from 'react'
 
 import { createMockApi, type MockApi } from '@bishy/mocks'
-import type { QueryClient } from '@tanstack/react-query'
 import { render } from '@testing-library/react'
 import { setupServer, type SetupServer } from 'msw/node'
 import { afterAll, afterEach, beforeAll, beforeEach } from 'vitest'
