@@ -3,12 +3,11 @@ export const customerAccount = {
         agreements: {
             description: 'Bishy sözleşmelerini ve kullanım koşullarını oku.',
             items: {
-                commercialConsent: 'Ticari Elektronik İleti İzni',
-                explicitConsent: 'Açık Rıza Metni',
                 kvkk: 'KVKK Aydınlatma Metni',
+                privacy: 'Gizlilik Sözleşmesi',
+                terms: 'Hizmet ve Kullanım Sözleşmesi',
                 market: 'Bishy Market Kullanım Koşulları',
                 points: 'Bishy Puanlar ve Kazanma Şartları',
-                wallet: 'Bireysel Cüzdan Sözleşmesi',
                 wheel: 'BishyÇark Genel Kuralları ve Koşulları',
             },
             menuDescription: 'Sözleşmeler ve kullanım koşulları',

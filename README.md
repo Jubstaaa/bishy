@@ -40,9 +40,10 @@ Validated with Zod when the build starts (`apps/web/src/env.ts`); only public id
 
 The backoffice and the merchant app read one variable, validated with Zod at start (`mountDashboard` in `packages/dashboard`); the modes `development`, `dev` and `production` have a committed `.env.<mode>` file.
 
-| Variable       | Purpose                                                               | Example                    |
-| -------------- | --------------------------------------------------------------------- | -------------------------- |
-| `VITE_API_URL` | Backend base URL; also the `connect-src` origin written to `_headers` | `https://api.bishy.com.tr` |
+| Variable           | Purpose                                                                | Example                    |
+| ------------------ | ---------------------------------------------------------------------- | -------------------------- |
+| `VITE_API_URL`     | Backend base URL; also the `connect-src` origin written to `_headers`  | `https://api.bishy.com.tr` |
+| `VITE_LANDING_URL` | Landing site origin (customer app only), used for legal document links | `https://bishy.com.tr`     |
 
 `apps/web/.env.production` and `apps/web/.env.dev` hold the non-secret values of each deployment and are committed; they are read at build time only, because the deployed site has no runtime.
 

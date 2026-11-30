@@ -1,15 +1,13 @@
 import { PageHeader } from '@bishy/dashboard'
 
 import { t } from '@/copy'
+import { landingUrl } from '@/landing'
 import { PageTitle } from '@/shell/PageTitle'
 
-const BASE_URL = 'https://bishy.com.tr'
-
 const AGREEMENTS = [
-    ['wallet', '/vepara-docs/bireysel-cuzdan-sozlesmesi'],
-    ['kvkk', '/vepara-docs/kvkk-aydinlatma'],
-    ['explicitConsent', '/vepara-docs/acik-riza-metni'],
-    ['commercialConsent', '/vepara-docs/ticari-elektronik-ileti-izni'],
+    ['terms', '/kullanim-sozlesmesi'],
+    ['privacy', '/aydinlatma-metni'],
+    ['kvkk', '/kvkk'],
     ['wheel', '/docs/cark-genel-kosullar'],
     ['market', '/docs/bishy-market-kullanim-kosullari'],
     ['points', '/docs/bishy-puanlar-ve-kazanma-sartlari'],
@@ -28,7 +26,7 @@ export function AgreementsPage() {
                     <li key={key}>
                         <a
                             className="rounded font-medium text-primary underline outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                            href={`${BASE_URL}${path}`}
+                            href={landingUrl(path)}
                             rel="noreferrer"
                             target="_blank">
                             {t(`customer.account.agreements.items.${key}`)}{' '}

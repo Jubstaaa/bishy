@@ -108,7 +108,7 @@ describe('account', () => {
         await open('/profile/agreements', 'Sözleşmeler')
 
         expect(
-            screen.getAllByRole('link', { name: /Cüzdan|KVKK/u }).length
+            screen.getAllByRole('link', { name: /KVKK/u }).length
         ).toBeGreaterThan(0)
     })
 
