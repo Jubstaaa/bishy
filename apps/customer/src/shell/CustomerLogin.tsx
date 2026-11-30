@@ -5,8 +5,8 @@ import { useNavigate } from 'react-router'
 
 import { t } from '@/copy'
 import { useServices } from '@/services'
-import { UnblockSimDialog } from '@/shell/UnblockSimDialog'
 import { rememberUnauthorizedAttempts } from '@/shell/unauthorizedAttempts'
+import { UnblockSimDialog } from '@/shell/UnblockSimDialog'
 
 const LOCKED_STATUS = 423
 
@@ -46,39 +46,43 @@ export function CustomerLogin() {
     const [lockedPhone, setLockedPhone] = useState<string>()
     return (
         <>
-        <LoginPage
-            appName={t('customer.appName')}
-            completeLogin={async values => {
-                const { unauthorizedAttempts } =
-                    await session.completeLogin(values)
-                queryClient.clear()
-                rememberUnauthorizedAttempts(queryClient, unauthorizedAttempts)
-                await navigate('/', { replace: true })
-            }}
-            description={t('customer.login.description')}
-            fields={fields}
-            forgot={{
-                label: t('dashboard.forgot.link.pin'),
-                to: FORGOT_PATH,
-            }}
-            startLogin={async credentials => {
-                try {
-                    return await session.startLogin(credentials)
-                } catch (error) {
-                    if (isLocked(error)) setLockedPhone(credentials.username)
-                    throw error
-                }
-            }}
-            title={t('customer.login.title')}
-        />
-        {lockedPhone ? (
-            <UnblockSimDialog
-                onClose={() => {
-                    setLockedPhone(undefined)
+            <LoginPage
+                appName={t('customer.appName')}
+                completeLogin={async values => {
+                    const { unauthorizedAttempts } =
+                        await session.completeLogin(values)
+                    queryClient.clear()
+                    rememberUnauthorizedAttempts(
+                        queryClient,
+                        unauthorizedAttempts
+                    )
+                    await navigate('/', { replace: true })
                 }}
-                phone={lockedPhone}
+                description={t('customer.login.description')}
+                fields={fields}
+                forgot={{
+                    label: t('dashboard.forgot.link.pin'),
+                    to: FORGOT_PATH,
+                }}
+                startLogin={async credentials => {
+                    try {
+                        return await session.startLogin(credentials)
+                    } catch (error) {
+                        if (isLocked(error))
+                            setLockedPhone(credentials.username)
+                        throw error
+                    }
+                }}
+                title={t('customer.login.title')}
             />
-        ) : null}
+            {lockedPhone ? (
+                <UnblockSimDialog
+                    onClose={() => {
+                        setLockedPhone(undefined)
+                    }}
+                    phone={lockedPhone}
+                />
+            ) : null}
         </>
     )
 }
