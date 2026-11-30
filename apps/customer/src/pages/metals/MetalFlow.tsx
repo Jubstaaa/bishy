@@ -1,4 +1,5 @@
 import { formatAmount } from '@bishy/dashboard'
+import { UserFacingError } from '@bishy/dashboard/kit'
 import { Button } from '@bishy/ui/components/button'
 import { Checkbox } from '@bishy/ui/components/checkbox'
 import { Field, FieldLabel } from '@bishy/ui/components/field'
@@ -31,13 +32,10 @@ export function MetalFlow({
     return (
         <MoneyFlow
             cancel={operations.cancel}
-            complete={token => {
-                if (side === 'buy' && !agreed)
-                    return Promise.reject(
-                        new Error(t('customer.metals.agreementRequired'))
-                    )
-                return operations.complete(token)
-            }}
+            complete={withAgreement(
+                side === 'sell' || agreed,
+                operations.complete
+            )}
             copy={{
                 confirm: t(`customer.metals.${side}.confirm`),
                 done: t('customer.metals.done'),
@@ -174,4 +172,16 @@ function MetalSummary({
             ) : null}
         </div>
     )
+}
+
+function withAgreement<TResult>(
+    agreed: boolean,
+    complete: (token: string) => Promise<TResult>
+) {
+    return (token: string) =>
+        agreed
+            ? complete(token)
+            : Promise.reject(
+                  new UserFacingError(t('customer.metals.agreementRequired'))
+              )
 }

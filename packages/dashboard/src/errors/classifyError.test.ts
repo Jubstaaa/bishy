@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 import { apiErrorMessage } from '../form/apiErrorMessage'
 import { classifyError } from './classifyError'
+import { UserFacingError } from './userFacingError'
 
 function apiFailure(
     status: number,
@@ -154,5 +155,13 @@ describe('apiErrorMessage', () => {
         expect(
             apiErrorMessage(apiFailure(500, {}, { 'x-request-id': 'abc' }))
         ).toContain('Destek kodu: abc')
+    })
+})
+
+describe('UserFacingError', () => {
+    it('keeps its own Turkish message', () => {
+        expect(
+            classifyError(new UserFacingError('Sözleşmeyi onayla.'))
+        ).toMatchObject({ kind: 'validation', message: 'Sözleşmeyi onayla.' })
     })
 })
