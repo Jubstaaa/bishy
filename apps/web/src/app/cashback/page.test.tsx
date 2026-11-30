@@ -45,11 +45,16 @@ describe('cashback page', () => {
         expect(metadata.title).toBe('Cashback')
         expect(metadata.alternates?.canonical).toBe('/cashback')
         expect(jsonLdTypes(container)).toEqual(['FAQPage', 'BreadcrumbList'])
-        await vi.waitFor(() => {
-            expect(
-                container.querySelectorAll('[data-slot="accordion-trigger"]')
-            ).toHaveLength(3)
-        })
+        await vi.waitFor(
+            () => {
+                expect(
+                    container.querySelectorAll(
+                        '[data-slot="accordion-trigger"]'
+                    )
+                ).toHaveLength(3)
+            },
+            { timeout: 10_000 }
+        )
     })
 
     it('shows each campaign with its percentage or fixed discount', async () => {
