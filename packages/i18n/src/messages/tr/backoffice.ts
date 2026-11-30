@@ -139,6 +139,26 @@ export const backoffice = {
         },
         title: 'Genel bakış',
     },
+    faqs: {
+        columns: {
+            answer: 'Cevap',
+            createDate: 'Oluşturulma',
+            platformType: 'Platform',
+            question: 'Soru',
+            sequence: 'Sıra',
+            status: 'Durum',
+            userType: 'Kullanıcı tipi',
+        },
+        create: { title: 'Sık sorulan soru ekle' },
+        edit: { title: 'Sık sorulan soruyu düzenle' },
+        filters: {
+            platformType: 'Platform',
+            question: 'Soru',
+            status: 'Durum',
+        },
+        show: { title: 'Sık sorulan soru detayı' },
+        title: 'Sık sorulan sorular',
+    },
     feedbacks: {
         columns: {
             accountCode: 'Hesap kodu',
@@ -168,10 +188,35 @@ export const backoffice = {
         status: { inProgress: 'Bekliyor', resolved: 'Yanıtlandı' },
         title: 'Geri bildirimler',
     },
+    feedbackTemplates: {
+        columns: {
+            createDate: 'Oluşturulma',
+            message: 'Mesaj',
+            platformType: 'Platform',
+            response: 'Hazır yanıt',
+            sequence: 'Sıra',
+            status: 'Durum',
+            title: 'Başlık',
+            type: 'Tür',
+            userType: 'Kullanıcı tipi',
+        },
+        create: { title: 'Geri bildirim şablonu ekle' },
+        edit: { title: 'Geri bildirim şablonunu düzenle' },
+        filters: {
+            message: 'Mesaj',
+            status: 'Durum',
+            title: 'Başlık',
+            type: 'Tür',
+        },
+        show: { title: 'Geri bildirim şablonu detayı' },
+        title: 'Geri bildirim şablonları',
+        types: { inApp: 'Uygulama içi', login: 'Giriş ekranı' },
+    },
     login: {
         description: 'Çalışan hesabınla devam et.',
         title: 'Yönetim paneline giriş',
     },
+    platformTypes: { all: 'Tümü', app: 'Uygulama', web: 'Web' },
     referenceCodes: {
         columns: {
             code: 'Kod',
@@ -201,9 +246,29 @@ export const backoffice = {
         contacts: 'İletişim mesajları',
         customers: 'Müşteriler',
         dashboard: 'Genel bakış',
+        faqs: 'Sık sorulan sorular',
         feedbacks: 'Geri bildirimler',
+        feedbackTemplates: 'Geri bildirim şablonları',
         referenceCodes: 'Referans kodları',
+        smsTemplates: 'SMS şablonları',
         vposApplies: 'VPOS başvuruları',
+    },
+    smsTemplates: {
+        columns: {
+            content: 'İçerik',
+            createDate: 'Oluşturulma',
+            status: 'Durum',
+            userType: 'Kullanıcı tipi',
+        },
+        create: { title: 'SMS şablonu ekle' },
+        edit: { title: 'SMS şablonunu düzenle' },
+        filters: {
+            content: 'İçerik',
+            status: 'Durum',
+            userType: 'Kullanıcı tipi',
+        },
+        show: { title: 'SMS şablonu detayı' },
+        title: 'SMS şablonları',
     },
     userTypes: {
         brand: 'Marka',

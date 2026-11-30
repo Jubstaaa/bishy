@@ -3,7 +3,7 @@ import type { HttpHandler } from 'msw'
 import type { Guarded, Path } from './helpers'
 import type { MockApiState } from './state'
 
-import { collectionHandlers, contains } from './collection'
+import { collectionHandlers, contains, matchesNumber } from './collection'
 
 export function supportHandlers(
     path: Path,
@@ -73,8 +73,4 @@ export function supportHandlers(
             rows: () => state.contacts,
         }),
     ]
-}
-
-function matchesNumber(value: number, query: null | string): boolean {
-    return query === null || value === Number(query)
 }

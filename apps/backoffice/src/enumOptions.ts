@@ -43,3 +43,21 @@ export const CALL_REQUEST_STATUSES: ToneOption[] = [
         value: 3,
     },
 ]
+
+export const USER_TYPES = [
+    { label: t('backoffice.userTypes.customer'), value: 0 },
+    { label: t('backoffice.userTypes.employee'), value: 1 },
+    { label: t('backoffice.userTypes.brand'), value: 2 },
+    { label: t('backoffice.userTypes.corporate'), value: 3 },
+]
+
+export const PLATFORM_TYPES = [
+    { label: t('backoffice.platformTypes.all'), value: 0 },
+    { label: t('backoffice.platformTypes.app'), value: 1 },
+    { label: t('backoffice.platformTypes.web'), value: 2 },
+]
+
+export const FEEDBACK_TEMPLATE_TYPES = [
+    { label: t('backoffice.feedbackTemplates.types.inApp'), value: 0 },
+    { label: t('backoffice.feedbackTemplates.types.login'), value: 1 },
+]

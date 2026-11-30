@@ -14,15 +14,19 @@ import {
     zEmployeeCurrencyGetCurrenciesResponse,
     zEmployeeCustomerGetCustomerByIdResponse,
     zEmployeeCustomerGetCustomersResponse,
+    zEmployeeFaqGetFaqByIdResponse,
     zEmployeeFeedbackGetFeedbacksResponse,
+    zEmployeeFeedbackTemplateGetFeedbackTemplateByIdResponse,
     zEmployeeReferenceCodeGetReferenceCodesResponse,
     zEmployeeReportGetDashboardInfoResponse,
+    zEmployeeSmsTemplateGetSmsTemplateByIdResponse,
     zEmployeeUserGetUserProfileResponse,
     zEmployeeVposApplyGetVposAppliesResponse,
 } from '@bishy/api/schemas'
 import { describe, expect, it } from 'vitest'
 
 import { brandProfile, notifications } from './brandFixtures'
+import { faqs, feedbackTemplates, smsTemplates } from './contentFixtures'
 import {
     accountLimits,
     accountSummary,
@@ -95,6 +99,17 @@ describe('fixtures against the generated response schemas', () => {
             'VPOS applications',
             zEmployeeVposApplyGetVposAppliesResponse,
             page(vposApplies),
+        ],
+        ['FAQ detail', zEmployeeFaqGetFaqByIdResponse, faqs[0]],
+        [
+            'SMS template detail',
+            zEmployeeSmsTemplateGetSmsTemplateByIdResponse,
+            smsTemplates[0],
+        ],
+        [
+            'feedback template detail',
+            zEmployeeFeedbackTemplateGetFeedbackTemplateByIdResponse,
+            feedbackTemplates[0],
         ],
         ['contacts', zEmployeeContactGetContactsResponse, page(contacts)],
         [
