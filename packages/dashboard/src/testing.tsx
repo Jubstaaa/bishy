@@ -31,6 +31,9 @@ export function useMockedApp<TServices extends SessionServices>({
     })
     beforeEach(() => {
         services = createServices(MOCK_API_URL)
+        services.queryClient.setDefaultOptions({
+            queries: { retry: false },
+        })
     })
     afterEach(() => {
         services?.dispose()
