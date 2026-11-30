@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 
 import { createMockApi, type MockApi } from '@bishy/mocks'
+import type { QueryClient } from '@tanstack/react-query'
 import { render } from '@testing-library/react'
 import { setupServer, type SetupServer } from 'msw/node'
 import { afterAll, afterEach, beforeAll, beforeEach } from 'vitest'
@@ -18,6 +19,7 @@ export function useMockedApp<TServices extends SessionServices>({
 }): {
     mock: MockApi
     open: (path: string) => void
+    queryClient: () => QueryClient
     server: SetupServer
 } {
     const mock = createMockApi(MOCK_API_URL)
@@ -45,6 +47,10 @@ export function useMockedApp<TServices extends SessionServices>({
             if (!services) throw new Error('Services are not ready')
             window.history.pushState({}, '', path)
             render(<App services={services} />)
+        },
+        queryClient: () => {
+            if (!services) throw new Error('Services are not ready')
+            return services.queryClient
         },
         server,
     }

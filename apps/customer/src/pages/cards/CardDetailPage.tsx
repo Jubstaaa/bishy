@@ -1,23 +1,17 @@
-import { customerCardGetCardByIdOptions } from '@bishy/api'
 import { DescriptionList, PageHeader, StateMessage } from '@bishy/dashboard'
 import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowLeft } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 
-import { maskedNumber } from '@/cards'
+import { cardQuery, maskedNumber } from '@/cards'
 import { t } from '@/copy'
 import { CardStatus, CardVisual } from '@/pages/cards/CardVisual'
 import { PageTitle } from '@/shell/PageTitle'
 
 export function CardDetailPage() {
     const { id = '' } = useParams()
-    const {
-        data: card,
-        isError,
-        isPending,
-        refetch,
-    } = useQuery(customerCardGetCardByIdOptions({ path: { id } }))
+    const { data: card, isError, isPending, refetch } = useQuery(cardQuery(id))
     return (
         <div className="flex max-w-3xl flex-col gap-6">
             <PageTitle title={card?.name ?? t('customer.cards.title')} />
@@ -51,7 +45,7 @@ export function CardDetailPage() {
                             },
                             {
                                 label: t('customer.cards.details.number'),
-                                value: maskedNumber(card.number),
+                                value: maskedNumber(card.lastFour),
                             },
                             {
                                 label: t('customer.cards.details.validThru'),

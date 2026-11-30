@@ -65,6 +65,7 @@ describe('pendingBackendTyping', () => {
             items: [card],
         })
         expect(parsed.items[0]).not.toHaveProperty('cvv')
-        expect(parsed.items[0]?.number).toBe('5400000000001234')
+        expect(parsed.items[0]).not.toHaveProperty('number')
+        expect(parsed.items[0]?.lastFour).toBe('1234')
     })
 })

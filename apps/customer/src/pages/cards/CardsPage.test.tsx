@@ -36,6 +36,29 @@ describe('cards', () => {
         expect(screen.getByText(/tamamı ve güvenlik kodu/)).toBeTruthy()
     })
 
+    it('keeps no card number or security code in the query cache', async () => {
+        app.mock.state.signedIn = true
+        app.open('/cards')
+        await screen.findAllByText('•••• 1234')
+        await userEvent.click(
+            screen.getByRole('link', { name: 'Bishy Sanal Kart' })
+        )
+        await screen.findByText('ELIF YILMAZ')
+
+        const cached = JSON.stringify(
+            app
+                .queryClient()
+                .getQueryCache()
+                .getAll()
+                .map(query => query.state.data)
+        )
+        expect(cached).toContain('"lastFour":"1234"')
+        expect(cached).not.toContain('5400123412341234')
+        expect(cached).not.toContain('5400987698765678')
+        expect(cached).not.toContain('cvv')
+        expect(cached).not.toContain('"number"')
+    })
+
     it('shows the status of a blocked card', async () => {
         app.mock.state.signedIn = true
         app.open('/cards')

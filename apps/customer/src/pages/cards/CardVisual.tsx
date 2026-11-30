@@ -1,4 +1,4 @@
-import type { CustomerGetCardByIdForCustomerViewModel } from '@bishy/api'
+import type { CustomerCard } from '@bishy/api'
 
 import { StatusBadge } from '@bishy/dashboard'
 
@@ -6,8 +6,8 @@ import { maskedNumber } from '@/cards'
 import { t } from '@/copy'
 
 type Card = Pick<
-    CustomerGetCardByIdForCustomerViewModel,
-    'isActive' | 'isBlocked' | 'isVirtual' | 'name' | 'number'
+    CustomerCard,
+    'isActive' | 'isBlocked' | 'isVirtual' | 'lastFour' | 'name'
 >
 
 const TONES = {
@@ -47,7 +47,7 @@ export function CardVisual({ card }: { card: Card }) {
                 <CardStatus card={card} onDark />
             </div>
             <p className="text-xl font-medium tracking-widest tabular-nums">
-                {maskedNumber(card.number)}
+                {maskedNumber(card.lastFour)}
             </p>
         </div>
     )
