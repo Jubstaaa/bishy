@@ -55,7 +55,6 @@ jobs:
             wait-for-url: 60
             header-name: x-smoke-token
             ignore-platform-csp-violations: true
-            # Signed out, the session probe answers 401 by design.
             expected-statuses: |
                 401:/Brand/Users/Profile
         secrets:
