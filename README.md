@@ -15,7 +15,7 @@ Web front end of Bishy, a Turkish multi-currency wallet: the marketing site and,
 - `packages/mocks`: MSW handlers and fixtures typed with the generated client, shared by the tests of every app.
 - `apps/merchant`: the brand panel on the same stack, built from the same shared packages; the brand API is small, so it has a dashboard of notification counts, notifications, the profile with the account manager and a password change; see [Merchant](#merchant).
 - `packages/app-config`: the Vite, Vitest and ESLint setup of the dashboard apps and the generated `_headers` (CSP and security headers).
-- `apps/customer` is planned on the same stack. All apps authenticate through HttpOnly cookies set by the backend, so no app touches tokens.
+- `apps/customer`: the customer dashboard (phone first: bottom navigation on phones, sidebar on desktop) on the same shared packages but without Refine, because its screens are not CRUD resources; see [Customer](#customer). All apps authenticate through HttpOnly cookies set by the backend, so no app touches tokens.
 
 ## Getting started
 
@@ -64,6 +64,8 @@ The backoffice and the merchant app read one variable, validated with Zod at sta
 | `bun run --cwd apps/backoffice build:dev` | Build the backoffice with `.env.dev` (the dev deployment)               |
 | `bun run --cwd apps/merchant dev:mock`    | Merchant app on port 5175 with a mock API on port 5101, no credentials  |
 | `bun run --cwd apps/merchant build:dev`   | Build the merchant app with `.env.dev` (the dev deployment)             |
+| `bun run --cwd apps/customer dev:mock`    | Customer app on port 5176 with a mock API on port 5102, no credentials  |
+| `bun run --cwd apps/customer build:dev`   | Build the customer app with `.env.dev` (the dev deployment)             |
 | `bun run --cwd apps/merchant preview`     | Serve `dist/` with `wrangler dev` after a build, honouring `_headers`   |
 | `bun run --cwd apps/backoffice preview`   | Serve `dist/` with `wrangler dev` after a build, honouring `_headers`   |
 | `bun run --cwd apps/web lighthouse`       | Lighthouse CI with budgets against `out/` (needs a build and Chrome)    |
@@ -143,6 +145,39 @@ Run it against the mock API, which needs no credentials (`bun run --cwd apps/mer
 - The notification list has no date range filter (`StartDate`, `EndDate`) because the shared table has text and select filters only; `NotificationType` has nine values whose names are not in the spec, so the type is not shown.
 - Hostnames: the session cookie is host-only, so the dev deployment can sign in only on `testbrand.bishy.com.tr`, which must be in the backend CORS and CSRF allow lists with credentials.
 
+### Customer
+
+Run it against the mock API, which needs no credentials (`bun run --cwd apps/customer dev:mock`, then open `http://localhost:5176`; sign in with any valid Turkish mobile number such as `5551234567`, any six digit PIN except `000000`, which the mock rejects, and the SMS code `123456`). The cookie constraints of the [backoffice](#backoffice) apply (`VITE_API_URL` in `apps/customer/.env.local` for a real backend on `localhost`, `http://localhost:5176` in its CORS and CSRF allow lists). Hostnames come later (`testapp.bishy.com.tr`, `app.bishy.com.tr`); no route is attached.
+
+The app keeps its screens, routes, nav items and the `customer` copy namespace. It uses React Router 7 directly with the cookie session core of `packages/auth` (`userType: 'customer'`), TanStack Query with the generated `*Options`, and the shared shell, `DataList`, `useQueryTable`, filters, pagination, `PasswordForm` (PIN variant), `KpiGrid`, `PageHeader`, `StateMessage`, `GuestRoute` and `SessionRoute` of `packages/dashboard`. Refine is not used here: the backoffice and merchant shells now take their navigation, user menu and login completion as props, and `RefineShell` feeds them from Refine.
+
+#### What the customer API looks like
+
+- Sign in (`LoginCommand`, `LoginVerifyCommand`): `POST /Auth/Login` with `User-Type: 0`, `username` = dial code and number without separators (`+905551234567`), `password` = six digit PIN; the backend sends an SMS code through VePara; `POST /Auth/Login/Verify` takes the code and the PIN again. The same cookie endpoints refresh and log out. A customer session refreshes without the PIN only during the first minute after the access token expired; later the backend asks for the PIN (`RefreshTokenCommand`), the shared client cannot supply it, so the user is sent to the login page. The refresh keeps the row, so the VePara token survives it.
+- Profile (`GET /Customer/Users/Profile`): `permissions` are permission ids (uuid) of `CustomerPermissions`, not keys, and each operation checks one id server side and answers 403 without it, so the app does not hide screens by permission.
+- Lists: transactions and the account list use `PageIndex`/`PageSize` and `{ pageIndex, hasNextPage, itemCount, maxPageCount, items }`; cards and cashbacks name the parameters `pageIndex`/`pageSize`. Customer lists have no sorting.
+- Transactions (`GET /Customer/Transactions`): an `AccountId` of the user's individual account is required, otherwise the answer is an empty page without an error; filters `SearchQuery`, `TransactionType` (0 to 11), `Sign` (`+` or `-`), `StartDate`, `EndDate`; `CardId` is not used for VePara accounts. `amount` is already signed.
+- Accounts (`GET /Customer/Accounts`) includes rows with `isCreated: false` and a point account; every call asks VePara and writes the balance, so the app caches it for 30 seconds. `lastTransactions` serves the recent list of the home page. `Summary` is computed from the local database only, so VePara backed accounts may show smaller numbers than the balance; treat it as uncertain.
+- Cashback: `/Customer/Cashbacks` lists active campaigns, not earned amounts; the earned amount and points come from `Summary` (`incomingCashBack`, `earnedPoints`).
+- Fees and limits: `GET /Customer/Accounts/Default/Limits` (and the public `GET /Common/Accounts/Limits`) answer `{ limits, fees }` but the spec types them `unknown`; `limitsResponseSchema` in `packages/api` parses them and a type test fails once the spec is typed.
+- Security finding: on the web platform (`Platform-Type: 1`, a claim of the token) `GET /Customer/Cards` returns at most one card in the detail shape of `GET /Customer/Cards/{id}`, including the full card number and the security code (a `TODO: Remove After Front Completed` branch), and the list shape of the app platform carries the decrypted full number too. The spec types the answer `unknown`; `cardsResponseSchema` keeps only the summary fields. The app shows the last four digits only and never renders the security code. The backend should stop returning both to the web.
+- Profile changes: `PUT /Common/Users/Profile` changes the picture only; e-mail and phone change are two step flows with a code (`PUT /Customer/Users/Email` and `/PhoneNumber`, then `POST .../Verify`); the PIN change is `PUT /Common/Users/Password` (six digits, repeated). Errors use the `{ "error": "<message>" }` contract.
+
+#### Delivered
+
+- Login (phone, PIN, SMS code), session bootstrap through the cached profile, route guards, sign out that is confirmed by the server, 404 page.
+- Home: balance hero card, shortcuts, cashback and point summary, cards, latest transactions, with skeleton, empty and error states.
+- Cards (list and detail with the number masked), transactions (server side pagination, search, type, direction and date range filters), fees and limits, profile (details, PIN change, sign out).
+- Dark mode through the shared tokens, axe checks on every page, no horizontal scroll on phones (the transaction list is a list, not a table).
+
+#### Gaps and next steps
+
+- Money movements, each as its own PR with the operations it needs: send money (`customerTransferCreateFiatTransfer`, its `Update...Amount` step and `customerFriendGetFriends`), request money and incoming requests (`customerTransferRequest*`, `customerTransferCreateFiatTransferWithTransferRequest`), deposit and withdraw (`customerTransferCreateFiatDeposit`, `customerTransferCreateFiatWithdraw`, `customerTransferCreateFiatWithdrawWithQr`, with `customerBankAccount*`, `customerBankCard*` and `customerContractedBankAccount*`), precious metal buy and sell; also the fortune wheel (`customerFortuneWheel*`, `customerUserFortuneWheel*`), market (`customerProduct*`, `customerOrganization*`), friends and invitations (`customerFriend*`), feedback, FAQs and support, notifications (`/Common/Notifications`), card actions (`CustomerCard` status, auth settings, activation, lost or stolen), account creation, e-mail and phone change.
+- The transaction detail and receipt (`GET /Customer/Transactions/{id}`, `/Receipt/{id}` and the PDF) are not linked from the list yet.
+- Transactions are shown for the default account only; the account switcher needs a select filter fed by the accounts query.
+- The bundle is one 1.2 MB chunk (HeroUI); route level code splitting is the first optimization.
+- Customer permission ids are not mapped, so a 403 shows the generic error state.
+
 ### Content
 
 The prose of the archived Next.js site was moved byte for byte into `packages/content/src/<kind>/<slug>.mdx` (kinds `legal`, `docs`, `blog`, `press`, `projects`; only long legal documents are MDX, the inner pages such as `/about-us` and `/iletisim` are TSX components with their copy in `packages/i18n`); `content.manifest.json` records the sha256 of every body and the old source file, and `content.source-text.json` holds the visible text of each old document, produced once from the old repository. Tests fail when a body differs from its manifest entry or when its rendered text differs from the old text, so edits are deliberate: change the MDX, then run `bun run content:manifest`. Front matter is read by `remark-mdx-frontmatter` inside `@next/mdx`; the plugins are passed by absolute path because the loader resolves them from its own folder. The app-store reviews of the old home page were scraped at build time and no snapshot exists in the old repository, so there is no `reviews.json`.
@@ -191,7 +226,7 @@ The web app has no server code, so the backend project has to do what the remove
 
 ## Deployment
 
-Environments run on Cloudflare (zone `bishy.com.tr`) as Workers static assets: `wrangler.jsonc` has an `assets` block (`directory: out`, `not_found_handling: 404-page`) and no `main`, so there is no Worker script, KV namespace or other binding. A merge to `main` builds with `.env.dev` and deploys `bishy-web-dev` on `test.bishy.com.tr`. The backoffice is a second assets-only Worker (`apps/backoffice/wrangler.jsonc`, `not_found_handling: single-page-application`, `_headers` written by the Vite build through `packages/app-config`): `deploy-backoffice-dev.yml` deploys `bishy-backoffice-dev` on a push to `main` that touches the app or a package and on demand, `deploy-backoffice.yml` deploys `bishy-backoffice` on demand only, and neither has a route or custom domain yet. The merchant app is the third, the same way (`bishy-merchant-dev` through `deploy-merchant-dev.yml`, `bishy-merchant` through `deploy-merchant.yml`, no route or custom domain). A release tag (cut by release-please, one version for the repository, manifest mode) builds with `.env.production`, uploads a version of `bishy-web` on `bishy.com.tr`, then promotes it to 100 percent in a job on the `production` GitHub environment, where required reviewers can be added. The Rollback workflow serves the previous production version or a given version id.
+Environments run on Cloudflare (zone `bishy.com.tr`) as Workers static assets: `wrangler.jsonc` has an `assets` block (`directory: out`, `not_found_handling: 404-page`) and no `main`, so there is no Worker script, KV namespace or other binding. A merge to `main` builds with `.env.dev` and deploys `bishy-web-dev` on `test.bishy.com.tr`. The backoffice is a second assets-only Worker (`apps/backoffice/wrangler.jsonc`, `not_found_handling: single-page-application`, `_headers` written by the Vite build through `packages/app-config`): `deploy-backoffice-dev.yml` deploys `bishy-backoffice-dev` on a push to `main` that touches the app or a package and on demand, `deploy-backoffice.yml` deploys `bishy-backoffice` on demand only, and neither has a route or custom domain yet. The merchant app is the third, the same way (`bishy-merchant-dev` through `deploy-merchant-dev.yml`, `bishy-merchant` through `deploy-merchant.yml`, no route or custom domain), and the customer app the fourth (`bishy-customer-dev` through `deploy-customer-dev.yml`, `bishy-customer` through `deploy-customer.yml`). A release tag (cut by release-please, one version for the repository, manifest mode) builds with `.env.production`, uploads a version of `bishy-web` on `bishy.com.tr`, then promotes it to 100 percent in a job on the `production` GitHub environment, where required reviewers can be added. The Rollback workflow serves the previous production version or a given version id.
 
 Deploy jobs are skipped until `CLOUDFLARE_DEPLOY` is `true`.
 
