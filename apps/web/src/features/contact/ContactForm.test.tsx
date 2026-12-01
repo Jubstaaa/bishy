@@ -1,3 +1,4 @@
+import { getMessages } from '@bishy/i18n'
 import {
     cleanup,
     fireEvent,
@@ -38,7 +39,12 @@ afterEach(() => {
 
 describe('ContactForm', () => {
     it('has no captcha widget and no honeypot field', () => {
-        const { container } = render(<ContactForm apiUrl="https://a.test" />)
+        const { container } = render(
+            <ContactForm
+                apiUrl="https://a.test"
+                messages={getMessages().contact}
+            />
+        )
         expect(container.querySelector('input[name="faxNumber"]')).toBeNull()
         expect(container.querySelector('iframe')).toBeNull()
     })
@@ -46,7 +52,12 @@ describe('ContactForm', () => {
     it('shows required errors and does not call the backend when empty', async () => {
         const fetchMock = vi.fn()
         vi.stubGlobal('fetch', fetchMock)
-        render(<ContactForm apiUrl="https://a.test" />)
+        render(
+            <ContactForm
+                apiUrl="https://a.test"
+                messages={getMessages().contact}
+            />
+        )
         submit()
         await waitFor(() => {
             expect(
@@ -58,21 +69,27 @@ describe('ContactForm', () => {
 
     it('disables the button while pending, then shows the success message', async () => {
         let release: (response: Response) => void = () => undefined
-        vi.stubGlobal(
-            'fetch',
-            vi.fn(
-                () =>
-                    new Promise<Response>(resolve => {
-                        release = resolve
-                    })
-            )
+        const fetchMock = vi.fn(
+            () =>
+                new Promise<Response>(resolve => {
+                    release = resolve
+                })
         )
-        render(<ContactForm apiUrl="https://a.test" />)
+        vi.stubGlobal('fetch', fetchMock)
+        render(
+            <ContactForm
+                apiUrl="https://a.test"
+                messages={getMessages().contact}
+            />
+        )
         fill()
         submit()
         const button = await screen.findByRole('button', { name: 'Gönder' })
         await waitFor(() => {
             expect(button.hasAttribute('disabled')).toBe(true)
+        })
+        await waitFor(() => {
+            expect(fetchMock).toHaveBeenCalled()
         })
         release(
             new Response(JSON.stringify(UUID), {
@@ -98,7 +115,12 @@ describe('ContactForm', () => {
                 )
             )
         )
-        render(<ContactForm apiUrl="https://a.test" />)
+        render(
+            <ContactForm
+                apiUrl="https://a.test"
+                messages={getMessages().contact}
+            />
+        )
         fill()
         submit()
         expect((await screen.findByRole('status')).textContent).toContain(

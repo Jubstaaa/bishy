@@ -40,7 +40,9 @@
         "typecheck:root": "tsc --noEmit"
     },
     "overrides": {
-        "js-yaml": "^5.0.0"
+        "cross-spawn": "^7.1.0",
+        "js-yaml": "^5.0.0",
+        "ws": "^8.23.1"
     },
     "devDependencies": {
         "@jubstaa/config": "^3.13.0",

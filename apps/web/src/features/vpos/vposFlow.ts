@@ -1,8 +1,6 @@
-import { z } from 'zod'
+import type { z } from '@/features/forms/zod'
 
 import { vposFormSchema } from '@/features/vpos/vposFields'
-
-z.config(z.locales.tr())
 
 export type StepErrors = Partial<Record<keyof VposValues, string>>
 

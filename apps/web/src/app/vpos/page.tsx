@@ -92,7 +92,7 @@ export default function VposPage(): ReactElement {
                 })}
                 title={t('vpos.communication.title')}
             />
-            <LazyVposForm apiUrl={env.API_URL} />
+            <LazyVposForm apiUrl={env.API_URL} title={t('vpos.form.title')} />
             <div className="flex h-auto flex-col gap-3 lg:h-[400px] lg:flex-row lg:gap-12">
                 <BadgeCard
                     badge={
