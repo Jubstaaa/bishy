@@ -1,4 +1,6 @@
-import { z } from 'zod'
+import { zodResolver } from '@hookform/resolvers/zod'
+
+import { z } from '@/features/forms/zod'
 
 export const PHONE = /^\+?\d[\d\s()-]{6,18}\d$/
 
@@ -16,3 +18,5 @@ const contactFields = {
 export const contactFormSchema = z.object(contactFields)
 
 export type ContactFormValues = z.infer<typeof contactFormSchema>
+
+export const contactResolver = zodResolver(contactFormSchema)
