@@ -10,7 +10,6 @@ import type { NavVariant } from './Navigation'
 import { t } from '../copy'
 import { Brand } from './Brand'
 import { MobileDrawer } from './MobileDrawer'
-import { ThemeToggle } from './ThemeToggle'
 
 export interface DashboardLayoutProps {
     appName: string
@@ -66,12 +65,7 @@ export function DashboardLayout({
                             />
                         )
                     }
-                    trailing={
-                        <>
-                            <ThemeToggle />
-                            {userMenu}
-                        </>
-                    }>
+                    trailing={userMenu}>
                     <div className="min-w-0">{header}</div>
                 </AppHeader>
                 <main

@@ -1,12 +1,6 @@
-import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 
-import {
-    contentSecurityPolicy,
-    headerRules,
-    renderHeaders,
-    scriptHash,
-} from './headers.ts'
+import { contentSecurityPolicy, headerRules, renderHeaders } from './headers.ts'
 
 const API_ORIGIN = 'https://api.example.test'
 
@@ -18,13 +12,7 @@ describe('security headers', () => {
         expect(policy).toContain("frame-ancestors 'none'")
     })
 
-    it('allows only the hashed inline scripts', () => {
-        const script = 'document.title="x"'
-        const digest = createHash('sha256').update(script).digest('base64')
-        expect(scriptHash(script)).toBe(`'sha256-${digest}'`)
-        expect(contentSecurityPolicy(API_ORIGIN, [script])).toContain(
-            `script-src 'self' 'sha256-${digest}';`
-        )
+    it('allows scripts from the app itself only', () => {
         expect(contentSecurityPolicy(API_ORIGIN)).toContain(
             "script-src 'self';"
         )

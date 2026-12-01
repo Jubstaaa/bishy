@@ -2,9 +2,6 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 const css = readFileSync(new URL('theme.css', import.meta.url), 'utf8')
-const darkStart = css.indexOf('.dark {')
-const lightCss = css.slice(0, darkStart)
-const darkCss = css.slice(darkStart)
 
 const channel = (value: number): number => {
     const scaled = value / 255
@@ -36,16 +33,11 @@ const resolve = (source: string, token: string): number[] => {
 }
 
 describe('kit theme', () => {
-    it.each([
-        ['light solid', lightCss, '--color-bg-brand-solid'],
-        ['light solid hover', lightCss, '--color-bg-brand-solid_hover'],
-        ['dark solid', darkCss, '--color-bg-brand-solid'],
-        ['dark solid hover', darkCss, '--color-bg-brand-solid_hover'],
-    ])(
-        'keeps white text on the brand %s at AA contrast',
-        (_name, source, token) => {
+    it.each(['--color-bg-brand-solid', '--color-bg-brand-solid_hover'])(
+        'keeps white text on %s at AA contrast',
+        token => {
             expect(
-                contrastWithWhite(resolve(source, token))
+                contrastWithWhite(resolve(css, token))
             ).toBeGreaterThanOrEqual(4.5)
         }
     )
@@ -54,10 +46,10 @@ describe('kit theme', () => {
         expect(resolve(css, '--color-brand-600')).toEqual([10, 140, 255])
     })
 
-    it('uses Inter and the class based dark variant', () => {
+    it('uses Inter and keeps the browser UI light', () => {
         expect(css).toMatch(/Inter Variable/)
         expect(
             readFileSync(new URL('kit.css', import.meta.url), 'utf8')
-        ).toContain('@custom-variant dark (&:where(.dark, .dark *))')
+        ).toMatch(/:root \{\s+color-scheme: light;/)
     })
 })

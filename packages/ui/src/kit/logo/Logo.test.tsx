@@ -11,17 +11,17 @@ describe('logo', () => {
         expect(screen.getByRole('img', { name: 'Bishy' })).toBeTruthy()
     })
 
-    it('takes its colour from the text colour so it follows the theme', () => {
+    it('takes its colour from the text colour of its tone', () => {
         render(
             <>
-                <Wordmark alt="Otomatik" />
+                <Wordmark alt="Marka" />
                 <Wordmark alt="Beyaz" tone="white" />
             </>
         )
 
-        expect(
-            screen.getByRole('img', { name: 'Otomatik' }).className
-        ).toContain('dark:text-white')
+        expect(screen.getByRole('img', { name: 'Marka' }).className).toContain(
+            'text-fg-brand-primary'
+        )
         expect(screen.getByRole('img', { name: 'Beyaz' }).className).toContain(
             'text-white'
         )

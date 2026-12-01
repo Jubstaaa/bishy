@@ -15,7 +15,7 @@ interface WordmarkProps {
 export const Wordmark = ({
     alt,
     className,
-    tone = 'auto',
+    tone = 'brand',
 }: WordmarkProps): ReactElement => (
     <MaskedLogo alt={alt} className={className} src={SOURCE} tone={tone} />
 )

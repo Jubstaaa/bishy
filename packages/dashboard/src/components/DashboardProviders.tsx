@@ -1,6 +1,6 @@
+import type { ReactNode } from 'react'
+
 import { Toaster } from '@bishy/ui/kit'
-import { migrateLegacyTheme, useTheme } from '@bishy/ui/theme-preference'
-import { type ReactNode, useEffect } from 'react'
 import { I18nProvider, RouterProvider } from 'react-aria-components'
 import { useHref, useNavigate } from 'react-router'
 
@@ -8,9 +8,7 @@ import { t } from '../copy'
 import { OfflineBanner } from './OfflineBanner'
 
 export function DashboardProviders({ children }: { children: ReactNode }) {
-    const theme = useTheme()
     const navigate = useNavigate()
-    useEffect(migrateLegacyTheme, [])
     return (
         <I18nProvider locale="tr-TR">
             <RouterProvider
@@ -20,10 +18,7 @@ export function DashboardProviders({ children }: { children: ReactNode }) {
                 useHref={useHref}>
                 <OfflineBanner />
                 {children}
-                <Toaster
-                    label={t('dashboard.kit.notifications')}
-                    theme={theme}
-                />
+                <Toaster label={t('dashboard.kit.notifications')} />
             </RouterProvider>
         </I18nProvider>
     )
