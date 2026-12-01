@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from 'next'
 import type { ReactElement, ReactNode } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
+import { THEME_BOOT_SCRIPT } from '@bishy/ui/theme-boot'
 
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
@@ -20,8 +21,11 @@ export function generateMetadata(): Metadata {
 }
 
 export const viewport: Viewport = {
-    colorScheme: 'light',
-    themeColor: '#ffffff',
+    colorScheme: 'light dark',
+    themeColor: [
+        { color: '#ffffff', media: '(prefers-color-scheme: light)' },
+        { color: '#000000', media: '(prefers-color-scheme: dark)' },
+    ],
 }
 
 export default function RootLayout({
@@ -34,7 +38,13 @@ export default function RootLayout({
     return (
         <html
             className={`${mavenPro.variable} ${mavenProExt.variable}`}
-            lang="tr">
+            lang="tr"
+            suppressHydrationWarning>
+            <head>
+                <script
+                    dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }}
+                />
+            </head>
             <body className="bg-background text-foreground font-sans antialiased">
                 <a
                     className="bg-accent text-accent-foreground sr-only z-50 rounded-lg px-4 py-3 focus:not-sr-only focus:fixed focus:start-4 focus:top-4"

@@ -164,5 +164,9 @@ export const tr = {
             "Bishy'nin dahil olduğu sosyal sorumluluk projeleri ve topluma katkı çalışmaları",
         title: 'Sosyal Sorumluluk Projeleri',
     },
+    theme: {
+        dark: 'Koyu temaya geç',
+        light: 'Açık temaya geç',
+    },
     vpos,
 } as const

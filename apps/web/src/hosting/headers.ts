@@ -1,4 +1,9 @@
-import type { Header, HeaderRule } from '@bishy/app-config/headers'
+import {
+    type Header,
+    type HeaderRule,
+    scriptHash,
+} from '@bishy/app-config/headers'
+import { THEME_BOOT_SCRIPT } from '@bishy/ui/theme-boot'
 
 import { CONTRACT_PATH } from '@/features/documents/contract'
 
@@ -96,7 +101,7 @@ export function strictScriptPolicy(apiOrigin?: string): string {
     return [
         ...COMMON_DIRECTIVES,
         connectSrc(apiOrigin),
-        `script-src 'self' ${PIXEL_SCRIPTS}`,
+        `script-src 'self' ${scriptHash(THEME_BOOT_SCRIPT)} ${PIXEL_SCRIPTS}`,
     ].join('; ')
 }
 

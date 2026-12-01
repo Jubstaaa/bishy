@@ -210,10 +210,6 @@ export const dashboard = {
         openMenu: 'Menüyü aç',
         profile: 'Profilim',
         skipToContent: 'İçeriğe geç',
-        theme: {
-            dark: 'Koyu temaya geç',
-            light: 'Açık temaya geç',
-        },
         userMenu: 'Kullanıcı menüsü',
     },
     status: {

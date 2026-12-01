@@ -1,8 +1,8 @@
 import { ButtonUtility } from '@bishy/ui/kit'
+import { useTheme, writeThemePreference } from '@bishy/ui/theme-preference'
 import { Moon01, Sun } from '@untitledui/icons'
 
 import { t } from '../copy'
-import { setTheme, useTheme } from './theme'
 
 export function ThemeToggle() {
     const isDark = useTheme() === 'dark'
@@ -11,13 +11,9 @@ export function ThemeToggle() {
             color="tertiary"
             icon={isDark ? Sun : Moon01}
             onClick={() => {
-                setTheme(isDark ? 'light' : 'dark')
+                writeThemePreference(isDark ? 'light' : 'dark')
             }}
-            tooltip={t(
-                isDark
-                    ? 'dashboard.shell.theme.light'
-                    : 'dashboard.shell.theme.dark'
-            )}
+            tooltip={t(isDark ? 'theme.light' : 'theme.dark')}
         />
     )
 }

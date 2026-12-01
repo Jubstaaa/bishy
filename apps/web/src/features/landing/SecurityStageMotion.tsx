@@ -1,5 +1,6 @@
 'use client'
 
+import { readTheme } from '@bishy/ui/theme-preference'
 import {
     domAnimation,
     LazyMotion,
@@ -27,7 +28,8 @@ export function SecurityStageMotion({
     const scale = useTransform(scrollYProgress, [0, 0.5], GROW)
     const opacity = useTransform(scrollYProgress, [0, 0.5], GROW)
     useMotionValueEvent(scrollYProgress, 'change', progress => {
-        document.documentElement.dataset.theme = progress > 0 ? 'dark' : 'light'
+        document.documentElement.dataset.theme =
+            progress > 0 ? 'dark' : readTheme()
     })
     return (
         <div className="pt-[20dvh]" ref={ref}>
