@@ -3,7 +3,8 @@
     "version": "0.0.0",
     "private": true,
     "sideEffects": [
-        "*.css"
+        "*.css",
+        "./src/jitless.ts"
     ],
     "type": "module",
     "exports": {

@@ -93,9 +93,10 @@ export function createCookieSession({
     }
 
     const endSession = async (): Promise<void> => {
+        const hadSession = expiry.get() !== undefined
         await postLogout().catch(() => undefined)
         expiry.clear()
-        onSessionEnded?.()
+        if (hadSession) onSessionEnded?.()
     }
 
     const reauth = createReauth({

@@ -15,6 +15,7 @@ import {
     describe,
     expect,
     it,
+    vi,
 } from 'vitest'
 
 import { ApiError } from './errors'
@@ -156,6 +157,42 @@ describe('cookie session', () => {
         await expect(employeeUserGetUserProfile()).rejects.toBeInstanceOf(
             ApiError
         )
+    })
+
+    it('reports the end of a session the tab knew about', async () => {
+        session.dispose()
+        const onSessionEnded = vi.fn()
+        session = createCookieSession({
+            baseUrl: BASE_URL,
+            onSessionEnded,
+            userType: 'employee',
+        })
+        await session.startLogin({ password: 'secret', username: 'ayse' })
+        await session.completeLogin({ otpCode: OTP_CODE, password: 'secret' })
+        mock.state.accessExpired = true
+        mock.state.refreshable = false
+
+        await expect(employeeUserGetUserProfile()).rejects.toMatchObject({
+            status: 401,
+        })
+
+        expect(onSessionEnded).toHaveBeenCalledOnce()
+    })
+
+    it('stays quiet for a signed out visitor whose refresh is refused', async () => {
+        session.dispose()
+        const onSessionEnded = vi.fn()
+        session = createCookieSession({
+            baseUrl: BASE_URL,
+            onSessionEnded,
+            userType: 'employee',
+        })
+
+        await expect(employeeUserGetUserProfile()).rejects.toMatchObject({
+            status: 401,
+        })
+
+        expect(onSessionEnded).not.toHaveBeenCalled()
     })
 
     it('logs out', async () => {
