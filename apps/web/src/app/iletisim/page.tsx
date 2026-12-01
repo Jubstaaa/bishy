@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 
-import { getTranslator } from '@bishy/i18n'
+import { getMessages, getTranslator } from '@bishy/i18n'
 
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getEnv } from '@/env'
@@ -26,7 +26,10 @@ export default function ContactPage(): ReactElement {
                 <h1 className="pb-2 text-center text-3xl font-bold">
                     {t('contact.title')}
                 </h1>
-                <ContactForm apiUrl={env.API_URL} />
+                <ContactForm
+                    apiUrl={env.API_URL}
+                    messages={getMessages().contact}
+                />
             </div>
             <ContactDetails />
             <JsonLd

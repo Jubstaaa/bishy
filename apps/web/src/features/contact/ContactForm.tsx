@@ -1,17 +1,15 @@
 'use client'
 
-import { getTranslator } from '@bishy/i18n'
-import { Button } from '@heroui/react'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { type ReactElement, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import type { Messages } from '@bishy/i18n'
 
-import {
-    contactFormSchema,
-    type ContactFormValues,
-} from '@/features/contact/contactFields'
+import { Button } from '@heroui/react'
+import { type ReactElement, useState } from 'react'
+import { type Resolver, useForm } from 'react-hook-form'
+
+import type { ContactFormValues } from '@/features/contact/contactFields'
+import type { Outcome } from '@/features/forms/submit'
+
 import { FormStatus, TextControl } from '@/features/forms/FormFields'
-import { type Outcome, submitContact } from '@/features/forms/submit'
 
 const FIELDS = [
     { name: 'fullName', type: 'text' },
@@ -20,8 +18,18 @@ const FIELDS = [
     { name: 'subject', type: 'text' },
 ] as const
 
-export function ContactForm({ apiUrl }: { apiUrl: string }): ReactElement {
-    const t = getTranslator()
+const resolver: Resolver<ContactFormValues> = async (...args) => {
+    const { contactResolver } = await import('@/features/contact/contactFields')
+    return contactResolver(...args)
+}
+
+export function ContactForm({
+    apiUrl,
+    messages,
+}: {
+    apiUrl: string
+    messages: Messages['contact']
+}): ReactElement {
     const [outcome, setOutcome] = useState<Outcome>('idle')
     const { control, formState, handleSubmit, reset } =
         useForm<ContactFormValues>({
@@ -32,11 +40,12 @@ export function ContactForm({ apiUrl }: { apiUrl: string }): ReactElement {
                 phone: '',
                 subject: '',
             },
-            resolver: zodResolver(contactFormSchema),
+            resolver,
         })
 
     const submit = handleSubmit(async values => {
         setOutcome('idle')
+        const { submitContact } = await import('@/features/forms/submit')
         const result = await submitContact(apiUrl, values)
         setOutcome(result)
         if (result === 'sent') {
@@ -54,7 +63,7 @@ export function ContactForm({ apiUrl }: { apiUrl: string }): ReactElement {
                     className="col-span-full md:col-span-1"
                     control={control}
                     key={name}
-                    label={t(`contact.${name}`)}
+                    label={messages[name]}
                     name={name}
                     type={type}
                 />
@@ -62,7 +71,7 @@ export function ContactForm({ apiUrl }: { apiUrl: string }): ReactElement {
             <TextControl
                 className="col-span-full"
                 control={control}
-                label={t('contact.message')}
+                label={messages.message}
                 name="message"
                 rows={10}
             />
@@ -70,15 +79,15 @@ export function ContactForm({ apiUrl }: { apiUrl: string }): ReactElement {
                 className="col-span-full w-full rounded-xl md:h-10"
                 isDisabled={formState.isSubmitting}
                 type="submit">
-                {t('contact.submit')}
+                {messages.submit}
             </Button>
             <FormStatus
                 className="col-span-full"
                 messages={{
-                    'rate-limited': t('contact.tooMany'),
-                    'rejected': t('contact.rejected'),
-                    'sent': t('contact.sent'),
-                    'unavailable': t('contact.unavailable'),
+                    'rate-limited': messages.tooMany,
+                    'rejected': messages.rejected,
+                    'sent': messages.sent,
+                    'unavailable': messages.unavailable,
                 }}
                 outcome={outcome}
             />

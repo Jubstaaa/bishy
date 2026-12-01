@@ -4,14 +4,15 @@ import { customerCashbackGetCashbacksOptions } from '@bishy/api'
 import {
     formatAmount,
     formatDateTime,
-    formatNumber,
     PageHeader,
     StateMessage,
 } from '@bishy/dashboard'
 import { Card, Skeleton } from '@bishy/ui/kit'
 import { useQuery } from '@tanstack/react-query'
+import { Link } from 'react-router'
 
 import { t } from '@/copy'
+import { discountLabel } from '@/pages/cashback/discountLabel'
 import { PageTitle } from '@/shell/PageTitle'
 
 const PAGE_SIZE = 50
@@ -66,7 +67,13 @@ function Campaign({
     return (
         <Card className="gap-2">
             <div className="flex items-baseline justify-between gap-3">
-                <h2 className="text-lg font-semibold">{campaign.title}</h2>
+                <h2 className="text-lg font-semibold">
+                    <Link
+                        className="rounded text-ui-primary outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2"
+                        to={`/cashback/${campaign.id}`}>
+                        {campaign.title}
+                    </Link>
+                </h2>
                 <p className="shrink-0 font-semibold text-success-primary tabular-nums">
                     {discountLabel(campaign)}
                 </p>
@@ -97,14 +104,4 @@ function Campaign({
             </details>
         </Card>
     )
-}
-
-function discountLabel({
-    currency,
-    discount,
-    discountType,
-}: CustomerGetCashbacksForCustomerViewModel): string {
-    return discountType === 0
-        ? `%${formatNumber(discount)}`
-        : formatAmount(discount, currency)
 }

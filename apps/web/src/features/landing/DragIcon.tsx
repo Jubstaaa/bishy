@@ -3,8 +3,9 @@
 import type { ReactElement } from 'react'
 
 import { lazy, Suspense } from 'react'
+import { useInView } from 'react-intersection-observer'
 
-import { useHydrated } from '@/lib/useHydrated'
+import { NEAR_VIEWPORT } from '@/lib/nearViewport'
 
 const DragIconMotion = lazy(() =>
     import('@/features/landing/DragIconMotion').then(module => ({
@@ -13,15 +14,16 @@ const DragIconMotion = lazy(() =>
 )
 
 export function DragIcon({ icon }: { icon: string }): ReactElement {
+    const { inView, ref } = useInView(NEAR_VIEWPORT)
     const fallback = (
-        <div className="cursor-grab">
+        <div className="cursor-grab" ref={ref}>
             <span
                 aria-hidden
                 className={`${icon} text-accent pointer-events-none block size-14 -rotate-12`}
             />
         </div>
     )
-    return useHydrated() ? (
+    return inView ? (
         <Suspense fallback={fallback}>
             <DragIconMotion icon={icon} />
         </Suspense>

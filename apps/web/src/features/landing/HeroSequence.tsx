@@ -16,7 +16,6 @@ import {
     videoSrc,
 } from '@/features/landing/heroScroll'
 
-const IDLE_DELAY_MS = 500
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 const STAGE =
     'sticky top-0 h-dvh w-dvw object-cover pt-[80px] lg:object-contain'
@@ -66,17 +65,10 @@ export function HeroSequence(): ReactElement {
             player.src = videoSrc(device)
             player.load()
         }
-        const whenSettled = (): void => {
-            window.setTimeout(start, IDLE_DELAY_MS)
-        }
-        if (document.readyState === 'complete') {
-            whenSettled()
-        } else {
-            window.addEventListener('load', whenSettled, { once: true })
-        }
+        window.addEventListener('scroll', start, { once: true, passive: true })
         window.addEventListener('scroll', onScroll, { passive: true })
         return (): void => {
-            window.removeEventListener('load', whenSettled)
+            window.removeEventListener('scroll', start)
             cancelAnimationFrame(pending)
             window.removeEventListener('scroll', onScroll)
             player.removeEventListener('loadeddata', onReady)

@@ -10,6 +10,7 @@ import { HEADER_MENUS, POS_APPLY_HREF } from '@/site/navigation'
 import { HEADER_LOGO_PATH, LOGO_SIZE } from '@/site/site'
 
 const LOGO_HEIGHT = 44
+const MENU_TOGGLE = buttonVariants({ isIconOnly: true, variant: 'ghost' })
 
 export function SiteHeader(): ReactElement {
     const t = getTranslator()
@@ -56,6 +57,7 @@ export function SiteHeader(): ReactElement {
                         menus={menus}
                         openLabel={t('nav.menu')}
                         title={t('nav.menu')}
+                        toggleClassName={MENU_TOGGLE}
                     />
                 </div>
             </nav>

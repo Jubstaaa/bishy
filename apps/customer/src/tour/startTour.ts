@@ -1,6 +1,7 @@
 import { driver, type DriveStep } from 'driver.js'
 
 import { t } from '@/copy'
+import { prefersReducedMotion } from '@/motion'
 import { markTourSeen } from '@/tour/seen'
 
 import 'driver.js/dist/driver.css'
@@ -31,10 +32,6 @@ export function startTour(): () => void {
     }
 }
 
-function prefersReducedMotion(): boolean {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
-
 function steps(): DriveStep[] {
     return [
         {
@@ -44,7 +41,32 @@ function steps(): DriveStep[] {
                 title: t('customer.tour.profile.title'),
             },
         },
+        {
+            element: () => visibleLink('/wheel') ?? document.body,
+            popover: {
+                description: t('customer.rewardsTour.wheel.description'),
+                title: t('customer.rewardsTour.wheel.title'),
+            },
+        },
+        {
+            element: () => tourTarget('stories') ?? document.body,
+            popover: {
+                description: t('customer.rewardsTour.stories.description'),
+                title: t('customer.rewardsTour.stories.title'),
+            },
+        },
+        {
+            element: () => tourTarget('accounts') ?? document.body,
+            popover: {
+                description: t('customer.rewardsTour.accounts.description'),
+                title: t('customer.rewardsTour.accounts.title'),
+            },
+        },
     ]
+}
+
+function tourTarget(name: string): Element | undefined {
+    return document.querySelector(`[data-tour="${name}"]`) ?? undefined
 }
 
 function visibleLink(href: string): Element | undefined {

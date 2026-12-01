@@ -4,9 +4,10 @@ import type { ReactElement, ReactNode } from 'react'
 
 import Image from 'next/image'
 import { lazy, Suspense } from 'react'
+import { useInView } from 'react-intersection-observer'
 
 import { HeroLayout } from '@/features/landing/HeroLayout'
-import { useHydrated } from '@/lib/useHydrated'
+import { NEAR_VIEWPORT } from '@/lib/nearViewport'
 
 const HeroStageMotion = lazy(() =>
     import('@/features/landing/HeroStageMotion').then(module => ({
@@ -18,9 +19,11 @@ export function HeroStage(props: {
     info: ReactNode
     intro: ReactNode
 }): ReactElement {
+    const { inView, ref } = useInView(NEAR_VIEWPORT)
     const fallback = (
         <HeroLayout
             {...props}
+            introRef={ref}
             phones={
                 <div className="z-20 flex w-full items-center justify-start">
                     <Image
@@ -35,7 +38,7 @@ export function HeroStage(props: {
             }
         />
     )
-    return useHydrated() ? (
+    return inView ? (
         <Suspense fallback={fallback}>
             <HeroStageMotion {...props} />
         </Suspense>
