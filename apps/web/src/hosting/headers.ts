@@ -1,11 +1,23 @@
-import type { Header, HeaderRule } from '@bishy/app-config/headers'
+import {
+    type Header,
+    type HeaderRule,
+    scriptHash,
+} from '@bishy/app-config/headers'
 
+import { metaPixelSnippet } from '@/features/consent/metaPixelEvents'
 import { CONTRACT_PATH } from '@/features/documents/contract'
+import { SITE_SETTINGS } from '@/site/siteSettings'
+
+import type { ExportedPage } from './exportedPage'
 
 export interface HeaderOptions {
     apiOrigin?: string
     deployEnv: 'dev' | 'production'
+    pages: readonly ExportedPage[]
 }
+
+export const NOT_FOUND_ROUTE = '/404'
+const CSP = 'Content-Security-Policy'
 
 const PIXEL_SCRIPTS = 'https://connect.facebook.net'
 const PIXEL_EVENTS = 'https://www.facebook.com'
@@ -41,11 +53,14 @@ const PERMISSIONS = [
     'usb',
 ].map(feature => `${feature}=()`)
 
-export function contentSecurityPolicy(apiOrigin?: string): string {
+export function contentSecurityPolicy(
+    apiOrigin: string | undefined,
+    inlineScripts: readonly string[]
+): string {
     return [
         ...COMMON_DIRECTIVES,
         connectSrc(apiOrigin),
-        `script-src 'self' 'unsafe-inline' ${PIXEL_SCRIPTS}`,
+        scriptSrc(inlineScripts),
         'upgrade-insecure-requests',
     ].join('; ')
 }
@@ -62,20 +77,16 @@ export function headerRules(options: HeaderOptions): HeaderRule[] {
         { headers: securityHeaders(options), source: '/*' },
         { headers: immutableCacheHeaders(), source: '/_next/static/*' },
         { headers: immutableCacheHeaders(), source: '/media/*' },
-        { headers: contractHeaders(), source: CONTRACT_PATH },
+        ...options.pages
+            .filter(page => page.route !== NOT_FOUND_ROUTE)
+            .map(page => pageRule(page, options.apiOrigin)),
     ]
 }
 
 export function securityHeaders(options: HeaderOptions): Header[] {
+    const notFound = options.pages.find(page => page.route === NOT_FOUND_ROUTE)
     return [
-        {
-            key: 'Content-Security-Policy',
-            value: contentSecurityPolicy(options.apiOrigin),
-        },
-        {
-            key: 'Content-Security-Policy-Report-Only',
-            value: strictScriptPolicy(options.apiOrigin),
-        },
+        policyHeader(options.apiOrigin, notFound?.inlineScripts ?? []),
         {
             key: 'Strict-Transport-Security',
             value: 'max-age=31536000; includeSubDomains',
@@ -92,16 +103,37 @@ export function securityHeaders(options: HeaderOptions): Header[] {
     ]
 }
 
-export function strictScriptPolicy(apiOrigin?: string): string {
-    return [
-        ...COMMON_DIRECTIVES,
-        connectSrc(apiOrigin),
-        `script-src 'self' ${PIXEL_SCRIPTS}`,
-    ].join('; ')
-}
-
 function immutableCacheHeaders(): Header[] {
     return [
         { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
     ]
+}
+
+function pageRule(
+    page: ExportedPage,
+    apiOrigin: string | undefined
+): HeaderRule {
+    return {
+        detach: [CSP],
+        headers: [
+            policyHeader(apiOrigin, page.inlineScripts),
+            ...(page.route === CONTRACT_PATH ? contractHeaders() : []),
+        ],
+        source: page.route,
+    }
+}
+
+function policyHeader(
+    apiOrigin: string | undefined,
+    inlineScripts: readonly string[]
+): Header {
+    return { key: CSP, value: contentSecurityPolicy(apiOrigin, inlineScripts) }
+}
+
+function scriptSrc(inlineScripts: readonly string[]): string {
+    const runtimeScripts = [metaPixelSnippet(SITE_SETTINGS.metaPixelId)]
+    const hashes = new Set(
+        [...inlineScripts, ...runtimeScripts].map(script => scriptHash(script))
+    )
+    return ["script-src 'self'", PIXEL_SCRIPTS, ...hashes].join(' ')
 }

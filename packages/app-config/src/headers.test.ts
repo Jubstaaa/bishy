@@ -27,6 +27,19 @@ describe('security headers', () => {
         expect(text.endsWith('\n')).toBe(true)
     })
 
+    it('detaches inherited headers before setting the rule headers', () => {
+        const text = renderHeaders([
+            {
+                detach: ['Content-Security-Policy'],
+                headers: [{ key: 'Content-Security-Policy', value: 'x' }],
+                source: '/page',
+            },
+        ])
+        expect(text).toBe(
+            '/page\n  ! Content-Security-Policy\n  Content-Security-Policy: x\n'
+        )
+    })
+
     it('keeps every app out of search engines', () => {
         expect(renderHeaders(headerRules(API_ORIGIN))).toContain(
             'X-Robots-Tag: noindex, nofollow'

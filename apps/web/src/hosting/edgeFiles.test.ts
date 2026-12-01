@@ -13,13 +13,20 @@ const MAX_STATIC_REDIRECTS = 2000
 const MAX_DYNAMIC_REDIRECTS = 100
 const MAX_REDIRECT_LINE = 1000
 
+const pages = [
+    { inlineScripts: ['home()'], route: '/' },
+    { inlineScripts: ['missing()'], route: '/404' },
+    { inlineScripts: ['contract()'], route: CONTRACT_PATH },
+]
 const production = edgeFiles({
     apiOrigin: 'https://api.bishy.com.tr',
     deployEnv: 'production',
+    pages,
 })
 const dev = edgeFiles({
     apiOrigin: 'https://api.bishy.com.tr',
     deployEnv: 'dev',
+    pages,
 })
 
 const isDynamic = (source: string) => /\*|:[a-z]/i.test(source)
@@ -43,7 +50,6 @@ describe('_headers', () => {
         const all = rules.get('/*') ?? []
         expect(all.map(line => line.split(':')[0])).toEqual([
             'Content-Security-Policy',
-            'Content-Security-Policy-Report-Only',
             'Strict-Transport-Security',
             'X-Content-Type-Options',
             'Referrer-Policy',
@@ -63,10 +69,21 @@ describe('_headers', () => {
     })
 
     it('keeps the contract out of caches and search results', () => {
-        expect(rules.get(CONTRACT_PATH)).toEqual([
-            'Cache-Control: no-store',
-            'X-Robots-Tag: noindex, nofollow',
-        ])
+        expect(rules.get(CONTRACT_PATH)).toEqual(
+            expect.arrayContaining([
+                'Cache-Control: no-store',
+                'X-Robots-Tag: noindex, nofollow',
+            ])
+        )
+    })
+
+    it('gives each page its own policy in place of the catch-all one', () => {
+        const home = rules.get('/') ?? []
+        expect(home[0]).toBe('! Content-Security-Policy')
+        expect(home[1]).toMatch(/^Content-Security-Policy: /)
+        expect(production.headers.indexOf('\n/\n')).toBeGreaterThan(
+            production.headers.indexOf('/*\n')
+        )
     })
 
     it('hides the whole dev site from crawlers and not production', () => {

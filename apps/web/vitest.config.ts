@@ -1,4 +1,6 @@
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
+
+const EXPORT_TESTS = 'src/**/*.export.test.ts'
 
 export default defineConfig({
     resolve: { tsconfigPaths: true },
@@ -8,8 +10,18 @@ export default defineConfig({
                 extends: true,
                 test: {
                     environment: 'node',
+                    exclude: [...configDefaults.exclude, EXPORT_TESTS],
                     include: ['src/**/*.test.ts', '*.test.ts'],
                     name: 'node',
+                },
+            },
+            {
+                extends: true,
+                test: {
+                    environment: 'node',
+                    hookTimeout: 60_000,
+                    include: [EXPORT_TESTS],
+                    name: 'export',
                 },
             },
             {
