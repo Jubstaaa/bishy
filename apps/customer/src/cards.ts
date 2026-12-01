@@ -60,31 +60,45 @@ export const useCardTypes = () =>
 const CARD_OPERATIONS = ['customerCardGetCards', 'customerCardGetCardById']
 
 export function useActivateCard() {
-    return useMutation({ ...customerCardCardActivationMutation(), gcTime: 0 })
+    return useMutation({
+        ...customerCardCardActivationMutation(),
+        gcTime: 0,
+        meta: { silent: true },
+    })
 }
 
 export function useCardAuthSettings() {
     const onSuccess = useRefreshCards()
     return useMutation({
         ...customerCardUpdateCardAuthSettingsMutation(),
+        meta: { silent: true },
         onSuccess,
     })
 }
 
 export function useCardStatus() {
     const onSuccess = useRefreshCards()
-    return useMutation({ ...customerCardUpdateCardStatusMutation(), onSuccess })
+    return useMutation({
+        ...customerCardUpdateCardStatusMutation(),
+        meta: { silent: true },
+        onSuccess,
+    })
 }
 
 export function useCreateCard() {
     const onSuccess = useRefreshCards()
-    return useMutation({ ...customerCardCreateCardMutation(), onSuccess })
+    return useMutation({
+        ...customerCardCreateCardMutation(),
+        meta: { silent: true },
+        onSuccess,
+    })
 }
 
 export function useReportLostOrStolen() {
     const onSuccess = useRefreshCards()
     return useMutation({
         ...customerCardCardLostOrStolenReportMutation(),
+        meta: { silent: true },
         onSuccess,
     })
 }

@@ -1,3 +1,4 @@
+import '@bishy/dashboard/jitless'
 import { mountDashboard } from '@bishy/dashboard'
 
 import { App } from '@/App'

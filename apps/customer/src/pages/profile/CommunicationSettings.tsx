@@ -3,6 +3,7 @@ import {
     commonCommunicationSettingUpdateCommunicationSettingsMutation,
 } from '@bishy/api'
 import { notify } from '@bishy/dashboard'
+import { apiErrorMessage } from '@bishy/dashboard/kit'
 import {
     Card,
     CardContent,
@@ -26,10 +27,7 @@ export function CommunicationSettings() {
         ...commonCommunicationSettingUpdateCommunicationSettingsMutation(),
         onError: (error: unknown) => {
             notify({
-                message:
-                    error instanceof Error
-                        ? error.message
-                        : t('customer.communication.error'),
+                message: apiErrorMessage(error),
                 type: 'error',
             })
         },

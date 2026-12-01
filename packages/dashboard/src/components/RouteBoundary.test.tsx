@@ -1,6 +1,8 @@
+import { ApiError } from '@bishy/auth'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { axe } from 'vitest-axe'
 
 import { lazyPage } from '../app/lazyPage'
 import { RouteBoundary } from './RouteBoundary'
@@ -46,5 +48,52 @@ describe('RouteBoundary', () => {
         )
 
         expect(reload).toHaveBeenCalledOnce()
+    })
+
+    it('explains a page that failed with a forbidden response, with a way home and no retry', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => undefined)
+        const Broken = () => {
+            throw new ApiError(403, 'x')
+        }
+        const { container } = render(
+            <MemoryRouter>
+                <RouteBoundary>
+                    <Broken />
+                </RouteBoundary>
+            </MemoryRouter>
+        )
+
+        expect(await screen.findByText('Yetkin yok')).toBeDefined()
+        expect(screen.getByText('Bu işlem için yetkin yok.')).toBeDefined()
+        expect(screen.queryByRole('button', { name: 'Tekrar dene' })).toBeNull()
+        expect(
+            screen.getByRole('link', { name: 'Ana sayfaya dön' })
+        ).toBeDefined()
+        expect((await axe(container)).violations).toEqual([])
+    })
+
+    it('retries a failed render in place', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => undefined)
+        let broken = true
+        const Flaky = () => {
+            if (broken) throw new ApiError(500, 'x')
+            return <h1>Hesaplar</h1>
+        }
+        render(
+            <MemoryRouter>
+                <RouteBoundary>
+                    <Flaky />
+                </RouteBoundary>
+            </MemoryRouter>
+        )
+
+        expect(
+            await screen.findByText(/Sunucuda bir sorun oluştu/)
+        ).toBeDefined()
+        broken = false
+        fireEvent.click(screen.getByRole('button', { name: 'Tekrar dene' }))
+        expect(
+            await screen.findByRole('heading', { name: 'Hesaplar' })
+        ).toBeDefined()
     })
 })

@@ -5,6 +5,7 @@ import {
     PageHeader,
     StateMessage,
 } from '@bishy/dashboard'
+import { apiErrorMessage } from '@bishy/dashboard/kit'
 import { Button } from '@bishy/ui/components/button'
 import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -20,7 +21,10 @@ const MIN_QR_LENGTH = 15
 export function PayWithQrPage() {
     const queryClient = useQueryClient()
     const cards = useCards()
-    const pay = useMutation(customerTransferPaymentWithQrMutation())
+    const pay = useMutation({
+        ...customerTransferPaymentWithQrMutation(),
+        meta: { silent: true },
+    })
     const [code, setCode] = useState<null | string>(null)
     return (
         <div className="flex max-w-xl flex-col gap-6">
@@ -53,11 +57,7 @@ export function PayWithQrPage() {
                 <div className="flex flex-col gap-4">
                     <p role="status">{t('customer.qr.pay.scanned')}</p>
                     {pay.isError ? (
-                        <p role="alert">
-                            {pay.error instanceof Error && pay.error.message
-                                ? pay.error.message
-                                : t('customer.qr.pay.error')}
-                        </p>
+                        <p role="alert">{apiErrorMessage(pay.error)}</p>
                     ) : null}
                     <div className="flex gap-2">
                         <ConfirmDialog

@@ -1,6 +1,8 @@
+import { UserFacingError } from '@bishy/dashboard/kit'
+
 export function openThreeDSecure(result: unknown) {
     const url = secureUrlOf(result)
-    if (!url) throw new Error('3-D Secure adresi alınamadı.')
+    if (!url) throw new UserFacingError('3-D Secure adresi alınamadı.')
     window.location.assign(url)
 }
 

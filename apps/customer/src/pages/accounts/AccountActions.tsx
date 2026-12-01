@@ -4,6 +4,7 @@ import {
     type CustomerGetAccountsForCustomerViewModel,
 } from '@bishy/api'
 import { ConfirmDialog, LinkButton, notify } from '@bishy/dashboard'
+import { apiErrorMessage } from '@bishy/dashboard/kit'
 import { Button } from '@bishy/ui/components/button'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
@@ -38,7 +39,7 @@ function CreateAccountButton({ account }: { account: Account }) {
     const create = useMutation({
         ...customerAccountCreateAccountMutation(),
         onError: (error: Error) => {
-            notify({ message: error.message, type: 'error' })
+            notify({ message: apiErrorMessage(error), type: 'error' })
         },
         onSuccess: async () => {
             notify({
@@ -68,7 +69,7 @@ function NotifyButton({ account }: { account: Account }) {
     const notifyMe = useMutation({
         ...commonNotificationCreateNotificationRequestMutation(),
         onError: (error: Error) => {
-            notify({ message: error.message, type: 'error' })
+            notify({ message: apiErrorMessage(error), type: 'error' })
         },
         onSuccess: async () => {
             notify({

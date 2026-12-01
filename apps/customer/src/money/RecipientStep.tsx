@@ -1,10 +1,10 @@
 import { StateMessage } from '@bishy/dashboard'
+import { apiErrorMessage } from '@bishy/dashboard/kit'
 import { useState } from 'react'
 
 import type { FlowSession } from '@/money/types'
 
 import { useAccounts } from '@/accounts'
-import { t } from '@/copy'
 import {
     RECIPIENT_METHODS,
     type RecipientMethod,
@@ -42,11 +42,7 @@ export function RecipientStep({
                 await create({ ...recipient, AccountId: defaultAccount.id })
             )
         } catch (failure) {
-            setError(
-                failure instanceof Error
-                    ? failure.message
-                    : t('customer.money.error')
-            )
+            setError(apiErrorMessage(failure))
         }
     }
     return (
