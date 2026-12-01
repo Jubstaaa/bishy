@@ -36,7 +36,7 @@ export function BadgeCard({
                         {title}
                     </h2>
                     <p
-                        className={`relative block text-start text-[#494949] dark:text-default-500 ${descriptionClassName}`}>
+                        className={`relative block text-start text-[#494949] ${descriptionClassName}`}>
                         {description}
                     </p>
                     {button}

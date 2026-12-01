@@ -18,7 +18,7 @@ import {
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 const STAGE =
-    'sticky top-0 h-dvh w-dvw object-cover pt-[80px] lg:object-contain dark:invert dark:hue-rotate-180'
+    'sticky top-0 h-dvh w-dvw object-cover pt-[80px] lg:object-contain'
 
 export function HeroSequence(): ReactElement {
     const container = useRef<HTMLDivElement>(null)

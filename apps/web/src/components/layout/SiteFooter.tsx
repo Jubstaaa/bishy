@@ -8,7 +8,6 @@ import type { NavLink } from '@/site/navigation'
 
 import { StoreBadges } from '@/components/layout/StoreBadges'
 import { link } from '@/components/variants'
-import { ThemeToggle } from '@/features/theme/ThemeToggle'
 import {
     FOOTER_COLUMNS,
     FOOTER_SERVICES,
@@ -71,29 +70,24 @@ function FooterBottom(): ReactElement {
     const t = getTranslator()
     return (
         <div className="flex flex-wrap items-center justify-between gap-6 pt-8 lg:gap-2">
-            <div className="flex items-center gap-5">
-                <ul className="flex space-x-5">
-                    {SOCIAL_LINKS.map(item => (
-                        <li key={item.name}>
-                            <a
-                                className="text-default-400"
-                                href={item.href}
-                                rel="noreferrer"
-                                target="_blank">
-                                <span className="sr-only">{item.name}</span>
-                                <span
-                                    aria-hidden
-                                    className={
-                                        'frame' in item ? item.frame : ''
-                                    }>
-                                    <span className={`block ${item.footer}`} />
-                                </span>
-                            </a>
-                        </li>
-                    ))}
-                </ul>
-                <ThemeToggle />
-            </div>
+            <ul className="flex space-x-5">
+                {SOCIAL_LINKS.map(item => (
+                    <li key={item.name}>
+                        <a
+                            className="text-default-400"
+                            href={item.href}
+                            rel="noreferrer"
+                            target="_blank">
+                            <span className="sr-only">{item.name}</span>
+                            <span
+                                aria-hidden
+                                className={'frame' in item ? item.frame : ''}>
+                                <span className={`block ${item.footer}`} />
+                            </span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
             <p className="text-sm">{t('footer.copyright')}</p>
             <div className="flex flex-wrap items-center gap-2">
                 <Image
