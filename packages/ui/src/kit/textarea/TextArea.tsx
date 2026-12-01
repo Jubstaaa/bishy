@@ -41,7 +41,7 @@ const TextAreaBase = ({
                     size === 'sm' && 'p-3 text-sm',
                     size === 'md' && 'px-3.5 py-3 text-md',
 
-                    '[&::-webkit-resizer]:bg-(image:--resize-handle-bg) [&::-webkit-resizer]:bg-contain dark:[&::-webkit-resizer]:bg-(image:--resize-handle-bg-dark)',
+                    '[&::-webkit-resizer]:bg-(image:--resize-handle-bg) [&::-webkit-resizer]:bg-contain',
 
                     state.isFocused && !state.isDisabled && 'ring-2 ring-brand',
                     state.isDisabled && 'cursor-not-allowed opacity-50',
@@ -56,7 +56,6 @@ const TextAreaBase = ({
             style={
                 {
                     '--resize-handle-bg': getResizeHandleBg('#D5D7DA'),
-                    '--resize-handle-bg-dark': getResizeHandleBg('#373A41'),
                 } as React.CSSProperties
             }
         />

@@ -6,13 +6,11 @@ import { Toaster as SonnerToaster } from 'sonner'
 
 interface ToasterProps {
     label: string
-    theme: 'dark' | 'light' | 'system'
 }
 
-export const Toaster = ({ label, theme }: ToasterProps): ReactElement => (
+export const Toaster = ({ label }: ToasterProps): ReactElement => (
     <SonnerToaster
         containerAriaLabel={label}
-        theme={theme}
         toastOptions={{
             classNames: {
                 description: '!text-tertiary',

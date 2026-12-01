@@ -7,7 +7,7 @@ import { Toaster } from './Toaster'
 
 describe('Toaster', () => {
     it('labels its region with the text it is given and shows toasts', async () => {
-        render(<Toaster label="Bildirimler" theme="light" />)
+        render(<Toaster label="Bildirimler" />)
         act(() => {
             toast('Müşteri kaydedildi')
         })

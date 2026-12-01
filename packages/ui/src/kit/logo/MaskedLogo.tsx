@@ -2,10 +2,9 @@ import type { CSSProperties, ReactElement } from 'react'
 
 import { cx } from '../utils/cx'
 
-export type LogoTone = 'auto' | 'brand' | 'white'
+export type LogoTone = 'brand' | 'white'
 
 const toneClass: Record<LogoTone, string> = {
-    auto: 'text-fg-brand-primary dark:text-white',
     brand: 'text-fg-brand-primary',
     white: 'text-white',
 }

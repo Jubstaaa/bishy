@@ -7,12 +7,14 @@
 
 @source '../';
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @utility transition-inherit-all {
     transition-property: inherit;
     transition-duration: inherit;
     transition-timing-function: inherit;
+}
+
+:root {
+    color-scheme: light;
 }
 
 html,

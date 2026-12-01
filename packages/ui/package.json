@@ -10,9 +10,7 @@
         "./theme.css": "./src/theme.css",
         "./kit": "./src/kit/index.ts",
         "./kit.css": "./src/kit/styles/kit.css",
-        "./kit/assets/*": "./src/kit/logo/assets/*",
-        "./theme-boot": "./src/theme/themeBoot.ts",
-        "./theme-preference": "./src/theme/themePreference.ts"
+        "./kit/assets/*": "./src/kit/logo/assets/*"
     },
     "scripts": {
         "lint": "eslint --max-warnings 0 .",
@@ -24,7 +22,6 @@
         "@heroui/styles": "^3.2.8",
         "@untitledui/icons": "^0.0.23",
         "input-otp": "^1.5.0",
-        "js-cookie": "^3.0.8",
         "react": "^19.3.1",
         "react-aria": "^3.53.1",
         "react-aria-components": "^1.22.1",
@@ -41,7 +38,6 @@
         "@bishy/app-config": "workspace:*",
         "@testing-library/react": "^16.3.3",
         "@testing-library/user-event": "^14.6.13",
-        "@types/js-cookie": "^3.0.6",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
         "happy-dom": "^21.0.4",
