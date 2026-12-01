@@ -66,7 +66,7 @@ export default function VposPage(): ReactElement {
                         <h2 className="text-2xl leading-tight font-semibold tracking-tight lg:text-[30px]">
                             {t('vpos.advantages.title')}
                         </h2>
-                        <p className="relative block text-start text-base leading-relaxed font-medium text-[#494949]">
+                        <p className="relative block text-start text-base leading-relaxed font-medium text-[#494949] dark:text-default-500">
                             {t('vpos.advantages.description')}
                         </p>
                     </div>

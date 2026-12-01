@@ -49,7 +49,7 @@ export default function AboutPage(): ReactElement {
                         id="history">
                         {t('about.history.title')}
                     </h2>
-                    <p className="max-w-2xl text-center text-gray-500">
+                    <p className="max-w-2xl text-center text-gray-500 dark:text-default-500">
                         {t('about.history.text')}
                     </p>
                     <div className="flex flex-wrap justify-center gap-5 py-10">
@@ -63,7 +63,7 @@ export default function AboutPage(): ReactElement {
                                     <h3 className="text-lg leading-none font-medium">
                                         {t(`about.${key}.title`)}
                                     </h3>
-                                    <p className="max-w-xs text-gray-500">
+                                    <p className="max-w-xs text-gray-500 dark:text-default-500">
                                         {t(`about.${key}.text`)}
                                     </p>
                                 </div>

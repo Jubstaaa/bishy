@@ -14,9 +14,11 @@ const chunkGroups = [
 ] as const
 
 export function dashboardViteConfig({
+    headScript,
     port,
     root,
 }: {
+    headScript: string
     port: number
     root: string
 }): UserConfigFnObject {
@@ -43,7 +45,17 @@ export function dashboardViteConfig({
                     ...optimizeLocales.vite({ locales: ['tr-TR'] }),
                     enforce: 'pre',
                 },
-                securityHeaders(apiUrl),
+                {
+                    name: 'bishy-head-script',
+                    transformIndexHtml: () => [
+                        {
+                            children: headScript,
+                            injectTo: 'head',
+                            tag: 'script',
+                        },
+                    ],
+                },
+                securityHeaders(apiUrl, [headScript]),
             ],
             resolve: { tsconfigPaths: true },
             server: { port },

@@ -20,7 +20,7 @@ export function SoftCard({
 }): ReactElement {
     return (
         <AnimatedCard
-            cardClassName={`items-center justify-center gap-8 bg-[#F3F6F8] p-8 lg:gap-16 lg:p-12 ${cardClassName}`}
+            cardClassName={`items-center justify-center gap-8 bg-[#F3F6F8] p-8 dark:bg-surface lg:gap-16 lg:p-12 ${cardClassName}`}
             className={className}>
             <div className="flex h-full flex-col items-start justify-start gap-2 lg:flex-row">
                 {children}

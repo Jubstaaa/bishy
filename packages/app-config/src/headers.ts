@@ -1,5 +1,7 @@
 import type { Plugin } from 'vite'
 
+import { createHash } from 'node:crypto'
+
 export interface Header {
     key: string
     value: string
@@ -25,7 +27,10 @@ const PERMISSIONS = [
     .map(feature => `${feature}=()`)
     .join(', ')
 
-export function contentSecurityPolicy(apiOrigin: string): string {
+export function contentSecurityPolicy(
+    apiOrigin: string,
+    inlineScripts: readonly string[] = []
+): string {
     return [
         "default-src 'self'",
         "object-src 'none'",
@@ -36,18 +41,21 @@ export function contentSecurityPolicy(apiOrigin: string): string {
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: blob: https:",
         `connect-src 'self' ${apiOrigin}`,
-        "script-src 'self'",
+        ["script-src 'self'", ...inlineScripts.map(scriptHash)].join(' '),
         'upgrade-insecure-requests',
     ].join('; ')
 }
 
-export function headerRules(apiOrigin: string): HeaderRule[] {
+export function headerRules(
+    apiOrigin: string,
+    inlineScripts: readonly string[] = []
+): HeaderRule[] {
     return [
         {
             headers: [
                 {
                     key: 'Content-Security-Policy',
-                    value: contentSecurityPolicy(apiOrigin),
+                    value: contentSecurityPolicy(apiOrigin, inlineScripts),
                 },
                 {
                     key: 'Strict-Transport-Security',
@@ -90,13 +98,22 @@ export function renderHeaders(rules: readonly HeaderRule[]): string {
         .concat('\n')
 }
 
-export function securityHeaders(apiUrl: string): Plugin {
+export function scriptHash(source: string): string {
+    return `'sha256-${createHash('sha256').update(source).digest('base64')}'`
+}
+
+export function securityHeaders(
+    apiUrl: string,
+    inlineScripts: readonly string[]
+): Plugin {
     return {
         apply: 'build',
         generateBundle() {
             this.emitFile({
                 fileName: '_headers',
-                source: renderHeaders(headerRules(new URL(apiUrl).origin)),
+                source: renderHeaders(
+                    headerRules(new URL(apiUrl).origin, inlineScripts)
+                ),
                 type: 'asset',
             })
         },
