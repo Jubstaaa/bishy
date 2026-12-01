@@ -61,6 +61,9 @@ async function expectEveryInlineScriptAllowed(
             ?.split(' ') ?? []
     const scripts = inlineScripts(await response.text())
 
+    expect(policy, `${path} (${String(response.status)})`).toMatch(
+        /script-src /
+    )
     expect(policy, path).not.toContain(',')
     expect(
         response.headers.has('content-security-policy-report-only'),
