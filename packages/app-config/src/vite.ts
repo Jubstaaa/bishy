@@ -8,7 +8,10 @@ import { securityHeaders } from './headers.ts'
 const chunkGroups = [
     ['vendor-react', /node_modules[\\/](react|react-dom|scheduler)[\\/]/],
     ['vendor-router', /node_modules[\\/](react-router|@refinedev)[\\/]/],
-    ['vendor-data', /node_modules[\\/](@tanstack|zod)[\\/]/],
+    [
+        'vendor-data',
+        /node_modules[\\/](@tanstack|zod)[\\/]|dashboard[\\/]src[\\/]jitless\.ts$/,
+    ],
     ['vendor-forms', /node_modules[\\/](react-hook-form|@hookform)[\\/]/],
     ['vendor-ui', /node_modules[\\/](sonner)[\\/]/],
 ] as const

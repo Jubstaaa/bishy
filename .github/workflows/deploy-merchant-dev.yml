@@ -57,5 +57,6 @@ jobs:
             ignore-platform-csp-violations: true
             expected-statuses: |
                 401:/Brand/Users/Profile
+                401:/Auth/Cookie/RefreshToken
         secrets:
             header-value: ${{ secrets.SMOKE_TOKEN }}
