@@ -7,7 +7,7 @@ import {
     PageHeader,
     StateMessage,
 } from '@bishy/dashboard'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Skeleton } from '@bishy/ui/kit'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
@@ -45,19 +45,21 @@ export function PurchaseHistoryPage() {
                     onRetry={() => undefined}
                 />
             ) : (
-                <ul className="flex flex-col divide-y rounded-2xl ring-1 ring-foreground/10">
+                <ul className="flex flex-col divide-y rounded-2xl ring-1 bg-ui-primary ring-ui-secondary">
                     {data.items.map(item => (
                         <li
                             className="flex items-center gap-3 p-3"
                             key={item.id}>
                             <PurchaseImage image={item.lightImageUrl} />
                             <div className="flex-1">
-                                <p className="font-medium">{item.name}</p>
-                                <p className="text-sm text-muted-foreground">
+                                <p className="font-medium text-ui-primary">
+                                    {item.name}
+                                </p>
+                                <p className="text-sm text-tertiary">
                                     {formatDateTime(item.purchaseDate)}
                                 </p>
                             </div>
-                            <p className="font-semibold tabular-nums">
+                            <p className="font-semibold text-ui-primary tabular-nums">
                                 {formatNumber(item.purchaseAmount)}
                             </p>
                         </li>

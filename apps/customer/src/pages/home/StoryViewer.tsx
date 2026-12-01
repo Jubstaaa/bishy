@@ -2,15 +2,9 @@ import type { CustomerGetStoryCategoriesForCustomerViewModel } from '@bishy/api'
 
 import { customerStoryUpdateStoryAsViewedMutation } from '@bishy/api'
 import { imageUrlOf, LinkButton } from '@bishy/dashboard'
-import { Button } from '@bishy/ui/components/button'
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogTitle,
-} from '@bishy/ui/components/dialog'
+import { ButtonUtility, Dialog, Modal, ModalOverlay } from '@bishy/ui/kit'
 import { useMutation } from '@tanstack/react-query'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from '@untitledui/icons'
 import { useEffect, useEffectEvent, useState } from 'react'
 
 import { t } from '@/copy'
@@ -79,51 +73,24 @@ export function StoryViewer({
 
     if (!category || !story) return null
     return (
-        <Dialog
+        <ModalOverlay
+            isDismissable
+            isOpen
             onOpenChange={open => {
                 if (!open) onClose()
-            }}
-            open>
-            <DialogContent
-                className="max-w-sm gap-3"
-                onKeyDown={event => {
-                    if (event.key === 'ArrowRight') next()
-                    if (event.key === 'ArrowLeft') previous()
-                }}>
-                <DialogTitle>{category.title}</DialogTitle>
-                <DialogDescription className="sr-only">
-                    {t('customer.stories.progress', {
-                        current: String(itemIndex + 1),
-                        total: String(category.stories.length),
-                    })}
-                </DialogDescription>
-                <div aria-hidden="true" className="flex gap-1">
-                    {category.stories.map((item, index) => (
-                        <span
-                            className={`h-1 flex-1 rounded-full ${index < itemIndex ? 'bg-primary' : index === itemIndex ? 'bg-primary/70' : 'bg-muted'}`}
-                            key={item.id}
-                        />
-                    ))}
-                </div>
-                <StoryBody onEnded={next} story={story} />
-                <div className="flex justify-between">
-                    <Button
-                        aria-label={t('customer.stories.previous')}
-                        onClick={previous}
-                        size="icon"
-                        variant="outline">
-                        <ChevronLeft />
-                    </Button>
-                    <Button
-                        aria-label={t('customer.stories.next')}
-                        onClick={next}
-                        size="icon"
-                        variant="outline">
-                        <ChevronRight />
-                    </Button>
-                </div>
-            </DialogContent>
-        </Dialog>
+            }}>
+            <Modal className="max-w-sm">
+                <Dialog aria-label={category.title}>
+                    <StoryPanel
+                        category={category}
+                        itemIndex={itemIndex}
+                        next={next}
+                        previous={previous}
+                        story={story}
+                    />
+                </Dialog>
+            </Modal>
+        </ModalOverlay>
     )
 }
 
@@ -143,12 +110,12 @@ function StoryBody({ onEnded, story }: { onEnded: () => void; story: Story }) {
             ) : image ? (
                 <img
                     alt={story.description ?? ''}
-                    className="aspect-[9/16] w-full rounded-lg bg-muted object-cover"
+                    className="aspect-[9/16] w-full rounded-lg bg-ui-secondary object-cover"
                     src={image}
                 />
             ) : null}
             {story.description ? (
-                <p className="text-sm">{story.description}</p>
+                <p className="text-sm text-ui-primary">{story.description}</p>
             ) : null}
             {story.type === WHEEL_STORY_TYPE ? (
                 <LinkButton to="/wheel" variant="default">
@@ -156,5 +123,60 @@ function StoryBody({ onEnded, story }: { onEnded: () => void; story: Story }) {
                 </LinkButton>
             ) : null}
         </>
+    )
+}
+
+function StoryPanel({
+    category,
+    itemIndex,
+    next,
+    previous,
+    story,
+}: {
+    category: Category
+    itemIndex: number
+    next: () => void
+    previous: () => void
+    story: Story
+}) {
+    return (
+        <div
+            className="flex flex-col gap-3 p-4"
+            onKeyDown={event => {
+                if (event.key === 'ArrowRight') next()
+                if (event.key === 'ArrowLeft') previous()
+            }}
+            role="presentation">
+            <h2 className="text-lg font-semibold text-ui-primary">
+                {category.title}
+            </h2>
+            <p className="sr-only">
+                {t('customer.stories.progress', {
+                    current: String(itemIndex + 1),
+                    total: String(category.stories.length),
+                })}
+            </p>
+            <div aria-hidden="true" className="flex gap-1">
+                {category.stories.map((item, index) => (
+                    <span
+                        className={`h-1 flex-1 rounded-full ${index < itemIndex ? 'bg-brand-solid' : index === itemIndex ? 'bg-brand-solid/70' : 'bg-tertiary'}`}
+                        key={item.id}
+                    />
+                ))}
+            </div>
+            <StoryBody onEnded={next} story={story} />
+            <div className="flex justify-between">
+                <ButtonUtility
+                    icon={ChevronLeft}
+                    onClick={previous}
+                    tooltip={t('customer.stories.previous')}
+                />
+                <ButtonUtility
+                    icon={ChevronRight}
+                    onClick={next}
+                    tooltip={t('customer.stories.next')}
+                />
+            </div>
+        </div>
     )
 }

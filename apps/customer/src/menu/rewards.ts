@@ -1,4 +1,4 @@
-import { Gift, ShoppingBag } from 'lucide-react'
+import { Gift01, ShoppingBag01 } from '@untitledui/icons'
 
 import type { MenuEntry } from '@/menu/types'
 
@@ -12,7 +12,7 @@ export const rewardEntries: MenuEntry[] = [
     {
         areas: ['home', 'menu'],
         description: t('customer.wheel.menuDescription'),
-        icon: Gift,
+        icon: Gift01,
         id: 'wheel',
         label: t('customer.wheel.title'),
         to: '/wheel',
@@ -21,7 +21,7 @@ export const rewardEntries: MenuEntry[] = [
     {
         areas: ['home', 'menu'],
         description: t('customer.market.menuDescription'),
-        icon: ShoppingBag,
+        icon: ShoppingBag01,
         id: 'market',
         label: t('customer.market.title'),
         to: '/market',

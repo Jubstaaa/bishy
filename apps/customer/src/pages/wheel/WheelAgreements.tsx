@@ -5,7 +5,7 @@ import {
     agreementsSchema,
     apiErrorMessage,
 } from '@bishy/dashboard/kit'
-import { Button } from '@bishy/ui/components/button'
+import { Button } from '@bishy/ui/kit'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
@@ -43,10 +43,10 @@ export function WheelAgreements() {
                     accept.mutate({})
                 })(event)
             }}>
-            <h2 className="text-lg font-semibold">
+            <h2 className="text-lg font-semibold text-ui-primary">
                 {t('customer.wheel.agreements.title')}
             </h2>
-            <p className="text-muted-foreground">
+            <p className="text-tertiary">
                 {t('customer.wheel.agreements.description')}
             </p>
             <AgreementCheckboxes
@@ -54,7 +54,7 @@ export function WheelAgreements() {
                 control={control}
                 name="accepted"
             />
-            <Button disabled={accept.isPending} type="submit">
+            <Button isDisabled={accept.isPending} size="lg" type="submit">
                 {t('customer.wheel.agreements.accept')}
             </Button>
         </form>

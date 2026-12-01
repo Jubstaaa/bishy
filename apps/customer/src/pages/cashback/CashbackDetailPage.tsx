@@ -8,7 +8,7 @@ import {
     PageHeader,
     StateMessage,
 } from '@bishy/dashboard'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Skeleton } from '@bishy/ui/kit'
 import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'react-router'
 
@@ -69,7 +69,7 @@ export function CashbackDetailPage() {
                     src={image}
                 />
             ) : null}
-            <p className="text-2xl font-semibold text-success tabular-nums">
+            <p className="text-2xl font-semibold text-success-primary tabular-nums">
                 {discountLabel(campaign)}
             </p>
             <DescriptionList
@@ -107,10 +107,10 @@ export function CashbackDetailPage() {
                 ]}
             />
             <section className="flex flex-col gap-2">
-                <h2 className="text-lg font-semibold">
+                <h2 className="text-lg font-semibold text-ui-primary">
                     {t('customer.cashback.detail.terms')}
                 </h2>
-                <p className="whitespace-pre-line text-muted-foreground">
+                <p className="whitespace-pre-line text-tertiary">
                     {campaign.termsOfUse}
                 </p>
             </section>

@@ -48,7 +48,7 @@ export function TransactionRow({
     const isIncoming = amount > 0
     return (
         <Link
-            className="flex items-center gap-3 rounded-2xl bg-ui-primary shadow-xs p-3 ring-1 ring-secondary outline-none transition-colors hover:bg-primary_hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+            className="flex items-center gap-3 rounded-2xl bg-ui-primary shadow-xs p-3 ring-1 ring-ui-secondary outline-none transition-colors hover:bg-primary_hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             to={`/transactions/${id}`}>
             <span
                 aria-hidden="true"

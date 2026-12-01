@@ -1,6 +1,6 @@
 import { customerUserFortuneWheelGetUserFortuneWheelsOptions } from '@bishy/api'
 import { formatDateTime, formatNumber, StateMessage } from '@bishy/dashboard'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Skeleton } from '@bishy/ui/kit'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
@@ -41,21 +41,21 @@ export function WheelHistory() {
                     onRetry={() => undefined}
                 />
             ) : (
-                <ul className="flex flex-col divide-y rounded-2xl ring-1 ring-foreground/10">
+                <ul className="flex flex-col divide-y rounded-2xl ring-1 bg-ui-primary ring-ui-secondary">
                     {data.items.map(item => (
                         <li
                             className="flex items-baseline justify-between gap-3 p-3"
                             key={item.id}>
                             <div>
-                                <p className="font-medium">
+                                <p className="font-medium text-ui-primary">
                                     {t(TYPE_LABEL[item.type])}
                                 </p>
-                                <p className="text-sm text-muted-foreground">
+                                <p className="text-sm text-tertiary">
                                     {formatDateTime(item.date)}
                                 </p>
                             </div>
                             {item.amount > 0 ? (
-                                <p className="font-semibold text-success tabular-nums">
+                                <p className="font-semibold text-success-primary tabular-nums">
                                     +{formatNumber(item.amount)}
                                 </p>
                             ) : null}

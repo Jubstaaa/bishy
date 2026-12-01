@@ -31,7 +31,7 @@ export function AccountsPage() {
                 <ul className="flex flex-col gap-3">
                     {data.map(account => (
                         <li
-                            className="flex flex-col gap-3 rounded-2xl bg-ui-primary p-4 shadow-xs ring-1 ring-secondary sm:flex-row sm:items-center"
+                            className="flex flex-col gap-3 rounded-2xl bg-ui-primary p-4 shadow-xs ring-1 ring-ui-secondary sm:flex-row sm:items-center"
                             key={account.id}>
                             <div className="min-w-0 flex-1">
                                 <p className="truncate font-medium text-ui-primary">

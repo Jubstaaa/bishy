@@ -1,5 +1,9 @@
 import { Skeleton, Table } from '@bishy/ui/kit'
-import { flexRender, type Table as TanstackTable } from '@tanstack/react-table'
+import {
+    type Cell,
+    flexRender,
+    type Table as TanstackTable,
+} from '@tanstack/react-table'
 
 export function DataTableBody<T>({
     columnCount,
@@ -50,18 +54,25 @@ export function DataTableBody<T>({
                               }
                             : undefined
                     }>
-                    {row.getVisibleCells().map(cell => (
+                    {row.getVisibleCells().map((cell, index) => (
                         <Table.Cell
                             className="whitespace-nowrap text-ui-primary"
                             key={cell.id}>
-                            {flexRender(
-                                cell.column.columnDef.cell,
-                                cell.getContext()
-                            )}
+                            {cellContent(cell, index === 0)}
                         </Table.Cell>
                     ))}
                 </Table.Row>
             ))}
         </Table.Body>
     )
+}
+
+const EMPTY_CELL = '-'
+
+function cellContent<T>(cell: Cell<T, unknown>, isRowHeader: boolean) {
+    const value = cell.getValue()
+    const isEmpty = value === '' || value === null || value === undefined
+    if (isRowHeader && isEmpty && cell.column.accessorFn !== undefined)
+        return EMPTY_CELL
+    return flexRender(cell.column.columnDef.cell, cell.getContext())
 }

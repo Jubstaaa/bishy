@@ -9,8 +9,7 @@ import {
     StateMessage,
 } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Button } from '@bishy/ui/components/button'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Button, Skeleton } from '@bishy/ui/kit'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 
@@ -127,25 +126,25 @@ function SpinSection({ spinDate }: { spinDate: null | string | undefined }) {
             />
             <p
                 aria-live="polite"
-                className="text-xl font-semibold"
+                className="text-xl font-semibold text-ui-primary"
                 role="status">
                 {spinning ? '' : earned}
             </p>
             {pointAccount ? (
-                <p className="text-muted-foreground">
+                <p className="text-tertiary">
                     {t('customer.wheel.totalPoint', {
                         points: formatNumber(pointAccount.balance),
                     })}
                 </p>
             ) : null}
             {remainingMs > 0 ? (
-                <p className="font-medium tabular-nums">
+                <p className="font-medium text-ui-primary tabular-nums">
                     {t('customer.wheel.countdown', {
                         time: formatRemaining(remainingMs),
                     })}
                 </p>
             ) : (
-                <Button disabled={spinning} onClick={startSpin} size="lg">
+                <Button isDisabled={spinning} onClick={startSpin} size="lg">
                     {spinning
                         ? t('customer.wheel.spinning')
                         : t('customer.wheel.spin')}

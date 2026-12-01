@@ -14,7 +14,7 @@ export function RequestRow({
     >
 }) {
     return (
-        <div className="flex flex-col gap-3 rounded-2xl bg-ui-primary p-4 shadow-xs ring-1 ring-secondary sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-3 rounded-2xl bg-ui-primary p-4 shadow-xs ring-1 ring-ui-secondary sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1">
                 <p className="truncate font-medium text-ui-primary">
                     {name} {surname}

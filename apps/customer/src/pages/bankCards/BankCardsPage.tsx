@@ -45,7 +45,7 @@ export function BankCardsPage() {
                     {data.items.map(card => (
                         <li key={card.id}>
                             <Link
-                                className="flex flex-col gap-1 rounded-xl bg-ui-primary p-4 shadow-xs ring-1 ring-secondary outline-none transition-colors hover:bg-primary_hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                                className="flex flex-col gap-1 rounded-xl bg-ui-primary p-4 shadow-xs ring-1 ring-ui-secondary outline-none transition-colors hover:bg-primary_hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                                 to={`/bank-cards/${card.id}`}>
                                 <span className="font-medium text-ui-primary">
                                     {card.name}
