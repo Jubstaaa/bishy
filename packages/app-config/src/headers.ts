@@ -6,7 +6,6 @@ export interface Header {
 }
 
 export interface HeaderRule {
-    detach?: readonly string[]
     headers: Header[]
     source: string
 }
@@ -81,10 +80,9 @@ export function headerRules(apiOrigin: string): HeaderRule[] {
 
 export function renderHeaders(rules: readonly HeaderRule[]): string {
     return rules
-        .map(({ detach = [], headers, source }) =>
+        .map(({ headers, source }) =>
             [
                 source,
-                ...detach.map(key => `  ! ${key}`),
                 ...headers.map(({ key, value }) => `  ${key}: ${value}`),
             ].join('\n')
         )

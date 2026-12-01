@@ -1,3 +1,5 @@
+import './jitless'
+
 export {
     bankCardSchema,
     bankCardsResponseSchema,
