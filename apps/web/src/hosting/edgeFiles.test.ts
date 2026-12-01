@@ -13,14 +13,8 @@ const MAX_STATIC_REDIRECTS = 2000
 const MAX_DYNAMIC_REDIRECTS = 100
 const MAX_REDIRECT_LINE = 1000
 
-const production = edgeFiles({
-    apiOrigin: 'https://api.bishy.com.tr',
-    deployEnv: 'production',
-})
-const dev = edgeFiles({
-    apiOrigin: 'https://api.bishy.com.tr',
-    deployEnv: 'dev',
-})
+const production = edgeFiles({ deployEnv: 'production' })
+const dev = edgeFiles({ deployEnv: 'dev' })
 
 const isDynamic = (source: string) => /\*|:[a-z]/i.test(source)
 
@@ -43,7 +37,6 @@ describe('_headers', () => {
         const all = rules.get('/*') ?? []
         expect(all.map(line => line.split(':')[0])).toEqual([
             'Content-Security-Policy',
-            'Content-Security-Policy-Report-Only',
             'Strict-Transport-Security',
             'X-Content-Type-Options',
             'Referrer-Policy',
@@ -52,8 +45,7 @@ describe('_headers', () => {
             'Cross-Origin-Resource-Policy',
             'X-Frame-Options',
         ])
-        expect(all.join('\n')).toContain('connect-src')
-        expect(all.join('\n')).toContain('https://api.bishy.com.tr')
+        expect(all.join('\n')).toContain("frame-ancestors 'none'")
     })
 
     it('caches hashed assets and media for a year', () => {

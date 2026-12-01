@@ -1,10 +1,15 @@
+import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 
+import { metaPixelSnippet } from '@/features/consent/metaPixelEvents'
+import { SITE_SETTINGS } from '@/site/siteSettings'
+
 import {
-    contentSecurityPolicy,
     contractHeaders,
+    headerPolicy,
+    pagePolicy,
+    scriptHash,
     securityHeaders,
-    strictScriptPolicy,
 } from './headers'
 
 const value = (headers: ReturnType<typeof securityHeaders>, key: string) =>
@@ -52,70 +57,97 @@ describe('securityHeaders', () => {
 })
 
 describe('content security policy', () => {
-    it('forbids framing, plugins and foreign bases', () => {
-        const policy = contentSecurityPolicy()
-        expect(policy).toContain("frame-ancestors 'none'")
-        expect(policy).toContain("object-src 'none'")
-        expect(policy).toContain("base-uri 'self'")
-        expect(policy).toContain('upgrade-insecure-requests')
+    const directive = (policy: string, name: string) =>
+        policy
+            .split('; ')
+            .find(part => part.startsWith(`${name} `))
+            ?.split(' ') ?? []
+    const page = pagePolicy(undefined, [])
+
+    it('sends the directives a <meta> policy cannot carry in the header', () => {
+        const header = headerPolicy()
+        expect(header).toContain("frame-ancestors 'none'")
+        expect(header).toContain("object-src 'none'")
+        expect(header).toContain("base-uri 'self'")
+        expect(header).toContain('upgrade-insecure-requests')
     })
 
-    it('reports against a script policy without inline scripts', () => {
-        const script = strictScriptPolicy()
-            .split('; ')
-            .find(directive => directive.startsWith('script-src'))
-        expect(script).not.toContain('unsafe-inline')
-        expect(script).toMatch(/^script-src 'self' https:/)
+    it('leaves scripts to the page policy, which the header would otherwise intersect', () => {
+        expect(headerPolicy()).not.toMatch(/(?:^|; )(?:default|script)-src /)
+        expect(page).toContain("default-src 'self'")
+        expect(page).toContain("object-src 'none'")
+        expect(page).not.toContain('frame-ancestors')
+    })
+
+    it("allows the page's own inline scripts by hash and never all inline scripts", () => {
+        const script = directive(pagePolicy(undefined, ['run()']), 'script-src')
+        expect(script).toContain(scriptHash('run()'))
+        expect(script).not.toContain("'unsafe-inline'")
+        expect(script).not.toContain("'unsafe-eval'")
+        expect(script.slice(0, 3)).toEqual([
+            'script-src',
+            "'self'",
+            'https://connect.facebook.net',
+        ])
+    })
+
+    it('always allows the Meta pixel snippet that runs after consent', () => {
+        expect(directive(page, 'script-src')).toContain(
+            scriptHash(metaPixelSnippet(SITE_SETTINGS.metaPixelId))
+        )
+    })
+
+    it('lists a repeated inline script once', () => {
+        const script = directive(
+            pagePolicy(undefined, ['a', 'a']),
+            'script-src'
+        )
+        expect(script.filter(token => token === scriptHash('a'))).toHaveLength(
+            1
+        )
     })
 
     it('allows only the Meta pixel loader as a third-party script', () => {
-        const script =
-            contentSecurityPolicy()
-                .split('; ')
-                .find(directive => directive.startsWith('script-src')) ?? ''
-        const hosts = script
-            .split(' ')
-            .filter(token => token.startsWith('https:'))
+        const hosts = directive(page, 'script-src').filter(token =>
+            token.startsWith('https:')
+        )
         expect(hosts).toEqual(['https://connect.facebook.net'])
     })
 
     it('no longer mentions Turnstile and sets no frame-src', () => {
-        for (const policy of [contentSecurityPolicy(), strictScriptPolicy()]) {
+        for (const policy of [page, headerPolicy()]) {
             expect(policy).not.toContain('challenges.cloudflare.com')
             expect(policy).not.toContain('frame-src')
         }
     })
 
     it('lets the browser reach only itself, the Meta pixel and the API origin', () => {
-        const connect = (policy: string) =>
-            policy.split('; ').find(part => part.startsWith('connect-src'))
-        const pixel =
-            "connect-src 'self' https://connect.facebook.net https://www.facebook.com"
-        expect(connect(contentSecurityPolicy())).toBe(pixel)
+        const pixel = [
+            'connect-src',
+            "'self'",
+            'https://connect.facebook.net',
+            'https://www.facebook.com',
+        ]
+        expect(directive(page, 'connect-src')).toEqual(pixel)
         const api = 'https://api.bishy.com.tr'
-        expect(connect(contentSecurityPolicy(api))).toBe(`${pixel} ${api}`)
-        expect(connect(strictScriptPolicy(api))).toBe(`${pixel} ${api}`)
+        expect(directive(pagePolicy(api, []), 'connect-src')).toEqual([
+            ...pixel,
+            api,
+        ])
     })
 
     it('lets the pixel load its tracking image and carries no analytics host', () => {
-        for (const policy of [contentSecurityPolicy(), strictScriptPolicy()]) {
-            expect(policy).toContain('img-src')
-            expect(policy).toContain('https://www.facebook.com')
-            expect(policy).not.toContain('cloudflareinsights')
-        }
+        expect(directive(page, 'img-src')).toContain('https://www.facebook.com')
+        expect(page).not.toContain('cloudflareinsights')
     })
+})
 
-    it('puts the API origin in the policy that securityHeaders sends', () => {
-        const headers = securityHeaders({
-            apiOrigin: 'https://testapi.bishy.com.tr',
-            deployEnv: 'dev',
-        })
-        expect(value(headers, 'Content-Security-Policy')).toContain(
-            'https://testapi.bishy.com.tr'
-        )
-        expect(value(headers, 'Content-Security-Policy-Report-Only')).toContain(
-            'https://testapi.bishy.com.tr'
-        )
+describe('scriptHash', () => {
+    it('is the CSP sha256 source of the exact script text', () => {
+        const digest = createHash('sha256')
+            .update('document.title="x"')
+            .digest('base64')
+        expect(scriptHash('document.title="x"')).toBe(`'sha256-${digest}'`)
     })
 })
 
