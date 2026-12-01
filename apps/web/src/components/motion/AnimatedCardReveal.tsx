@@ -1,9 +1,11 @@
 'use client'
 
-import type { CSSProperties, ReactElement, ReactNode } from 'react'
+import type { CSSProperties, ReactElement } from 'react'
 
 import { lazy, Suspense } from 'react'
 import { useInView } from 'react-intersection-observer'
+
+import type { RevealProps } from '@/components/motion/AnimatedCardMotion'
 
 import { NEAR_VIEWPORT } from '@/lib/nearViewport'
 
@@ -16,13 +18,6 @@ const AnimatedCardMotion = lazy(() =>
 const HIDDEN: CSSProperties = {
     opacity: 0,
     transform: 'translateY(40px) scale(0.95)',
-}
-
-export interface RevealProps {
-    children: ReactNode
-    className?: string
-    pressable: boolean
-    reveal: boolean
 }
 
 export function AnimatedCardReveal(props: RevealProps): ReactElement {

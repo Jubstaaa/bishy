@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactElement } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 
 import {
     domAnimation,
@@ -10,7 +10,12 @@ import {
     type Transition,
 } from 'motion/react'
 
-import type { RevealProps } from '@/components/motion/AnimatedCardReveal'
+export interface RevealProps {
+    children: ReactNode
+    className?: string
+    pressable: boolean
+    reveal: boolean
+}
 
 const REVEAL: Transition = { duration: 0.5, ease: [0.23, 1, 0.32, 1] }
 
