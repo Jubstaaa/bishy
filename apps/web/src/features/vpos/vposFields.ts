@@ -1,6 +1,5 @@
-import { z } from 'zod'
-
 import { PHONE, text } from '@/features/contact/contactFields'
+import { z } from '@/features/forms/zod'
 
 const TAX_NUMBER = /^\d{10,11}$/
 

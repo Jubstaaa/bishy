@@ -3,9 +3,10 @@
 import type { ReactElement, ReactNode } from 'react'
 
 import { lazy, Suspense } from 'react'
+import { useInView } from 'react-intersection-observer'
 
 import { CarouselSlides } from '@/components/carousel/CarouselSlides'
-import { useHydrated } from '@/lib/useHydrated'
+import { NEAR_VIEWPORT } from '@/lib/nearViewport'
 
 const Embla = lazy(() =>
     import('@/components/carousel/CarouselEmbla').then(module => ({
@@ -26,14 +27,16 @@ export function Carousel({
     slides: readonly ReactNode[]
     spaceClassName?: string
 }): ReactElement {
+    const { inView, ref } = useInView(NEAR_VIEWPORT)
     const fallback = (
         <CarouselSlides
             slideClassName={slideClassName}
             slides={slides}
             spaceClassName={spaceClassName}
+            viewport={ref}
         />
     )
-    return useHydrated() ? (
+    return inView ? (
         <Suspense fallback={fallback}>
             <Embla
                 nextLabel={nextLabel}

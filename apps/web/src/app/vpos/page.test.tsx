@@ -25,7 +25,13 @@ class VisibleObserver {
     }
     observe(target: Element): void {
         this.callback(
-            [{ isIntersecting: true, target } as IntersectionObserverEntry],
+            [
+                {
+                    intersectionRatio: 1,
+                    isIntersecting: true,
+                    target,
+                } as IntersectionObserverEntry,
+            ],
             this as unknown as IntersectionObserver
         )
     }
