@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactElement, ReactNode } from 'react'
+import type { ReactElement } from 'react'
 
 import {
     domAnimation,
@@ -10,23 +10,16 @@ import {
     type Transition,
 } from 'motion/react'
 
-import { CardSurface } from '@/components/motion/CardSurface'
+import type { RevealProps } from '@/components/motion/AnimatedCardReveal'
 
 const REVEAL: Transition = { duration: 0.5, ease: [0.23, 1, 0.32, 1] }
 
 export function AnimatedCardMotion({
-    cardClassName,
     children,
     className,
-    href,
-    reveal = true,
-}: {
-    cardClassName?: string
-    children: ReactNode
-    className?: string
-    href?: string
-    reveal?: boolean
-}): ReactElement {
+    pressable,
+    reveal,
+}: RevealProps): ReactElement {
     return (
         <MotionConfig reducedMotion="user">
             <LazyMotion features={domAnimation}>
@@ -44,13 +37,11 @@ export function AnimatedCardMotion({
                     whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
                     whileInView={{ opacity: 1, scale: 1, y: 0 }}
                     whileTap={
-                        href
+                        pressable
                             ? { scale: 0.98, transition: { duration: 0.1 } }
                             : undefined
                     }>
-                    <CardSurface cardClassName={cardClassName} href={href}>
-                        {children}
-                    </CardSurface>
+                    {children}
                 </m.div>
             </LazyMotion>
         </MotionConfig>
