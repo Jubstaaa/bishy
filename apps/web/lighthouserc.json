@@ -9,7 +9,7 @@
             }
         },
         "collect": {
-            "numberOfRuns": 3,
+            "numberOfRuns": 5,
             "startServerCommand": "bun run start",
             "startServerReadyPattern": "Accepting connections",
             "url": [
