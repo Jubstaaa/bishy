@@ -40,9 +40,7 @@ export function IconCards({
                                 <h3 className="text-lg leading-none font-semibold">
                                     {item.title}
                                 </h3>
-                                <p className="text-gray-500 dark:text-default-500">
-                                    {item.content}
-                                </p>
+                                <p className="text-gray-500">{item.content}</p>
                             </div>
                         </div>
                     </li>

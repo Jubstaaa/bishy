@@ -18,10 +18,6 @@ export function migrateLegacyTheme(): void {
     }
 }
 
-export function readTheme(): Theme {
-    return resolveTheme(readThemePreference())
-}
-
 export function readThemePreference(): ThemePreference {
     return parsePreference(Cookies.get(THEME_COOKIE)) ?? 'system'
 }
@@ -65,6 +61,10 @@ function parsePreference(value: null | string | undefined) {
     return value === 'dark' || value === 'light' || value === 'system'
         ? value
         : undefined
+}
+
+function readTheme(): Theme {
+    return resolveTheme(readThemePreference())
 }
 
 function resolveTheme(preference: ThemePreference): Theme {
