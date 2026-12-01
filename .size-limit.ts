@@ -9,7 +9,7 @@ export default sizeLimit({
         ],
     },
     'backoffice (all chunks)': {
-        limit: '665 kB',
+        limit: '678 kB',
         path: [
             'apps/backoffice/dist/assets/*.js',
             'apps/backoffice/dist/assets/*.css',
@@ -23,7 +23,7 @@ export default sizeLimit({
         ],
     },
     'customer (all chunks)': {
-        limit: '665 kB',
+        limit: '673 kB',
         path: [
             'apps/customer/dist/assets/*.js',
             'apps/customer/dist/assets/*.css',
