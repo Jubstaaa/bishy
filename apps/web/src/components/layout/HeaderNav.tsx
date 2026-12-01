@@ -48,48 +48,43 @@ export function DesktopMenus({
 export function MobileMenuPanel({
     menus,
     pathname,
-    title,
 }: {
     menus: readonly HeaderMenu[]
     pathname: string
-    title: string
 }): ReactElement {
     return (
-        <>
-            <p className="mb-2 border-b pb-1 text-2xl font-semibold">{title}</p>
-            <Accordion hideSeparator>
-                {menus.map(menu => (
-                    <Accordion.Item key={menu.label}>
-                        <Accordion.Heading>
-                            <Accordion.Trigger className="px-0">
-                                {menu.label}
-                                <Accordion.Indicator>
-                                    <span
-                                        aria-hidden
-                                        className="icon-[mdi--chevron-down] size-[18px]"
-                                    />
-                                </Accordion.Indicator>
-                            </Accordion.Trigger>
-                        </Accordion.Heading>
-                        <Accordion.Panel>
-                            <Accordion.Body className="flex flex-col gap-2 px-0">
-                                {menu.links.map(link => (
-                                    <a
-                                        className={`w-full text-base ${
-                                            pathname === link.href
-                                                ? 'text-foreground'
-                                                : 'text-default-500'
-                                        }`}
-                                        href={link.href}
-                                        key={link.href}>
-                                        {link.label}
-                                    </a>
-                                ))}
-                            </Accordion.Body>
-                        </Accordion.Panel>
-                    </Accordion.Item>
-                ))}
-            </Accordion>
-        </>
+        <Accordion hideSeparator>
+            {menus.map(menu => (
+                <Accordion.Item key={menu.label}>
+                    <Accordion.Heading>
+                        <Accordion.Trigger className="px-0">
+                            {menu.label}
+                            <Accordion.Indicator>
+                                <span
+                                    aria-hidden
+                                    className="icon-[mdi--chevron-down] size-[18px]"
+                                />
+                            </Accordion.Indicator>
+                        </Accordion.Trigger>
+                    </Accordion.Heading>
+                    <Accordion.Panel>
+                        <Accordion.Body className="flex flex-col gap-2 px-0">
+                            {menu.links.map(link => (
+                                <a
+                                    className={`w-full text-base ${
+                                        pathname === link.href
+                                            ? 'text-foreground'
+                                            : 'text-default-500'
+                                    }`}
+                                    href={link.href}
+                                    key={link.href}>
+                                    {link.label}
+                                </a>
+                            ))}
+                        </Accordion.Body>
+                    </Accordion.Panel>
+                </Accordion.Item>
+            ))}
+        </Accordion>
     )
 }

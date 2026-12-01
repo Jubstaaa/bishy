@@ -86,12 +86,11 @@ export function MobileMenu({
                 <div
                     className="bg-background shadow-surface absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto px-6 pt-6 pb-6"
                     id="mobile-menu">
+                    <p className="mb-2 border-b pb-1 text-2xl font-semibold">
+                        {title}
+                    </p>
                     <Suspense>
-                        <MobileMenuPanel
-                            menus={menus}
-                            pathname={pathname}
-                            title={title}
-                        />
+                        <MobileMenuPanel menus={menus} pathname={pathname} />
                     </Suspense>
                 </div>
             ) : null}
