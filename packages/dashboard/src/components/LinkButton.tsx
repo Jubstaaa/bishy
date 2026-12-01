@@ -1,7 +1,12 @@
 import type { ReactNode } from 'react'
 
-import { Button } from '@bishy/ui/components/button'
-import { Link } from 'react-router'
+import { Button } from '@bishy/ui/kit'
+
+const COLORS = {
+    default: 'primary',
+    ghost: 'tertiary',
+    outline: 'secondary',
+} as const
 
 export function LinkButton({
     children,
@@ -10,11 +15,11 @@ export function LinkButton({
 }: {
     children: ReactNode
     to: string
-    variant?: 'default' | 'ghost' | 'outline'
+    variant?: keyof typeof COLORS
 }) {
     return (
-        <Button asChild variant={variant}>
-            <Link to={to}>{children}</Link>
+        <Button color={COLORS[variant]} href={to}>
+            {children}
         </Button>
     )
 }

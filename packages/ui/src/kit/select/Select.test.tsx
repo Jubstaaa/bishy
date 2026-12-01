@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 
-import { ComboBox } from './Combobox'
 import { Select } from './Select'
 
 const cities = [
@@ -38,19 +37,5 @@ describe('Select', () => {
         )
 
         expect((await axe(container)).violations).toEqual([])
-    })
-})
-
-describe('ComboBox', () => {
-    it('filters the options while typing', async () => {
-        render(
-            <ComboBox items={cities} label="Şehir" placeholder="Şehir ara">
-                {item => <Select.Item {...item} />}
-            </ComboBox>
-        )
-        await userEvent.type(screen.getByRole('combobox'), 'an')
-
-        expect(screen.getByRole('option', { name: 'Ankara' })).toBeTruthy()
-        expect(screen.queryByRole('option', { name: 'İzmir' })).toBeNull()
     })
 })

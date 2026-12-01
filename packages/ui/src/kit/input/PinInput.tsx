@@ -12,9 +12,9 @@ import { HintText } from './HintText'
 type PinInputSize = 'lg' | 'md' | 'sm'
 
 const slotStyles: Record<PinInputSize, string> = {
-    lg: 'size-14 text-display-xs',
-    md: 'size-12 text-xl',
-    sm: 'size-10 text-md',
+    lg: 'max-w-14 text-display-xs',
+    md: 'max-w-12 text-xl',
+    sm: 'max-w-10 text-md',
 }
 
 const MASK_CHARACTER = '•'
@@ -34,7 +34,7 @@ const PinSlot = ({ invalid, mask, size, slot }: PinSlotProps): ReactElement => {
         <div
             aria-hidden="true"
             className={cx(
-                'relative flex items-center justify-center rounded-lg bg-primary font-medium text-primary shadow-xs ring-1 ring-primary transition-[box-shadow] duration-100 ease-linear ring-inset',
+                'relative flex aspect-square min-w-0 flex-1 items-center justify-center rounded-lg bg-ui-primary font-medium text-ui-primary shadow-xs ring-1 ring-ui-primary transition-[box-shadow] duration-100 ease-linear ring-inset',
                 slotStyles[size],
                 isActive && 'ring-2 ring-brand',
                 invalid && 'ring-2 ring-error_subtle'
@@ -84,7 +84,7 @@ export const PinInput = ({
     return (
         <div className="flex flex-col items-center gap-1.5">
             <label
-                className="self-stretch text-sm font-medium text-secondary"
+                className="self-stretch text-sm font-medium text-ui-secondary"
                 htmlFor={id}>
                 {label}
             </label>
@@ -94,7 +94,7 @@ export const PinInput = ({
                 autoComplete={isPin ? 'off' : 'one-time-code'}
                 className="disabled:cursor-not-allowed"
                 containerClassName={cx(
-                    'flex flex-row gap-2',
+                    'flex w-full flex-row justify-center gap-2',
                     disabled && 'opacity-50'
                 )}
                 disabled={disabled}
@@ -106,7 +106,7 @@ export const PinInput = ({
                 onComplete={onComplete}
                 pattern={REGEXP_ONLY_DIGITS}
                 render={({ slots }) => (
-                    <div className="flex gap-2">
+                    <div className="flex w-full justify-center gap-2">
                         {slots.map((slot, index) => (
                             <PinSlot
                                 invalid={invalid}

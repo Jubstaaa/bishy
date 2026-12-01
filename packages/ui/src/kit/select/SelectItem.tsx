@@ -97,7 +97,7 @@ export const SelectItem = ({
                         )}>
                         <AriaText
                             className={cx(
-                                'truncate font-medium whitespace-nowrap text-primary',
+                                'truncate font-medium whitespace-nowrap text-ui-primary',
                                 sizes[size].text
                             )}
                             slot="label">

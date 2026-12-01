@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Skeleton } from '@bishy/ui/kit'
 import { type BaseRecord, useShow } from '@refinedev/core'
 
 import { type DescriptionItem, DescriptionList } from './DescriptionList'

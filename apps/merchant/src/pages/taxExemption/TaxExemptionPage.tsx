@@ -1,5 +1,5 @@
 import { formatMoney, PageHeader, TextFormField } from '@bishy/dashboard'
-import { Card, CardContent } from '@bishy/ui/components/card'
+import { Card } from '@bishy/ui/kit'
 import { useForm, useWatch } from 'react-hook-form'
 
 import { t } from '@/copy'
@@ -28,33 +28,29 @@ export function TaxExemptionPage() {
                 title={t('merchant.taxExemption.title')}
             />
             <Card>
-                <CardContent>
-                    <form
-                        className="grid gap-4 sm:grid-cols-2"
-                        noValidate
-                        onSubmit={event => {
-                            event.preventDefault()
-                        }}>
-                        {FIELDS.map(name => (
-                            <TextFormField
-                                control={control}
-                                inputMode="decimal"
-                                key={name}
-                                label={t(
-                                    `merchant.taxExemption.fields.${name}`
-                                )}
-                                name={name}
-                                type="number"
-                            />
-                        ))}
-                    </form>
-                    <p aria-live="polite" className="mt-6 text-lg">
-                        {t('merchant.taxExemption.result')}:{' '}
-                        <strong>
-                            {savings === undefined ? '-' : formatMoney(savings)}
-                        </strong>
-                    </p>
-                </CardContent>
+                <form
+                    className="grid gap-4 sm:grid-cols-2"
+                    noValidate
+                    onSubmit={event => {
+                        event.preventDefault()
+                    }}>
+                    {FIELDS.map(name => (
+                        <TextFormField
+                            control={control}
+                            inputMode="decimal"
+                            key={name}
+                            label={t(`merchant.taxExemption.fields.${name}`)}
+                            name={name}
+                            type="number"
+                        />
+                    ))}
+                </form>
+                <p aria-live="polite" className="mt-2 text-lg text-ui-primary">
+                    {t('merchant.taxExemption.result')}:{' '}
+                    <strong>
+                        {savings === undefined ? '-' : formatMoney(savings)}
+                    </strong>
+                </p>
             </Card>
         </div>
     )

@@ -103,10 +103,10 @@ describe('card actions', () => {
             expect(app.mock.state.customerCards[0]?.isActive).toBe(false)
         })
         expect(
-            screen
-                .getByRole('switch', { name: 'İnternetten ödeme' })
-                .getAttribute('aria-checked')
-        ).toBe('false')
+            screen.getByRole<HTMLInputElement>('switch', {
+                name: 'İnternetten ödeme',
+            }).checked
+        ).toBe(false)
     })
 
     it('reports a card lost or stolen only after confirming', async () => {

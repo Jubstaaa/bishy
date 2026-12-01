@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useForm } from 'react-hook-form'
 import { describe, expect, it } from 'vitest'
@@ -30,7 +30,7 @@ function Harness({
     )
 }
 
-async function submitted(start: string, pick?: () => Promise<void>) {
+async function submitted(start: string, pick?: () => Promise<void> | void) {
     const values: unknown[] = []
     render(
         <Harness
@@ -51,13 +51,9 @@ async function submitted(start: string, pick?: () => Promise<void>) {
 describe('DateTimeFormField', () => {
     it('writes the picked Istanbul time as a UTC instant', async () => {
         const values = await submitted('2026-11-10T21:00:00.000Z', async () => {
-            await userEvent.click(screen.getByLabelText('Başlangıç'))
-            const grid = await screen.findByRole('grid')
-            await userEvent.click(
-                within(grid)
-                    .getAllByRole('button')
-                    .find(button => button.textContent === '15')!
-            )
+            fireEvent.change(screen.getByLabelText('Başlangıç'), {
+                target: { value: '2026-11-15' },
+            })
         })
 
         expect(values).toEqual({ startDate: '2026-11-14T21:00:00.000Z' })

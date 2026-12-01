@@ -1,5 +1,5 @@
 import { customerFriendGetFriendsOptions } from '@bishy/api'
-import { Button } from '@bishy/ui/components/button'
+import { Button } from '@bishy/ui/kit'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
@@ -15,18 +15,18 @@ export function RecipientFriends({
         <section
             aria-label={t('customer.money.friends')}
             className="flex flex-col gap-2">
-            <h2 className="text-sm font-medium">
+            <h2 className="text-sm font-medium text-ui-primary">
                 {t('customer.money.friends')}
             </h2>
             <ul className="flex flex-wrap gap-2">
                 {data.items.map(friend => (
                     <li key={friend.id}>
                         <Button
+                            color="secondary"
                             onClick={() => {
                                 onPick(friend.id)
                             }}
-                            type="button"
-                            variant="outline">
+                            type="button">
                             {friend.name} {friend.surname}
                         </Button>
                     </li>

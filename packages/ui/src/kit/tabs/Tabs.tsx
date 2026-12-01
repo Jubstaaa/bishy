@@ -47,7 +47,7 @@ const getTabStyles = ({
             FOCUS,
             ICON,
             isFocusVisible && 'outline-2 -outline-offset-2',
-            isActive && cx('bg-primary_hover text-secondary', ACTIVE_ICON)
+            isActive && cx('bg-primary_hover text-ui-secondary', ACTIVE_ICON)
         ),
         'underline': cx(
             FOCUS,
@@ -103,7 +103,7 @@ interface TabListProps<T extends object> extends AriaTabListProps<T> {
     type?: TabType
 }
 
-export const TabList = <T extends object>({
+const TabList = <T extends object>({
     className,
     fullWidth,
     size = 'sm',
@@ -125,7 +125,7 @@ export const TabList = <T extends object>({
     </TabListContext.Provider>
 )
 
-export const TabPanel = ({
+const TabPanel = ({
     className,
     ...props
 }: ComponentPropsWithRef<typeof AriaTabPanel>): ReactElement => (
@@ -146,7 +146,7 @@ interface TabProps extends Omit<AriaTabProps, 'children'> {
     icon?: IconComponent
 }
 
-export const Tab = ({
+const Tab = ({
     badge,
     children,
     className,

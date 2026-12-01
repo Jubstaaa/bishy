@@ -1,12 +1,12 @@
 import type { ResourceProps } from '@refinedev/core'
 
 import {
-    Bell,
+    BarChartSquare02,
+    Bell01,
     Calculator,
-    LayoutDashboard,
-    LifeBuoy,
-    UserRound,
-} from 'lucide-react'
+    LifeBuoy01,
+    User01,
+} from '@untitledui/icons'
 
 import { t } from '@/copy'
 
@@ -16,7 +16,7 @@ export const refineResources: ResourceProps[] = [
     {
         list: '/',
         meta: {
-            icon: <LayoutDashboard size={ICON_SIZE} />,
+            icon: <BarChartSquare02 size={ICON_SIZE} />,
             label: t('merchant.resources.dashboard'),
         },
         name: 'dashboard',
@@ -24,7 +24,7 @@ export const refineResources: ResourceProps[] = [
     {
         list: '/notifications',
         meta: {
-            icon: <Bell size={ICON_SIZE} />,
+            icon: <Bell01 size={ICON_SIZE} />,
             label: t('merchant.resources.notifications'),
         },
         name: 'notifications',
@@ -32,7 +32,7 @@ export const refineResources: ResourceProps[] = [
     {
         list: '/profile',
         meta: {
-            icon: <UserRound size={ICON_SIZE} />,
+            icon: <User01 size={ICON_SIZE} />,
             label: t('merchant.resources.profile'),
         },
         name: 'profile',
@@ -40,7 +40,7 @@ export const refineResources: ResourceProps[] = [
     {
         list: '/support',
         meta: {
-            icon: <LifeBuoy size={ICON_SIZE} />,
+            icon: <LifeBuoy01 size={ICON_SIZE} />,
             label: t('merchant.resources.support'),
         },
         name: 'support',

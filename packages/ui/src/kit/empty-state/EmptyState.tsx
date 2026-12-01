@@ -11,6 +11,7 @@ interface EmptyStateProps {
     actions?: ReactNode
     className?: string
     description?: string
+    heading?: 'h1' | 'h2' | 'h3'
     icon?: IconComponent
     title: string
 }
@@ -19,6 +20,7 @@ export const EmptyState = ({
     actions,
     className,
     description,
+    heading: Heading = 'h2',
     icon = SearchRefraction,
     title,
 }: EmptyStateProps): ReactElement => (
@@ -28,7 +30,9 @@ export const EmptyState = ({
             className
         )}>
         <FeaturedIcon color="gray" icon={icon} size="xl" theme="modern" />
-        <h3 className="text-md font-semibold text-primary">{title}</h3>
+        <Heading className="text-md font-semibold text-ui-primary">
+            {title}
+        </Heading>
         {description && (
             <p className="max-w-80 text-sm text-tertiary">{description}</p>
         )}

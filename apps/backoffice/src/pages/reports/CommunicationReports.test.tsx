@@ -13,7 +13,7 @@ describe('event reports and communication logs', () => {
     it('opens an event report row in a dialog with the fields of its type', async () => {
         app.mock.state.signedIn = true
         app.open('/customer-event-reports')
-        const row = await screen.findByRole('button', { name: 'Mehmet' }, WAIT)
+        const row = await screen.findByRole('row', { name: /Mehmet/ }, WAIT)
         expect((await axe(document.body)).violations).toEqual([])
 
         await userEvent.click(row)
@@ -30,7 +30,7 @@ describe('event reports and communication logs', () => {
         app.open('/sms-logs')
 
         await userEvent.click(
-            await screen.findByRole('button', { name: 'Mehmet Yılmaz' }, WAIT)
+            await screen.findByRole('row', { name: /Mehmet Yılmaz/ }, WAIT)
         )
 
         const dialog = await screen.findByRole(

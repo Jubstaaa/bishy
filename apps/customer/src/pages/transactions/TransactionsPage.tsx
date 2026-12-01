@@ -9,10 +9,9 @@ import {
     StateMessage,
     useQueryTable,
 } from '@bishy/dashboard'
-import { Label } from '@bishy/ui/components/label'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Select, Skeleton } from '@bishy/ui/kit'
 import { createColumnHelper } from '@tanstack/react-table'
-import { useId, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 
 import { useAccounts } from '@/accounts'
 import { t } from '@/copy'
@@ -84,26 +83,16 @@ function AccountSelect({
     onChange: (id: string) => void
     value: string
 }) {
-    const id = useId()
     return (
-        <div className="flex flex-col gap-1.5">
-            <Label htmlFor={id}>
-                {t('customer.transactions.filters.account')}
-            </Label>
-            <select
-                className="h-9 rounded-md border border-input bg-transparent px-3 text-sm"
-                id={id}
-                onChange={event => {
-                    onChange(event.target.value)
-                }}
-                value={value}>
-                {accounts.map(account => (
-                    <option key={account.id} value={account.id}>
-                        {account.title}
-                    </option>
-                ))}
-            </select>
-        </div>
+        <Select
+            items={accounts.map(({ id, title }) => ({ id, label: title }))}
+            label={t('customer.transactions.filters.account')}
+            onChange={key => {
+                onChange(String(key))
+            }}
+            value={value}>
+            {item => <Select.Item {...item} />}
+        </Select>
     )
 }
 

@@ -1,13 +1,5 @@
-import { Button } from '@bishy/ui/components/button'
-import {
-    Empty,
-    EmptyContent,
-    EmptyDescription,
-    EmptyHeader,
-    EmptyMedia,
-    EmptyTitle,
-} from '@bishy/ui/components/empty'
-import { Inbox, RefreshCw, TriangleAlert } from 'lucide-react'
+import { Button, EmptyState } from '@bishy/ui/kit'
+import { AlertTriangle, Inbox01, RefreshCw01 } from '@untitledui/icons'
 
 import type { AppErrorKind } from '../errors/appError'
 
@@ -35,7 +27,6 @@ export function StateMessage({
     isError: boolean
     onRetry: () => void
 }) {
-    const Icon = isError ? TriangleAlert : Inbox
     const failure = describeError(error)
     const title = isError
         ? failure.title
@@ -44,23 +35,24 @@ export function StateMessage({
         ? failure.hint
         : (empty?.hint ?? t('dashboard.table.emptyHint'))
     return (
-        <Empty className="py-10" role={isError ? 'alert' : 'status'}>
-            <EmptyHeader>
-                <EmptyMedia variant="icon">
-                    <Icon />
-                </EmptyMedia>
-                <EmptyTitle>{title}</EmptyTitle>
-                <EmptyDescription>{hint}</EmptyDescription>
-            </EmptyHeader>
-            {isError && failure.canRetry ? (
-                <EmptyContent>
-                    <Button onClick={onRetry} variant="outline">
-                        <RefreshCw />
-                        {t('dashboard.table.retry')}
-                    </Button>
-                </EmptyContent>
-            ) : null}
-        </Empty>
+        <div role={isError ? 'alert' : 'status'}>
+            <EmptyState
+                actions={
+                    isError && failure.canRetry ? (
+                        <Button
+                            color="secondary"
+                            iconLeading={RefreshCw01}
+                            onClick={onRetry}>
+                            {t('dashboard.table.retry')}
+                        </Button>
+                    ) : undefined
+                }
+                className="py-10"
+                description={hint}
+                icon={isError ? AlertTriangle : Inbox01}
+                title={title}
+            />
+        </div>
     )
 }
 

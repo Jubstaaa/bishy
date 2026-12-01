@@ -6,8 +6,7 @@ import {
     StateMessage,
 } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Button } from '@bishy/ui/components/button'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Alert, Button, Skeleton } from '@bishy/ui/kit'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 
@@ -52,12 +51,12 @@ export function PayWithQrPage() {
                     onRetry={() => undefined}
                 />
             ) : pay.isSuccess ? (
-                <p role="status">{t('customer.qr.pay.success')}</p>
+                <Alert tone="success">{t('customer.qr.pay.success')}</Alert>
             ) : code ? (
                 <div className="flex flex-col gap-4">
-                    <p role="status">{t('customer.qr.pay.scanned')}</p>
+                    <Alert tone="info">{t('customer.qr.pay.scanned')}</Alert>
                     {pay.isError ? (
-                        <p role="alert">{apiErrorMessage(pay.error)}</p>
+                        <Alert tone="error">{apiErrorMessage(pay.error)}</Alert>
                     ) : null}
                     <div className="flex gap-2">
                         <ConfirmDialog
@@ -76,23 +75,24 @@ export function PayWithQrPage() {
                                 )
                             }}
                             title={t('customer.qr.pay.confirmTitle')}>
-                            <Button disabled={pay.isPending}>
+                            <Button isDisabled={pay.isPending} size="lg">
                                 {t('customer.qr.pay.confirm')}
                             </Button>
                         </ConfirmDialog>
                         <Button
+                            color="secondary"
                             onClick={() => {
                                 pay.reset()
                                 setCode(null)
                             }}
-                            variant="outline">
+                            size="lg">
                             {t('customer.qr.pay.retry')}
                         </Button>
                     </div>
                 </div>
             ) : (
                 <>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-tertiary">
                         {t('customer.qr.scannerTip')}
                     </p>
                     <QrScanner

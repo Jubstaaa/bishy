@@ -1,7 +1,9 @@
-import { Skeleton } from '@bishy/ui/components/skeleton'
-import { TableBody, TableCell, TableRow } from '@bishy/ui/components/table'
-import { flexRender, type Row, type Table } from '@tanstack/react-table'
-import { Link, useNavigate } from 'react-router'
+import { Skeleton, Table } from '@bishy/ui/kit'
+import {
+    type Cell,
+    flexRender,
+    type Table as TanstackTable,
+} from '@tanstack/react-table'
 
 export function DataTableBody<T>({
     columnCount,
@@ -16,86 +18,61 @@ export function DataTableBody<T>({
     onRowSelect?: ((row: T) => void) | undefined
     rowHref?: ((row: T) => string) | undefined
     skeletonRows: number
-    table: Table<T>
+    table: TanstackTable<T>
 }) {
     if (isLoading)
         return (
-            <TableBody>
+            <Table.Body key="loading">
                 {Array.from({ length: skeletonRows }, (_, row) => (
-                    <TableRow key={row}>
+                    <Table.Row id={`skeleton-${String(row)}`} key={row}>
                         {Array.from(
                             { length: columnCount },
                             (_cell, column) => (
-                                <TableCell key={column}>
+                                <Table.Cell key={column}>
                                     <Skeleton className="h-4 w-full" />
-                                </TableCell>
+                                </Table.Cell>
                             )
                         )}
-                    </TableRow>
+                    </Table.Row>
                 ))}
-            </TableBody>
+            </Table.Body>
         )
     return (
-        <TableBody>
+        <Table.Body key="rows">
             {table.getRowModel().rows.map(row => (
-                <DataTableRow
+                <Table.Row
+                    className={
+                        rowHref || onRowSelect ? 'cursor-pointer' : undefined
+                    }
                     href={rowHref?.(row.original)}
+                    id={row.id}
                     key={row.id}
-                    onSelect={onRowSelect}
-                    row={row}
-                />
+                    onAction={
+                        onRowSelect && !rowHref
+                            ? () => {
+                                  onRowSelect(row.original)
+                              }
+                            : undefined
+                    }>
+                    {row.getVisibleCells().map((cell, index) => (
+                        <Table.Cell
+                            className="whitespace-nowrap text-ui-primary"
+                            key={cell.id}>
+                            {cellContent(cell, index === 0)}
+                        </Table.Cell>
+                    ))}
+                </Table.Row>
             ))}
-        </TableBody>
+        </Table.Body>
     )
 }
 
-function DataTableRow<T>({
-    href,
-    onSelect,
-    row,
-}: {
-    href: string | undefined
-    onSelect: ((row: T) => void) | undefined
-    row: Row<T>
-}) {
-    const navigate = useNavigate()
-    const open = href
-        ? () => {
-              void navigate(href)
-          }
-        : onSelect &&
-          (() => {
-              onSelect(row.original)
-          })
-    return (
-        <TableRow
-            className={open ? 'cursor-pointer' : undefined}
-            onClick={open}>
-            {row.getVisibleCells().map((cell, index) => {
-                const content = flexRender(
-                    cell.column.columnDef.cell,
-                    cell.getContext()
-                )
-                return (
-                    <TableCell key={cell.id}>
-                        {href && index === 0 ? (
-                            <Link
-                                className="font-medium text-primary underline-offset-4 hover:underline"
-                                to={href}>
-                                {content}
-                            </Link>
-                        ) : onSelect && index === 0 ? (
-                            <button
-                                className="font-medium text-primary underline-offset-4 hover:underline"
-                                type="button">
-                                {content}
-                            </button>
-                        ) : (
-                            content
-                        )}
-                    </TableCell>
-                )
-            })}
-        </TableRow>
-    )
+const EMPTY_CELL = '-'
+
+function cellContent<T>(cell: Cell<T, unknown>, isRowHeader: boolean) {
+    const value = cell.getValue()
+    const isEmpty = value === '' || value === null || value === undefined
+    if (isRowHeader && isEmpty && cell.column.accessorFn !== undefined)
+        return EMPTY_CELL
+    return flexRender(cell.column.columnDef.cell, cell.getContext())
 }

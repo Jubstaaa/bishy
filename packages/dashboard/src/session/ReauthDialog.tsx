@@ -1,13 +1,12 @@
-import { Alert, AlertDescription } from '@bishy/ui/components/alert'
-import { Button } from '@bishy/ui/components/button'
 import {
+    Alert,
+    Button,
     Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-} from '@bishy/ui/components/dialog'
+    InputField,
+    Modal,
+    ModalOverlay,
+    PinInputField,
+} from '@bishy/ui/kit'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { useSyncExternalStore } from 'react'
@@ -19,8 +18,8 @@ import type { SecretKind } from '../form/PasswordForm'
 
 import { PendingButton } from '../components/PendingButton'
 import { t } from '../copy'
-import { TextFormField } from '../form/fields'
 import { secretSchemas } from '../form/secretSchemas'
+import { passwordToggleLabels } from '../kitLabels'
 import { useSignOut } from './useSignOut'
 
 type ReauthServices = Pick<SessionServices, 'queryClient' | 'session'>
@@ -36,27 +35,47 @@ export function ReauthDialog({
     const state = useSyncExternalStore(reauth.subscribe, reauth.getState)
     const signOut = useSignOut(services)
     return (
-        <Dialog open={state.status !== 'idle'}>
-            <DialogContent
-                onEscapeKeyDown={event => {
-                    event.preventDefault()
-                }}
-                onInteractOutside={event => {
-                    event.preventDefault()
-                }}
-                showCloseButton={false}>
-                {state.status === 'password' ? (
-                    <PasswordStep
-                        onSignOut={signOut}
-                        secret={secret}
-                        submit={reauth.submitPassword}
-                        tries={state.tries}
-                    />
-                ) : (
-                    <RetryStep onRetry={reauth.retry} />
-                )}
-            </DialogContent>
-        </Dialog>
+        <ModalOverlay
+            isDismissable={false}
+            isKeyboardDismissDisabled
+            isOpen={state.status !== 'idle'}>
+            <Modal className="max-w-110">
+                <Dialog
+                    aria-label={t(
+                        state.status === 'password'
+                            ? 'dashboard.reauth.title'
+                            : 'dashboard.reauth.retryTitle'
+                    )}>
+                    <div className="flex flex-col gap-5 p-6">
+                        {state.status === 'password' ? (
+                            <PasswordStep
+                                onSignOut={signOut}
+                                secret={secret}
+                                submit={reauth.submitPassword}
+                                tries={state.tries}
+                            />
+                        ) : (
+                            <RetryStep onRetry={reauth.retry} />
+                        )}
+                    </div>
+                </Dialog>
+            </Modal>
+        </ModalOverlay>
+    )
+}
+
+function DialogHeading({
+    description,
+    title,
+}: {
+    description: string
+    title: string
+}) {
+    return (
+        <div className="flex flex-col gap-1">
+            <h2 className="text-lg font-semibold text-ui-primary">{title}</h2>
+            <p className="text-sm text-tertiary">{description}</p>
+        </div>
     )
 }
 
@@ -86,7 +105,7 @@ function PasswordStep({
     const showHint = tries > 0 && tries % 2 === 0
     return (
         <form
-            className="grid gap-4"
+            className="flex flex-col gap-5"
             noValidate
             onSubmit={event => {
                 void handleSubmit(async ({ password }) => {
@@ -98,38 +117,48 @@ function PasswordStep({
                     }
                 })(event)
             }}>
-            <DialogHeader>
-                <DialogTitle>{t('dashboard.reauth.title')}</DialogTitle>
-                <DialogDescription>
-                    {t(`dashboard.reauth.${secret}.description`)}
-                </DialogDescription>
-            </DialogHeader>
+            <DialogHeading
+                description={t(`dashboard.reauth.${secret}.description`)}
+                title={t('dashboard.reauth.title')}
+            />
             {error ? (
-                <Alert variant="destructive">
-                    <AlertDescription>
-                        {error.message}
-                        {showHint ? (
-                            <> {t(`dashboard.reauth.${secret}.hint`)}</>
-                        ) : null}
-                    </AlertDescription>
+                <Alert tone="error">
+                    {error.message}
+                    {showHint ? (
+                        <> {t(`dashboard.reauth.${secret}.hint`)}</>
+                    ) : null}
                 </Alert>
             ) : null}
-            <TextFormField
-                autoComplete="current-password"
-                control={control}
-                inputMode={secret === 'pin' ? 'numeric' : 'text'}
-                label={t(`dashboard.reauth.${secret}.label`)}
-                name="password"
-                type="password"
-            />
-            <DialogFooter>
-                <Button onClick={onSignOut} type="button" variant="ghost">
+            {secret === 'pin' ? (
+                <PinInputField
+                    control={control}
+                    kind="pin"
+                    label={t('dashboard.reauth.pin.label')}
+                    name="password"
+                    size="sm"
+                />
+            ) : (
+                <InputField
+                    autoComplete="current-password"
+                    control={control}
+                    label={t('dashboard.reauth.password.label')}
+                    name="password"
+                    passwordToggle={passwordToggleLabels}
+                    type="password"
+                />
+            )}
+            <div className="grid grid-cols-2 gap-3">
+                <Button
+                    color="secondary"
+                    onClick={onSignOut}
+                    size="lg"
+                    type="button">
                     {t('dashboard.reauth.signOut')}
                 </Button>
-                <PendingButton isPending={isPending} type="submit">
+                <PendingButton isPending={isPending} size="lg" type="submit">
                     {t('dashboard.reauth.submit')}
                 </PendingButton>
-            </DialogFooter>
+            </div>
         </form>
     )
 }
@@ -137,17 +166,13 @@ function PasswordStep({
 function RetryStep({ onRetry }: { onRetry: () => void }) {
     return (
         <>
-            <DialogHeader>
-                <DialogTitle>{t('dashboard.reauth.retryTitle')}</DialogTitle>
-                <DialogDescription>
-                    {t('dashboard.reauth.retryDescription')}
-                </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-                <Button onClick={onRetry} type="button">
-                    {t('dashboard.reauth.retry')}
-                </Button>
-            </DialogFooter>
+            <DialogHeading
+                description={t('dashboard.reauth.retryDescription')}
+                title={t('dashboard.reauth.retryTitle')}
+            />
+            <Button onClick={onRetry} size="lg" type="button">
+                {t('dashboard.reauth.retry')}
+            </Button>
         </>
     )
 }

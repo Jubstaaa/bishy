@@ -17,7 +17,7 @@ export const AppHeader = ({
 }: AppHeaderProps): ReactElement => (
     <header
         className={cx(
-            'sticky top-0 z-10 flex h-16 items-center justify-between gap-3 bg-primary px-4 ring-1 ring-secondary',
+            'sticky top-0 z-10 flex h-16 items-center justify-between gap-3 bg-ui-primary px-4 ring-1 ring-ui-secondary',
             className
         )}>
         <div className="flex min-w-0 items-center gap-3">

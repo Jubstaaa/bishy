@@ -36,12 +36,15 @@ describe('customer reports', () => {
                 .getByRole('button', { name: 'Filtreler' })
                 .getAttribute('aria-expanded')
         ).toBe('false')
-        expect(
-            screen
-                .getAllByRole('link', { name: /Mehmet Yılmaz/u })[0]
-                ?.getAttribute('href')
-        ).toBe('/customers/show/c0000000-0000-4000-8000-000000000000')
         expect((await axe(document.body)).violations).toEqual([])
+
+        await userEvent.click(screen.getAllByText('Mehmet Yılmaz')[0]!)
+
+        await waitFor(() => {
+            expect(window.location.pathname).toBe(
+                '/customers/show/c0000000-0000-4000-8000-000000000000'
+            )
+        })
     })
 
     it('sends the chosen ranges and yes or no answers to the API', async () => {
@@ -58,7 +61,7 @@ describe('customer reports', () => {
         )
 
         await userEvent.type(screen.getByLabelText('En az bakiye'), '25{Enter}')
-        await userEvent.click(screen.getByRole('combobox', { name: 'Kart' }))
+        await userEvent.click(screen.getByRole('button', { name: /Kart$/ }))
         await userEvent.click(screen.getByRole('option', { name: 'Evet' }))
 
         await waitFor(() => {

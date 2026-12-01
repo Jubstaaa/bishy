@@ -1,11 +1,5 @@
-import { Alert, AlertDescription } from '@bishy/ui/components/alert'
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-} from '@bishy/ui/components/card'
-import { CircleCheck } from 'lucide-react'
+import { Alert } from '@bishy/ui/kit'
+import { CheckCircle } from '@untitledui/icons'
 import { useState } from 'react'
 
 import type { ForgotApi, ForgotUsernameField, SecretKind } from './forgotTypes'
@@ -13,6 +7,7 @@ import type { ForgotApi, ForgotUsernameField, SecretKind } from './forgotTypes'
 import { LinkButton } from '../components/LinkButton'
 import { t } from '../copy'
 import { LOGIN_PATH } from '../session/paths'
+import { AuthLayout } from './AuthLayout'
 import { CodeStep, IdentityStep, SecretStep } from './ForgotSteps'
 
 type Stage = 'code' | 'done' | 'identity' | 'secret'
@@ -44,72 +39,69 @@ export function ForgotPasswordPage({
         setStage('identity')
     }
     return (
-        <main className="grid min-h-dvh place-items-center bg-muted/40 p-4 text-foreground">
-            <div className="flex w-full max-w-sm flex-col gap-6">
-                <p className="text-center text-lg font-semibold">{appName}</p>
-                <Card>
-                    <CardHeader>
-                        <h1 className="text-xl leading-snug font-semibold">
-                            {t(`dashboard.forgot.${kind}.title`)}
-                        </h1>
-                        <CardDescription>
-                            {hintOf(stage, kind, username)}
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent className="flex flex-col gap-4">
-                        {error ? <ErrorAlert message={error} /> : null}
-                        {stage === 'identity' ? (
-                            <IdentityStep
-                                field={username}
-                                onSubmit={async value => {
-                                    await run(
-                                        () => api.request(value),
-                                        'code'
-                                    ).catch(() => undefined)
-                                }}
-                            />
-                        ) : null}
-                        {stage === 'code' ? (
-                            <CodeStep
-                                onBack={restart}
-                                onResend={() =>
-                                    run(api.resend).catch(() => undefined)
+        <AuthLayout subtitle={appName}>
+            <div className="flex flex-col gap-5">
+                <div className="flex flex-col gap-1">
+                    <h1 className="text-display-xs font-semibold text-ui-primary">
+                        {t(`dashboard.forgot.${kind}.title`)}
+                    </h1>
+                    <p className="text-sm text-tertiary">
+                        {hintOf(stage, kind, username)}
+                    </p>
+                </div>
+                <div className="flex flex-col gap-4">
+                    {error ? <ErrorAlert message={error} /> : null}
+                    {stage === 'identity' ? (
+                        <IdentityStep
+                            field={username}
+                            onSubmit={async value => {
+                                await run(
+                                    () => api.request(value),
+                                    'code'
+                                ).catch(() => undefined)
+                            }}
+                        />
+                    ) : null}
+                    {stage === 'code' ? (
+                        <CodeStep
+                            onBack={restart}
+                            onResend={() =>
+                                run(api.resend).catch(() => undefined)
+                            }
+                            onSubmit={async code => {
+                                await run(
+                                    () => api.verify(code),
+                                    'secret'
+                                ).catch(() => undefined)
+                            }}
+                        />
+                    ) : null}
+                    {stage === 'secret' ? (
+                        <SecretStep
+                            kind={kind}
+                            onSubmit={async secret => {
+                                try {
+                                    await run(() => api.reset(secret), 'done')
+                                } catch {
+                                    restart()
                                 }
-                                onSubmit={async code => {
-                                    await run(
-                                        () => api.verify(code),
-                                        'secret'
-                                    ).catch(() => undefined)
-                                }}
-                            />
-                        ) : null}
-                        {stage === 'secret' ? (
-                            <SecretStep
-                                kind={kind}
-                                onSubmit={async secret => {
-                                    try {
-                                        await run(
-                                            () => api.reset(secret),
-                                            'done'
-                                        )
-                                    } catch {
-                                        restart()
-                                    }
-                                }}
-                            />
-                        ) : null}
-                        {stage === 'done' ? <DoneStep kind={kind} /> : null}
-                    </CardContent>
-                </Card>
+                            }}
+                        />
+                    ) : null}
+                    {stage === 'done' ? <DoneStep kind={kind} /> : null}
+                </div>
             </div>
-        </main>
+        </AuthLayout>
     )
 }
 
 function DoneStep({ kind }: { kind: SecretKind }) {
     return (
         <div className="flex flex-col items-center gap-3 text-center">
-            <CircleCheck aria-hidden="true" className="size-10 text-success" />
+            <CheckCircle
+                aria-hidden="true"
+                className="size-10 text-success-primary"
+            />
             <p role="status">{t(`dashboard.forgot.${kind}.success`)}</p>
             <LinkButton to={LOGIN_PATH} variant="default">
                 {t('dashboard.forgot.toLogin')}
@@ -119,11 +111,7 @@ function DoneStep({ kind }: { kind: SecretKind }) {
 }
 
 function ErrorAlert({ message }: { message: string }) {
-    return (
-        <Alert variant="destructive">
-            <AlertDescription role="alert">{message}</AlertDescription>
-        </Alert>
-    )
+    return <Alert tone="error">{message}</Alert>
 }
 
 function hintOf(

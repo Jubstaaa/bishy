@@ -25,12 +25,12 @@ export function AgreementsPage() {
                 {AGREEMENTS.map(([key, path]) => (
                     <li key={key}>
                         <a
-                            className="rounded font-medium text-primary underline outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="rounded font-medium text-brand-secondary underline outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                             href={landingUrl(path)}
                             rel="noreferrer"
                             target="_blank">
                             {t(`customer.account.agreements.items.${key}`)}{' '}
-                            <span className="text-sm text-muted-foreground">
+                            <span className="text-sm text-tertiary">
                                 {t('customer.account.agreements.opensInNewTab')}
                             </span>
                         </a>

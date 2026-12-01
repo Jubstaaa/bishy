@@ -55,7 +55,7 @@ export const LoadingIndicator = ({
         </svg>
         <span
             className={cx(
-                'text-secondary',
+                'text-ui-secondary',
                 styles[size].label,
                 isLabelHidden && 'sr-only'
             )}>

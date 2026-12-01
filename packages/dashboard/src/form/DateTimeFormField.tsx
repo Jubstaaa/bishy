@@ -1,16 +1,6 @@
-import { Button } from '@bishy/ui/components/button'
-import { Calendar } from '@bishy/ui/components/calendar'
-import { Field, FieldError, FieldLabel } from '@bishy/ui/components/field'
-import { Input } from '@bishy/ui/components/input'
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from '@bishy/ui/components/popover'
-import { CalendarIcon } from 'lucide-react'
+import { Button, Input } from '@bishy/ui/kit'
+import { TZDate } from '@date-fns/tz'
 import { useEffect } from 'react'
-import { TZDate } from 'react-day-picker'
-import { tr } from 'react-day-picker/locale/tr'
 import {
     type Control,
     type FieldPath,
@@ -22,12 +12,6 @@ import { z } from 'zod'
 import { t } from '../copy'
 
 const TIME_ZONE = 'Europe/Istanbul'
-
-const DISPLAY = new Intl.DateTimeFormat('tr-TR', {
-    dateStyle: 'long',
-    timeStyle: 'short',
-    timeZone: TIME_ZONE,
-})
 const TWO_DIGITS = 2
 
 const textSchema = z.string()
@@ -53,60 +37,51 @@ export function DateTimeFormField<T extends FieldValues>({
         if (canonical && value !== canonical) onChange(canonical)
     }, [canonical, onChange, value])
     return (
-        <Field data-invalid={fieldState.invalid}>
-            <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
-            <div className="flex flex-wrap items-center gap-2">
-                <Popover>
-                    <PopoverTrigger asChild>
-                        <Button
-                            aria-invalid={fieldState.invalid}
-                            id={field.name}
-                            type="button"
-                            variant="outline">
-                            <CalendarIcon />
-                            {moment
-                                ? DISPLAY.format(moment)
-                                : t('dashboard.dateTime.placeholder')}
-                        </Button>
-                    </PopoverTrigger>
-                    <PopoverContent align="start" className="w-auto p-0">
-                        <Calendar
-                            defaultMonth={moment ?? undefined}
-                            locale={tr}
-                            mode="single"
-                            onSelect={day => {
-                                if (day) field.onChange(withDay(moment, day))
-                            }}
-                            selected={moment ?? undefined}
-                            timeZone={TIME_ZONE}
-                        />
-                    </PopoverContent>
-                </Popover>
+        <div className="flex flex-col gap-1.5">
+            <div className="flex flex-wrap items-end gap-2">
+                <Input
+                    className="w-full sm:w-48"
+                    hint={fieldState.error?.message}
+                    isInvalid={fieldState.invalid}
+                    label={label}
+                    name={field.name}
+                    onBlur={field.onBlur}
+                    onChange={day => {
+                        if (day) field.onChange(withDay(moment, day))
+                    }}
+                    type="date"
+                    value={moment ? dateOf(moment) : ''}
+                />
                 <Input
                     aria-label={`${label}: ${t('dashboard.dateTime.time')}`}
                     className="w-28"
-                    disabled={!moment}
-                    onChange={event => {
-                        if (moment && event.target.value)
-                            field.onChange(withTime(moment, event.target.value))
+                    isDisabled={!moment}
+                    onChange={time => {
+                        if (moment && time)
+                            field.onChange(withTime(moment, time))
                     }}
                     type="time"
                     value={moment ? timeOf(moment) : ''}
                 />
                 {clearable && moment ? (
                     <Button
+                        color="tertiary"
                         onClick={() => {
                             field.onChange(null)
                         }}
-                        type="button"
-                        variant="ghost">
+                        type="button">
                         {t('dashboard.dateTime.clear')}
                     </Button>
                 ) : null}
             </div>
-            <FieldError>{fieldState.error?.message}</FieldError>
-        </Field>
+        </div>
     )
+}
+
+function dateOf(moment: TZDate): string {
+    const part = (value: number, width: number) =>
+        String(value).padStart(width, '0')
+    return `${part(moment.getFullYear(), 4)}-${part(moment.getMonth() + 1, TWO_DIGITS)}-${part(moment.getDate(), TWO_DIGITS)}`
 }
 
 function inIstanbul(value: string): null | TZDate {
@@ -123,12 +98,13 @@ function utcOf(moment: TZDate): string {
     return new Date(moment.getTime()).toISOString()
 }
 
-function withDay(current: null | TZDate, day: Date): string {
+function withDay(current: null | TZDate, day: string): string {
+    const [year = 0, month = 1, date = 1] = day.split('-').map(Number)
     return utcOf(
         new TZDate(
-            day.getFullYear(),
-            day.getMonth(),
-            day.getDate(),
+            year,
+            month - 1,
+            date,
             current?.getHours() ?? 0,
             current?.getMinutes() ?? 0,
             TIME_ZONE

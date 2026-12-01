@@ -1,20 +1,4 @@
-import { Checkbox } from '@bishy/ui/components/checkbox'
-import {
-    Field,
-    FieldDescription,
-    FieldError,
-    FieldLabel,
-} from '@bishy/ui/components/field'
-import { Input } from '@bishy/ui/components/input'
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from '@bishy/ui/components/select'
-import { Switch } from '@bishy/ui/components/switch'
-import { Textarea } from '@bishy/ui/components/textarea'
+import { Checkbox, Input, Select, TextArea, Toggle } from '@bishy/ui/kit'
 import {
     type Control,
     Controller,
@@ -23,6 +7,7 @@ import {
 } from 'react-hook-form'
 
 import { t } from '../copy'
+import { passwordToggleLabels } from '../kitLabels'
 
 export type InputMode = 'decimal' | 'email' | 'numeric' | 'tel' | 'text'
 
@@ -54,16 +39,13 @@ export function CheckboxFormField<T extends FieldValues>({
             control={control}
             name={name}
             render={({ field }) => (
-                <Field orientation="horizontal">
-                    <Checkbox
-                        checked={field.value === true}
-                        id={field.name}
-                        onCheckedChange={checked => {
-                            field.onChange(checked === true)
-                        }}
-                    />
-                    <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
-                </Field>
+                <Checkbox
+                    isSelected={field.value === true}
+                    label={label}
+                    name={field.name}
+                    onBlur={field.onBlur}
+                    onChange={field.onChange}
+                />
             )}
         />
     )
@@ -75,44 +57,32 @@ export function SelectFormField<T extends FieldValues>({
     name,
     options,
 }: FieldProps<T> & { options: SelectOption[] }) {
+    const items = options.map(({ label: text, value }) => ({
+        id: value,
+        label: text,
+    }))
     return (
         <Controller
             control={control}
             name={name}
             render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
-                    <Select
-                        name={field.name}
-                        onValueChange={key => {
-                            field.onChange(
-                                options.find(
-                                    option => String(option.value) === key
-                                )?.value
-                            )
-                        }}
-                        value={toText(field.value)}>
-                        <SelectTrigger
-                            aria-invalid={fieldState.invalid}
-                            id={field.name}>
-                            <SelectValue
-                                placeholder={t(
-                                    'dashboard.form.selectPlaceholder'
-                                )}
-                            />
-                        </SelectTrigger>
-                        <SelectContent>
-                            {options.map(option => (
-                                <SelectItem
-                                    key={option.value}
-                                    value={String(option.value)}>
-                                    {option.label}
-                                </SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
-                    <FieldError>{fieldState.error?.message}</FieldError>
-                </Field>
+                <Select
+                    hint={fieldState.error?.message}
+                    isInvalid={fieldState.invalid}
+                    items={items}
+                    label={label}
+                    name={field.name}
+                    onChange={key => {
+                        field.onChange(
+                            options.find(
+                                option => String(option.value) === String(key)
+                            )?.value
+                        )
+                    }}
+                    placeholder={t('dashboard.form.selectPlaceholder')}
+                    value={toKey(field.value)}>
+                    {item => <Select.Item {...item} />}
+                </Select>
             )}
         />
     )
@@ -128,15 +98,13 @@ export function SwitchFormField<T extends FieldValues>({
             control={control}
             name={name}
             render={({ field }) => (
-                <Field orientation="horizontal">
-                    <Switch
-                        checked={Boolean(field.value)}
-                        id={field.name}
-                        name={field.name}
-                        onCheckedChange={field.onChange}
-                    />
-                    <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
-                </Field>
+                <Toggle
+                    isSelected={Boolean(field.value)}
+                    label={label}
+                    name={field.name}
+                    onChange={field.onChange}
+                    size="md"
+                />
             )}
         />
     )
@@ -166,49 +134,49 @@ export function TextFormField<T extends FieldValues>({
         <Controller
             control={control}
             name={name}
-            render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
-                    {multiline ? (
-                        <Textarea
-                            aria-invalid={fieldState.invalid}
-                            id={field.name}
-                            name={field.name}
-                            onBlur={field.onBlur}
-                            onChange={field.onChange}
-                            ref={field.ref}
-                            value={toText(field.value)}
-                        />
-                    ) : (
-                        <Input
-                            aria-invalid={fieldState.invalid}
-                            id={field.name}
-                            name={field.name}
-                            onBlur={field.onBlur}
-                            onChange={event => {
-                                const text = normalize
-                                    ? normalize(event.target.value)
-                                    : event.target.value
-                                field.onChange(
-                                    type === 'number' ? toNumber(text) : text
-                                )
-                            }}
-                            ref={field.ref}
-                            type={type}
-                            value={toText(field.value)}
-                            {...(autoComplete ? { autoComplete } : {})}
-                            {...(inputMode ? { inputMode } : {})}
-                            {...(maxLength ? { maxLength } : {})}
-                        />
-                    )}
-                    {description ? (
-                        <FieldDescription>{description}</FieldDescription>
-                    ) : null}
-                    <FieldError>{fieldState.error?.message}</FieldError>
-                </Field>
-            )}
+            render={({ field, fieldState }) => {
+                const common = {
+                    autoComplete,
+                    hint: fieldState.error?.message ?? description,
+                    inputMode,
+                    isInvalid: fieldState.invalid,
+                    label,
+                    maxLength,
+                    name: field.name,
+                    onBlur: field.onBlur,
+                    value: toText(field.value),
+                }
+                return multiline ? (
+                    <TextArea
+                        {...common}
+                        onChange={field.onChange}
+                        textAreaRef={field.ref}
+                    />
+                ) : (
+                    <Input
+                        {...common}
+                        inputRef={field.ref}
+                        onChange={value => {
+                            const text = normalize ? normalize(value) : value
+                            field.onChange(
+                                type === 'number' ? toNumber(text) : text
+                            )
+                        }}
+                        passwordToggle={
+                            type === 'password'
+                                ? passwordToggleLabels
+                                : undefined
+                        }
+                        type={type}
+                    />
+                )
+            }}
         />
     )
+}
+
+function toKey(value: unknown): null | number | string {
+    return typeof value === 'string' || typeof value === 'number' ? value : null
 }
 
 function toNumber(text: string): number | undefined {

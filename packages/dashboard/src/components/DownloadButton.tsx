@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
-import { Download } from 'lucide-react'
+import { Download01 } from '@untitledui/icons'
 
 import type { DownloadOperation } from '../refine/resources'
 
@@ -31,17 +31,17 @@ export function DownloadButton({
     return (
         <div className="flex items-center gap-3">
             {mutation.isError ? (
-                <p className="text-sm text-destructive" role="alert">
+                <p className="text-sm text-error-primary" role="alert">
                     {t('dashboard.download.error')}
                 </p>
             ) : null}
             <PendingButton
+                color="secondary"
+                iconLeading={mutation.isPending ? undefined : Download01}
                 isPending={mutation.isPending}
                 onClick={() => {
                     mutation.mutate()
-                }}
-                variant="outline">
-                {mutation.isPending ? null : <Download />}
+                }}>
                 {mutation.isPending ? t('dashboard.download.pending') : label}
             </PendingButton>
         </div>

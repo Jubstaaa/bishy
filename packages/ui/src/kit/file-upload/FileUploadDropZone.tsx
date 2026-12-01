@@ -16,6 +16,7 @@ interface FileUploadDropZoneProps {
     className?: string
     dropLabel: string
     hint: string
+    inputLabel?: string
     isDisabled?: boolean
     maxSize?: number
     onDropFiles?: (files: FileList) => void
@@ -78,6 +79,7 @@ interface DropZoneContentProps extends Pick<
     | 'browseLabel'
     | 'dropLabel'
     | 'hint'
+    | 'inputLabel'
     | 'isDisabled'
 > {
     inputRef: RefObject<HTMLInputElement | null>
@@ -91,6 +93,7 @@ const DropZoneContent = ({
     browseLabel,
     dropLabel,
     hint,
+    inputLabel,
     inputRef,
     isDisabled,
     isInvalid,
@@ -112,6 +115,7 @@ const DropZoneContent = ({
                 <div className="flex justify-center gap-1 text-center">
                     <input
                         accept={accept}
+                        aria-label={inputLabel}
                         className="peer sr-only"
                         disabled={isDisabled}
                         id={id}
@@ -150,6 +154,7 @@ export const FileUploadDropZone = ({
     className,
     dropLabel,
     hint,
+    inputLabel,
     isDisabled,
     maxSize,
     onDropFiles,
@@ -200,9 +205,9 @@ export const FileUploadDropZone = ({
     return (
         <div
             className={cx(
-                'relative flex flex-col items-center gap-3 rounded-xl bg-primary px-6 py-4 text-tertiary ring-1 ring-secondary transition duration-100 ease-linear ring-inset',
+                'relative flex flex-col items-center gap-3 rounded-xl bg-ui-primary px-6 py-4 text-tertiary ring-1 ring-ui-secondary transition duration-100 ease-linear ring-inset',
                 isDraggingOver && 'ring-2 ring-brand',
-                isDisabled && 'cursor-not-allowed bg-secondary',
+                isDisabled && 'cursor-not-allowed bg-ui-secondary',
                 className
             )}
             data-dropzone
@@ -225,6 +230,7 @@ export const FileUploadDropZone = ({
                 browseLabel={browseLabel}
                 dropLabel={dropLabel}
                 hint={hint}
+                inputLabel={inputLabel}
                 inputRef={inputRef}
                 isDisabled={isDisabled}
                 isInvalid={isInvalid}

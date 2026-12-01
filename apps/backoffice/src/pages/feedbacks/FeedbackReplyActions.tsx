@@ -1,6 +1,7 @@
 import type { EmployeeGetFeedbackByIdViewModel } from '@bishy/api'
 
-import { Button, ConfirmDialog, LinkButton } from '@bishy/dashboard'
+import { ConfirmDialog, LinkButton } from '@bishy/dashboard'
+import { Button } from '@bishy/ui/kit'
 import { CanAccess, useUpdate } from '@refinedev/core'
 
 import { t } from '@/copy'
@@ -38,7 +39,7 @@ export function FeedbackReplyActions({
                         'backoffice.feedbacks.show.defaultResponseConfirmTitle'
                     )}
                     variant="default">
-                    <Button variant="outline">
+                    <Button color="secondary">
                         {t('backoffice.feedbacks.show.sendDefaultResponse')}
                     </Button>
                 </ConfirmDialog>

@@ -27,7 +27,11 @@ export const ChartTooltip = ({
 
     return (
         <div className="flex flex-col gap-0.5 rounded-lg bg-primary-solid px-3 py-2 shadow-lg">
-            <p className="text-xs font-semibold text-white">{String(label)}</p>
+            {label !== undefined && (
+                <p className="text-xs font-semibold text-white">
+                    {String(label)}
+                </p>
+            )}
             {payload.map(entry => (
                 <p
                     className="text-xs text-tooltip-supporting-text"

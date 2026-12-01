@@ -5,15 +5,15 @@ import { labelPosition, segmentPath } from '@/pages/wheel/wheelGeometry'
 import { WHEEL_TYPE, wheelItemLabel } from '@/pages/wheel/wheelItemLabel'
 
 const SEGMENT_FILL = {
-    [WHEEL_TYPE.pass]: 'fill-muted',
-    [WHEEL_TYPE.reward]: 'fill-primary',
-    [WHEEL_TYPE.tryAgain]: 'fill-secondary',
+    [WHEEL_TYPE.pass]: 'fill-utility-neutral-200',
+    [WHEEL_TYPE.reward]: 'fill-brand-700',
+    [WHEEL_TYPE.tryAgain]: 'fill-utility-brand-100',
 } as const
 
 const SEGMENT_TEXT = {
-    [WHEEL_TYPE.pass]: 'fill-muted-foreground',
-    [WHEEL_TYPE.reward]: 'fill-primary-foreground',
-    [WHEEL_TYPE.tryAgain]: 'fill-secondary-foreground',
+    [WHEEL_TYPE.pass]: 'fill-utility-neutral-700',
+    [WHEEL_TYPE.reward]: 'fill-white',
+    [WHEEL_TYPE.tryAgain]: 'fill-utility-brand-700',
 } as const
 
 export function FortuneWheel({
@@ -31,11 +31,11 @@ export function FortuneWheel({
         <div className="relative mx-auto aspect-square w-full max-w-sm">
             <div
                 aria-hidden="true"
-                className="absolute top-0 left-1/2 z-10 size-0 -translate-x-1/2 border-x-[10px] border-t-[18px] border-x-transparent border-t-foreground"
+                className="absolute top-0 left-1/2 z-10 size-0 -translate-x-1/2 border-x-[10px] border-t-[18px] border-x-transparent border-t-fg-primary"
             />
             <svg
                 aria-label={t('customer.wheel.title')}
-                className="size-full rounded-full ring-4 ring-foreground/10"
+                className="size-full rounded-full ring-4 ring-ui-secondary"
                 onTransitionEnd={onSettled}
                 role="img"
                 style={{
@@ -52,7 +52,7 @@ export function FortuneWheel({
                             <path
                                 className={SEGMENT_FILL[item.type]}
                                 d={segmentPath(index, items.length)}
-                                stroke="var(--background)"
+                                stroke="var(--color-bg-primary)"
                                 strokeWidth="1"
                             />
                             <text

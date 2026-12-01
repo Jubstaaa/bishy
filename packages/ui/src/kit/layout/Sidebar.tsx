@@ -21,7 +21,7 @@ export const Sidebar = ({
 }: SidebarProps): ReactElement => (
     <aside
         className={cx(
-            'flex h-full flex-col gap-6 bg-primary px-3 py-5 ring-1 ring-secondary',
+            'flex h-full flex-col gap-6 bg-ui-primary px-3 py-5 ring-1 ring-ui-secondary',
             isCollapsed ? 'w-19 items-center' : 'w-65',
             className
         )}>

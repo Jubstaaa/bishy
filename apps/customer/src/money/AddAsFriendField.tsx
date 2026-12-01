@@ -1,5 +1,4 @@
-import { Field, FieldLabel } from '@bishy/ui/components/field'
-import { Switch } from '@bishy/ui/components/switch'
+import { Toggle } from '@bishy/ui/kit'
 
 import { t } from '@/copy'
 
@@ -11,15 +10,10 @@ export function AddAsFriendField({
     onChange: (checked: boolean) => void
 }) {
     return (
-        <Field orientation="horizontal">
-            <Switch
-                checked={checked}
-                id="add-as-friend"
-                onCheckedChange={onChange}
-            />
-            <FieldLabel htmlFor="add-as-friend">
-                {t('customer.money.addAsFriend')}
-            </FieldLabel>
-        </Field>
+        <Toggle
+            isSelected={checked}
+            label={t('customer.money.addAsFriend')}
+            onChange={onChange}
+        />
     )
 }

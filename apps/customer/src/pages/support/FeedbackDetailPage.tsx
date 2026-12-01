@@ -5,9 +5,9 @@ import {
     PageHeader,
     StateMessage,
 } from '@bishy/dashboard'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Skeleton } from '@bishy/ui/kit'
 import { useQuery } from '@tanstack/react-query'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft } from '@untitledui/icons'
 import { Link, useParams } from 'react-router'
 
 import { t } from '@/copy'
@@ -26,7 +26,7 @@ export function FeedbackDetailPage() {
         <div className="flex max-w-3xl flex-col gap-6">
             <PageTitle title={t('customer.feedback.detail.title')} />
             <Link
-                className="flex w-fit items-center gap-2 rounded text-sm font-medium text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex w-fit items-center gap-2 rounded text-sm font-medium text-brand-secondary outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 to="/support/feedback">
                 <ArrowLeft aria-hidden="true" size={16} />
                 {t('customer.feedback.detail.back')}

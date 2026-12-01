@@ -18,6 +18,7 @@ const fields: LoginFields = {
         autoComplete: 'current-password',
         inputMode: 'numeric',
         label: t('customer.login.pin'),
+        pin: true,
         schema: pinSchema,
     },
     username: {

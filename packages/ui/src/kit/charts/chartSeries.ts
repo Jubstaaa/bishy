@@ -9,9 +9,3 @@ export const chartSeriesColor: Record<ChartSeriesColor, string> = {
     pink: 'var(--color-utility-pink-500)',
     purple: 'var(--color-utility-purple-500)',
 }
-
-export interface ChartSeries {
-    color: ChartSeriesColor
-    key: string
-    label: string
-}

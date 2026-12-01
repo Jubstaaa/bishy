@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 
-import { RadioButton, RadioGroup } from '../radio-buttons/RadioButtons'
 import { Toggle } from '../toggle/Toggle'
 import { Checkbox } from './Checkbox'
 
@@ -34,28 +33,11 @@ describe('selection controls', () => {
         expect(onChange).toHaveBeenCalledWith(true)
     })
 
-    it('selects one radio in a group', async () => {
-        const onChange = vi.fn()
-        render(
-            <RadioGroup aria-label="Hesap türü" onChange={onChange}>
-                <RadioButton label="Bireysel" value="individual" />
-                <RadioButton label="Kurumsal" value="corporate" />
-            </RadioGroup>
-        )
-        await userEvent.click(screen.getByRole('radio', { name: 'Kurumsal' }))
-
-        expect(onChange).toHaveBeenCalledWith('corporate')
-    })
-
     it('has no axe violations', async () => {
         const { container } = render(
             <>
                 <Checkbox label="Kabul ediyorum" />
                 <Toggle hint="Önemli duyurular" label="Bildirimler" />
-                <RadioGroup aria-label="Tür">
-                    <RadioButton label="A" value="a" />
-                    <RadioButton hint="Açıklama" label="B" value="b" />
-                </RadioGroup>
             </>
         )
 

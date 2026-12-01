@@ -32,21 +32,26 @@ describe('communication campaigns', () => {
         )
         app.open('/communication-campaigns')
 
-        const link = await screen.findByRole(
-            'link',
-            { name: 'Yaz kampanyası' },
+        const row = await screen.findByRole(
+            'row',
+            { name: /Yaz kampanyası/ },
             WAIT
         )
 
-        expect(link.getAttribute('href')).toBe(
-            `/communication-campaigns/show/${FIRST}`
-        )
         expect((await axe(document.body)).violations).toEqual([])
         await userEvent.click(
             screen.getByRole('button', { name: 'Excel indir' })
         )
         await waitFor(() => {
             expect(names).toEqual(['CommunicationCampaigns.xlsx'])
+        })
+
+        await userEvent.click(row)
+
+        await waitFor(() => {
+            expect(window.location.pathname).toBe(
+                `/communication-campaigns/show/${FIRST}`
+            )
         })
     })
 

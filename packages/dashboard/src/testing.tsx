@@ -2,13 +2,21 @@ import type { QueryClient } from '@tanstack/react-query'
 import type { ComponentType } from 'react'
 
 import { createMockApi, type MockApi } from '@bishy/mocks'
-import { render } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { setupServer, type SetupServer } from 'msw/node'
 import { afterAll, afterEach, beforeAll, beforeEach } from 'vitest'
 
 import type { SessionServices } from './app/services'
 
 export const MOCK_API_URL = 'http://localhost:3000'
+
+export function pickDate(label: string, date: Date): void {
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+    fireEvent.change(screen.getByLabelText(label), {
+        target: { value: `${String(date.getFullYear())}-${month}-${day}` },
+    })
+}
 
 export function useMockedApp<TServices extends SessionServices>({
     App,

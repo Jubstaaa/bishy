@@ -4,22 +4,22 @@ import type { ReactNode } from 'react'
 
 import { formatMoney, formatNumber } from '@bishy/dashboard'
 import {
-    ArrowDownToLine,
-    ArrowLeftRight,
-    ArrowUpFromLine,
-    Ban,
-    Banknote,
-    CreditCard,
-    Gift,
-    QrCode,
-    ShoppingBag,
-    Undo2,
-    UserCheck,
-    UserPlus,
-    Users,
-    UserX,
-    Wallet,
-} from 'lucide-react'
+    ArrowDown,
+    ArrowUp,
+    BankNote01,
+    CreditCard01,
+    Gift01,
+    QrCode01,
+    ReverseLeft,
+    ShoppingBag01,
+    SlashCircle01,
+    SwitchHorizontal01,
+    UserCheck01,
+    UserPlus01,
+    Users01,
+    UserX01,
+    Wallet01,
+} from '@untitledui/icons'
 
 import { t } from '@/copy'
 
@@ -33,45 +33,49 @@ interface Tile {
 
 const ICON_SIZE = 16
 
-const icon = (Icon: typeof Users) => <Icon size={ICON_SIZE} />
+const icon = (Icon: typeof Users01) => <Icon size={ICON_SIZE} />
 
 export const GENERAL_TILES: Tile[] = [
-    { icon: icon(Users), key: 'totalUserCount' },
-    { icon: icon(UserCheck), key: 'totalCompletedUserCount' },
-    { icon: icon(UserX), key: 'totalUnCompletedUserCount' },
-    { icon: icon(Wallet), key: 'totalBalanceInWallet', money: true },
+    { icon: icon(Users01), key: 'totalUserCount' },
+    { icon: icon(UserCheck01), key: 'totalCompletedUserCount' },
+    { icon: icon(UserX01), key: 'totalUnCompletedUserCount' },
+    { icon: icon(Wallet01), key: 'totalBalanceInWallet', money: true },
 ]
 
 export const DAILY_TILES: Tile[] = [
-    { icon: icon(UserPlus), key: 'dailyUserCount' },
-    { icon: icon(UserCheck), key: 'dailyNewCompletedUserCount' },
-    { icon: icon(UserX), key: 'dailyNewUnCompletedUserCount' },
-    { icon: icon(ArrowLeftRight), key: 'dailyTransferCount' },
-    { icon: icon(Banknote), key: 'dailyTransferAmount', money: true },
-    { icon: icon(ArrowDownToLine), key: 'dailyDepositCount' },
-    { icon: icon(Banknote), key: 'dailyDepositAmount', money: true },
-    { icon: icon(ArrowUpFromLine), key: 'dailyWithdrawCount' },
-    { icon: icon(Banknote), key: 'dailyWithdrawAmount', money: true },
-    { icon: icon(Ban), key: 'dailyCancelCount' },
-    { icon: icon(Banknote), key: 'dailyCancelAmount', money: true },
-    { icon: icon(Undo2), key: 'dailyRefundCount' },
-    { icon: icon(Banknote), key: 'dailyRefundAmount', money: true },
-    { icon: icon(ShoppingBag), key: 'dailyPaymentCount' },
-    { icon: icon(Banknote), key: 'dailyPaymentAmount', money: true },
-    { icon: icon(Gift), key: 'dailyCashbackCount' },
-    { icon: icon(Banknote), key: 'dailyCashbackAmount', money: true },
-    { icon: icon(CreditCard), key: 'dailyCreatedVirtualCardCount' },
-    { icon: icon(CreditCard), key: 'dailyVirtualCardPaymentCount' },
-    { icon: icon(Banknote), key: 'dailyVirtualCardPaymentAmount', money: true },
-    { icon: icon(CreditCard), key: 'dailyCreatedPhysicalCardCount' },
-    { icon: icon(CreditCard), key: 'dailyPhysicalCardPaymentCount' },
+    { icon: icon(UserPlus01), key: 'dailyUserCount' },
+    { icon: icon(UserCheck01), key: 'dailyNewCompletedUserCount' },
+    { icon: icon(UserX01), key: 'dailyNewUnCompletedUserCount' },
+    { icon: icon(SwitchHorizontal01), key: 'dailyTransferCount' },
+    { icon: icon(BankNote01), key: 'dailyTransferAmount', money: true },
+    { icon: icon(ArrowDown), key: 'dailyDepositCount' },
+    { icon: icon(BankNote01), key: 'dailyDepositAmount', money: true },
+    { icon: icon(ArrowUp), key: 'dailyWithdrawCount' },
+    { icon: icon(BankNote01), key: 'dailyWithdrawAmount', money: true },
+    { icon: icon(SlashCircle01), key: 'dailyCancelCount' },
+    { icon: icon(BankNote01), key: 'dailyCancelAmount', money: true },
+    { icon: icon(ReverseLeft), key: 'dailyRefundCount' },
+    { icon: icon(BankNote01), key: 'dailyRefundAmount', money: true },
+    { icon: icon(ShoppingBag01), key: 'dailyPaymentCount' },
+    { icon: icon(BankNote01), key: 'dailyPaymentAmount', money: true },
+    { icon: icon(Gift01), key: 'dailyCashbackCount' },
+    { icon: icon(BankNote01), key: 'dailyCashbackAmount', money: true },
+    { icon: icon(CreditCard01), key: 'dailyCreatedVirtualCardCount' },
+    { icon: icon(CreditCard01), key: 'dailyVirtualCardPaymentCount' },
     {
-        icon: icon(Banknote),
+        icon: icon(BankNote01),
+        key: 'dailyVirtualCardPaymentAmount',
+        money: true,
+    },
+    { icon: icon(CreditCard01), key: 'dailyCreatedPhysicalCardCount' },
+    { icon: icon(CreditCard01), key: 'dailyPhysicalCardPaymentCount' },
+    {
+        icon: icon(BankNote01),
         key: 'dailyPhysicalCardPaymentAmount',
         money: true,
     },
-    { icon: icon(QrCode), key: 'dailyQrPaymentCount' },
-    { icon: icon(Banknote), key: 'dailyQrPaymentAmount', money: true },
+    { icon: icon(QrCode01), key: 'dailyQrPaymentCount' },
+    { icon: icon(BankNote01), key: 'dailyQrPaymentAmount', money: true },
 ]
 
 export function tileItems(info: Info, tiles: Tile[]): KpiItem[] {

@@ -3,8 +3,7 @@ import {
     limitsResponseSchema,
 } from '@bishy/api'
 import { formatAmount, PageHeader, StateMessage } from '@bishy/dashboard'
-import { Card, CardContent } from '@bishy/ui/components/card'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Card, Skeleton } from '@bishy/ui/kit'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
@@ -41,33 +40,31 @@ export function LimitsPage() {
                         <ul className="flex flex-col gap-3">
                             {data.limits.map(limit => (
                                 <li key={limit.title}>
-                                    <Card>
-                                        <CardContent className="flex flex-col gap-3">
-                                            <div>
-                                                <p className="font-medium">
-                                                    {limit.title}
-                                                </p>
-                                                <p className="text-sm text-muted-foreground">
-                                                    {limit.description}
-                                                </p>
-                                            </div>
-                                            <dl className="grid grid-cols-2 gap-3">
-                                                <Amount
-                                                    currency={limit.currency}
-                                                    label={t(
-                                                        'customer.limits.daily'
-                                                    )}
-                                                    value={limit.daily}
-                                                />
-                                                <Amount
-                                                    currency={limit.currency}
-                                                    label={t(
-                                                        'customer.limits.monthly'
-                                                    )}
-                                                    value={limit.monthly}
-                                                />
-                                            </dl>
-                                        </CardContent>
+                                    <Card className="gap-3">
+                                        <div>
+                                            <p className="font-medium">
+                                                {limit.title}
+                                            </p>
+                                            <p className="text-sm text-tertiary">
+                                                {limit.description}
+                                            </p>
+                                        </div>
+                                        <dl className="grid grid-cols-2 gap-3">
+                                            <Amount
+                                                currency={limit.currency}
+                                                label={t(
+                                                    'customer.limits.daily'
+                                                )}
+                                                value={limit.daily}
+                                            />
+                                            <Amount
+                                                currency={limit.currency}
+                                                label={t(
+                                                    'customer.limits.monthly'
+                                                )}
+                                                value={limit.monthly}
+                                            />
+                                        </dl>
                                     </Card>
                                 </li>
                             ))}
@@ -77,25 +74,23 @@ export function LimitsPage() {
                         <ul className="flex flex-col gap-3">
                             {data.fees.map(fee => (
                                 <li key={fee.title}>
-                                    <Card>
-                                        <CardContent className="flex items-center justify-between gap-3">
-                                            <div className="min-w-0">
-                                                <p className="font-medium">
-                                                    {fee.title}
-                                                </p>
-                                                <p className="text-sm text-muted-foreground">
-                                                    {fee.description}
-                                                </p>
-                                            </div>
-                                            <p className="shrink-0 font-semibold tabular-nums">
-                                                {fee.amount === 0
-                                                    ? t('customer.limits.free')
-                                                    : formatAmount(
-                                                          fee.amount,
-                                                          fee.currency
-                                                      )}
+                                    <Card className="flex-row items-center justify-between gap-3">
+                                        <div className="min-w-0">
+                                            <p className="font-medium">
+                                                {fee.title}
                                             </p>
-                                        </CardContent>
+                                            <p className="text-sm text-tertiary">
+                                                {fee.description}
+                                            </p>
+                                        </div>
+                                        <p className="shrink-0 font-semibold tabular-nums">
+                                            {fee.amount === 0
+                                                ? t('customer.limits.free')
+                                                : formatAmount(
+                                                      fee.amount,
+                                                      fee.currency
+                                                  )}
+                                        </p>
                                     </Card>
                                 </li>
                             ))}
@@ -118,7 +113,7 @@ function Amount({
 }) {
     return (
         <div>
-            <dt className="text-sm text-muted-foreground">{label}</dt>
+            <dt className="text-sm text-tertiary">{label}</dt>
             <dd className="font-semibold tabular-nums">
                 {value == null
                     ? t('customer.limits.unlimited')

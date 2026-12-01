@@ -34,12 +34,12 @@ function setup(reauthStatus: 'idle' | 'password' = 'idle') {
 }
 
 const warning = () =>
-    screen.findByRole('dialog', { name: 'Oturumun kapanmak üzere' })
+    screen.findByRole('alertdialog', { name: 'Oturumun kapanmak üzere' })
 
 describe('idle logout', () => {
     it('warns before the timeout and signs out when nobody answers', async () => {
         const logout = setup()
-        expect(screen.queryByRole('dialog')).toBeNull()
+        expect(screen.queryByRole('alertdialog')).toBeNull()
 
         await warning()
         expect(logout).not.toHaveBeenCalled()
@@ -58,7 +58,7 @@ describe('idle logout', () => {
         )
 
         await waitFor(() => {
-            expect(screen.queryByRole('dialog')).toBeNull()
+            expect(screen.queryByRole('alertdialog')).toBeNull()
         })
         await new Promise(resolve => setTimeout(resolve, PROMPT_MS))
         expect(logout).not.toHaveBeenCalled()
@@ -80,7 +80,7 @@ describe('idle logout', () => {
 
         await new Promise(resolve => setTimeout(resolve, TIMEOUT_MS + 300))
 
-        expect(screen.queryByRole('dialog')).toBeNull()
+        expect(screen.queryByRole('alertdialog')).toBeNull()
         expect(logout).not.toHaveBeenCalled()
     })
 

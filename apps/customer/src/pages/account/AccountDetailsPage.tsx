@@ -1,6 +1,6 @@
 import { customerAccountGetAccountDetailsOptions } from '@bishy/api'
 import { DescriptionList, PageHeader, StateMessage } from '@bishy/dashboard'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { EmptyState, Skeleton } from '@bishy/ui/kit'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
@@ -30,9 +30,7 @@ export function AccountDetailsPage() {
                     className="h-40 w-full rounded-2xl"
                 />
             ) : data.length === 0 ? (
-                <p className="text-muted-foreground">
-                    {t('customer.accountDetails.empty')}
-                </p>
+                <EmptyState title={t('customer.accountDetails.empty')} />
             ) : (
                 <DescriptionList
                     items={data.map(({ description, title, value }) => ({

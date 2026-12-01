@@ -34,7 +34,7 @@ export const Pagination = ({
     <nav
         aria-label={labels.navigation}
         className={cx(
-            'flex w-full items-center justify-between gap-3 border-t border-secondary pt-4 md:pt-5',
+            'flex w-full items-center justify-between gap-3 border-t border-ui-secondary pt-4 md:pt-5',
             className
         )}>
         <div className="flex flex-1 justify-start">
@@ -59,9 +59,9 @@ export const Pagination = ({
                             aria-current={item === page ? 'page' : undefined}
                             aria-label={labels.page(item)}
                             className={cx(
-                                'flex size-9 cursor-pointer items-center justify-center rounded-lg p-3 text-sm font-medium text-quaternary outline-focus-ring transition duration-100 ease-linear hover:bg-primary_hover hover:text-secondary focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2',
+                                'flex size-9 cursor-pointer items-center justify-center rounded-lg p-3 text-sm font-medium text-quaternary outline-focus-ring transition duration-100 ease-linear hover:bg-primary_hover hover:text-ui-secondary focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2',
                                 item === page &&
-                                    'bg-primary_hover text-secondary'
+                                    'bg-primary_hover text-ui-secondary'
                             )}
                             onClick={() => {
                                 onPageChange(item)

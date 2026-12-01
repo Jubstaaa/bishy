@@ -110,7 +110,9 @@ describe('friends', () => {
             expect(
                 await screen.findByText('Hesap kodun henüz oluşturulmadı')
             ).toBeTruthy()
-            expect(screen.queryByRole('img')).toBeNull()
+            expect(
+                within(screen.getByRole('main')).queryByRole('img')
+            ).toBeNull()
             expect(screen.queryByText(/null/)).toBeNull()
             expect((await axe(document.body)).violations).toEqual([])
         }
@@ -120,7 +122,7 @@ describe('friends', () => {
         app.mock.state.signedIn = true
         app.open('/transfer/1234567890')
 
-        const field = await screen.findByLabelText('Hesap kodu')
+        const field = await screen.findByRole('textbox', { name: 'Hesap kodu' })
         expect((field as HTMLInputElement).value).toBe('1234567890')
     })
 })

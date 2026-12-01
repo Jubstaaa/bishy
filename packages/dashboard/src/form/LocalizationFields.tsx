@@ -1,4 +1,4 @@
-import { Button } from '@bishy/ui/components/button'
+import { Button } from '@bishy/ui/kit'
 import {
     type ArrayPath,
     type Control,
@@ -54,9 +54,9 @@ export function LocalizationFields<T extends FieldValues>({
                 const removable = !language?.required && !row.id
                 return (
                     <fieldset
-                        className="flex flex-col gap-4 rounded-xl border p-4"
+                        className="flex flex-col gap-4 rounded-xl p-4 ring-1 ring-ui-secondary"
                         key={row.fieldKey}>
-                        <legend className="px-1 text-sm font-medium">
+                        <legend className="px-1 text-sm font-semibold text-ui-primary">
                             {language?.label}
                         </legend>
                         {['id', 'status'].map(carried => (
@@ -91,11 +91,12 @@ export function LocalizationFields<T extends FieldValues>({
                         {removable ? (
                             <Button
                                 className="self-start"
+                                color="tertiary"
                                 onClick={() => {
                                     remove(index)
                                 }}
-                                type="button"
-                                variant="ghost">
+                                size="sm"
+                                type="button">
                                 {t('dashboard.localization.remove', {
                                     language: language?.label ?? '',
                                 })}
@@ -108,12 +109,13 @@ export function LocalizationFields<T extends FieldValues>({
                 ({ code, label }) => (
                     <Button
                         className="self-start"
+                        color="secondary"
                         key={code}
                         onClick={() => {
                             append({ languageCode: code, status: 0 } as never)
                         }}
-                        type="button"
-                        variant="outline">
+                        size="sm"
+                        type="button">
                         {t('dashboard.localization.add', { language: label })}
                     </Button>
                 )

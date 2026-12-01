@@ -1,11 +1,6 @@
 import type { ReactNode } from 'react'
 
-import {
-    SidebarGroup,
-    SidebarMenu,
-    SidebarMenuButton,
-    SidebarMenuItem,
-} from '@bishy/ui/components/sidebar'
+import { NavItem as KitNavItem } from '@bishy/ui/kit'
 import { NavLink, useMatch } from 'react-router'
 
 import { t } from '../copy'
@@ -20,12 +15,7 @@ export interface NavItem {
 export type NavVariant = 'bottom' | 'sidebar'
 
 const BOTTOM_LINK =
-    'flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl px-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-primary'
-
-const LABELS: Record<NavVariant, 'bottomNavigation' | 'mainNavigation'> = {
-    bottom: 'bottomNavigation',
-    sidebar: 'mainNavigation',
-}
+    'flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl px-1 text-xs font-medium text-tertiary outline-focus-ring transition-colors hover:text-ui-primary focus-visible:outline-2 aria-[current=page]:text-brand-secondary [&>svg]:size-6'
 
 export function Navigation({
     items,
@@ -62,15 +52,11 @@ export function NavigationLink({
             </li>
         )
     return (
-        <SidebarMenuItem>
-            <SidebarMenuButton asChild isActive={isActive}>
-                <NavLink end={to === '/'} to={to}>
-                    {icon}
-                    <span>{label}</span>
-                    {badge}
-                </NavLink>
-            </SidebarMenuButton>
-        </SidebarMenuItem>
+        <li className="py-px">
+            <KitNavItem badge={badge} current={isActive} href={to} icon={icon}>
+                {label}
+            </KitNavItem>
+        </li>
     )
 }
 
@@ -81,20 +67,13 @@ export function NavigationList({
     children: ReactNode
     variant?: NavVariant
 }) {
-    const label = t(`dashboard.shell.${LABELS[variant]}`)
     if (variant === 'bottom')
         return (
-            <nav aria-label={label}>
+            <nav aria-label={t('dashboard.shell.bottomNavigation')}>
                 <ul className="grid auto-cols-fr grid-flow-col gap-1">
                     {children}
                 </ul>
             </nav>
         )
-    return (
-        <nav aria-label={label}>
-            <SidebarGroup>
-                <SidebarMenu>{children}</SidebarMenu>
-            </SidebarGroup>
-        </nav>
-    )
+    return <ul className="flex flex-col">{children}</ul>
 }

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { Checkbox } from '@bishy/ui/components/checkbox'
-import { Field, FieldError, FieldLabel } from '@bishy/ui/components/field'
+import { Checkbox, HintText } from '@bishy/ui/kit'
 import {
     type Control,
     Controller,
@@ -34,29 +33,31 @@ export function AgreementCheckboxes<T extends FieldValues>({
                     .catch([])
                     .parse(field.value)
                 return (
-                    <Field data-invalid={fieldState.invalid}>
+                    <div className="flex flex-col gap-3">
                         {agreements.map(({ id, label }) => (
-                            <div className="flex items-start gap-2" key={id}>
-                                <Checkbox
-                                    checked={accepted.includes(id)}
-                                    id={`${field.name}-${id}`}
-                                    onCheckedChange={checked => {
-                                        field.onChange(
-                                            checked === true
-                                                ? [...accepted, id]
-                                                : accepted.filter(
-                                                      value => value !== id
-                                                  )
-                                        )
-                                    }}
-                                />
-                                <FieldLabel htmlFor={`${field.name}-${id}`}>
-                                    {label}
-                                </FieldLabel>
-                            </div>
+                            <Checkbox
+                                isInvalid={fieldState.invalid}
+                                isSelected={accepted.includes(id)}
+                                key={id}
+                                label={label}
+                                onChange={checked => {
+                                    field.onChange(
+                                        checked
+                                            ? [...accepted, id]
+                                            : accepted.filter(
+                                                  value => value !== id
+                                              )
+                                    )
+                                }}
+                                value={id}
+                            />
                         ))}
-                        <FieldError>{fieldState.error?.message}</FieldError>
-                    </Field>
+                        {fieldState.error?.message ? (
+                            <HintText isInvalid>
+                                {fieldState.error.message}
+                            </HintText>
+                        ) : null}
+                    </div>
                 )
             }}
         />

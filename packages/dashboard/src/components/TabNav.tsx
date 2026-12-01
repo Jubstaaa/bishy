@@ -18,8 +18,8 @@ export function TabNav({ items, label }: { items: TabItem[]; label: string }) {
                             className={({ isActive }) =>
                                 `inline-block border-b-2 px-3 py-2 text-sm font-medium whitespace-nowrap ${
                                     isActive
-                                        ? 'border-primary text-foreground'
-                                        : 'border-transparent text-muted-foreground hover:text-foreground'
+                                        ? 'border-brand-solid text-ui-primary'
+                                        : 'border-transparent text-tertiary hover:text-ui-primary'
                                 }`
                             }
                             end={end}

@@ -1,6 +1,11 @@
 import type { ResourceProps } from '@refinedev/core'
 
-import { Mail, MessageSquare, PhoneCall, Store } from 'lucide-react'
+import {
+    Mail01,
+    MessageSquare01,
+    PhoneCall01,
+    ShoppingBag02,
+} from '@untitledui/icons'
 
 import { t } from '@/copy'
 import { NewCallRequestBadge, UnresolvedFeedbackBadge } from '@/menuBadges'
@@ -12,7 +17,7 @@ export const supportMenu: ResourceProps[] = [
         list: '/feedbacks',
         meta: {
             badge: UnresolvedFeedbackBadge,
-            icon: <MessageSquare size={ICON_SIZE} />,
+            icon: <MessageSquare01 size={ICON_SIZE} />,
             label: t('backoffice.resources.feedbacks'),
         },
         name: 'feedbacks',
@@ -23,7 +28,7 @@ export const supportMenu: ResourceProps[] = [
         list: '/call-requests',
         meta: {
             badge: NewCallRequestBadge,
-            icon: <PhoneCall size={ICON_SIZE} />,
+            icon: <PhoneCall01 size={ICON_SIZE} />,
             label: t('backoffice.resources.callRequests'),
         },
         name: 'callRequests',
@@ -32,7 +37,7 @@ export const supportMenu: ResourceProps[] = [
     {
         list: '/contacts',
         meta: {
-            icon: <Mail size={ICON_SIZE} />,
+            icon: <Mail01 size={ICON_SIZE} />,
             label: t('backoffice.resources.contacts'),
         },
         name: 'contacts',
@@ -41,7 +46,7 @@ export const supportMenu: ResourceProps[] = [
     {
         list: '/vpos-applies',
         meta: {
-            icon: <Store size={ICON_SIZE} />,
+            icon: <ShoppingBag02 size={ICON_SIZE} />,
             label: t('backoffice.resources.vposApplies'),
         },
         name: 'vposApplies',

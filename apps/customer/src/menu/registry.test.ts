@@ -1,4 +1,4 @@
-import { Send } from 'lucide-react'
+import { Send01 } from '@untitledui/icons'
 import { describe, expect, it } from 'vitest'
 
 import type { MenuContext, MenuEntry } from '@/menu/types'
@@ -8,7 +8,7 @@ import { menuEntries, selectEntries } from '@/menu/registry'
 
 const entry = (id: string, overrides: Partial<MenuEntry> = {}): MenuEntry => ({
     areas: ['home'],
-    icon: Send,
+    icon: Send01,
     id,
     label: id,
     to: `/${id}`,

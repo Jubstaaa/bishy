@@ -1,4 +1,5 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react'
+import { pickDate } from '@bishy/dashboard/testing'
+import { screen, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
@@ -24,20 +25,33 @@ describe('date range filters', () => {
         )
         app.mock.state.signedIn = true
         app.open('/feedbacks')
-        const from = await screen.findByLabelText('Başlangıç tarihi')
+        await screen.findByLabelText('Başlangıç tarihi')
+        const today = new Date()
+        const startDay = new Date(today.getFullYear(), today.getMonth(), 1)
+        const endDay = new Date(today.getFullYear(), today.getMonth(), 28)
 
-        fireEvent.change(from, { target: { value: '2026-06-01' } })
-        fireEvent.change(screen.getByLabelText('Bitiş tarihi'), {
-            target: { value: '2026-06-30' },
-        })
+        pickDate('Başlangıç tarihi', startDay)
+        pickDate('Bitiş tarihi', endDay)
 
         await waitFor(() => {
             const last = queries.at(-1)
             expect(last?.get('StartCreateDate')).toBe(
-                new Date('2026-06-01T00:00:00.000').toISOString()
+                new Date(
+                    startDay.getFullYear(),
+                    startDay.getMonth(),
+                    1
+                ).toISOString()
             )
             expect(last?.get('EndCreateDate')).toBe(
-                new Date('2026-06-30T23:59:59.999').toISOString()
+                new Date(
+                    endDay.getFullYear(),
+                    endDay.getMonth(),
+                    28,
+                    23,
+                    59,
+                    59,
+                    999
+                ).toISOString()
             )
         })
         expect((await axe(document.body)).violations).toEqual([])

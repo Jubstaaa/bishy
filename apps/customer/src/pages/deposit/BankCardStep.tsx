@@ -1,8 +1,7 @@
 import { customerTransferCreateFiatDepositMutation } from '@bishy/api'
 import { ConfirmDialog, LinkButton, StateMessage } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Button } from '@bishy/ui/components/button'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Alert, Skeleton } from '@bishy/ui/kit'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 
@@ -12,6 +11,7 @@ import { useAccounts } from '@/accounts'
 import { bankCardsQuery } from '@/bankInstruments'
 import { maskedNumber } from '@/cards'
 import { t } from '@/copy'
+import { ChoiceButton } from '@/money/ChoiceButton'
 
 export function BankCardStep({
     onStarted,
@@ -71,7 +71,7 @@ export function BankCardStep({
     }
     return (
         <div className="flex flex-col gap-3">
-            <h2 className="text-sm font-medium">
+            <h2 className="text-sm font-medium text-ui-primary">
                 {t('customer.deposit.card.choose')}
             </h2>
             <ul className="flex flex-col gap-3">
@@ -88,20 +88,20 @@ export function BankCardStep({
                                 start(card)
                             }}
                             title={t('customer.deposit.card.warning.title')}>
-                            <Button
-                                className="h-auto w-full flex-col items-start gap-1 p-4 text-left"
-                                disabled={!defaultAccount || create.isPending}
-                                variant="outline">
-                                <span className="font-medium">{card.name}</span>
-                                <span className="text-sm text-muted-foreground">
+                            <ChoiceButton
+                                disabled={!defaultAccount || create.isPending}>
+                                <span className="font-medium text-ui-primary">
+                                    {card.name}
+                                </span>
+                                <span className="text-sm text-tertiary">
                                     {maskedNumber(card.lastFour)}
                                 </span>
-                            </Button>
+                            </ChoiceButton>
                         </ConfirmDialog>
                     </li>
                 ))}
             </ul>
-            {error ? <p role="alert">{error}</p> : null}
+            {error ? <Alert tone="error">{error}</Alert> : null}
             <AddCardLink />
         </div>
     )

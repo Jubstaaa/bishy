@@ -1,3 +1,4 @@
+import optimizeLocales from '@react-aria/optimize-locales-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type UserConfigFnObject } from 'vite'
@@ -9,10 +10,7 @@ const chunkGroups = [
     ['vendor-router', /node_modules[\\/](react-router|@refinedev)[\\/]/],
     ['vendor-data', /node_modules[\\/](@tanstack|zod)[\\/]/],
     ['vendor-forms', /node_modules[\\/](react-hook-form|@hookform)[\\/]/],
-    [
-        'vendor-ui',
-        /node_modules[\\/](@radix-ui|radix-ui|lucide-react|sonner|react-aria[^\\/]*|@react-aria|@react-stately|@internationalized)[\\/]/,
-    ],
+    ['vendor-ui', /node_modules[\\/](sonner)[\\/]/],
 ] as const
 
 export function dashboardViteConfig({
@@ -38,7 +36,15 @@ export function dashboardViteConfig({
                     },
                 },
             },
-            plugins: [react(), tailwindcss(), securityHeaders(apiUrl)],
+            plugins: [
+                react(),
+                tailwindcss(),
+                {
+                    ...optimizeLocales.vite({ locales: ['tr-TR'] }),
+                    enforce: 'pre',
+                },
+                securityHeaders(apiUrl),
+            ],
             resolve: { tsconfigPaths: true },
             server: { port },
         }

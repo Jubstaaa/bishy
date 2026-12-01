@@ -1,5 +1,5 @@
 import { formatAmount, StateMessage } from '@bishy/dashboard'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Skeleton } from '@bishy/ui/kit'
 
 import { useAccounts } from '@/accounts'
 import { t } from '@/copy'
@@ -22,7 +22,7 @@ export function BalanceCard() {
     return (
         <section
             aria-label={t('customer.home.balance')}
-            className="flex flex-col gap-4 rounded-3xl bg-hero p-6 text-white ring-1 ring-foreground/10">
+            className="flex flex-col gap-4 rounded-3xl bg-hero p-6 text-white ring-1 ring-ui-secondary">
             <div>
                 <p className="text-sm">{t('customer.home.balance')}</p>
                 <p className="mt-1 text-4xl font-semibold tabular-nums">

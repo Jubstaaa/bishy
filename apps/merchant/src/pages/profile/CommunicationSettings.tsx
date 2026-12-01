@@ -19,7 +19,7 @@ export function CommunicationSettings() {
             <h2 className="text-lg font-semibold" id="communication-title">
                 {t('merchant.profile.communication.title')}
             </h2>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-tertiary">
                 {t('merchant.profile.communication.description')}
             </p>
             {data ? (

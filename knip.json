@@ -24,9 +24,6 @@
                 "eslint-plugin-react-refresh"
             ]
         },
-        "packages/ui": {
-            "includeEntryExports": false
-        },
         "apps/backoffice": {
             "entry": ["scripts/*.ts"],
             "ignoreDependencies": [

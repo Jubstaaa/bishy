@@ -1,7 +1,6 @@
 import type { IScannerError } from '@yudiel/react-qr-scanner'
 
-import { Field, FieldLabel } from '@bishy/ui/components/field'
-import { Input } from '@bishy/ui/components/input'
+import { FileUploadDropZone } from '@bishy/ui/kit'
 import { Scanner } from '@yudiel/react-qr-scanner'
 import { BarcodeDetector, prepareZXingModule } from 'barcode-detector/ponyfill'
 import { useState } from 'react'
@@ -59,20 +58,17 @@ export function QrScanner({
                     sound={false}
                 />
             )}
-            <Field>
-                <FieldLabel htmlFor="qr-image">
-                    {t('customer.qr.image.label')}
-                </FieldLabel>
-                <Input
-                    accept="image/*"
-                    id="qr-image"
-                    onChange={event => {
-                        const file = event.target.files?.[0]
-                        if (file) void readImage(file)
-                    }}
-                    type="file"
-                />
-            </Field>
+            <FileUploadDropZone
+                accept="image/*"
+                allowsMultiple={false}
+                browseLabel={t('dashboard.kit.uploadBrowse')}
+                dropLabel={t('dashboard.kit.uploadDrop')}
+                hint={t('customer.qr.image.hint')}
+                inputLabel={t('customer.qr.image.label')}
+                onDropFiles={([file]) => {
+                    if (file) void readImage(file)
+                }}
+            />
             {imageProblem ? (
                 <p role="alert">{t('customer.qr.image.notFound')}</p>
             ) : null}

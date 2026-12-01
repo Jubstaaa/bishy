@@ -16,7 +16,7 @@ export const Toaster = ({ label, theme }: ToasterProps): ReactElement => (
         toastOptions={{
             classNames: {
                 description: '!text-tertiary',
-                toast: '!rounded-lg !bg-primary !text-primary !ring-1 !ring-secondary !border-0 !shadow-lg !font-body',
+                toast: '!rounded-lg !bg-ui-primary !text-ui-primary !ring-1 !ring-ui-secondary !border-0 !shadow-lg !font-body',
             },
         }}
     />

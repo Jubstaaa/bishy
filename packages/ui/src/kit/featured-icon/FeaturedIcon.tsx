@@ -69,7 +69,7 @@ const styles = sortCx({
     },
 
     'modern': {
-        base: 'bg-primary shadow-xs-skeuomorphic ring-1 ring-primary ring-inset',
+        base: 'bg-ui-primary shadow-xs-skeuomorphic ring-1 ring-ui-primary ring-inset',
         colors: {
             brand: 'text-fg-brand-primary',
             error: 'text-fg-error-primary',
@@ -93,7 +93,7 @@ const styles = sortCx({
         colors: {
             brand: '',
             error: '',
-            gray: 'text-fg-secondary ring-primary',
+            gray: 'text-fg-secondary ring-ui-primary',
             success: '',
             warning: '',
         },

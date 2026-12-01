@@ -105,7 +105,8 @@ function ApproveStart({
                                 type: 'error',
                             })
                         })
-                }}>
+                }}
+                size="lg">
                 {t('customer.requests.approve.start')}
             </PendingButton>
         </div>

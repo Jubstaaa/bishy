@@ -1,8 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { Button } from '@bishy/ui/components/button'
-import { Field, FieldLabel } from '@bishy/ui/components/field'
-import { Input } from '@bishy/ui/components/input'
+import { Button, Input } from '@bishy/ui/kit'
 import {
     type Control,
     type FieldPath,
@@ -30,9 +28,10 @@ export function ColorListFormField<T extends FieldValues>(props: ListProps<T>) {
             renderItem={(value, onChange, itemLabel) => (
                 <Input
                     aria-label={itemLabel}
-                    className="w-16 p-1"
-                    onChange={event => {
-                        onChange(withCssColor(value, event.target.value))
+                    className="w-20"
+                    inputClassName="h-10 p-1"
+                    onChange={text => {
+                        onChange(withCssColor(value, text))
                     }}
                     type="color"
                     value={cssColorOf(value)}
@@ -54,11 +53,11 @@ export function NumberListFormField<T extends FieldValues>(
                     aria-label={itemLabel}
                     className="w-28"
                     inputMode="numeric"
-                    onChange={event => {
-                        onChange(Number(event.target.value))
+                    onChange={text => {
+                        onChange(Number(text))
                     }}
                     type="number"
-                    value={value}
+                    value={String(value)}
                 />
             )}
         />
@@ -85,8 +84,10 @@ function ListFormField<T extends FieldValues>({
         field.onChange(next)
     }
     return (
-        <Field>
-            <FieldLabel>{label}</FieldLabel>
+        <fieldset className="flex flex-col gap-2">
+            <legend className="mb-1 text-sm font-medium text-ui-secondary">
+                {label}
+            </legend>
             <ul className="flex flex-col gap-2">
                 {items.map((value, index) => {
                     const itemLabel = `${label} ${String(index + 1)}`
@@ -105,11 +106,11 @@ function ListFormField<T extends FieldValues>({
                             )}
                             <Button
                                 aria-label={`${itemLabel}: ${t('dashboard.list.remove')}`}
+                                color="tertiary"
                                 onClick={() => {
                                     set(items.filter((_, at) => at !== index))
                                 }}
-                                type="button"
-                                variant="ghost">
+                                type="button">
                                 {t('dashboard.list.remove')}
                             </Button>
                         </li>
@@ -118,13 +119,13 @@ function ListFormField<T extends FieldValues>({
             </ul>
             <Button
                 className="self-start"
+                color="secondary"
                 onClick={() => {
                     set([...items, initial])
                 }}
-                type="button"
-                variant="outline">
+                type="button">
                 {t('dashboard.list.add')}
             </Button>
-        </Field>
+        </fieldset>
     )
 }

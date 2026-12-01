@@ -1,13 +1,6 @@
 import type { ReactNode } from 'react'
 
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
-} from '@bishy/ui/components/card'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Card, Skeleton } from '@bishy/ui/kit'
 
 import type { ChartDatum, ChartSource } from './chartData'
 
@@ -33,14 +26,8 @@ export function ChartCard({
     title,
 }: ChartCardProps) {
     return (
-        <Card className="h-full [--card-spacing:--spacing(5)]">
-            <CardHeader>
-                <CardTitle>{title}</CardTitle>
-                {description ? (
-                    <CardDescription>{description}</CardDescription>
-                ) : null}
-            </CardHeader>
-            <CardContent aria-busy={!data && !isError}>
+        <Card className="h-full" description={description} title={title}>
+            <div aria-busy={!data && !isError}>
                 {isError ? (
                     <StateMessage error={error} isError onRetry={onRetry} />
                 ) : !data ? (
@@ -66,7 +53,7 @@ export function ChartCard({
                         </ul>
                     </>
                 )}
-            </CardContent>
+            </div>
         </Card>
     )
 }

@@ -1,6 +1,11 @@
 import type { ResourceProps } from '@refinedev/core'
 
-import { CreditCard, Gift, LayoutDashboard, Users } from 'lucide-react'
+import {
+    BarChartSquare02,
+    CreditCard01,
+    Gift01,
+    Users01,
+} from '@untitledui/icons'
 
 import { t } from '@/copy'
 import { ICON_SIZE } from '@/menuGroups/iconSize'
@@ -9,7 +14,7 @@ export const coreMenu: ResourceProps[] = [
     {
         list: '/',
         meta: {
-            icon: <LayoutDashboard size={ICON_SIZE} />,
+            icon: <BarChartSquare02 size={ICON_SIZE} />,
             label: t('backoffice.resources.dashboard'),
         },
         name: 'dashboard',
@@ -23,7 +28,7 @@ export const coreMenu: ResourceProps[] = [
         edit: '/customers/edit/:id',
         list: '/customers',
         meta: {
-            icon: <Users size={ICON_SIZE} />,
+            icon: <Users01 size={ICON_SIZE} />,
             label: t('backoffice.resources.customers'),
         },
         name: 'customers',
@@ -32,7 +37,7 @@ export const coreMenu: ResourceProps[] = [
     {
         list: '/accounts',
         meta: {
-            icon: <CreditCard size={ICON_SIZE} />,
+            icon: <CreditCard01 size={ICON_SIZE} />,
             label: t('backoffice.resources.accounts'),
         },
         name: 'accounts',
@@ -43,7 +48,7 @@ export const coreMenu: ResourceProps[] = [
         edit: '/reference-codes/edit/:id',
         list: '/reference-codes',
         meta: {
-            icon: <Gift size={ICON_SIZE} />,
+            icon: <Gift01 size={ICON_SIZE} />,
             label: t('backoffice.resources.referenceCodes'),
         },
         name: 'referenceCodes',

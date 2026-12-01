@@ -4,15 +4,7 @@ import {
 } from '@bishy/api'
 import { notify } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
-} from '@bishy/ui/components/card'
-import { Field, FieldLabel } from '@bishy/ui/components/field'
-import { Switch } from '@bishy/ui/components/switch'
+import { Card, Toggle } from '@bishy/ui/kit'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { t } from '@/copy'
@@ -40,40 +32,27 @@ export function CommunicationSettings() {
         },
     })
     return (
-        <Card>
-            <CardHeader>
-                <CardTitle>{t('customer.communication.title')}</CardTitle>
-                <CardDescription>
-                    {t('customer.communication.description')}
-                </CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-4">
-                {isError ? (
-                    <p role="alert">{t('customer.communication.error')}</p>
-                ) : (
-                    CHANNELS.map(channel => (
-                        <Field key={channel} orientation="horizontal">
-                            <Switch
-                                checked={data?.[channel] ?? false}
-                                disabled={!data || update.isPending}
-                                id={`communication-${channel}`}
-                                onCheckedChange={checked => {
-                                    if (data)
-                                        update.mutate({
-                                            body: {
-                                                ...data,
-                                                [channel]: checked,
-                                            },
-                                        })
-                                }}
-                            />
-                            <FieldLabel htmlFor={`communication-${channel}`}>
-                                {t(`customer.communication.${channel}`)}
-                            </FieldLabel>
-                        </Field>
-                    ))
-                )}
-            </CardContent>
+        <Card
+            description={t('customer.communication.description')}
+            title={t('customer.communication.title')}>
+            {isError ? (
+                <p role="alert">{t('customer.communication.error')}</p>
+            ) : (
+                CHANNELS.map(channel => (
+                    <Toggle
+                        isDisabled={!data || update.isPending}
+                        isSelected={data?.[channel] ?? false}
+                        key={channel}
+                        label={t(`customer.communication.${channel}`)}
+                        onChange={checked => {
+                            if (data)
+                                update.mutate({
+                                    body: { ...data, [channel]: checked },
+                                })
+                        }}
+                    />
+                ))
+            )}
         </Card>
     )
 }

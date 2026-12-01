@@ -36,7 +36,7 @@ const TextAreaBase = ({
             {...props}
             className={state =>
                 cx(
-                    'w-full scroll-py-3 rounded-lg bg-primary text-primary shadow-xs ring-1 ring-primary transition duration-100 ease-linear ring-inset placeholder:text-placeholder autofill:rounded-lg autofill:text-primary focus:outline-hidden',
+                    'w-full scroll-py-3 rounded-lg bg-ui-primary text-ui-primary shadow-xs ring-1 ring-ui-primary transition duration-100 ease-linear ring-inset placeholder:text-placeholder autofill:rounded-lg autofill:text-ui-primary focus:outline-hidden',
 
                     size === 'sm' && 'p-3 text-sm',
                     size === 'md' && 'px-3.5 py-3 text-md',

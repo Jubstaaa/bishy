@@ -63,7 +63,7 @@ export const dashboard = {
         stay: 'Oturumu sürdür',
         title: 'Oturumun kapanmak üzere',
     },
-    image: { none: '-', remove: 'Görseli kaldır' },
+    image: { hint: 'PNG, JPG veya WebP', none: '-', remove: 'Görseli kaldır' },
     kit: {
         agreements: 'Devam edebilmek için bütün anlaşmaları kabul etmelisin.',
         amount: {
@@ -73,8 +73,12 @@ export const dashboard = {
             zero: 'Tutar sıfırdan yüksek olmalıdır.',
         },
         cardNumber: { invalid: 'Geçerli bir kart numarası gir.' },
+        close: 'Kapat',
+        datePlaceholder: 'Tarih seçin',
         error: 'Bir şeyler yanlış gitti.',
         iban: { invalid: 'Geçerli bir IBAN gir.' },
+        loading: 'Yükleniyor',
+        notifications: 'Bildirimler',
         otp: {
             expired:
                 'Doğrulama kodunun süresi doldu. Lütfen yeni bir kod iste.',
@@ -84,9 +88,21 @@ export const dashboard = {
             resendIn: 'Tekrar gönder ({seconds} sn)',
             verify: 'Doğrula',
         },
+        passwordHide: 'Şifreyi gizle',
+        passwordShow: 'Şifreyi göster',
         phone: { invalid: 'Geçerli bir telefon numarası gir.' },
         tckn: { invalid: 'Geçerli bir T.C. kimlik numarası gir.' },
+        uploadBrowse: 'Yüklemek için tıklayın',
+        uploadDrop: 'veya sürükleyip bırakın',
         wizard: { label: 'Adımlar', step: '{current}. adım, toplam {total}' },
+    },
+    legal: {
+        companyName: 'Bishy Yazılım Ticaret ve Sanayi Ltd.',
+        kvkk: 'KVKK Aydınlatma Metni',
+        navigation: 'Yasal bağlantılar',
+        privacy: 'Gizlilik Sözleşmesi',
+        rights: 'Tüm hakları saklıdır.',
+        terms: 'Hizmet ve Kullanım Sözleşmesi',
     },
     list: { add: 'Ekle', remove: 'Kaldır' },
     localization: {
@@ -218,6 +234,7 @@ export const dashboard = {
         errorHint: 'Bağlantını kontrol edip tekrar dene.',
         filters: 'Filtreler',
         next: 'Sonraki',
+        page: 'Sayfa {page}',
         pageOf: 'Sayfa {page} / {count}',
         pagination: 'Sayfalama',
         previous: 'Önceki',

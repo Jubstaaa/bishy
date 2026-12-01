@@ -1,9 +1,7 @@
 import { formatAmount } from '@bishy/dashboard'
 import { UserFacingError } from '@bishy/dashboard/kit'
-import { Button } from '@bishy/ui/components/button'
-import { Checkbox } from '@bishy/ui/components/checkbox'
-import { Field, FieldLabel } from '@bishy/ui/components/field'
-import { useId, useState } from 'react'
+import { Button, Checkbox } from '@bishy/ui/kit'
+import { useState } from 'react'
 
 import type {
     MetalCreated,
@@ -28,7 +26,6 @@ export function MetalFlow({
     const [isFiatAmount, setFiatAmount] = useState(true)
     const [agreed, setAgreed] = useState(false)
     const [quote, setQuote] = useState<MetalCreated | MetalQuote>()
-    const agreementId = useId()
     return (
         <MoneyFlow
             cancel={operations.cancel}
@@ -46,7 +43,7 @@ export function MetalFlow({
             renderAmountExtra={() => (
                 <div className="flex flex-col gap-2">
                     {quote ? (
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-tertiary">
                             {t('customer.metals.rate')}:{' '}
                             {formatAmount(quote.fixedPrice, quote.currency)} ·{' '}
                             {t('customer.metals.rateFixed')}
@@ -63,16 +60,16 @@ export function MetalFlow({
                               ].map(([fiat, code]) => (
                                   <Button
                                       aria-pressed={isFiatAmount === fiat}
+                                      color={
+                                          isFiatAmount === fiat
+                                              ? 'primary'
+                                              : 'secondary'
+                                      }
                                       key={String(fiat)}
                                       onClick={() => {
                                           setFiatAmount(fiat as boolean)
                                       }}
-                                      type="button"
-                                      variant={
-                                          isFiatAmount === fiat
-                                              ? 'default'
-                                              : 'outline'
-                                      }>
+                                      type="button">
                                       {code as string}
                                   </Button>
                               ))
@@ -84,7 +81,6 @@ export function MetalFlow({
                 'preciousMetalAmount' in (quote ?? {}) ? (
                     <MetalSummary
                         agreed={agreed}
-                        agreementId={agreementId}
                         onAgree={setAgreed}
                         quote={quote as MetalQuote}
                         side={side}
@@ -118,13 +114,11 @@ export function MetalFlow({
 
 function MetalSummary({
     agreed,
-    agreementId,
     onAgree,
     quote,
     side,
 }: {
     agreed: boolean
-    agreementId: string
     onAgree: (agreed: boolean) => void
     quote: MetalQuote
     side: MetalSide
@@ -132,15 +126,19 @@ function MetalSummary({
     return (
         <div className="flex flex-col gap-3">
             <dl className="grid grid-cols-2 gap-2 text-sm">
-                <dt>{t('customer.metals.metalAmount')}</dt>
-                <dd>
+                <dt className="text-tertiary">
+                    {t('customer.metals.metalAmount')}
+                </dt>
+                <dd className="text-ui-primary">
                     {formatAmount(
                         quote.preciousMetalAmount,
                         quote.preciousMetalCurrency
                     )}
                 </dd>
-                <dt>{t('customer.metals.rate')}</dt>
-                <dd>{formatAmount(quote.fixedPrice, quote.currency)}</dd>
+                <dt className="text-tertiary">{t('customer.metals.rate')}</dt>
+                <dd className="text-ui-primary">
+                    {formatAmount(quote.fixedPrice, quote.currency)}
+                </dd>
                 {quote.point > 0 ? (
                     <>
                         <dt>{t('customer.metals.point')}</dt>
@@ -149,26 +147,23 @@ function MetalSummary({
                 ) : null}
             </dl>
             {side === 'buy' ? (
-                <Field orientation="horizontal">
-                    <Checkbox
-                        checked={agreed}
-                        id={agreementId}
-                        onCheckedChange={checked => {
-                            onAgree(checked === true)
-                        }}
-                    />
-                    <FieldLabel htmlFor={agreementId}>
-                        <a
-                            className="underline"
-                            href={AGREEMENT_URL}
-                            rel="noreferrer"
-                            target="_blank">
-                            {t('customer.metals.agreementLink')}
-                        </a>
-                        {' · '}
-                        {t('customer.metals.agreement')}
-                    </FieldLabel>
-                </Field>
+                <Checkbox
+                    isSelected={agreed}
+                    label={
+                        <>
+                            <a
+                                className="underline"
+                                href={AGREEMENT_URL}
+                                rel="noreferrer"
+                                target="_blank">
+                                {t('customer.metals.agreementLink')}
+                            </a>
+                            {' · '}
+                            {t('customer.metals.agreement')}
+                        </>
+                    }
+                    onChange={onAgree}
+                />
             ) : null}
         </div>
     )

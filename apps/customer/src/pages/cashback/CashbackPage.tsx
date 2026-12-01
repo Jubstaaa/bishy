@@ -7,8 +7,7 @@ import {
     PageHeader,
     StateMessage,
 } from '@bishy/dashboard'
-import { Card, CardContent } from '@bishy/ui/components/card'
-import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Card, Skeleton } from '@bishy/ui/kit'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
 
@@ -66,45 +65,43 @@ function Campaign({
     campaign: CustomerGetCashbacksForCustomerViewModel
 }) {
     return (
-        <Card>
-            <CardContent className="flex flex-col gap-2">
-                <div className="flex items-baseline justify-between gap-3">
-                    <h2 className="text-lg font-semibold">
-                        <Link
-                            className="rounded outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                            to={`/cashback/${campaign.id}`}>
-                            {campaign.title}
-                        </Link>
-                    </h2>
-                    <p className="shrink-0 font-semibold text-success tabular-nums">
-                        {discountLabel(campaign)}
-                    </p>
-                </div>
-                <p>{campaign.description}</p>
-                <p className="text-sm text-muted-foreground">
-                    {campaign.maxDiscountAmount
-                        ? `${t('customer.cashback.maxDiscount', {
-                              amount: formatAmount(
-                                  campaign.maxDiscountAmount,
-                                  campaign.currency
-                              ),
-                          })} · `
-                        : ''}
-                    {campaign.endDate
-                        ? t('customer.cashback.until', {
-                              date: formatDateTime(campaign.endDate),
-                          })
-                        : t('customer.cashback.ongoing')}
+        <Card className="gap-2">
+            <div className="flex items-baseline justify-between gap-3">
+                <h2 className="text-lg font-semibold">
+                    <Link
+                        className="rounded text-ui-primary outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2"
+                        to={`/cashback/${campaign.id}`}>
+                        {campaign.title}
+                    </Link>
+                </h2>
+                <p className="shrink-0 font-semibold text-success-primary tabular-nums">
+                    {discountLabel(campaign)}
                 </p>
-                <details>
-                    <summary className="cursor-pointer text-sm font-medium text-primary">
-                        {t('customer.cashback.terms')}
-                    </summary>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                        {campaign.termsOfUse}
-                    </p>
-                </details>
-            </CardContent>
+            </div>
+            <p>{campaign.description}</p>
+            <p className="text-sm text-tertiary">
+                {campaign.maxDiscountAmount
+                    ? `${t('customer.cashback.maxDiscount', {
+                          amount: formatAmount(
+                              campaign.maxDiscountAmount,
+                              campaign.currency
+                          ),
+                      })} · `
+                    : ''}
+                {campaign.endDate
+                    ? t('customer.cashback.until', {
+                          date: formatDateTime(campaign.endDate),
+                      })
+                    : t('customer.cashback.ongoing')}
+            </p>
+            <details>
+                <summary className="cursor-pointer text-sm font-medium text-brand-secondary">
+                    {t('customer.cashback.terms')}
+                </summary>
+                <p className="mt-2 text-sm text-tertiary">
+                    {campaign.termsOfUse}
+                </p>
+            </details>
         </Card>
     )
 }

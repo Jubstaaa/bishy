@@ -18,7 +18,6 @@ import { HintText } from '../input/HintText'
 import { Label } from '../input/Label'
 import { cx } from '../utils/cx'
 import { isReactComponent } from '../utils/isReactComponent'
-import { ComboBox } from './Combobox'
 import { Popover } from './Popover'
 import { SelectItem } from './SelectItem'
 import {
@@ -73,7 +72,7 @@ const SelectValue = ({
     return (
         <AriaButton
             className={cx(
-                'relative flex w-full cursor-pointer items-center rounded-lg bg-primary shadow-xs ring-1 ring-primary outline-hidden transition duration-100 ease-linear ring-inset',
+                'relative flex w-full cursor-pointer items-center rounded-lg bg-ui-primary shadow-xs ring-1 ring-ui-primary outline-hidden transition duration-100 ease-linear ring-inset',
                 (isFocused || isOpen) && 'ring-2 ring-brand',
                 isDisabled && 'cursor-not-allowed opacity-50',
                 isInvalid && 'ring-error_subtle',
@@ -113,7 +112,7 @@ const SelectValue = ({
                                     )}>
                                     <p
                                         className={cx(
-                                            'truncate font-medium text-primary',
+                                            'truncate font-medium text-ui-primary',
                                             sizes[size].text
                                         )}>
                                         {selectedItem.label}
@@ -224,10 +223,8 @@ const Select = ({
 }
 
 const _Select = Select as typeof Select & {
-    ComboBox: typeof ComboBox
     Item: typeof SelectItem
 }
-_Select.ComboBox = ComboBox
 _Select.Item = SelectItem
 
 export { _Select as Select }

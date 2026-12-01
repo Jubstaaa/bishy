@@ -1,6 +1,4 @@
-import { Button } from '@bishy/ui/components/button'
-import { Field, FieldLabel } from '@bishy/ui/components/field'
-import { Input } from '@bishy/ui/components/input'
+import { Button, FileUploadDropZone } from '@bishy/ui/kit'
 import { useEffect } from 'react'
 import {
     type Control,
@@ -12,6 +10,7 @@ import { z } from 'zod'
 
 import { imageUrlOf } from '../components/imageUrl'
 import { t } from '../copy'
+import { uploadLabels } from '../kitLabels'
 
 const DATA_URL_PREFIX = /^data:[^,]*,/u
 
@@ -41,48 +40,51 @@ export function ImageFormField<T extends FieldValues>({
           ? `data:image/*;base64,${value}`
           : undefined
     return (
-        <Field>
-            <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
+        <div className="flex flex-col gap-1.5">
+            <span className="text-sm font-medium text-ui-secondary">
+                {label}
+            </span>
             {preview ? (
                 <img
                     alt=""
-                    className="size-24 rounded-md bg-muted object-contain"
+                    className="size-24 rounded-md bg-ui-secondary object-contain"
                     height={96}
                     src={preview}
                     width={96}
                 />
             ) : null}
-            <div className="flex items-center gap-2">
-                <Input
-                    accept="image/*"
-                    id={field.name}
-                    onChange={event => {
-                        const file = event.target.files?.[0]
-                        if (!file) return
-                        const reader = new FileReader()
-                        reader.addEventListener('load', () => {
-                            onChange(
-                                textSchema
-                                    .catch('')
-                                    .parse(reader.result)
-                                    .replace(DATA_URL_PREFIX, '')
-                            )
-                        })
-                        reader.readAsDataURL(file)
+            <FileUploadDropZone
+                {...uploadLabels}
+                accept="image/*"
+                allowsMultiple={false}
+                hint={t('dashboard.image.hint')}
+                inputLabel={label}
+                onDropFiles={files => {
+                    const file = files[0]
+                    if (!file) return
+                    const reader = new FileReader()
+                    reader.addEventListener('load', () => {
+                        onChange(
+                            textSchema
+                                .catch('')
+                                .parse(reader.result)
+                                .replace(DATA_URL_PREFIX, '')
+                        )
+                    })
+                    reader.readAsDataURL(file)
+                }}
+            />
+            {value ? (
+                <Button
+                    color="tertiary"
+                    onClick={() => {
+                        onChange('')
                     }}
-                    type="file"
-                />
-                {value ? (
-                    <Button
-                        onClick={() => {
-                            onChange('')
-                        }}
-                        type="button"
-                        variant="ghost">
-                        {t('dashboard.image.remove')}
-                    </Button>
-                ) : null}
-            </div>
-        </Field>
+                    size="sm"
+                    type="button">
+                    {t('dashboard.image.remove')}
+                </Button>
+            ) : null}
+        </div>
     )
 }

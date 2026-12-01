@@ -13,7 +13,7 @@ describe('notification templates', () => {
         app.mock.state.signedIn = true
         app.open('/notification-templates')
         expect(await screen.findByText('Para yatırıldı')).toBeTruthy()
-        expect(screen.getByText('İşlem')).toBeTruthy()
+        expect(screen.getByRole('gridcell', { name: 'İşlem' })).toBeTruthy()
         expect((await axe(document.body)).violations).toEqual([])
     })
 
@@ -34,7 +34,7 @@ describe('notification templates', () => {
         app.open('/notification-templates/create')
 
         await userEvent.click(
-            await screen.findByRole('combobox', { name: 'Şablon ayarı' })
+            await screen.findByRole('button', { name: /Şablon ayarı/ })
         )
         await userEvent.click(
             await screen.findByRole('option', { name: 'İşlem bildirimleri' })

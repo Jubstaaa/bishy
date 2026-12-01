@@ -23,6 +23,18 @@ describe('MetricCard', () => {
         expect(screen.getByText('geçen aya göre')).toBeTruthy()
     })
 
+    it('renders an icon next to the label', () => {
+        render(
+            <MetricCard
+                icon={<svg data-testid="icon" />}
+                label="Ciro"
+                value="1"
+            />
+        )
+
+        expect(screen.getByTestId('icon')).toBeTruthy()
+    })
+
     it('has no axe violations in either direction', async () => {
         const { container } = render(
             <>

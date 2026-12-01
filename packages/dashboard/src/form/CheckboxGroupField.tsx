@@ -1,5 +1,4 @@
-import { Checkbox } from '@bishy/ui/components/checkbox'
-import { Field, FieldLabel } from '@bishy/ui/components/field'
+import { Checkbox } from '@bishy/ui/kit'
 import {
     type Control,
     Controller,
@@ -36,7 +35,7 @@ export function CheckboxGroupFormField<T extends FieldValues>({
                 const selected = selectionSchema.catch([]).parse(field.value)
                 return (
                     <fieldset className="flex flex-col gap-4">
-                        <legend className="mb-2 text-sm font-medium">
+                        <legend className="mb-2 text-sm font-medium text-ui-secondary">
                             {label}
                         </legend>
                         {groups.map(group => (
@@ -45,40 +44,29 @@ export function CheckboxGroupFormField<T extends FieldValues>({
                                 className="flex flex-col gap-2"
                                 key={group.label}
                                 role="group">
-                                <p className="text-sm text-muted-foreground">
+                                <p className="text-sm text-tertiary">
                                     {group.label}
                                 </p>
                                 {group.options.map(option => {
                                     const value = String(option.value)
-                                    const id = `${field.name}-${value}`
                                     return (
-                                        <Field
+                                        <Checkbox
+                                            isSelected={selected.includes(
+                                                value
+                                            )}
                                             key={value}
-                                            orientation="horizontal">
-                                            <Checkbox
-                                                checked={selected.includes(
-                                                    value
-                                                )}
-                                                id={id}
-                                                onCheckedChange={checked => {
-                                                    field.onChange(
-                                                        checked === true
-                                                            ? [
-                                                                  ...selected,
-                                                                  value,
-                                                              ]
-                                                            : selected.filter(
-                                                                  item =>
-                                                                      item !==
-                                                                      value
-                                                              )
-                                                    )
-                                                }}
-                                            />
-                                            <FieldLabel htmlFor={id}>
-                                                {option.label}
-                                            </FieldLabel>
-                                        </Field>
+                                            label={option.label}
+                                            onChange={checked => {
+                                                field.onChange(
+                                                    checked
+                                                        ? [...selected, value]
+                                                        : selected.filter(
+                                                              item =>
+                                                                  item !== value
+                                                          )
+                                                )
+                                            }}
+                                        />
                                     )
                                 })}
                             </div>

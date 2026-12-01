@@ -4,7 +4,7 @@ import {
 } from '@bishy/api'
 import { ConfirmDialog, LinkButton, notify } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Button } from '@bishy/ui/components/button'
+import { Button } from '@bishy/ui/kit'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { t } from '@/copy'
@@ -30,10 +30,10 @@ export function BlockRow({
     })
     const name = `${block.name} ${block.surname}`
     return (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-surface p-4 ring-1 ring-foreground/10">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-ui-primary p-4 ring-1 ring-ui-secondary">
             <div className="min-w-0">
                 <p className="truncate font-medium">{name}</p>
-                <p className="truncate text-sm text-muted-foreground">
+                <p className="truncate text-sm text-tertiary">
                     {block.actions.map(action => action.name).join(', ')}
                 </p>
             </div>
@@ -52,7 +52,7 @@ export function BlockRow({
                     title={t('customer.blocked.unblock')}>
                     <Button
                         aria-label={`${name} ${t('customer.blocked.unblock')}`}
-                        variant="outline">
+                        color="secondary">
                         {t('customer.blocked.unblock')}
                     </Button>
                 </ConfirmDialog>

@@ -1,6 +1,5 @@
-import { Alert, AlertDescription } from '@bishy/ui/components/alert'
+import { Alert } from '@bishy/ui/kit'
 import { onlineManager } from '@tanstack/react-query'
-import { WifiOff } from 'lucide-react'
 import { useSyncExternalStore } from 'react'
 
 import { t } from '../copy'
@@ -12,9 +11,8 @@ export function OfflineBanner() {
     )
     if (online) return null
     return (
-        <Alert className="rounded-none" role="status">
-            <WifiOff />
-            <AlertDescription>{t('errors.offline')}</AlertDescription>
+        <Alert className="rounded-none" tone="warning">
+            {t('errors.offline')}
         </Alert>
     )
 }
