@@ -1,4 +1,4 @@
-import { scriptHash } from '@bishy/app-config/headers'
+import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 
 import { metaPixelSnippet } from '@/features/consent/metaPixelEvents'
@@ -10,6 +10,7 @@ import {
     contractHeaders,
     headerRules,
     NOT_FOUND_ROUTE,
+    scriptHash,
     securityHeaders,
 } from './headers'
 
@@ -127,6 +128,15 @@ describe('content security policy', () => {
         expect(policy).toContain('img-src')
         expect(policy).toContain('https://www.facebook.com')
         expect(policy).not.toContain('cloudflareinsights')
+    })
+})
+
+describe('scriptHash', () => {
+    it('is the CSP sha256 source of the exact script text', () => {
+        const digest = createHash('sha256')
+            .update('document.title="x"')
+            .digest('base64')
+        expect(scriptHash('document.title="x"')).toBe(`'sha256-${digest}'`)
     })
 })
 

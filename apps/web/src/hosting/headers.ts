@@ -1,8 +1,6 @@
-import {
-    type Header,
-    type HeaderRule,
-    scriptHash,
-} from '@bishy/app-config/headers'
+import type { Header, HeaderRule } from '@bishy/app-config/headers'
+
+import { createHash } from 'node:crypto'
 
 import { metaPixelSnippet } from '@/features/consent/metaPixelEvents'
 import { CONTRACT_PATH } from '@/features/documents/contract'
@@ -81,6 +79,10 @@ export function headerRules(options: HeaderOptions): HeaderRule[] {
             .filter(page => page.route !== NOT_FOUND_ROUTE)
             .map(page => pageRule(page, options.apiOrigin)),
     ]
+}
+
+export function scriptHash(source: string): string {
+    return `'sha256-${createHash('sha256').update(source).digest('base64')}'`
 }
 
 export function securityHeaders(options: HeaderOptions): Header[] {
