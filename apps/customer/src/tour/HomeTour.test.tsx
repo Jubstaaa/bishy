@@ -25,6 +25,12 @@ describe('first login tour', () => {
             'Profil detaylarına ve ekstra menü seçeneklerine buradan ulaşabilirsin.'
         )
         expect((await axe(document.body)).violations).toEqual([])
+        for (const title of ['BishyÇark', 'Hikayeler', 'Hesaplar']) {
+            await userEvent.click(screen.getByRole('button', { name: 'İleri' }))
+            expect((await screen.findByRole('dialog')).textContent).toContain(
+                title
+            )
+        }
         await userEvent.click(screen.getByRole('button', { name: 'Tamam' }))
 
         expect(screen.queryByRole('dialog')).toBeNull()

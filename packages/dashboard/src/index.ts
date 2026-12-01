@@ -26,6 +26,7 @@ export {
     numberRangeColumns,
 } from './components/filterOnlyColumns'
 export { ImageThumb } from './components/ImageThumb'
+export { imageUrlOf } from './components/imageUrl'
 export { KpiGrid, type KpiItem } from './components/KpiGrid'
 export { LinkButton } from './components/LinkButton'
 export { localizedItems } from './components/localizedItems'

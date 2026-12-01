@@ -17,6 +17,7 @@ import {
 } from './customerFixtures'
 import { type Guarded, notFound, pageOf, type Path } from './helpers'
 import { requestHandlers } from './requestHandlers'
+import { rewardsHandlers } from './rewardsHandlers'
 import { supportCustomerHandlers } from './supportCustomerHandlers'
 import { transferHandlers } from './transferHandlers'
 
@@ -30,6 +31,7 @@ export function customerHandlers(
         ...requestHandlers(path, guarded),
         ...supportCustomerHandlers(path, guarded, state),
         ...bankHandlers(path, guarded),
+        ...rewardsHandlers(path, guarded),
         ...accountHandlers(path, guarded),
         http.get(path('/Customer/Users/Profile'), () =>
             guarded(() => customerProfile)
