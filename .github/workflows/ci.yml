@@ -8,7 +8,7 @@ permissions:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@cc398ee8e797c8fa6b0f31bd202e7b1ea201cae6 # v3.0.3
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@6e1ce4a220bb28b25151ac256bebb71d5494b804 # v3.0.4
         with:
             node-version-file: .node-version
             scripts: |
