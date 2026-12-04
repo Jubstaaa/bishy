@@ -1,53 +1,69 @@
 import { sizeLimit } from '@jubstaa/config/size-limit'
+import { existsSync, readdirSync } from 'node:fs'
 
-export default sizeLimit({
-    'backoffice': {
-        limit: '390 kB',
-        path: [
-            'apps/backoffice/dist/assets/{index,vendor-*,copy,rolldown-runtime}*.js',
-            'apps/backoffice/dist/assets/*.css',
+interface Budget {
+    limit: string
+    path: string | string[]
+}
+
+const BASE_INITIAL = ['index', 'vendor-', 'copy', 'rolldown-runtime']
+
+const DASHBOARDS: Record<string, { initial: string[]; limit: string }> = {
+    backoffice: { initial: BASE_INITIAL, limit: '390 kB' },
+    customer: { initial: BASE_INITIAL, limit: '340 kB' },
+    merchant: {
+        initial: [
+            ...BASE_INITIAL,
+            'dist',
+            'sdk.gen',
+            'react-query.gen',
+            'label',
         ],
-    },
-    'backoffice (all chunks)': {
-        limit: '678 kB',
-        path: [
-            'apps/backoffice/dist/assets/*.js',
-            'apps/backoffice/dist/assets/*.css',
-        ],
-    },
-    'customer': {
-        limit: '340 kB',
-        path: [
-            'apps/customer/dist/assets/{index,vendor-*,copy,rolldown-runtime}*.js',
-            'apps/customer/dist/assets/*.css',
-        ],
-    },
-    'customer (all chunks)': {
-        limit: '673 kB',
-        path: [
-            'apps/customer/dist/assets/*.js',
-            'apps/customer/dist/assets/*.css',
-        ],
-    },
-    'merchant': {
         limit: '365 kB',
-        path: [
-            'apps/merchant/dist/assets/{index,vendor-*,copy,dist,sdk.gen,react-query.gen,label,rolldown-runtime}*.js',
-            'apps/merchant/dist/assets/*.css',
-        ],
     },
-    'merchant (all chunks)': {
-        limit: '530 kB',
+}
+
+const LAZY_CHUNK_LIMIT = '150 kB'
+
+function initialBudget(app: string, initial: string[], limit: string) {
+    const prefixes = initial.map(prefix => `${prefix}*`).join(',')
+    return {
+        limit,
         path: [
-            'apps/merchant/dist/assets/*.js',
-            'apps/merchant/dist/assets/*.css',
+            `apps/${app}/dist/assets/{${prefixes}}.js`,
+            `apps/${app}/dist/assets/*.css`,
         ],
-    },
-    'web': {
+    }
+}
+
+function lazyChunkBudgets(app: string, initial: string[]): [string, Budget][] {
+    const assets = `apps/${app}/dist/assets`
+    if (!existsSync(assets)) return []
+    return readdirSync(assets)
+        .filter(
+            file =>
+                file.endsWith('.js') &&
+                !initial.some(prefix => file.startsWith(prefix))
+        )
+        .map(file => [
+            `${app} lazy chunk ${file}`,
+            { limit: LAZY_CHUNK_LIMIT, path: `${assets}/${file}` },
+        ])
+}
+
+const budgets: Record<string, Budget> = {
+    web: {
         limit: '690 kB',
         path: [
             'apps/web/out/_next/static/**/*.js',
             'apps/web/out/_next/static/**/*.css',
         ],
     },
-})
+}
+for (const [app, { initial, limit }] of Object.entries(DASHBOARDS)) {
+    budgets[app] = initialBudget(app, initial, limit)
+    for (const [name, budget] of lazyChunkBudgets(app, initial))
+        budgets[name] = budget
+}
+
+export default sizeLimit(budgets)
