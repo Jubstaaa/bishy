@@ -5,7 +5,7 @@ import { Button } from '@bishy/ui/components/button'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { GridPattern } from '@/components/magicui/grid-pattern'
+import { DarkPanel } from '@/features/landing/DarkPanel'
 import { HeroGlobe } from '@/features/landing/HeroGlobe'
 import { SITE_SETTINGS } from '@/site/siteSettings'
 
@@ -16,16 +16,6 @@ const CTA = [
     { className: 'inline-flex lg:hidden', external: true, href: APP_URL },
 ] as const
 const PHONE = { height: 1953, width: 1000 }
-const SQUARES: [number, number][] = [
-    [2, 1],
-    [5, 3],
-    [9, 2],
-    [3, 6],
-    [12, 5],
-    [7, 8],
-    [15, 1],
-    [18, 7],
-]
 const CARD = { height: 971, width: 700 }
 
 const STORES = [
@@ -44,19 +34,7 @@ const STORES = [
 export function Hero(): ReactElement {
     const t = getTranslator()
     return (
-        <section
-            aria-labelledby="hero-title"
-            className="relative isolate mx-3 -mt-8 overflow-hidden rounded-[2rem] lg:-mt-16 bg-[#030a17] text-white md:mx-6">
-            <div
-                aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_40rem_at_15%_-10%,--alpha(var(--color-brand)/35%),transparent),radial-gradient(50rem_36rem_at_95%_110%,--alpha(var(--color-brand)/30%),transparent)]"
-            />
-            <GridPattern
-                className="-z-10 [mask-image:radial-gradient(60rem_circle_at_30%_40%,white,transparent)] fill-white/[0.04] stroke-white/10"
-                height={64}
-                squares={SQUARES}
-                width={64}
-            />
+        <DarkPanel className="-mt-8 lg:-mt-16" labelledBy="hero-title">
             <HeroGlobe />
             <div className="container mx-auto grid items-center gap-14 px-6 py-16 md:px-12 lg:grid-cols-[1.25fr_1fr] lg:py-24">
                 <div className="flex flex-col items-center gap-7 text-center lg:items-start lg:text-left">
@@ -89,7 +67,7 @@ export function Hero(): ReactElement {
                 </div>
                 <HeroVisual />
             </div>
-        </section>
+        </DarkPanel>
     )
 }
 
