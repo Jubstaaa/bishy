@@ -156,18 +156,6 @@
         "size": 212201
     },
     {
-        "contentType": "image/jpeg",
-        "key": "images/sequence/desktop/tr/frame_0.jpg",
-        "sha256": "93e6620160af7318b72600b603d32218c1296dee64b09c84d611bcd00d4fe148",
-        "size": 88207
-    },
-    {
-        "contentType": "image/jpeg",
-        "key": "images/sequence/mobile/tr/frame_0.jpg",
-        "sha256": "8a76e2fbe613c4c91f0eba875c55c4552e8405ad889ee8a0a0abc38ef49cfee9",
-        "size": 80590
-    },
-    {
         "contentType": "image/webp",
         "key": "images/vpos_hero.webp",
         "sha256": "09450fe086ec3793f3c73ffaa2ec506b3602df8f3b69b205f63c92839bd3003b",

@@ -1,4 +1,6 @@
+@import '@bishy/ui/tokens.css';
 @import '@bishy/ui/theme.css';
+@source '../../../../packages/ui/src/components/{button,navigation-menu,sheet}.tsx';
 @plugin "@iconify/tailwind4";
 @plugin "@tailwindcss/typography";
 
@@ -13,6 +15,18 @@
 
 @theme {
     --animate-marquee: marquee 80s linear infinite;
+    --animate-float: float 7s ease-in-out infinite;
+    --animate-float-slow: float 9s ease-in-out -3s infinite;
+
+    @keyframes float {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-14px);
+        }
+    }
 
     @keyframes marquee {
         to {

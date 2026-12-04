@@ -36,15 +36,43 @@ function lazyChunkBudgets(app: string, initial: string[]): [string, Budget][] {
         ])
 }
 
-const budgets: Record<string, Budget> = {
-    web: {
-        limit: '690 kB',
-        path: [
-            'apps/web/out/_next/static/**/*.js',
-            'apps/web/out/_next/static/**/*.css',
+const WEB_INITIAL_LIMIT = '250 kB'
+const WEB_CHUNK_LIMIT = '120 kB'
+const WEB_OUT = 'apps/web/out'
+const WEB_CHUNKS = `${WEB_OUT}/_next/static/chunks`
+
+const WEB_INITIAL_ASSET =
+    /<(?:script[^>]+src|link[^>]+(?:rel="stylesheet"|as="script")[^>]+href)="\/_next\/static\/chunks\/([^"]+)"/g
+
+function webBudgets(): [string, Budget][] {
+    const html = `${WEB_OUT}/index.html`
+    if (!existsSync(html)) return []
+    const initial = [
+        ...new Set(
+            [...readFileSync(html, 'utf8').matchAll(WEB_INITIAL_ASSET)].map(
+                ([, file]) => file ?? ''
+            )
+        ),
+    ]
+    const later = readdirSync(WEB_CHUNKS).filter(
+        file => file.endsWith('.js') && !initial.includes(file)
+    )
+    return [
+        [
+            'web initial',
+            {
+                limit: WEB_INITIAL_LIMIT,
+                path: initial.map(file => `${WEB_CHUNKS}/${file}`),
+            },
         ],
-    },
+        ...later.map((file): [string, Budget] => [
+            `web chunk ${file}`,
+            { limit: WEB_CHUNK_LIMIT, path: `${WEB_CHUNKS}/${file}` },
+        ]),
+    ]
 }
+
+const budgets: Record<string, Budget> = Object.fromEntries(webBudgets())
 for (const [app, limit] of Object.entries(DASHBOARDS)) {
     const initial = initialAssets(app)
     budgets[app] = {

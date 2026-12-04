@@ -11,7 +11,7 @@ describe('shadcn theme', () => {
 
     it('uses the darker #0075dc for primary, so white text on it meets AA', () => {
         expect(css).toMatch(/--primary:\s*oklch\(0\.567 0\.18 253\.9\)/)
-        expect(css).toMatch(/--primary-foreground:\s*oklch\(0\.985 0 0\)/)
+        expect(css).toMatch(/--primary-foreground:\s*oklch\(1 0 0\)/)
     })
 
     it('sets Maven Pro first in the sans stack', () => {

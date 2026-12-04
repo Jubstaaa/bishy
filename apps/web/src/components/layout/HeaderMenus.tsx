@@ -2,98 +2,94 @@
 
 import type { ReactElement } from 'react'
 
+import { Button } from '@bishy/ui/components/button'
+import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
-import { lazy, Suspense, useState } from 'react'
-import { useMediaQuery } from 'usehooks-ts'
+import { useEffect, useRef, useState } from 'react'
 
-import type { HeaderMenu } from '@/components/layout/HeaderNav'
+import type { HeaderMenu } from '@/components/layout/headerMenu'
 
-const DesktopMenusInteractive = lazy(() =>
-    import('@/components/layout/HeaderNav').then(module => ({
-        default: module.DesktopMenus,
-    }))
+const DesktopNavigation = dynamic(
+    () => import('@/components/layout/DesktopNavigation')
 )
-const MobileMenuPanel = lazy(() =>
-    import('@/components/layout/HeaderNav').then(module => ({
-        default: module.MobileMenuPanel,
-    }))
+const MobileMenuSheet = dynamic(
+    () => import('@/components/layout/MobileMenuSheet')
 )
 
 const DESKTOP_QUERY = '(min-width: 1024px)'
-const TRIGGER = 'text-tertiary text-base'
 
 export function DesktopMenus({
     menus,
 }: {
     menus: readonly HeaderMenu[]
 }): ReactElement {
-    const desktop = useMediaQuery(DESKTOP_QUERY, {
-        initializeWithValue: false,
-    })
-    const fallback = (
-        <ul className="hidden items-center gap-10 lg:flex">
+    const [desktop, setDesktop] = useState(false)
+    useEffect(() => {
+        const query = window.matchMedia(DESKTOP_QUERY)
+        const update = () => {
+            setDesktop(query.matches)
+        }
+        update()
+        query.addEventListener('change', update)
+        return () => {
+            query.removeEventListener('change', update)
+        }
+    }, [])
+    if (desktop) return <DesktopNavigation menus={menus} />
+    return (
+        <ul className="hidden items-center gap-1 lg:flex">
             {menus.map(menu => (
-                <li key={menu.label}>
-                    <span className={TRIGGER}>{menu.label}</span>
+                <li
+                    className="px-4 py-2 text-base text-muted-foreground"
+                    key={menu.label}>
+                    {menu.label}
                 </li>
             ))}
         </ul>
     )
-    return desktop ? (
-        <Suspense fallback={fallback}>
-            <DesktopMenusInteractive menus={menus} />
-        </Suspense>
-    ) : (
-        fallback
-    )
 }
 
 export function MobileMenu({
+    closeLabel,
     menus,
     openLabel,
     title,
-    toggleClassName,
 }: {
+    closeLabel: string
     menus: readonly HeaderMenu[]
     openLabel: string
     title: string
-    toggleClassName: string
 }): ReactElement {
     const pathname = usePathname()
-    const [state, setState] = useState({ open: false, path: pathname })
-    const open = state.open && state.path === pathname
+    const [openOn, setOpenOn] = useState<string>()
+    const toggle = useRef<HTMLButtonElement>(null)
     return (
-        <div className="lg:hidden">
-            <button
-                aria-controls="mobile-menu"
-                aria-expanded={open}
+        <>
+            <Button
+                aria-expanded={openOn === pathname}
                 aria-label={openLabel}
-                className={toggleClassName}
+                className="lg:hidden"
                 onClick={() => {
-                    setState({ open: !open, path: pathname })
+                    setOpenOn(pathname)
                 }}
-                type="button">
-                <span
-                    aria-hidden
-                    className={`text-quaternary size-6 ${
-                        open
-                            ? 'icon-[solar--close-circle-linear]'
-                            : 'icon-[solar--hamburger-menu-linear]'
-                    }`}
+                ref={toggle}
+                size="icon"
+                type="button"
+                variant="ghost">
+                <span aria-hidden className="icon-[lucide--menu] size-6" />
+            </Button>
+            {openOn === pathname ? (
+                <MobileMenuSheet
+                    closeLabel={closeLabel}
+                    menus={menus}
+                    onClose={() => {
+                        setOpenOn(undefined)
+                        toggle.current?.focus()
+                    }}
+                    pathname={pathname}
+                    title={title}
                 />
-            </button>
-            {open ? (
-                <div
-                    className="bg-ui-primary shadow-lg absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto px-6 pt-6 pb-6"
-                    id="mobile-menu">
-                    <p className="mb-2 border-b pb-1 text-2xl font-semibold">
-                        {title}
-                    </p>
-                    <Suspense>
-                        <MobileMenuPanel menus={menus} pathname={pathname} />
-                    </Suspense>
-                </div>
             ) : null}
-        </div>
+        </>
     )
 }
