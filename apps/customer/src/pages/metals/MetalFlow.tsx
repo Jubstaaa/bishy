@@ -1,7 +1,6 @@
-import { formatAmount } from '@bishy/dashboard'
+import { CheckboxItem, formatAmount } from '@bishy/dashboard'
 import { UserFacingError } from '@bishy/dashboard/kit'
 import { Button } from '@bishy/ui/components/button'
-import { Checkbox } from '@bishy/ui/kit'
 import { useState } from 'react'
 
 import type {
@@ -148,8 +147,8 @@ function MetalSummary({
                 ) : null}
             </dl>
             {side === 'buy' ? (
-                <Checkbox
-                    isSelected={agreed}
+                <CheckboxItem
+                    checked={agreed}
                     label={
                         <>
                             <a
@@ -163,7 +162,7 @@ function MetalSummary({
                             {t('customer.metals.agreement')}
                         </>
                     }
-                    onChange={onAgree}
+                    onCheckedChange={onAgree}
                 />
             ) : null}
         </div>

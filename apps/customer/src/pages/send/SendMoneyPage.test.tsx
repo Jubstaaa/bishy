@@ -87,7 +87,7 @@ describe('send money', () => {
         )
         await openSend()
         await userEvent.click(
-            screen.getByRole('button', { name: /Alıcıyı nasıl bulalım/ })
+            screen.getByRole('combobox', { name: /Alıcıyı nasıl bulalım/ })
         )
         await userEvent.click(
             await screen.findByRole('option', { name: 'IBAN' })
@@ -108,7 +108,7 @@ describe('send money', () => {
     it('looks the recipient up by a valid IBAN and holder name', async () => {
         await openSend()
         await userEvent.click(
-            screen.getByRole('button', { name: /Alıcıyı nasıl bulalım/ })
+            screen.getByRole('combobox', { name: /Alıcıyı nasıl bulalım/ })
         )
         await userEvent.click(
             await screen.findByRole('option', { name: 'IBAN' })

@@ -5,12 +5,12 @@ import {
 import {
     DataList,
     type FilterOption,
+    LabelledSelect,
     PageHeader,
     StateMessage,
     useQueryTable,
 } from '@bishy/dashboard'
 import { Skeleton } from '@bishy/ui/components/skeleton'
-import { Select } from '@bishy/ui/kit'
 import { createColumnHelper } from '@tanstack/react-table'
 import { useMemo, useState } from 'react'
 
@@ -85,15 +85,15 @@ function AccountSelect({
     value: string
 }) {
     return (
-        <Select
-            items={accounts.map(({ id, title }) => ({ id, label: title }))}
+        <LabelledSelect
             label={t('customer.transactions.filters.account')}
-            onChange={key => {
-                onChange(String(key))
-            }}
-            value={value}>
-            {item => <Select.Item {...item} />}
-        </Select>
+            onValueChange={onChange}
+            options={accounts.map(({ id, title }) => ({
+                label: title,
+                value: id,
+            }))}
+            value={value}
+        />
     )
 }
 

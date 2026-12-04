@@ -30,7 +30,7 @@ describe('send an SMS', () => {
         app.open(`${SHOW}/sms/create`)
 
         await userEvent.click(
-            await screen.findByRole('button', { name: /Şablon/ })
+            await screen.findByRole('combobox', { name: /Şablon/ })
         )
         await userEvent.click(
             await screen.findByRole('option', {
@@ -113,7 +113,7 @@ describe('send a notification', () => {
         app.open(`${SHOW}/notifications/create`)
 
         await userEvent.click(
-            await screen.findByRole('button', { name: /Şablon/ })
+            await screen.findByRole('combobox', { name: /Şablon/ })
         )
         await userEvent.click(
             await screen.findByRole('option', { name: 'Cashback bildirimi' })

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 import { Button } from '@bishy/ui/components/button'
-import { Input } from '@bishy/ui/kit'
+import { Input } from '@bishy/ui/components/input'
 import {
     type Control,
     type FieldPath,
@@ -29,10 +29,9 @@ export function ColorListFormField<T extends FieldValues>(props: ListProps<T>) {
             renderItem={(value, onChange, itemLabel) => (
                 <Input
                     aria-label={itemLabel}
-                    className="w-20"
-                    inputClassName="h-10 p-1"
-                    onChange={text => {
-                        onChange(withCssColor(value, text))
+                    className="h-9 w-20 p-1"
+                    onChange={event => {
+                        onChange(withCssColor(value, event.target.value))
                     }}
                     type="color"
                     value={cssColorOf(value)}
@@ -54,8 +53,8 @@ export function NumberListFormField<T extends FieldValues>(
                     aria-label={itemLabel}
                     className="w-28"
                     inputMode="numeric"
-                    onChange={text => {
-                        onChange(Number(text))
+                    onChange={event => {
+                        onChange(Number(event.target.value))
                     }}
                     type="number"
                     value={String(value)}

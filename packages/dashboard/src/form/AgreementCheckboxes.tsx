@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { Checkbox, HintText } from '@bishy/ui/kit'
+import { FieldError, FieldGroup } from '@bishy/ui/components/field'
 import {
     type Control,
     Controller,
@@ -8,6 +8,8 @@ import {
     type FieldValues,
 } from 'react-hook-form'
 import { z } from 'zod'
+
+import { CheckboxItem } from './CheckboxItem'
 
 export interface Agreement {
     id: string
@@ -33,14 +35,14 @@ export function AgreementCheckboxes<T extends FieldValues>({
                     .catch([])
                     .parse(field.value)
                 return (
-                    <div className="flex flex-col gap-3">
+                    <FieldGroup className="gap-3">
                         {agreements.map(({ id, label }) => (
-                            <Checkbox
-                                isInvalid={fieldState.invalid}
-                                isSelected={accepted.includes(id)}
+                            <CheckboxItem
+                                checked={accepted.includes(id)}
+                                invalid={fieldState.invalid}
                                 key={id}
                                 label={label}
-                                onChange={checked => {
+                                onCheckedChange={checked => {
                                     field.onChange(
                                         checked
                                             ? [...accepted, id]
@@ -49,15 +51,10 @@ export function AgreementCheckboxes<T extends FieldValues>({
                                               )
                                     )
                                 }}
-                                value={id}
                             />
                         ))}
-                        {fieldState.error?.message ? (
-                            <HintText isInvalid>
-                                {fieldState.error.message}
-                            </HintText>
-                        ) : null}
-                    </div>
+                        <FieldError errors={[fieldState.error]} />
+                    </FieldGroup>
                 )
             }}
         />

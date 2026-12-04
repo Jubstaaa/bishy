@@ -8,7 +8,6 @@ import {
     CardHeader,
     CardTitle,
 } from '@bishy/ui/components/card'
-import { PinInputField } from '@bishy/ui/kit'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
@@ -18,6 +17,7 @@ import { t } from '../copy'
 import { notify } from '../notify'
 import { apiErrorMessage } from './apiErrorMessage'
 import { TextFormField } from './fields'
+import { PinField } from './kitFields'
 import { secretSchemas } from './secretSchemas'
 
 export type SecretKind = 'password' | 'pin'
@@ -102,10 +102,10 @@ export function PasswordForm({
                     }}>
                     {fields.map(({ label, name }) =>
                         kind === 'pin' ? (
-                            <PinInputField
+                            <PinField
+                                autoComplete="off"
                                 control={control}
                                 key={name}
-                                kind="pin"
                                 label={label}
                                 name={name}
                             />

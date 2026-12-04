@@ -13,7 +13,7 @@ const renderForm = (kind: 'password' | 'pin') =>
     )
 
 describe('PasswordForm', () => {
-    it('masks the PIN in six boxes and never offers it as a one-time code', () => {
+    it('masks the PIN and never offers it for autofill', () => {
         renderForm('pin')
         const input = screen.getByLabelText('Mevcut PIN')
 

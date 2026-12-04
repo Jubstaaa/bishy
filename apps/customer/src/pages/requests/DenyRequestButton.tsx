@@ -1,8 +1,7 @@
 import { customerTransferRequestDenyTransferRequestMutation } from '@bishy/api'
-import { ConfirmDialog, notify } from '@bishy/dashboard'
+import { ConfirmDialog, notify, SwitchItem } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
 import { Button } from '@bishy/ui/components/button'
-import { Toggle } from '@bishy/ui/kit'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 
@@ -36,10 +35,10 @@ export function DenyRequestButton({
             confirmLabel={t('customer.requests.deny')}
             description={t('customer.requests.denyDescription')}
             extra={
-                <Toggle
-                    isSelected={blocksSender}
+                <SwitchItem
+                    checked={blocksSender}
                     label={t('customer.requests.denyBlock')}
-                    onChange={setBlocksSender}
+                    onCheckedChange={setBlocksSender}
                 />
             }
             onConfirm={() => {

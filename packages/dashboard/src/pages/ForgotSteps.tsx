@@ -6,7 +6,8 @@ import { z } from 'zod'
 import type { ForgotUsernameField, SecretKind } from './forgotTypes'
 
 import { t } from '../copy'
-import { CodeField, SecretField, SubmitButton, TextField } from './AuthFields'
+import { TextFormField } from '../form/fields'
+import { CodeField, SubmitButton } from './AuthFields'
 import { useCountdown } from './useCountdown'
 
 const CODE_LENGTH = 6
@@ -92,7 +93,7 @@ export function IdentityStep({
             onSubmit={event => {
                 void handleSubmit(({ username }) => onSubmit(username))(event)
             }}>
-            <TextField
+            <TextFormField
                 autoComplete={field.autoComplete}
                 control={control}
                 inputMode={field.inputMode}
@@ -118,12 +119,13 @@ export function SecretStep({
         resolver: zodResolver(secretSchema(kind)),
     })
     const field = (name: 'secret' | 'secretVerify', label: string) => (
-        <SecretField
+        <TextFormField
             autoComplete="new-password"
             control={control}
             inputMode={kind === 'pin' ? 'numeric' : 'text'}
             label={label}
             name={name}
+            type="password"
         />
     )
     return (

@@ -1,7 +1,6 @@
 import type { Column, Table } from '@tanstack/react-table'
 
 import { Button } from '@bishy/ui/components/button'
-import { Input, Select } from '@bishy/ui/kit'
 import { ChevronDown, XClose } from '@untitledui/icons'
 import { useId, useState } from 'react'
 import { I18nProvider } from 'react-aria-components'
@@ -9,6 +8,8 @@ import { I18nProvider } from 'react-aria-components'
 import type { FilterMetaOption } from './tableMeta'
 
 import { t } from '../copy'
+import { LabelledInput } from '../form/LabelledInput'
+import { LabelledSelect } from '../form/LabelledSelect'
 
 const ALL = '__all'
 const LOCALE = 'tr-TR'
@@ -101,14 +102,13 @@ function DateFilter<T>({
 }) {
     const current = column.getFilterValue()
     return (
-        <Input
+        <LabelledInput
             className="w-full sm:w-44"
             label={label}
             name={column.id}
             onChange={value => {
                 column.setFilterValue(value === '' ? undefined : value)
             }}
-            size="sm"
             type="date"
             value={typeof current === 'string' ? current : ''}
         />
@@ -136,15 +136,14 @@ function NumberFilter<T>({
                 event.preventDefault()
                 commit()
             }}>
-            <Input
+            <LabelledInput
+                className="w-full sm:w-36"
                 inputMode="numeric"
                 label={label}
                 name={column.id}
                 onBlur={commit}
                 onChange={setDraft}
-                size="sm"
                 value={draft}
-                wrapperClassName="w-full sm:w-36"
             />
         </form>
     )
@@ -160,32 +159,29 @@ function SelectFilter<T>({
     options: FilterMetaOption[]
 }) {
     const current = column.getFilterValue()
-    const items = [
-        { id: ALL, label: t('dashboard.table.all') },
-        ...options.map(option => ({
-            id: String(option.value),
-            label: option.label,
-        })),
-    ]
     return (
-        <Select
+        <LabelledSelect
             className="w-full sm:w-44"
-            items={items}
             label={label}
             name={column.id}
-            onChange={key => {
+            onValueChange={key => {
                 column.setFilterValue(
                     options.find(option => String(option.value) === key)?.value
                 )
             }}
-            size="sm"
+            options={[
+                { label: t('dashboard.table.all'), value: ALL },
+                ...options.map(option => ({
+                    label: option.label,
+                    value: String(option.value),
+                })),
+            ]}
             value={
                 typeof current === 'string' || typeof current === 'number'
                     ? String(current)
                     : ALL
-            }>
-            {item => <Select.Item {...item} />}
-        </Select>
+            }
+        />
     )
 }
 
@@ -206,14 +202,13 @@ function TextFilter<T>({
                 event.preventDefault()
                 column.setFilterValue(draft === '' ? undefined : draft)
             }}>
-            <Input
+            <LabelledInput
+                className="w-full sm:w-56"
                 label={label}
                 name={column.id}
                 onChange={setDraft}
-                size="sm"
                 type="search"
                 value={draft}
-                wrapperClassName="w-full sm:w-56"
             />
         </form>
     )

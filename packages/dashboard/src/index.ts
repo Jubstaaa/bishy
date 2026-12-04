@@ -53,15 +53,18 @@ export {
 export { TabNav } from './components/TabNav'
 export { UserMenu } from './components/UserMenu'
 export { CheckboxGroupFormField } from './form/CheckboxGroupField'
+export { CheckboxItem } from './form/CheckboxItem'
 export { DateTimeFormField } from './form/DateTimeFormField'
 export { DEFAULT_LOCALIZATIONS } from './form/defaultLocalizations'
 export { SelectFormField, SwitchFormField, TextFormField } from './form/fields'
 export { FormPage } from './form/FormPage'
 export { ImageFormField } from './form/ImageFormField'
 
+export { LabelledSelect } from './form/LabelledSelect'
 export { ColorListFormField, NumberListFormField } from './form/ListFormFields'
 export { LocalizationFields } from './form/LocalizationFields'
 export { PasswordForm } from './form/PasswordForm'
+export { SwitchItem } from './form/SwitchItem'
 export { TemplateFields } from './form/TemplateFields'
 export { type FormMode, useResourceForm } from './form/useResourceForm'
 export {

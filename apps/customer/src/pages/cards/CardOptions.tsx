@@ -1,6 +1,6 @@
 import type { CustomerCard } from '@bishy/api'
 
-import { ConfirmDialog, notify } from '@bishy/dashboard'
+import { ConfirmDialog, notify, SwitchItem } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
 import { Button } from '@bishy/ui/components/button'
 import {
@@ -9,7 +9,6 @@ import {
     CardHeader,
     CardTitle,
 } from '@bishy/ui/components/card'
-import { Toggle } from '@bishy/ui/kit'
 
 import {
     useCardAuthSettings,
@@ -136,11 +135,11 @@ function OptionSwitch({
     onChange: (value: boolean) => void
 }) {
     return (
-        <Toggle
-            isDisabled={disabled}
-            isSelected={checked}
+        <SwitchItem
+            checked={checked}
+            disabled={disabled}
             label={label}
-            onChange={onChange}
+            onCheckedChange={onChange}
         />
     )
 }

@@ -1,19 +1,44 @@
-import { Input, Select, TextArea, Toggle } from '@bishy/ui/kit'
+import {
+    Field,
+    FieldDescription,
+    FieldError,
+    FieldLabel,
+} from '@bishy/ui/components/field'
+import { Input } from '@bishy/ui/components/input'
+import {
+    InputGroup,
+    InputGroupAddon,
+    InputGroupButton,
+    InputGroupInput,
+} from '@bishy/ui/components/input-group'
+import { Textarea } from '@bishy/ui/components/textarea'
+import { Eye, EyeOff } from 'lucide-react'
+import { type ComponentProps, type ReactNode, useId, useState } from 'react'
 import {
     type Control,
     Controller,
+    type ControllerRenderProps,
     type FieldPath,
     type FieldValues,
 } from 'react-hook-form'
 
 import { t } from '../copy'
 import { passwordToggleLabels } from '../kitLabels'
+import { CheckboxItem } from './CheckboxItem'
+import { OptionSelect } from './OptionSelect'
+import { SwitchItem } from './SwitchItem'
 
 export type InputMode = 'decimal' | 'email' | 'numeric' | 'tel' | 'text'
 
 export interface SelectOption {
     label: string
     value: number | string
+}
+
+interface ControlProps<T extends FieldValues> {
+    field: ControllerRenderProps<T>
+    id: string
+    invalid: boolean
 }
 
 interface FieldProps<T extends FieldValues> {
@@ -29,40 +54,84 @@ export function CarriedFormField<T extends FieldValues>({
     return <Controller control={control} name={name} render={() => <></>} />
 }
 
-export function SelectFormField<T extends FieldValues>({
+export function CheckboxFormField<T extends FieldValues>({
     control,
     label,
     name,
-    options,
-}: FieldProps<T> & { options: SelectOption[] }) {
-    const items = options.map(({ label: text, value }) => ({
-        id: value,
-        label: text,
-    }))
+}: FieldProps<T>) {
+    return (
+        <Controller
+            control={control}
+            name={name}
+            render={({ field }) => (
+                <CheckboxItem
+                    checked={field.value === true}
+                    label={label}
+                    onCheckedChange={field.onChange}
+                />
+            )}
+        />
+    )
+}
+
+export function LabelledFormField<T extends FieldValues>({
+    children,
+    control,
+    description,
+    label,
+    name,
+}: FieldProps<T> & {
+    children: (props: ControlProps<T>) => ReactNode
+    description?: string | undefined
+}) {
+    const id = useId()
     return (
         <Controller
             control={control}
             name={name}
             render={({ field, fieldState }) => (
-                <Select
-                    hint={fieldState.error?.message}
-                    isInvalid={fieldState.invalid}
-                    items={items}
-                    label={label}
-                    name={field.name}
-                    onChange={key => {
-                        field.onChange(
-                            options.find(
-                                option => String(option.value) === String(key)
-                            )?.value
-                        )
-                    }}
-                    placeholder={t('dashboard.form.selectPlaceholder')}
-                    value={toKey(field.value)}>
-                    {item => <Select.Item {...item} />}
-                </Select>
+                <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor={id}>{label}</FieldLabel>
+                    {children({ field, id, invalid: fieldState.invalid })}
+                    {description && !fieldState.invalid ? (
+                        <FieldDescription>{description}</FieldDescription>
+                    ) : null}
+                    <FieldError errors={[fieldState.error]} />
+                </Field>
             )}
         />
+    )
+}
+
+export function SelectFormField<T extends FieldValues>({
+    options,
+    ...props
+}: FieldProps<T> & { options: SelectOption[] }) {
+    return (
+        <LabelledFormField {...props}>
+            {({ field, id, invalid }) => (
+                <OptionSelect
+                    aria-invalid={invalid}
+                    className="w-full"
+                    id={id}
+                    name={field.name}
+                    onBlur={field.onBlur}
+                    onValueChange={key => {
+                        field.onChange(
+                            options.find(option => String(option.value) === key)
+                                ?.value
+                        )
+                    }}
+                    options={options.map(option => ({
+                        label: option.label,
+                        value: String(option.value),
+                    }))}
+                    placeholder={t('dashboard.form.selectPlaceholder')}
+                    ref={field.ref}
+                    value={toText(field.value)}
+                />
+            )}
+        </LabelledFormField>
     )
 }
 
@@ -76,12 +145,10 @@ export function SwitchFormField<T extends FieldValues>({
             control={control}
             name={name}
             render={({ field }) => (
-                <Toggle
-                    isSelected={Boolean(field.value)}
+                <SwitchItem
+                    checked={Boolean(field.value)}
                     label={label}
-                    name={field.name}
-                    onChange={field.onChange}
-                    size="md"
+                    onCheckedChange={field.onChange}
                 />
             )}
         />
@@ -90,15 +157,12 @@ export function SwitchFormField<T extends FieldValues>({
 
 export function TextFormField<T extends FieldValues>({
     autoComplete,
-    control,
-    description,
     inputMode,
-    label,
     maxLength,
     multiline = false,
-    name,
     normalize,
     type = 'text',
+    ...props
 }: FieldProps<T> & {
     autoComplete?: string | undefined
     description?: string
@@ -109,52 +173,74 @@ export function TextFormField<T extends FieldValues>({
     type?: string
 }) {
     return (
-        <Controller
-            control={control}
-            name={name}
-            render={({ field, fieldState }) => {
+        <LabelledFormField {...props}>
+            {({ field, id, invalid }) => {
                 const common = {
+                    'aria-invalid': invalid,
                     autoComplete,
-                    hint: fieldState.error?.message ?? description,
+                    id,
                     inputMode,
-                    isInvalid: fieldState.invalid,
-                    label,
                     maxLength,
-                    name: field.name,
-                    onBlur: field.onBlur,
-                    value: toText(field.value),
+                    'name': field.name,
+                    'onBlur': field.onBlur,
+                    'ref': field.ref,
+                    'value': toText(field.value),
                 }
-                return multiline ? (
-                    <TextArea
+                if (multiline)
+                    return (
+                        <Textarea
+                            {...common}
+                            onChange={event => {
+                                field.onChange(event.target.value)
+                            }}
+                        />
+                    )
+                const onChange = (text: string) => {
+                    const value = normalize ? normalize(text) : text
+                    field.onChange(type === 'number' ? toNumber(value) : value)
+                }
+                return type === 'password' ? (
+                    <PasswordInput
                         {...common}
-                        onChange={field.onChange}
-                        textAreaRef={field.ref}
+                        onChange={event => {
+                            onChange(event.target.value)
+                        }}
                     />
                 ) : (
                     <Input
                         {...common}
-                        inputRef={field.ref}
-                        onChange={value => {
-                            const text = normalize ? normalize(value) : value
-                            field.onChange(
-                                type === 'number' ? toNumber(text) : text
-                            )
+                        onChange={event => {
+                            onChange(event.target.value)
                         }}
-                        passwordToggle={
-                            type === 'password'
-                                ? passwordToggleLabels
-                                : undefined
-                        }
                         type={type}
                     />
                 )
             }}
-        />
+        </LabelledFormField>
     )
 }
 
-function toKey(value: unknown): null | number | string {
-    return typeof value === 'string' || typeof value === 'number' ? value : null
+function PasswordInput(props: ComponentProps<typeof InputGroupInput>) {
+    const [visible, setVisible] = useState(false)
+    return (
+        <InputGroup>
+            <InputGroupInput {...props} type={visible ? 'text' : 'password'} />
+            <InputGroupAddon align="inline-end">
+                <InputGroupButton
+                    aria-label={
+                        visible
+                            ? passwordToggleLabels.hide
+                            : passwordToggleLabels.show
+                    }
+                    onClick={() => {
+                        setVisible(!visible)
+                    }}
+                    size="icon-xs">
+                    {visible ? <EyeOff /> : <Eye />}
+                </InputGroupButton>
+            </InputGroupAddon>
+        </InputGroup>
+    )
 }
 
 function toNumber(text: string): number | undefined {
