@@ -1,4 +1,4 @@
-import { Toggle } from '@bishy/ui/kit'
+import { SwitchItem } from '@bishy/dashboard'
 
 import { t } from '@/copy'
 
@@ -10,10 +10,10 @@ export function AddAsFriendField({
     onChange: (checked: boolean) => void
 }) {
     return (
-        <Toggle
-            isSelected={checked}
+        <SwitchItem
+            checked={checked}
             label={t('customer.money.addAsFriend')}
-            onChange={onChange}
+            onCheckedChange={onChange}
         />
     )
 }

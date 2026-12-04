@@ -61,7 +61,7 @@ describe('customer reports', () => {
         )
 
         await userEvent.type(screen.getByLabelText('En az bakiye'), '25{Enter}')
-        await userEvent.click(screen.getByRole('button', { name: /Kart$/ }))
+        await userEvent.click(screen.getByRole('combobox', { name: /Kart$/ }))
         await userEvent.click(screen.getByRole('option', { name: 'Evet' }))
 
         await waitFor(() => {

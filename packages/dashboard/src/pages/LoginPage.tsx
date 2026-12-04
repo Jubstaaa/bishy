@@ -9,13 +9,8 @@ import { z } from 'zod'
 import { StatusAlert } from '../components/StatusAlert'
 import { t } from '../copy'
 import { apiErrorMessage } from '../form/apiErrorMessage'
-import {
-    CheckboxField,
-    CodeField,
-    SecretField,
-    SubmitButton,
-    TextField,
-} from './AuthFields'
+import { CheckboxFormField, TextFormField } from '../form/fields'
+import { CodeField, SubmitButton } from './AuthFields'
 import { AuthLayout } from './AuthLayout'
 import { EMPLOYEE_LOGIN_FIELDS, type LoginFields } from './loginFields'
 
@@ -185,21 +180,22 @@ function CredentialsStep({
                     }
                 })(event)
             }}>
-            <TextField
+            <TextFormField
                 autoComplete={fields.username.autoComplete}
                 control={control}
                 inputMode={fields.username.inputMode}
                 label={fields.username.label}
                 name="username"
             />
-            <SecretField
+            <TextFormField
                 autoComplete={fields.password.autoComplete}
                 control={control}
                 inputMode={fields.password.inputMode}
                 label={fields.password.label}
                 name="password"
+                type="password"
             />
-            <CheckboxField
+            <CheckboxFormField
                 control={control}
                 label={t('dashboard.login.remember')}
                 name="remember"

@@ -2,7 +2,7 @@ import {
     commonCommunicationSettingGetCommunicationSettingOptions,
     commonCommunicationSettingUpdateCommunicationSettingsMutation,
 } from '@bishy/api'
-import { notify } from '@bishy/dashboard'
+import { notify, SwitchItem } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
 import {
     Card,
@@ -11,7 +11,6 @@ import {
     CardHeader,
     CardTitle,
 } from '@bishy/ui/components/card'
-import { Toggle } from '@bishy/ui/kit'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { t } from '@/copy'
@@ -53,12 +52,12 @@ export function CommunicationSettings() {
                     <p role="alert">{t('customer.communication.error')}</p>
                 ) : (
                     CHANNELS.map(channel => (
-                        <Toggle
-                            isDisabled={!data || update.isPending}
-                            isSelected={data?.[channel] ?? false}
+                        <SwitchItem
+                            checked={data?.[channel] ?? false}
+                            disabled={!data || update.isPending}
                             key={channel}
                             label={t(`customer.communication.${channel}`)}
-                            onChange={checked => {
+                            onCheckedChange={checked => {
                                 if (data)
                                     update.mutate({
                                         body: { ...data, [channel]: checked },

@@ -1,4 +1,4 @@
-import { HintText, Input } from '@bishy/ui/kit'
+import { FieldError } from '@bishy/ui/components/field'
 import {
     type Control,
     type FieldPath,
@@ -8,6 +8,7 @@ import {
 import { z } from 'zod'
 
 import { SelectFormField } from './fields'
+import { LabelledInput } from './LabelledInput'
 
 export interface ParameterTemplate {
     id: string
@@ -55,7 +56,7 @@ export function TemplateFields<T extends FieldValues>({
                 const valueOf = (tag: string) =>
                     values.find(known => known.tag === tag)?.value ?? ''
                 return (
-                    <Input
+                    <LabelledInput
                         key={parameter.tag}
                         label={parameter.name}
                         onChange={text => {
@@ -73,11 +74,7 @@ export function TemplateFields<T extends FieldValues>({
                     />
                 )
             })}
-            {parameters.fieldState.error?.message ? (
-                <HintText isInvalid>
-                    {parameters.fieldState.error.message}
-                </HintText>
-            ) : null}
+            <FieldError errors={[parameters.fieldState.error]} />
         </>
     )
 }

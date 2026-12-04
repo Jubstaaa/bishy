@@ -1,90 +1,39 @@
-import { Checkbox } from '@bishy/ui/components/checkbox'
-import { Field, FieldError, FieldLabel } from '@bishy/ui/components/field'
-import { Input } from '@bishy/ui/components/input'
-import {
-    InputGroup,
-    InputGroupAddon,
-    InputGroupButton,
-    InputGroupInput,
-} from '@bishy/ui/components/input-group'
+import type { ReactNode } from 'react'
+import type { Control, FieldPath, FieldValues } from 'react-hook-form'
+
 import {
     InputOTP,
     InputOTPGroup,
     InputOTPSlot,
 } from '@bishy/ui/components/input-otp'
-import { Eye, EyeOff } from 'lucide-react'
-import { type ReactNode, useId, useState } from 'react'
-import {
-    type Control,
-    Controller,
-    type ControllerRenderProps,
-    type FieldPath,
-    type FieldValues,
-} from 'react-hook-form'
-
-import type { InputMode } from '../form/fields'
 
 import { PendingButton } from '../components/PendingButton'
-import { passwordToggleLabels } from '../kitLabels'
+import { LabelledFormField } from '../form/fields'
 
 const CODE_LENGTH = 6
 const DIGITS_ONLY = '^\\d+$'
 
-interface FieldProps<T extends FieldValues> {
+export function CodeField<T extends FieldValues>(props: {
     control: Control<T>
     label: string
     name: FieldPath<T>
-}
-
-interface TypedFieldProps<T extends FieldValues> extends FieldProps<T> {
-    autoComplete?: string
-    inputMode?: InputMode
-}
-
-export function CheckboxField<T extends FieldValues>({
-    control,
-    label,
-    name,
-}: FieldProps<T>) {
-    const id = useId()
+}) {
     return (
-        <Controller
-            control={control}
-            name={name}
-            render={({ field }) => (
-                <Field orientation="horizontal">
-                    <Checkbox
-                        checked={field.value === true}
-                        id={id}
-                        name={field.name}
-                        onBlur={field.onBlur}
-                        onCheckedChange={checked => {
-                            field.onChange(checked === true)
-                        }}
-                        ref={field.ref}
-                    />
-                    <FieldLabel className="font-normal" htmlFor={id}>
-                        {label}
-                    </FieldLabel>
-                </Field>
-            )}
-        />
-    )
-}
-
-export function CodeField<T extends FieldValues>(props: FieldProps<T>) {
-    return (
-        <LabelledField {...props}>
+        <LabelledFormField {...props}>
             {({ field, id, invalid }) => (
                 <InputOTP
-                    {...field}
                     aria-invalid={invalid}
                     autoComplete="one-time-code"
                     containerClassName="justify-center"
                     id={id}
                     inputMode="numeric"
                     maxLength={CODE_LENGTH}
-                    pattern={DIGITS_ONLY}>
+                    name={field.name}
+                    onBlur={field.onBlur}
+                    onChange={field.onChange}
+                    pattern={DIGITS_ONLY}
+                    ref={field.ref}
+                    value={typeof field.value === 'string' ? field.value : ''}>
                     <InputOTPGroup>
                         {Array.from({ length: CODE_LENGTH }, (_, index) => (
                             <InputOTPSlot
@@ -97,45 +46,7 @@ export function CodeField<T extends FieldValues>(props: FieldProps<T>) {
                     </InputOTPGroup>
                 </InputOTP>
             )}
-        </LabelledField>
-    )
-}
-
-export function SecretField<T extends FieldValues>({
-    autoComplete,
-    inputMode,
-    ...props
-}: TypedFieldProps<T>) {
-    const [visible, setVisible] = useState(false)
-    return (
-        <LabelledField {...props}>
-            {({ field, id, invalid }) => (
-                <InputGroup className="h-10">
-                    <InputGroupInput
-                        {...field}
-                        aria-invalid={invalid}
-                        autoComplete={autoComplete}
-                        id={id}
-                        inputMode={inputMode}
-                        type={visible ? 'text' : 'password'}
-                    />
-                    <InputGroupAddon align="inline-end">
-                        <InputGroupButton
-                            aria-label={
-                                visible
-                                    ? passwordToggleLabels.hide
-                                    : passwordToggleLabels.show
-                            }
-                            onClick={() => {
-                                setVisible(!visible)
-                            }}
-                            size="icon-xs">
-                            {visible ? <EyeOff /> : <Eye />}
-                        </InputGroupButton>
-                    </InputGroupAddon>
-                </InputGroup>
-            )}
-        </LabelledField>
+        </LabelledFormField>
     )
 }
 
@@ -154,54 +65,5 @@ export function SubmitButton({
             type="submit">
             {children}
         </PendingButton>
-    )
-}
-
-export function TextField<T extends FieldValues>({
-    autoComplete,
-    inputMode,
-    ...props
-}: TypedFieldProps<T>) {
-    return (
-        <LabelledField {...props}>
-            {({ field, id, invalid }) => (
-                <Input
-                    {...field}
-                    aria-invalid={invalid}
-                    autoComplete={autoComplete}
-                    className="h-10"
-                    id={id}
-                    inputMode={inputMode}
-                />
-            )}
-        </LabelledField>
-    )
-}
-
-function LabelledField<T extends FieldValues>({
-    children,
-    control,
-    label,
-    name,
-}: FieldProps<T> & {
-    children: (props: {
-        field: ControllerRenderProps<T>
-        id: string
-        invalid: boolean
-    }) => ReactNode
-}) {
-    const id = useId()
-    return (
-        <Controller
-            control={control}
-            name={name}
-            render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={id}>{label}</FieldLabel>
-                    {children({ field, id, invalid: fieldState.invalid })}
-                    <FieldError errors={[fieldState.error]} />
-                </Field>
-            )}
-        />
     )
 }

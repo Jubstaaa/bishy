@@ -1,4 +1,4 @@
-import { Checkbox } from '@bishy/ui/kit'
+import { FieldGroup, FieldLegend, FieldSet } from '@bishy/ui/components/field'
 import {
     type Control,
     Controller,
@@ -8,6 +8,8 @@ import {
 import { z } from 'zod'
 
 import type { SelectOption } from './fields'
+
+import { CheckboxItem } from './CheckboxItem'
 
 export interface CheckboxGroup {
     label: string
@@ -34,29 +36,25 @@ export function CheckboxGroupFormField<T extends FieldValues>({
             render={({ field }) => {
                 const selected = selectionSchema.catch([]).parse(field.value)
                 return (
-                    <fieldset className="flex flex-col gap-4">
-                        <legend className="mb-2 text-sm font-medium text-ui-secondary">
-                            {label}
-                        </legend>
+                    <FieldSet>
+                        <FieldLegend variant="label">{label}</FieldLegend>
                         {groups.map(group => (
-                            <div
+                            <FieldGroup
                                 aria-label={group.label}
-                                className="flex flex-col gap-2"
+                                className="gap-2"
                                 key={group.label}
                                 role="group">
-                                <p className="text-sm text-tertiary">
+                                <p className="text-sm text-muted-foreground">
                                     {group.label}
                                 </p>
                                 {group.options.map(option => {
                                     const value = String(option.value)
                                     return (
-                                        <Checkbox
-                                            isSelected={selected.includes(
-                                                value
-                                            )}
+                                        <CheckboxItem
+                                            checked={selected.includes(value)}
                                             key={value}
                                             label={option.label}
-                                            onChange={checked => {
+                                            onCheckedChange={checked => {
                                                 field.onChange(
                                                     checked
                                                         ? [...selected, value]
@@ -69,9 +67,9 @@ export function CheckboxGroupFormField<T extends FieldValues>({
                                         />
                                     )
                                 })}
-                            </div>
+                            </FieldGroup>
                         ))}
-                    </fieldset>
+                    </FieldSet>
                 )
             }}
         />

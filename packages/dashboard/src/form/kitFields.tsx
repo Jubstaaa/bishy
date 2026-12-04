@@ -103,7 +103,9 @@ export function PhoneField<T extends FieldValues>(props: KitFieldProps<T>) {
 export function PinField<T extends FieldValues>({
     autoComplete = 'current-password',
     ...props
-}: KitFieldProps<T> & { autoComplete?: 'current-password' | 'new-password' }) {
+}: KitFieldProps<T> & {
+    autoComplete?: 'current-password' | 'new-password' | 'off'
+}) {
     return (
         <TextFormField
             {...props}

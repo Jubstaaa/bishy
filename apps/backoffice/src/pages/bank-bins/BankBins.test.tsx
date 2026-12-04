@@ -29,7 +29,7 @@ describe('bank BINs', () => {
         app.open('/bank-bins/create')
 
         await userEvent.click(
-            await screen.findByRole('button', { name: /Banka/ })
+            await screen.findByRole('combobox', { name: /Banka/ })
         )
         await userEvent.click(
             await screen.findByRole('option', { name: 'İş Bankası' })

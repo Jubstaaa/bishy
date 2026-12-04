@@ -31,7 +31,7 @@ describe('employees', () => {
             await screen.findByLabelText('Kullanıcı kimliği'),
             'd2000000-0000-4000-8000-000000000002'
         )
-        await userEvent.click(screen.getByRole('button', { name: /Rol/ }))
+        await userEvent.click(screen.getByRole('combobox', { name: /Rol/ }))
         await userEvent.click(
             await screen.findByRole('option', { name: 'Yönetici' })
         )
@@ -61,7 +61,7 @@ describe('employees', () => {
         )
         app.mock.state.signedIn = true
         app.open('/employees/edit/e2000000-0000-4000-8000-000000000001')
-        await screen.findByRole('button', { name: /Rol/ })
+        await screen.findByRole('combobox', { name: /Rol/ })
         await userEvent.click(screen.getByRole('button', { name: 'Kaydet' }))
 
         expect(await screen.findByText('Çalışan detayı')).toBeTruthy()

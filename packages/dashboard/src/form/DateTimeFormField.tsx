@@ -1,5 +1,5 @@
 import { Button } from '@bishy/ui/components/button'
-import { Input } from '@bishy/ui/kit'
+import { Input } from '@bishy/ui/components/input'
 import { TZDate } from '@date-fns/tz'
 import { useEffect } from 'react'
 import {
@@ -11,6 +11,7 @@ import {
 import { z } from 'zod'
 
 import { t } from '../copy'
+import { LabelledInput } from './LabelledInput'
 
 const TIME_ZONE = 'Europe/Istanbul'
 const TWO_DIGITS = 2
@@ -40,10 +41,9 @@ export function DateTimeFormField<T extends FieldValues>({
     return (
         <div className="flex flex-col gap-1.5">
             <div className="flex flex-wrap items-end gap-2">
-                <Input
+                <LabelledInput
                     className="w-full sm:w-48"
-                    hint={fieldState.error?.message}
-                    isInvalid={fieldState.invalid}
+                    error={fieldState.error?.message}
                     label={label}
                     name={field.name}
                     onBlur={field.onBlur}
@@ -56,8 +56,9 @@ export function DateTimeFormField<T extends FieldValues>({
                 <Input
                     aria-label={`${label}: ${t('dashboard.dateTime.time')}`}
                     className="w-28"
-                    isDisabled={!moment}
-                    onChange={time => {
+                    disabled={!moment}
+                    onChange={event => {
+                        const time = event.target.value
                         if (moment && time)
                             field.onChange(withTime(moment, time))
                     }}
