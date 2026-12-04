@@ -54,9 +54,7 @@ describe('_headers', () => {
         ])
     })
 
-    // An open tab asks for a chunk the next deploy removed; the 404 must not be cached
-    // for a year under that URL. Chunks keep the platform default: revalidated by ETag.
-    it('leaves the chunks on the revalidating platform default', () => {
+    it('leaves chunks on ETag revalidation, so a removed chunk is never cached for a year', () => {
         expect(rules.get('/_next/static/*')).toBeUndefined()
     })
 
