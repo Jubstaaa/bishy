@@ -1,0 +1,14 @@
+{
+    "extends": "@jubstaa/config/tsconfig/library",
+    "compilerOptions": {
+        "allowImportingTsExtensions": true,
+        "noEmit": true,
+        "exactOptionalPropertyTypes": false,
+        "declaration": false,
+        "declarationMap": false,
+        "sourceMap": false,
+        "jsx": "react-jsx",
+        "lib": ["ESNext", "DOM", "DOM.Iterable"],
+        "types": ["bun", "node", "vite/client", "vitest/globals"]
+    }
+}
