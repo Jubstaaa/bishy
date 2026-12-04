@@ -25,21 +25,18 @@
             ]
         },
         "apps/backoffice": {
-            "entry": ["scripts/*.ts"],
             "ignoreDependencies": [
                 "eslint-plugin-react-hooks",
                 "eslint-plugin-react-refresh"
             ]
         },
         "apps/customer": {
-            "entry": ["scripts/*.ts"],
             "ignoreDependencies": [
                 "eslint-plugin-react-hooks",
                 "eslint-plugin-react-refresh"
             ]
         },
         "apps/merchant": {
-            "entry": ["scripts/*.ts"],
             "ignoreDependencies": [
                 "eslint-plugin-react-hooks",
                 "eslint-plugin-react-refresh"
