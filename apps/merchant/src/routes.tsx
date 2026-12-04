@@ -18,7 +18,7 @@ const SupportPage = lazyPage(
     'SupportPage'
 )
 const TaxExemptionPage = lazyPage(
-    () => import('@/pages/taxExemption/TaxExemptionPage'),
+    () => import('@/pages/tax-exemption/TaxExemptionPage'),
     'TaxExemptionPage'
 )
 
