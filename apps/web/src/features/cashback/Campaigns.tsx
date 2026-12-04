@@ -8,7 +8,7 @@ import type { Cashback } from '@/lib/apiTypes'
 import { card } from '@/components/variants'
 import { formatDiscount } from '@/lib/format'
 
-const CARD = card.base({ className: 'w-full gap-0 overflow-hidden p-0' })
+const CARD = card('w-full gap-0 overflow-hidden p-0')
 
 export function Campaigns({
     cashbacks,
@@ -24,7 +24,7 @@ export function Campaigns({
                 {t('cashback.campaigns')}
             </h2>
             {cashbacks.length === 0 ? (
-                <p className="text-muted py-12 text-center" role="status">
+                <p className="text-tertiary py-12 text-center" role="status">
                     {t('cashback.empty')}
                 </p>
             ) : (
@@ -45,14 +45,14 @@ export function Campaigns({
                                 {cashback.lightImageUrl.thumbnail && (
                                     <Image
                                         alt={cashback.title}
-                                        className="bg-background absolute top-0 left-1/2 z-10 size-14 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full p-3"
+                                        className="bg-ui-primary absolute top-0 left-1/2 z-10 size-14 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full p-3"
                                         height={100}
                                         sizes="56px"
                                         src={cashback.lightImageUrl.thumbnail}
                                         width={100}
                                     />
                                 )}
-                                <div className="text-foreground flex flex-col gap-3 pt-3.5 text-sm">
+                                <div className="text-ui-primary flex flex-col gap-3 pt-3.5 text-sm">
                                     <p>
                                         {t.rich('cashback.itemDescription', {
                                             discount: () => (

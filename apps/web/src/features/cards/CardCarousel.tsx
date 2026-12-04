@@ -11,7 +11,7 @@ import type { CardType } from '@/lib/apiTypes'
 
 const AUTOPLAY = { delay: 3000, playOnInit: true, stopOnInteraction: false }
 const BUTTON =
-    'text-foreground flex size-10 shrink-0 items-center justify-center rounded-full shadow-[inset_0_0_0_0.2rem_var(--default-200)] lg:size-14'
+    'text-ui-primary flex size-10 shrink-0 items-center justify-center rounded-full shadow-[inset_0_0_0_0.2rem_var(--color-border-secondary)] lg:size-14'
 
 export function CardCarousel({
     cardTypes,
@@ -59,7 +59,7 @@ export function CardCarousel({
                                     <h2 className="text-xl font-semibold">
                                         {cardType.name}
                                     </h2>
-                                    <p className="text-default-500 max-w-md text-center">
+                                    <p className="text-tertiary max-w-md text-center">
                                         {cardType.description}
                                     </p>
                                 </div>

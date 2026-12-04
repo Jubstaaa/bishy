@@ -48,9 +48,7 @@ describe('cashback page', () => {
         await vi.waitFor(
             () => {
                 expect(
-                    container.querySelectorAll(
-                        '[data-slot="accordion-trigger"]'
-                    )
+                    container.querySelectorAll('h3 > button[slot="trigger"]')
                 ).toHaveLength(3)
             },
             { timeout: 10_000 }

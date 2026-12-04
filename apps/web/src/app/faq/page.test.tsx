@@ -36,13 +36,14 @@ describe('faq page', () => {
                 expect(
                     [
                         ...container.querySelectorAll(
-                            '[data-slot="accordion-trigger"]'
+                            'h3 > button[slot="trigger"]'
                         ),
                     ].map(node => node.textContent)
                 ).toEqual(['a?', 'b?'])
                 expect(
-                    container.querySelector('[data-slot="accordion"] > div')
-                        ?.className
+                    container
+                        .querySelector('h3 > button[slot="trigger"]')
+                        ?.closest('h3')?.parentElement?.className
                 ).toContain('whitespace-pre-line')
             },
             { timeout: 10_000 }

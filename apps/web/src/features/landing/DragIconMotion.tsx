@@ -24,7 +24,7 @@ export function DragIconMotion({ icon }: { icon: string }): ReactElement {
                     transition={SNAP_BACK}>
                     <span
                         aria-hidden
-                        className={`${icon} text-accent pointer-events-none block size-14 -rotate-12`}
+                        className={`${icon} text-brand-secondary pointer-events-none block size-14 -rotate-12`}
                     />
                 </m.div>
             </LazyMotion>

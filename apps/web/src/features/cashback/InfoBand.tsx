@@ -8,9 +8,7 @@ export interface InfoItem {
     title: string
 }
 
-const CARD = card.base({
-    className: 'bg-background/60 p-0 backdrop-blur-lg',
-})
+const CARD = card('bg-ui-primary/60 p-0 backdrop-blur-lg')
 
 export function InfoBand({
     columns,
@@ -27,7 +25,7 @@ export function InfoBand({
     return (
         <section
             aria-labelledby={id}
-            className="bg-default-50 px-4 py-16 lg:px-0">
+            className="bg-ui-secondary px-4 py-16 lg:px-0">
             <div className="container mx-auto">
                 <h2 className="mb-12 text-center text-3xl font-bold" id={id}>
                     {heading}
@@ -49,7 +47,7 @@ export function InfoBand({
                                     {title}
                                 </h3>
                             )}
-                            <p className="text-default-600">{description}</p>
+                            <p className="text-ui-secondary">{description}</p>
                         </li>
                     ))}
                 </ul>

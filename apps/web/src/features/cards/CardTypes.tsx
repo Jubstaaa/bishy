@@ -18,7 +18,7 @@ export function CardTypes({
             aria-label={t('card.types')}
             className="relative container mx-auto w-full px-4 lg:px-0">
             {visible.length === 0 ? (
-                <p className="text-muted py-12 text-center" role="status">
+                <p className="text-tertiary py-12 text-center" role="status">
                     {t('card.empty')}
                 </p>
             ) : (

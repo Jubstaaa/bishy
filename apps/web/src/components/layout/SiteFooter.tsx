@@ -15,10 +15,8 @@ import {
 } from '@/site/navigation'
 import { HEADER_LOGO_PATH, LOGO_SIZE } from '@/site/site'
 
-const LINK_CLASS = link.base({
-    className: 'text-default-400 text-sm font-normal',
-})
-const HEADING = 'text-default-600 text-sm font-semibold'
+const LINK_CLASS = link('text-quaternary text-sm font-normal')
+const HEADING = 'text-ui-secondary text-sm font-semibold'
 const LOGO_HEIGHT = 51
 
 export function SiteFooter(): ReactElement {
@@ -74,7 +72,7 @@ function FooterBottom(): ReactElement {
                 {SOCIAL_LINKS.map(item => (
                     <li key={item.name}>
                         <a
-                            className="text-default-400"
+                            className="text-quaternary"
                             href={item.href}
                             rel="noreferrer"
                             target="_blank">

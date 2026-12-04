@@ -19,7 +19,7 @@ export function DragIcon({ icon }: { icon: string }): ReactElement {
         <div className="cursor-grab" ref={ref}>
             <span
                 aria-hidden
-                className={`${icon} text-accent pointer-events-none block size-14 -rotate-12`}
+                className={`${icon} text-brand-secondary pointer-events-none block size-14 -rotate-12`}
             />
         </div>
     )

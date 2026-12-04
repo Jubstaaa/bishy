@@ -3,7 +3,7 @@
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
-import { Tabs } from '@heroui/react'
+import { Tabs } from '@bishy/ui/kit'
 
 import type { Limits } from '@/lib/apiTypes'
 
@@ -11,44 +11,34 @@ import { card } from '@/components/variants'
 import { formatAmount } from '@/lib/format'
 
 const PANEL = 'w-full px-4'
-const CARD = card.base({ className: 'p-4' })
+const CARD = card('p-4')
 
 export function FeesAndLimits({ data }: { data: Limits }): ReactElement {
     const t = getTranslator()
     if (data.fees.length === 0 && data.limits.length === 0) {
         return (
-            <p className="text-muted py-12 text-center" role="status">
+            <p className="text-tertiary py-12 text-center" role="status">
                 {t('fees.empty')}
             </p>
         )
     }
     return (
-        <Tabs className="w-full" variant="secondary">
-            <Tabs.ListContainer>
-                <Tabs.List
-                    aria-label={t('fees.title')}
-                    className="border-separator relative w-full gap-6 rounded-none border-b p-0">
-                    <Tabs.Tab className="h-12 max-w-fit px-0" id="fees">
-                        {t('fees.process')}
-                        <Tabs.Indicator />
-                    </Tabs.Tab>
-                    <Tabs.Tab className="h-12 max-w-fit px-0" id="limits">
-                        {t('fees.limits')}
-                        <Tabs.Indicator />
-                    </Tabs.Tab>
-                </Tabs.List>
-            </Tabs.ListContainer>
+        <Tabs className="w-full">
+            <Tabs.List aria-label={t('fees.title')} size="md" type="underline">
+                <Tabs.Item id="fees">{t('fees.process')}</Tabs.Item>
+                <Tabs.Item id="limits">{t('fees.limits')}</Tabs.Item>
+            </Tabs.List>
             <Tabs.Panel className={PANEL} id="fees">
                 <ul className="mt-4 space-y-4">
                     {data.fees.map(fee => (
                         <li
                             className={CARD}
                             key={`${fee.title}-${fee.currency.code}`}>
-                            <h2 className="text-accent mb-2 text-lg font-semibold">
+                            <h2 className="text-brand-secondary mb-2 text-lg font-semibold">
                                 {fee.title}
                             </h2>
                             <div className="flex items-center justify-between gap-2">
-                                <p className="text-default-600 mb-2 text-sm">
+                                <p className="text-ui-secondary mb-2 text-sm">
                                     {fee.description}
                                 </p>
                                 <Amount
@@ -66,7 +56,7 @@ export function FeesAndLimits({ data }: { data: Limits }): ReactElement {
                         <li
                             className={CARD}
                             key={`${limit.title}-${limit.currency.code}`}>
-                            <h2 className="text-accent mb-4 text-lg font-semibold">
+                            <h2 className="text-brand-secondary mb-4 text-lg font-semibold">
                                 {limit.title}
                             </h2>
                             <dl className="space-y-4">
@@ -98,7 +88,7 @@ function Amount({
     symbol: string
     value: null | number | undefined
 }): ReactElement {
-    const tone = value === 0 ? 'text-success' : 'text-accent'
+    const tone = value === 0 ? 'text-success-primary' : 'text-brand-secondary'
     return (
         <p className={`shrink-0 text-right font-semibold ${tone}`}>
             {amountLabel(value, symbol)}
@@ -128,10 +118,13 @@ function Row({
     symbol: string
     value: null | number | undefined
 }): ReactElement {
-    const tone = value === 0 || value === null ? 'text-success' : 'text-accent'
+    const tone =
+        value === 0 || value === null
+            ? 'text-success-primary'
+            : 'text-brand-secondary'
     return (
         <div className="flex items-center justify-between">
-            <dt className="text-default-600 text-sm">{label}</dt>
+            <dt className="text-ui-secondary text-sm">{label}</dt>
             <dd className={`font-semibold ${tone}`}>
                 {amountLabel(value, symbol)}
             </dd>

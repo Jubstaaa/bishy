@@ -8,7 +8,7 @@ export interface IconCard {
     title: string
 }
 
-const CARD = card.base({ className: 'w-full gap-4 px-3 py-5' })
+const CARD = card('w-full gap-4 px-3 py-5')
 
 export function IconCards({
     cards,

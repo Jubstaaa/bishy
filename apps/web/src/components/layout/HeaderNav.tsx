@@ -2,7 +2,14 @@
 
 import type { ReactElement } from 'react'
 
-import { Accordion, Dropdown } from '@heroui/react'
+import { Dropdown } from '@bishy/ui/kit'
+import {
+    Button,
+    Disclosure,
+    DisclosureGroup,
+    DisclosurePanel,
+    Heading,
+} from 'react-aria-components'
 
 export interface HeaderMenu {
     label: string
@@ -10,7 +17,7 @@ export interface HeaderMenu {
 }
 
 const TRIGGER =
-    'text-default-500 hover:text-foreground cursor-pointer text-base transition-all outline-none'
+    'text-tertiary hover:text-ui-primary cursor-pointer text-base transition-all outline-none'
 
 export function DesktopMenus({
     menus,
@@ -21,24 +28,22 @@ export function DesktopMenus({
         <ul className="hidden items-center gap-10 lg:flex">
             {menus.map(menu => (
                 <li key={menu.label}>
-                    <Dropdown>
-                        <Dropdown.Trigger className={TRIGGER}>
-                            {menu.label}
-                        </Dropdown.Trigger>
-                        <Dropdown.Popover>
+                    <Dropdown.Root>
+                        <Button className={TRIGGER}>{menu.label}</Button>
+                        <Dropdown.Popover placement="bottom start">
                             <Dropdown.Menu aria-label={menu.label}>
                                 {menu.links.map(link => (
                                     <Dropdown.Item
                                         href={link.href}
                                         id={link.href}
                                         key={link.href}
-                                        textValue={link.label}>
-                                        {link.label}
-                                    </Dropdown.Item>
+                                        label={link.label}
+                                        textValue={link.label}
+                                    />
                                 ))}
                             </Dropdown.Menu>
                         </Dropdown.Popover>
-                    </Dropdown>
+                    </Dropdown.Root>
                 </li>
             ))}
         </ul>
@@ -53,38 +58,36 @@ export function MobileMenuPanel({
     pathname: string
 }): ReactElement {
     return (
-        <Accordion hideSeparator>
+        <DisclosureGroup className="flex flex-col">
             {menus.map(menu => (
-                <Accordion.Item key={menu.label}>
-                    <Accordion.Heading>
-                        <Accordion.Trigger className="px-0">
+                <Disclosure id={menu.label} key={menu.label}>
+                    <Heading>
+                        <Button
+                            className="text-ui-primary flex w-full cursor-pointer items-center justify-between py-3 text-left text-lg font-medium outline-none"
+                            slot="trigger">
                             {menu.label}
-                            <Accordion.Indicator>
-                                <span
-                                    aria-hidden
-                                    className="icon-[mdi--chevron-down] size-[18px]"
-                                />
-                            </Accordion.Indicator>
-                        </Accordion.Trigger>
-                    </Accordion.Heading>
-                    <Accordion.Panel>
-                        <Accordion.Body className="flex flex-col gap-2 px-0">
-                            {menu.links.map(link => (
-                                <a
-                                    className={`w-full text-base ${
-                                        pathname === link.href
-                                            ? 'text-foreground'
-                                            : 'text-default-500'
-                                    }`}
-                                    href={link.href}
-                                    key={link.href}>
-                                    {link.label}
-                                </a>
-                            ))}
-                        </Accordion.Body>
-                    </Accordion.Panel>
-                </Accordion.Item>
+                            <span
+                                aria-hidden
+                                className="icon-[mdi--chevron-down] size-[18px] transition-transform duration-200 in-data-expanded:rotate-180"
+                            />
+                        </Button>
+                    </Heading>
+                    <DisclosurePanel className="flex flex-col gap-2 pb-3">
+                        {menu.links.map(link => (
+                            <a
+                                className={`w-full text-base ${
+                                    pathname === link.href
+                                        ? 'text-ui-primary'
+                                        : 'text-tertiary'
+                                }`}
+                                href={link.href}
+                                key={link.href}>
+                                {link.label}
+                            </a>
+                        ))}
+                    </DisclosurePanel>
+                </Disclosure>
             ))}
-        </Accordion>
+        </DisclosureGroup>
     )
 }

@@ -2,7 +2,7 @@
 
 import type { Messages } from '@bishy/i18n'
 
-import { Button } from '@heroui/react'
+import { Button } from '@bishy/ui/kit'
 import { type ReactElement, useState } from 'react'
 import { type Resolver, useForm } from 'react-hook-form'
 
@@ -78,6 +78,7 @@ export function ContactForm({
             <Button
                 className="col-span-full w-full rounded-xl md:h-10"
                 isDisabled={formState.isSubmitting}
+                size="md"
                 type="submit">
                 {messages.submit}
             </Button>

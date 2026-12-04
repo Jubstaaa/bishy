@@ -2,7 +2,13 @@
 
 import type { ReactElement } from 'react'
 
-import { Accordion } from '@heroui/react'
+import {
+    Button,
+    Disclosure,
+    DisclosureGroup,
+    DisclosurePanel,
+    Heading,
+} from 'react-aria-components'
 
 import type { Faq } from '@/lib/apiTypes'
 
@@ -14,29 +20,28 @@ export function FaqAccordion({
     faqs: readonly Entry[]
 }): ReactElement {
     return (
-        <Accordion className="gap-3 px-0" hideSeparator>
+        <DisclosureGroup className="flex flex-col gap-3">
             {faqs.map(faq => (
-                <Accordion.Item
-                    className="bg-default-100 hover:bg-default-200/50 rounded-xl px-6 whitespace-pre-line"
+                <Disclosure
+                    className="bg-tertiary hover:bg-quaternary/50 rounded-xl px-6 whitespace-pre-line"
+                    id={faq.id}
                     key={faq.id}>
-                    <Accordion.Heading>
-                        <Accordion.Trigger className="text-foreground py-6 font-medium">
+                    <Heading>
+                        <Button
+                            className="text-ui-primary outline-brand flex w-full cursor-pointer items-center justify-between gap-4 py-6 text-left font-medium focus-visible:outline-2"
+                            slot="trigger">
                             {faq.question}
-                            <Accordion.Indicator>
-                                <span
-                                    aria-hidden
-                                    className="icon-[lucide--plus] size-6"
-                                />
-                            </Accordion.Indicator>
-                        </Accordion.Trigger>
-                    </Accordion.Heading>
-                    <Accordion.Panel>
-                        <Accordion.Body className="text-default-500 pt-0 pb-6 text-base">
-                            {faq.answer}
-                        </Accordion.Body>
-                    </Accordion.Panel>
-                </Accordion.Item>
+                            <span
+                                aria-hidden
+                                className="icon-[lucide--plus] size-6 shrink-0 transition-transform duration-200 in-data-expanded:rotate-45"
+                            />
+                        </Button>
+                    </Heading>
+                    <DisclosurePanel className="text-tertiary pb-6 text-base">
+                        {faq.answer}
+                    </DisclosurePanel>
+                </Disclosure>
             ))}
-        </Accordion>
+        </DisclosureGroup>
     )
 }

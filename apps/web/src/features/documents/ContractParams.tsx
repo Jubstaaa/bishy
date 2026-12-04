@@ -29,7 +29,7 @@ function Notice(): null | ReactElement {
     }
     return (
         <p
-            className="border-separator bg-overlay rounded-lg border px-4 py-3 text-sm"
+            className="border-ui-secondary bg-ui-primary rounded-lg border px-4 py-3 text-sm"
             role="note">
             {getTranslator()('contract.notice')}
         </p>

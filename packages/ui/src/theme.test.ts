@@ -4,28 +4,33 @@ import { describe, expect, it } from 'vitest'
 const css = readFileSync(new URL('theme.css', import.meta.url), 'utf8')
 
 describe('brand theme', () => {
-    it('sets the light primary', () => {
-        expect(css).toMatch(/--accent:\s*#0075dc/i)
-    })
-
-    it('sets the dark primary', () => {
-        expect(css).toMatch(/\.dark[^}]*--accent:\s*#006fee/i)
+    it('builds on the Untitled UI kit and no longer on HeroUI', () => {
+        expect(css).toContain("@import './kit/styles/kit.css'")
+        expect(css).not.toContain('@heroui')
     })
 
     it('exposes the brand blue as a Tailwind color', () => {
-        expect(css).toMatch(/--brand:\s*#008cff/i)
-        expect(css).toContain('--color-brand: var(--brand)')
+        expect(css).toMatch(/--color-brand:\s*#008cff/i)
     })
 
-    it('puts Maven Pro first in the sans stack', () => {
+    it('puts Maven Pro first in the sans stack and uses it for body and display text', () => {
         expect(css).toMatch(/--font-sans:\s*var\(--font-maven-pro\)/)
+        expect(css).toContain('--font-body: var(--font-sans)')
+        expect(css).toContain('--font-display: var(--font-sans)')
     })
 
     it('exposes the accent colors of the solution cards as Tailwind colors', () => {
         for (const name of ['green', 'orange', 'pink', 'purple']) {
-            expect(css).toContain(
-                `--color-solution-${name}: var(--solution-${name})`
-            )
+            expect(css).toMatch(new RegExp(`--color-solution-${name}:\\s*#`))
         }
+    })
+
+    it('turns the kit tokens dark under data-theme dark for the security section', () => {
+        expect(css).toMatch(
+            /\[data-theme='dark'\][^}]*--color-bg-primary:\s*#000000/
+        )
+        expect(css).toMatch(
+            /\[data-theme='dark'\][^}]*--color-text-primary:\s*#f3f3f3/
+        )
     })
 })
