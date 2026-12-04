@@ -5,7 +5,7 @@ import { QueryClient } from '@tanstack/react-query'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 
 type Session = ComponentProps<typeof IdleLogout>['services']['session']
@@ -33,10 +33,24 @@ function setup(reauthStatus: 'idle' | 'password' = 'idle') {
     return logout
 }
 
-const warning = () =>
-    screen.findByRole('alertdialog', { name: 'Oturumun kapanmak üzere' })
+async function warning() {
+    await vi.advanceTimersByTimeAsync(TIMEOUT_MS - PROMPT_MS)
+    return screen.findByRole('alertdialog', {
+        name: 'Oturumun kapanmak üzere',
+    })
+}
+
+const user = () =>
+    userEvent.setup({ advanceTimers: ms => vi.advanceTimersByTime(ms) })
 
 describe('idle logout', () => {
+    beforeEach(() => {
+        vi.useFakeTimers({ shouldAdvanceTime: true })
+    })
+    afterEach(() => {
+        vi.useRealTimers()
+    })
+
     it('warns before the timeout and signs out when nobody answers', async () => {
         const logout = setup()
         expect(screen.queryByRole('alertdialog')).toBeNull()
@@ -44,6 +58,7 @@ describe('idle logout', () => {
         await warning()
         expect(logout).not.toHaveBeenCalled()
 
+        await vi.advanceTimersByTimeAsync(PROMPT_MS)
         await waitFor(() => {
             expect(logout).toHaveBeenCalledOnce()
         })
@@ -53,14 +68,14 @@ describe('idle logout', () => {
         const logout = setup()
         await warning()
 
-        await userEvent.click(
+        await user().click(
             screen.getByRole('button', { name: 'Oturumu sürdür' })
         )
 
         await waitFor(() => {
             expect(screen.queryByRole('alertdialog')).toBeNull()
         })
-        await new Promise(resolve => setTimeout(resolve, PROMPT_MS))
+        await vi.advanceTimersByTimeAsync(PROMPT_MS)
         expect(logout).not.toHaveBeenCalled()
     })
 
@@ -68,7 +83,7 @@ describe('idle logout', () => {
         const logout = setup()
         await warning()
 
-        await userEvent.click(screen.getByRole('button', { name: 'Çıkış yap' }))
+        await user().click(screen.getByRole('button', { name: 'Çıkış yap' }))
 
         await waitFor(() => {
             expect(logout).toHaveBeenCalledOnce()
@@ -78,7 +93,7 @@ describe('idle logout', () => {
     it('stands down while the re-authentication dialog is open', async () => {
         const logout = setup('password')
 
-        await new Promise(resolve => setTimeout(resolve, TIMEOUT_MS + 300))
+        await vi.advanceTimersByTimeAsync(TIMEOUT_MS + 300)
 
         expect(screen.queryByRole('alertdialog')).toBeNull()
         expect(logout).not.toHaveBeenCalled()
