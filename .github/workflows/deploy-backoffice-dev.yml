@@ -37,7 +37,7 @@ jobs:
             - run: bun install --frozen-lockfile
             - run: bun run build:dev
               working-directory: apps/backoffice
-            - uses: Jubstaaa/deploy-actions/cloudflare@6e1ce4a220bb28b25151ac256bebb71d5494b804 # v3.0.4
+            - uses: Jubstaaa/deploy-actions/cloudflare@d635ffd5b122794733a51119d9b2a4cd92805b3c # v3.1.1
               env:
                   CLOUDFLARE_ENV: dev
               with:
@@ -49,7 +49,7 @@ jobs:
         needs: deploy
         permissions:
             contents: read
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@6e1ce4a220bb28b25151ac256bebb71d5494b804 # v3.0.4
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@d635ffd5b122794733a51119d9b2a4cd92805b3c # v3.1.1
         with:
             base-urls: https://test-employee.bishy.com.tr
             wait-for-url: 60
