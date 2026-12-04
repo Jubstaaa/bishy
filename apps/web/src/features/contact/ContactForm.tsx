@@ -2,7 +2,7 @@
 
 import type { Messages } from '@bishy/i18n'
 
-import { Button } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import { type ReactElement, useState } from 'react'
 import { type Resolver, useForm } from 'react-hook-form'
 
@@ -55,7 +55,7 @@ export function ContactForm({
 
     return (
         <form
-            className="grid grid-cols-2 gap-6"
+            className="grid grid-cols-2 gap-5"
             noValidate
             onSubmit={event => void submit(event)}>
             {FIELDS.map(({ name, type }) => (
@@ -76,9 +76,9 @@ export function ContactForm({
                 rows={10}
             />
             <Button
-                className="col-span-full w-full rounded-xl md:h-10"
-                isDisabled={formState.isSubmitting}
-                size="md"
+                className="col-span-full h-12 w-full rounded-xl text-base"
+                disabled={formState.isSubmitting}
+                size="lg"
                 type="submit">
                 {messages.submit}
             </Button>

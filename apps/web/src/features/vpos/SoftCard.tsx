@@ -42,7 +42,7 @@ export function SoftCard({
 }): ReactElement {
     return (
         <article
-            className={`${SURFACE_CARD} bg-muted/50 p-8 lg:min-h-[22rem] lg:flex-row lg:p-10 ${className}`}>
+            className={`${SURFACE_CARD} p-8 lg:min-h-[22rem] lg:flex-row lg:p-10 ${className}`}>
             <div
                 className={`relative z-10 flex flex-col justify-center gap-4 ${image ? 'lg:w-3/5' : ''}`}>
                 {children}
