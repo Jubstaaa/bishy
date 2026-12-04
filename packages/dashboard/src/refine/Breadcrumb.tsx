@@ -1,5 +1,14 @@
-import { Breadcrumbs } from '@bishy/ui/kit'
+import {
+    BreadcrumbItem,
+    BreadcrumbLink,
+    BreadcrumbList,
+    BreadcrumbPage,
+    Breadcrumb as BreadcrumbRoot,
+    BreadcrumbSeparator,
+} from '@bishy/ui/components/breadcrumb'
 import { useBreadcrumb } from '@refinedev/core'
+import { Fragment } from 'react'
+import { Link } from 'react-router'
 
 import { t } from '../copy'
 
@@ -8,13 +17,23 @@ export function Breadcrumb() {
     if (breadcrumbs.length === 0) return null
     const last = breadcrumbs.length - 1
     return (
-        <Breadcrumbs
-            aria-label={t('dashboard.shell.breadcrumbs')}
-            items={breadcrumbs.map(({ href, label }, index) => ({
-                id: `${index}-${label}`,
-                label,
-                ...(href && index < last ? { href } : {}),
-            }))}
-        />
+        <BreadcrumbRoot aria-label={t('dashboard.shell.breadcrumbs')}>
+            <BreadcrumbList>
+                {breadcrumbs.map(({ href, label }, index) => (
+                    <Fragment key={`${String(index)}-${label}`}>
+                        {index > 0 ? <BreadcrumbSeparator /> : null}
+                        <BreadcrumbItem>
+                            {href && index < last ? (
+                                <BreadcrumbLink asChild>
+                                    <Link to={href}>{label}</Link>
+                                </BreadcrumbLink>
+                            ) : (
+                                <BreadcrumbPage>{label}</BreadcrumbPage>
+                            )}
+                        </BreadcrumbItem>
+                    </Fragment>
+                ))}
+            </BreadcrumbList>
+        </BreadcrumbRoot>
     )
 }
