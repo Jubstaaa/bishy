@@ -8,7 +8,8 @@
         "lib": ["ESNext", "DOM", "DOM.Iterable"],
         "types": ["node"],
         "jsx": "react-jsx",
-        "exactOptionalPropertyTypes": false
+        "exactOptionalPropertyTypes": false,
+        "paths": { "@bishy/ui/*": ["./src/*"] }
     },
     "include": ["src", "*.ts"]
 }
