@@ -78,6 +78,7 @@ export function DashboardApp({
                     i18nProvider={i18nProvider}
                     notificationProvider={notificationProvider}
                     options={{
+                        disableTelemetry: true,
                         reactQuery: { clientConfig: services.queryClient },
                         syncWithLocation: true,
                         warnWhenUnsavedChanges: true,
