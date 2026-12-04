@@ -1,19 +1,21 @@
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
-import { buttonVariants } from '@heroui/styles'
+import { buttonClassName } from '@bishy/ui/kit'
 
 import { HeroSequence } from '@/features/landing/HeroSequence'
 import { HeroStage } from '@/features/landing/HeroStage'
 import { SITE_SETTINGS } from '@/site/siteSettings'
 
-const ACTION = buttonVariants({
+const ACTION = buttonClassName({
     className: 'rounded-xl md:h-10',
-    variant: 'primary',
+    color: 'primary',
+    size: 'md',
 })
-const STORE_ACTION = buttonVariants({
+const STORE_ACTION = buttonClassName({
     className: 'justify-between rounded-xl font-semibold md:h-10',
-    variant: 'outline',
+    color: 'secondary',
+    size: 'md',
 })
 
 const APP_URL = 'https://app.bishy.com.tr'
@@ -48,7 +50,7 @@ export function Hero(): ReactElement {
                 <HeroStage
                     info={
                         <div className="flex w-full flex-col items-center justify-center gap-8">
-                            <p className="text-foreground relative block text-center text-4xl font-semibold">
+                            <p className="text-ui-primary relative block text-center text-4xl font-semibold">
                                 {t('home.infoTitle')}
                             </p>
                             <div className="flex w-full flex-col flex-wrap items-center justify-center gap-5 lg:flex-row">
@@ -75,14 +77,14 @@ export function Hero(): ReactElement {
                     }
                     intro={
                         <div className="flex flex-col gap-6">
-                            <h1 className="text-foreground text-center text-[clamp(2.125rem,1.142rem+3.659vw,4rem)] leading-none font-bold">
+                            <h1 className="text-ui-primary text-center text-[clamp(2.125rem,1.142rem+3.659vw,4rem)] leading-none font-bold">
                                 <span className="text-4xl lg:text-[80px]">
                                     {t('home.title1')}
                                 </span>{' '}
                                 <br />
                                 {t('home.title2')}
                             </h1>
-                            <p className="text-default-600 mx-auto w-full text-center text-base md:text-xl md:leading-6">
+                            <p className="text-ui-secondary mx-auto w-full text-center text-base md:text-xl md:leading-6">
                                 {t('home.subtitle')}
                             </p>
                             <div className="fixed bottom-10 left-1/2 z-[950] flex -translate-x-1/2 items-center justify-center lg:relative lg:bottom-0 lg:left-0 lg:z-0 lg:translate-x-0">

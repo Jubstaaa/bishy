@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
-import { buttonVariants } from '@heroui/styles'
+import { buttonClassName } from '@bishy/ui/kit'
 
 import { card } from '@/components/variants'
 import { SOCIAL_LINKS } from '@/site/navigation'
@@ -10,9 +10,10 @@ const t = getTranslator()
 
 const MAP_URL = 'https://maps.app.goo.gl/7dei9fmyjD2nLHfN9'
 const LINK = 'text-lg text-center'
-const SOCIAL_BUTTON = buttonVariants({
-    className: 'size-8 min-w-8 rounded-full bg-black p-0 md:size-8',
-    isIconOnly: true,
+const SOCIAL_BUTTON = buttonClassName({
+    className:
+        'size-8 min-w-8 rounded-full bg-black p-0 text-white hover:bg-black/80 md:size-8',
+    color: 'tertiary',
     size: 'sm',
 })
 const SOCIAL_ICONS: Record<string, string> = {
@@ -25,9 +26,7 @@ const SOCIAL_ICONS: Record<string, string> = {
 
 export function ContactDetails(): ReactElement {
     return (
-        <aside
-            aria-labelledby="reach"
-            className={card.base({ className: 'p-11' })}>
+        <aside aria-labelledby="reach" className={card('p-6 lg:p-11')}>
             <div className="flex flex-col items-start justify-start gap-5 lg:gap-6">
                 <h2
                     className="w-full pb-2 text-center text-3xl font-bold"

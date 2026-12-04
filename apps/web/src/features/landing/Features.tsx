@@ -46,10 +46,10 @@ export function Features(): ReactElement {
                     className={feature.className}
                     key={feature.key}>
                     <div className="flex flex-col items-center justify-center gap-4">
-                        <h2 className="text-foreground relative block text-center text-4xl font-medium lg:text-5xl">
+                        <h2 className="text-ui-primary relative block text-center text-4xl font-medium lg:text-5xl">
                             {t(`home.features.${feature.key}.title`)}
                         </h2>
-                        <p className="text-default-600 relative block w-full text-center text-base font-semibold">
+                        <p className="text-ui-secondary relative block w-full text-center text-base font-semibold">
                             {t(`home.features.${feature.key}.description`)}
                         </p>
                     </div>

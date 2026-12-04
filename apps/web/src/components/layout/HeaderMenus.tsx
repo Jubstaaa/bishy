@@ -2,9 +2,9 @@
 
 import type { ReactElement } from 'react'
 
-import { useMediaQuery } from '@heroui/react'
 import { usePathname } from 'next/navigation'
 import { lazy, Suspense, useState } from 'react'
+import { useMediaQuery } from 'usehooks-ts'
 
 import type { HeaderMenu } from '@/components/layout/HeaderNav'
 
@@ -20,7 +20,7 @@ const MobileMenuPanel = lazy(() =>
 )
 
 const DESKTOP_QUERY = '(min-width: 1024px)'
-const TRIGGER = 'text-default-500 text-base'
+const TRIGGER = 'text-tertiary text-base'
 
 export function DesktopMenus({
     menus,
@@ -75,7 +75,7 @@ export function MobileMenu({
                 type="button">
                 <span
                     aria-hidden
-                    className={`text-default-400 size-6 ${
+                    className={`text-quaternary size-6 ${
                         open
                             ? 'icon-[solar--close-circle-linear]'
                             : 'icon-[solar--hamburger-menu-linear]'
@@ -84,7 +84,7 @@ export function MobileMenu({
             </button>
             {open ? (
                 <div
-                    className="bg-background shadow-surface absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto px-6 pt-6 pb-6"
+                    className="bg-ui-primary shadow-lg absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto px-6 pt-6 pb-6"
                     id="mobile-menu">
                     <p className="mb-2 border-b pb-1 text-2xl font-semibold">
                         {title}

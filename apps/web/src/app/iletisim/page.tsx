@@ -21,8 +21,8 @@ export const metadata: Metadata = pageMetadata({
 export default function ContactPage(): ReactElement {
     const env = getEnv()
     return (
-        <div className="container relative mx-auto grid grid-cols-2 gap-6">
-            <div className="flex flex-col gap-7 p-11">
+        <div className="container relative mx-auto grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="flex flex-col gap-7 p-4 lg:p-11">
                 <h1 className="pb-2 text-center text-3xl font-bold">
                     {t('contact.title')}
                 </h1>

@@ -30,16 +30,16 @@ export function PostIndex({
     return (
         <section className="py-12">
             <h1 className="mb-4 text-4xl font-bold">{title}</h1>
-            <p className="text-muted mb-12">{description}</p>
+            <p className="text-tertiary mb-12">{description}</p>
             {posts.length === 0 && empty ? (
-                <p className="text-muted py-12 text-center">{empty}</p>
+                <p className="text-tertiary py-12 text-center">{empty}</p>
             ) : (
                 <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                     {posts.map(post => (
-                        <li className={card.base()} key={post.slug}>
+                        <li className={card()} key={post.slug}>
                             {post.date ? (
                                 <time
-                                    className="text-muted text-sm"
+                                    className="text-tertiary text-sm"
                                     dateTime={post.date}>
                                     {DATE.format(new Date(post.date))}
                                 </time>
@@ -50,7 +50,7 @@ export function PostIndex({
                                 </Link>
                             </h2>
                             {post.description ? (
-                                <p className="text-muted text-sm">
+                                <p className="text-tertiary text-sm">
                                     {post.description}
                                 </p>
                             ) : null}

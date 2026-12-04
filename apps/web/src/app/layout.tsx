@@ -35,13 +35,13 @@ export default function RootLayout({
         <html
             className={`${mavenPro.variable} ${mavenProExt.variable}`}
             lang="tr">
-            <body className="bg-background text-foreground font-sans antialiased">
+            <body className="bg-ui-primary text-ui-primary font-sans antialiased">
                 <a
-                    className="bg-accent text-accent-foreground sr-only z-50 rounded-lg px-4 py-3 focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
+                    className="bg-brand-solid text-white sr-only z-50 rounded-lg px-4 py-3 focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
                     href="#main">
                     {t('nav.skip')}
                 </a>
-                <div className="bg-background relative h-full min-h-dvh w-full">
+                <div className="bg-ui-primary relative h-full min-h-dvh w-full">
                     <SiteHeader />
                     <div className="flex h-full w-full flex-col gap-20 py-1 md:gap-40">
                         <main

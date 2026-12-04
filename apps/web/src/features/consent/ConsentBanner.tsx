@@ -12,7 +12,7 @@ export function ConsentBanner(): ReactElement {
         <ConsentGate>
             <section
                 aria-labelledby="consent-title"
-                className="bg-overlay border-separator fixed inset-x-0 bottom-0 z-50 border-t p-4 shadow-lg">
+                className="bg-ui-primary border-ui-secondary fixed inset-x-0 bottom-0 z-50 border-t p-4 shadow-lg">
                 <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-4">
                     <div className="min-w-64 flex-1">
                         <h2 className="font-semibold" id="consent-title">

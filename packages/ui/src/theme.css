@@ -1,95 +1,28 @@
-@layer theme, base, components, utilities;
+@import './kit/styles/kit.css';
 
-@import 'tailwindcss';
-@import '@heroui/styles/base' layer(base);
-@import '@heroui/styles/base/scrollbar.css' layer(base);
-@import '@heroui/styles/themes/default' layer(theme);
-@import '@heroui/styles/utilities';
-@import '@heroui/styles/variants';
-
-@import '@heroui/styles/components/accordion.css' layer(components);
-@import '@heroui/styles/components/button.css' layer(components);
-@import '@heroui/styles/components/card.css' layer(components);
-@import '@heroui/styles/components/dropdown.css' layer(components);
-@import '@heroui/styles/components/field-error.css' layer(components);
-@import '@heroui/styles/components/input.css' layer(components);
-@import '@heroui/styles/components/label.css' layer(components);
-@import '@heroui/styles/components/link.css' layer(components);
-@import '@heroui/styles/components/list-box.css' layer(components);
-@import '@heroui/styles/components/list-box-item.css' layer(components);
-@import '@heroui/styles/components/list-box-section.css' layer(components);
-@import '@heroui/styles/components/menu.css' layer(components);
-@import '@heroui/styles/components/menu-item.css' layer(components);
-@import '@heroui/styles/components/menu-section.css' layer(components);
-@import '@heroui/styles/components/radio.css' layer(components);
-@import '@heroui/styles/components/radio-group.css' layer(components);
-@import '@heroui/styles/components/scroll-shadow.css' layer(components);
-@import '@heroui/styles/components/select.css' layer(components);
-@import '@heroui/styles/components/surface.css' layer(components);
-@import '@heroui/styles/components/tabs.css' layer(components);
-@import '@heroui/styles/components/textarea.css' layer(components);
-@import '@heroui/styles/components/textfield.css' layer(components);
-
-:root,
-[data-theme='light'] {
-    --background: #ffffff;
-    --foreground: #373737;
-    --surface: #fbfbfb;
-    --muted: #52525b;
-    --brand: #008cff;
-    --solution-green: #48bc51;
-    --solution-orange: #ff9a72;
-    --solution-pink: #fd72c2;
-    --solution-purple: #b572ff;
-    --accent: #0075dc;
-    --accent-foreground: #ffffff;
-    --focus: var(--accent);
-    --surface-shadow:
-        0 0 15px 0 rgb(0 0 0 / 0.03), 0 2px 30px 0 rgb(0 0 0 / 0.08),
-        0 0 1px 0 rgb(0 0 0 / 0.3);
-    --default-50: #fafafa;
-    --default-100: #f4f4f5;
-    --default-200: #e4e4e7;
-    --default-400: #75757e;
-    --default-500: #71717a;
-    --default-600: #52525b;
-}
-
-.dark,
 [data-theme='dark'] {
-    --background: #000000;
-    --foreground: #f3f3f3;
-    --surface: #121212;
-    --muted: #a1a1aa;
-    --accent: #006fee;
-    --accent-foreground: #ffffff;
-    --focus: var(--accent);
-    --surface-shadow:
-        0 0 15px 0 rgb(0 0 0 / 0.03), 0 2px 30px 0 rgb(0 0 0 / 0.08),
-        0 0 1px 0 rgb(255 255 255 / 0.15);
-    --default-50: #18181b;
-    --default-100: #27272a;
-    --default-200: #3f3f46;
-    --default-400: #71717a;
-    --default-500: #a1a1aa;
-    --default-600: #d4d4d8;
+    --color-bg-primary: #000000;
+    --color-bg-secondary: #121212;
+    --color-bg-tertiary: #27272a;
+    --color-text-primary: #f3f3f3;
+    --color-text-secondary: #d4d4d8;
+    --color-text-tertiary: #a1a1aa;
+    --color-text-quaternary: #71717a;
+    --color-border-primary: #3f3f46;
+    --color-border-secondary: #27272a;
 }
 
 @theme inline {
-    --color-brand: var(--brand);
-    --color-solution-green: var(--solution-green);
-    --color-solution-orange: var(--solution-orange);
-    --color-solution-pink: var(--solution-pink);
-    --color-solution-purple: var(--solution-purple);
-    --color-default-50: var(--default-50);
-    --color-default-100: var(--default-100);
-    --color-default-200: var(--default-200);
-    --color-default-400: var(--default-400);
-    --color-default-500: var(--default-500);
-    --color-default-600: var(--default-600);
+    --color-brand: #008cff;
+    --color-solution-green: #48bc51;
+    --color-solution-orange: #ff9a72;
+    --color-solution-pink: #fd72c2;
+    --color-solution-purple: #b572ff;
     --font-sans:
         var(--font-maven-pro), var(--font-maven-pro-ext), ui-sans-serif,
         system-ui, sans-serif;
+    --font-body: var(--font-sans);
+    --font-display: var(--font-sans);
     --radius-3xl: 0.875rem;
     --shadow-dynamic:
         0 0.8px 4px currentColor, 0 2.4px 12px currentColor,

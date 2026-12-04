@@ -79,7 +79,7 @@ export function PaymentSolutions(): ReactElement {
             <div className="flex flex-col items-center justify-center gap-5">
                 <DragIcon icon="icon-[ph--credit-card-duotone]" />
                 <h2
-                    className="text-foreground relative block text-center text-4xl font-medium lg:text-5xl"
+                    className="text-ui-primary relative block text-center text-4xl font-medium lg:text-5xl"
                     id="solutions">
                     {t('home.solutions.title')}
                 </h2>
@@ -98,7 +98,7 @@ export function PaymentSolutions(): ReactElement {
                                 />
                                 {t(`home.solutions.items.${key}.title`)}
                             </h3>
-                            <p className="text-default-600 relative block w-full text-base">
+                            <p className="text-ui-secondary relative block w-full text-base">
                                 {t(`home.solutions.items.${key}.description`)}
                             </p>
                         </AnimatedCard>

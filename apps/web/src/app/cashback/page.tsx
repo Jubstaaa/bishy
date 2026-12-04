@@ -57,13 +57,13 @@ export default async function CashbackPage(): Promise<ReactElement> {
                         <h1 className="mb-4 text-4xl md:text-6xl">
                             {t.rich('cashback.hero.title', {
                                 span: chunks => (
-                                    <span className="text-accent font-bold">
+                                    <span className="text-brand-secondary font-bold">
                                         {chunks}
                                     </span>
                                 ),
                             })}
                         </h1>
-                        <p className="text-default-600 mb-8 text-lg">
+                        <p className="text-ui-secondary mb-8 text-lg">
                             {t('cashback.hero.description')}
                         </p>
                         <StoreBadges
@@ -113,10 +113,10 @@ export default async function CashbackPage(): Promise<ReactElement> {
                 <h2 className="mb-12 text-center text-3xl font-bold" id="terms">
                     {t('cashback.terms.title')}
                 </h2>
-                <div className={card.base({ className: 'mx-auto max-w-3xl' })}>
+                <div className={card('mx-auto max-w-3xl')}>
                     <ul className="list-disc space-y-4 pl-6">
                         {TERMS.map(key => (
-                            <li className="text-default-600" key={key}>
+                            <li className="text-ui-secondary" key={key}>
                                 {t(`cashback.terms.items.${key}`)}
                             </li>
                         ))}

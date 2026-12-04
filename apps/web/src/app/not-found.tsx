@@ -10,7 +10,7 @@ export default function NotFound(): ReactElement {
     return (
         <section className="py-16">
             <h1 className="text-3xl font-bold">{t('notFound.title')}</h1>
-            <p className="text-muted mt-4">{t('notFound.description')}</p>
+            <p className="text-tertiary mt-4">{t('notFound.description')}</p>
             <Link className={`${primaryAction} mt-8 inline-flex`} href="/">
                 {t('notFound.back')}
             </Link>

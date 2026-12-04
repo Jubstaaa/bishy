@@ -21,9 +21,9 @@ export function FaqList({ faqs }: { faqs: readonly Entry[] }): ReactElement {
         <ul className="flex flex-col gap-3">
             {faqs.map(faq => (
                 <li
-                    className="bg-default-100 rounded-xl px-6 whitespace-pre-line"
+                    className="bg-tertiary rounded-xl px-6 whitespace-pre-line"
                     key={faq.id}>
-                    <p className="text-foreground flex items-center justify-between py-6 font-medium">
+                    <p className="text-ui-primary flex items-center justify-between py-6 font-medium">
                         {faq.question}
                         <span
                             aria-hidden

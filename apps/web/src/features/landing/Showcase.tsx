@@ -9,7 +9,7 @@ import { ScrollFade } from '@/features/landing/ScrollFade'
 import { SecurityStage } from '@/features/landing/SecurityStage'
 
 const GLOW =
-    'before:absolute before:inset-0 before:z-10 before:size-full before:overflow-hidden before:bg-accent/10 before:blur-3xl'
+    'before:absolute before:inset-0 before:z-10 before:size-full before:overflow-hidden before:bg-brand-600/10 before:blur-3xl'
 
 const LEFT_SQUARES: Record<string, string> = {
     '1-3': 'bg-[#ee1ac6] text-[#ee1ac6] shadow-dynamic',
@@ -26,7 +26,7 @@ const COLUMNS = 7
 
 export function Showcase(): ReactElement {
     return (
-        <div className="bg-background relative mx-auto flex w-full flex-col gap-20 transition-colors duration-500">
+        <div className="bg-ui-primary relative mx-auto flex w-full flex-col gap-20 transition-colors duration-500">
             <Security />
             <Highlights />
             <GetApp />
@@ -48,7 +48,7 @@ function GetApp(): ReactElement {
                         id="get-app-title">
                         {t('home.getApp.title')}
                     </h2>
-                    <p className="text-default-600 mx-auto text-lg md:leading-6 lg:text-[22px]">
+                    <p className="text-ui-secondary mx-auto text-lg md:leading-6 lg:text-[22px]">
                         {t('home.getApp.description')}
                     </p>
                 </div>
@@ -77,7 +77,7 @@ function Highlights(): ReactElement {
             <AnimatedCard
                 cardClassName={`items-center justify-start gap-9 p-8 lg:p-16 ${GLOW}`}>
                 <div className="flex h-full w-full flex-col items-center justify-start gap-2 lg:items-start">
-                    <h2 className="text-foreground relative block text-center text-5xl font-semibold lg:text-6xl">
+                    <h2 className="text-ui-primary relative block text-center text-5xl font-semibold lg:text-6xl">
                         {t.rich('home.highlights.cashback', {
                             span: chunks => (
                                 <>
@@ -103,7 +103,7 @@ function Highlights(): ReactElement {
                     cardClassName={`items-center justify-start gap-8 p-8 lg:gap-16 lg:p-16 ${GLOW}`}
                     className="lg:row-span-2">
                     <div className="flex flex-col items-center justify-center gap-2">
-                        <p className="text-foreground relative block text-center text-xl font-semibold lg:text-2xl">
+                        <p className="text-ui-primary relative block text-center text-xl font-semibold lg:text-2xl">
                             {t.rich('home.highlights.about', { span: fade })}
                         </p>
                     </div>
@@ -117,10 +117,10 @@ function Highlights(): ReactElement {
                     />
                 </AnimatedCard>
                 <AnimatedCard
-                    cardClassName="bg-accent items-center justify-center gap-8 p-8 lg:gap-16 lg:p-16"
+                    cardClassName="bg-brand-solid items-center justify-center gap-8 p-8 lg:gap-16 lg:p-16"
                     className="lg:row-span-1">
                     <div className="flex flex-col items-center justify-center gap-2">
-                        <ScrollFade className="text-foreground relative block text-center text-4xl font-semibold lg:text-6xl">
+                        <ScrollFade className="text-ui-primary relative block text-center text-4xl font-semibold lg:text-6xl">
                             {t.rich('home.highlights.smart', {
                                 span: chunks => <FadeSpan>{chunks}</FadeSpan>,
                                 spanInverted: chunks => (
@@ -134,7 +134,7 @@ function Highlights(): ReactElement {
                     cardClassName={`items-center justify-center gap-16 p-8 lg:p-16 ${GLOW}`}
                     className="row-span-1">
                     <div className="flex flex-col items-center justify-center gap-2">
-                        <p className="text-foreground relative block text-center text-2xl font-semibold lg:text-3xl">
+                        <p className="text-ui-primary relative block text-center text-2xl font-semibold lg:text-3xl">
                             {t.rich('home.highlights.support', { span: fade })}
                         </p>
                     </div>
@@ -167,10 +167,10 @@ function Security(): ReactElement {
                 width={200}
             />
             <div className="flex flex-col items-center justify-center gap-2 lg:gap-4">
-                <h2 className="from-accent to-accent/40 bg-linear-to-t bg-clip-text text-[50px] leading-none font-medium tracking-tighter text-transparent lg:text-[100px]">
+                <h2 className="from-brand-600 to-brand-600/40 bg-linear-to-t bg-clip-text text-[50px] leading-none font-medium tracking-tighter text-transparent lg:text-[100px]">
                     {t('home.security.title')}
                 </h2>
-                <p className="text-default-600 text-lg font-medium">
+                <p className="text-ui-secondary text-lg font-medium">
                     {t('home.security.description')}
                 </p>
             </div>

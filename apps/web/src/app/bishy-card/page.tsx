@@ -30,14 +30,14 @@ export default async function BishyCardPage(): Promise<ReactElement> {
                     <div className="flex flex-col gap-6">
                         <BlurIn
                             as="h1"
-                            className="text-foreground text-start text-[clamp(2.125rem,1.142rem+3.659vw,4rem)] leading-none font-bold whitespace-pre-line"
+                            className="text-ui-primary text-start text-[clamp(2.125rem,1.142rem+3.659vw,4rem)] leading-none font-bold whitespace-pre-line"
                             delay={0.1}
                             duration={1.6}
                             offset={{ x: 17 }}>
                             {t('card.title')}
                         </BlurIn>
                         <BlurIn
-                            className="text-default-600 text-start text-base md:text-lg md:leading-6"
+                            className="text-ui-secondary text-start text-base md:text-lg md:leading-6"
                             delay={0.3}
                             duration={1.7}
                             offset={{ x: 18 }}>

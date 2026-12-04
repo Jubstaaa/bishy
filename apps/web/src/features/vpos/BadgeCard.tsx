@@ -27,7 +27,7 @@ export function BadgeCard({
             className={className}>
             <div
                 className={`flex items-start justify-start gap-5 lg:flex-col lg:gap-9 ${reverse ? 'flex-col-reverse' : 'flex-col'}`}>
-                <div className="bg-accent flex size-24 items-center justify-center self-center rounded-full lg:self-start">
+                <div className="bg-brand-solid flex size-24 items-center justify-center self-center rounded-full lg:self-start">
                     {badge}
                 </div>
                 <div className="flex flex-col items-start justify-start gap-3">

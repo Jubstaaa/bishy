@@ -10,6 +10,12 @@ interface CardProps {
     title?: string
 }
 
+export const cardClassName = (className?: string): string =>
+    cx(
+        'flex flex-col gap-4 rounded-xl bg-ui-primary p-5 shadow-xs ring-1 ring-ui-secondary',
+        className
+    )
+
 export const Card = ({
     actions,
     children,
@@ -17,11 +23,7 @@ export const Card = ({
     description,
     title,
 }: CardProps): ReactElement => (
-    <section
-        className={cx(
-            'flex flex-col gap-4 rounded-xl bg-ui-primary p-5 shadow-xs ring-1 ring-ui-secondary',
-            className
-        )}>
+    <section className={cardClassName(className)}>
         {(title ?? actions) && (
             <header className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 flex-col gap-0.5">

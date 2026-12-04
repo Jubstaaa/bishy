@@ -1,14 +1,15 @@
 import type { ReactElement, ReactNode } from 'react'
 
-import { buttonVariants } from '@heroui/styles'
+import { buttonClassName } from '@bishy/ui/kit'
 import Image from 'next/image'
 import Link from 'next/link'
 
 import { AnimatedCard } from '@/components/motion/AnimatedCard'
 
-export const LARGE_ACTION = buttonVariants({
+export const LARGE_ACTION = buttonClassName({
     className: 'h-12 rounded-xl px-20 text-xl font-bold md:h-12',
-    variant: 'primary',
+    color: 'primary',
+    size: 'xl',
 })
 
 export function PosHero({

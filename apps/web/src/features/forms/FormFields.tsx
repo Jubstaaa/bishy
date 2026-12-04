@@ -2,7 +2,7 @@
 
 import type { ReactElement } from 'react'
 
-import { FieldError, Input, Label, TextArea, TextField } from '@heroui/react'
+import { Input, TextArea } from '@bishy/ui/kit'
 import {
     type Control,
     Controller,
@@ -51,24 +51,37 @@ export function TextControl<Values extends FieldValues>({
         <Controller
             control={control}
             name={name}
-            render={({ field, fieldState }) => (
-                <TextField
-                    className={className}
-                    isInvalid={fieldState.invalid}
-                    isRequired
-                    name={name}
-                    onChange={field.onChange}
-                    type={type}
-                    value={field.value}>
-                    <Label>{label}</Label>
-                    {rows === undefined ? (
-                        <Input inputMode={inputMode} />
-                    ) : (
-                        <TextArea rows={rows} />
-                    )}
-                    <FieldError>{fieldState.error?.message}</FieldError>
-                </TextField>
-            )}
+            render={({ field, fieldState }) =>
+                rows === undefined ? (
+                    <Input
+                        className={className}
+                        hint={fieldState.error?.message}
+                        inputMode={inputMode}
+                        inputRef={field.ref}
+                        isInvalid={fieldState.invalid}
+                        isRequired
+                        label={label}
+                        name={name}
+                        onBlur={field.onBlur}
+                        onChange={field.onChange}
+                        type={type}
+                        value={field.value}
+                    />
+                ) : (
+                    <TextArea
+                        className={className}
+                        hint={fieldState.error?.message}
+                        isInvalid={fieldState.invalid}
+                        isRequired
+                        label={label}
+                        name={name}
+                        onBlur={field.onBlur}
+                        onChange={field.onChange}
+                        rows={rows}
+                        value={field.value}
+                    />
+                )
+            }
         />
     )
 }

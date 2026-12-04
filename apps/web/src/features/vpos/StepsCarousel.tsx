@@ -63,7 +63,7 @@ function Title({ text }: { text: string }): ReactElement {
                         )}
                     </Fragment>
                 ) : (
-                    <span className="text-accent" key={index}>
+                    <span className="text-brand-secondary" key={index}>
                         {word}
                         {index < words.length - 1 ? ' ' : ''}
                     </span>

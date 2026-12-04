@@ -34,11 +34,11 @@ export function CashbackStrip({
             aria-labelledby="cashback-strip"
             className="flex flex-col gap-10">
             <h2
-                className="text-foreground relative block text-center text-4xl font-medium lg:text-5xl"
+                className="text-ui-primary relative block text-center text-4xl font-medium lg:text-5xl"
                 id="cashback-strip">
                 {t.rich('home.cashbackStrip', {
                     span: chunks => (
-                        <span className="text-accent">{chunks}</span>
+                        <span className="text-brand-secondary">{chunks}</span>
                     ),
                 })}
             </h2>

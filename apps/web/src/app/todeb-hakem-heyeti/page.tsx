@@ -36,7 +36,7 @@ export default function ArbitrationBoardPage(): ReactElement {
     return (
         <div className="container mx-auto px-4 lg:px-0">
             <div className="mb-12">
-                <h1 className="text-foreground mb-4 text-4xl font-bold">
+                <h1 className="text-ui-primary mb-4 text-4xl font-bold">
                     {t('hakem.title')}
                 </h1>
             </div>
@@ -50,7 +50,7 @@ export default function ArbitrationBoardPage(): ReactElement {
                             href={document.href}>
                             <span
                                 aria-hidden
-                                className="icon-[mdi--file-document] text-accent size-7"
+                                className="icon-[mdi--file-document] text-brand-secondary size-7"
                             />
                             {t(`hakem.${document.key}`)}
                         </a>

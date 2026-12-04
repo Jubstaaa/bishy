@@ -13,9 +13,7 @@ export function CardSurface({
     children: ReactNode
     href?: string
 }): ReactElement {
-    const classes = card.base({
-        className: `h-full w-full overflow-hidden ${cardClassName ?? ''}`,
-    })
+    const classes = card(`h-full w-full overflow-hidden ${cardClassName ?? ''}`)
     return href ? (
         <Link className={classes} href={href}>
             {children}

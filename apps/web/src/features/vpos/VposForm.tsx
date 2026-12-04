@@ -3,15 +3,14 @@
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
+import { Button, Select } from '@bishy/ui/kit'
 import {
-    Button,
     FieldError,
     Label,
-    ListBox,
-    Radio,
+    RadioButton,
+    RadioField,
     RadioGroup,
-    Select,
-} from '@heroui/react'
+} from 'react-aria-components'
 import { Controller, type useForm, useWatch } from 'react-hook-form'
 
 import type { VposValues } from '@/features/vpos/vposFlow'
@@ -84,7 +83,7 @@ export function VposForm({ apiUrl }: { apiUrl: string }): ReactElement {
                     <li
                         aria-current={index === step ? 'step' : undefined}
                         className={
-                            index === step ? 'font-semibold' : 'text-muted'
+                            index === step ? 'font-semibold' : 'text-tertiary'
                         }
                         key={name}>
                         {index + 1}. {t(`vpos.form.steps.${name}.title`)}
@@ -98,7 +97,7 @@ export function VposForm({ apiUrl }: { apiUrl: string }): ReactElement {
                 <h3 className="text-xl font-semibold">
                     {t(`vpos.form.steps.${key}.title`)}
                 </h3>
-                <p className="text-muted">
+                <p className="text-tertiary">
                     {t(`vpos.form.steps.${key}.description`)}
                 </p>
                 {step === 0 && (
@@ -121,19 +120,24 @@ export function VposForm({ apiUrl }: { apiUrl: string }): ReactElement {
                 {last && <Fields control={control} specs={VPOS_FIELDS} />}
                 <div className="flex gap-3">
                     <Button
+                        color="secondary"
                         isDisabled={step === 0}
                         onPress={form.back}
-                        type="button"
-                        variant="secondary">
+                        size="md"
+                        type="button">
                         {t('vpos.form.back')}
                     </Button>
                     {last ? (
-                        <Button isDisabled={form.submitting} type="submit">
+                        <Button
+                            isDisabled={form.submitting}
+                            size="md"
+                            type="submit">
                             {t('vpos.form.submit')}
                         </Button>
                     ) : (
                         <Button
                             onPress={() => void form.advance()}
+                            size="md"
                             type="button">
                             {t('vpos.form.continue')}
                         </Button>
@@ -189,38 +193,21 @@ function IndustrySelect({
             name="companyIndustry"
             render={({ field, fieldState }) => (
                 <Select
+                    hint={fieldState.error?.message}
                     isInvalid={fieldState.invalid}
                     isRequired
+                    items={INDUSTRIES.map(industry => {
+                        const label = t(`vpos.form.industries.${industry}`)
+                        return { id: label, label }
+                    })}
+                    label={t('vpos.form.fields.companyIndustry')}
                     name="companyIndustry"
                     onChange={value => {
                         field.onChange(String(value ?? ''))
                     }}
                     placeholder={t('vpos.form.select')}
                     value={field.value === '' ? null : field.value}>
-                    <Label>{t('vpos.form.fields.companyIndustry')}</Label>
-                    <Select.Trigger>
-                        <Select.Value />
-                        <Select.Indicator />
-                    </Select.Trigger>
-                    <Select.Popover>
-                        <ListBox>
-                            {INDUSTRIES.map(industry => {
-                                const label = t(
-                                    `vpos.form.industries.${industry}`
-                                )
-                                return (
-                                    <ListBox.Item
-                                        id={label}
-                                        key={industry}
-                                        textValue={label}>
-                                        {label}
-                                        <ListBox.ItemIndicator />
-                                    </ListBox.Item>
-                                )
-                            })}
-                        </ListBox>
-                    </Select.Popover>
-                    <FieldError>{fieldState.error?.message}</FieldError>
+                    {item => <Select.Item {...item} />}
                 </Select>
             )}
         />
@@ -239,24 +226,33 @@ function ProviderChoice({
             name="isUsingVpos"
             render={({ field, fieldState }) => (
                 <RadioGroup
+                    className="flex flex-col gap-2"
                     isInvalid={fieldState.invalid}
                     isRequired
                     name="isUsingVpos"
                     onChange={field.onChange}
                     orientation="horizontal"
                     value={field.value}>
-                    <Label>{t('vpos.form.fields.isUsingVpos')}</Label>
-                    {(['yes', 'no'] as const).map(choice => (
-                        <Radio key={choice} value={choice}>
-                            <Radio.Control>
-                                <Radio.Indicator />
-                            </Radio.Control>
-                            <Radio.Content>
-                                <Label>{t(`vpos.form.${choice}`)}</Label>
-                            </Radio.Content>
-                        </Radio>
-                    ))}
-                    <FieldError>{fieldState.error?.message}</FieldError>
+                    <Label className="text-ui-secondary text-sm font-medium">
+                        {t('vpos.form.fields.isUsingVpos')}
+                    </Label>
+                    <div className="flex gap-6">
+                        {(['yes', 'no'] as const).map(choice => (
+                            <RadioField key={choice} value={choice}>
+                                <RadioButton className="group text-ui-primary flex cursor-pointer items-center gap-2">
+                                    <span
+                                        aria-hidden
+                                        className="ring-ui-primary group-data-selected:bg-brand-solid group-data-selected:ring-brand-solid group-data-focus-visible:outline-brand flex size-4 items-center justify-center rounded-full ring-1 ring-inset group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2">
+                                        <span className="size-1.5 rounded-full bg-white opacity-0 group-data-selected:opacity-100" />
+                                    </span>
+                                    {t(`vpos.form.${choice}`)}
+                                </RadioButton>
+                            </RadioField>
+                        ))}
+                    </div>
+                    <FieldError className="text-error-primary text-sm">
+                        {fieldState.error?.message}
+                    </FieldError>
                 </RadioGroup>
             )}
         />
