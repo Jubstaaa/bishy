@@ -44,7 +44,6 @@ export default defineConfig({
                     name: 'dom',
                     setupFiles: ['vitest.setup.ts'],
                     testTimeout: 20_000,
-                    testTimeout: 20_000,
                 },
             },
         ],
