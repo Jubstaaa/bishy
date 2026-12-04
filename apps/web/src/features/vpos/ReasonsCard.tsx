@@ -3,28 +3,35 @@ import type { ReactElement, ReactNode } from 'react'
 import { SoftCard } from '@/features/vpos/SoftCard'
 
 export function ReasonsCard({
+    className,
     items,
     title,
 }: {
+    className: string
     items: readonly { description: string; title: string }[]
     title: ReactNode
 }): ReactElement {
     return (
-        <SoftCard cardClassName="" className="h-auto w-full">
-            <div className="flex h-full w-full flex-col justify-between gap-3">
-                <h2 className="text-2xl leading-tight font-semibold tracking-tight lg:text-[30px]">
-                    {title}
-                </h2>
-                <ul className="flex list-inside list-disc flex-col gap-4">
-                    {items.map(item => (
-                        <li className="list-item" key={item.title}>
-                            <span className="font-bold">{item.title}</span>
-                            {'  '}→{'  '}
-                            {item.description}
-                        </li>
-                    ))}
-                </ul>
-            </div>
+        <SoftCard className={className}>
+            <h2 className="text-2xl leading-tight font-semibold tracking-tight lg:text-3xl">
+                {title}
+            </h2>
+            <ul className="grid gap-4 sm:grid-cols-2">
+                {items.map(item => (
+                    <li className="flex gap-3" key={item.title}>
+                        <span
+                            aria-hidden
+                            className="mt-0.5 icon-[lucide--circle-check] size-5 shrink-0 text-primary"
+                        />
+                        <p className="flex flex-col gap-1">
+                            <span className="font-semibold">{item.title}</span>
+                            <span className="text-muted-foreground">
+                                {item.description}
+                            </span>
+                        </p>
+                    </li>
+                ))}
+            </ul>
         </SoftCard>
     )
 }

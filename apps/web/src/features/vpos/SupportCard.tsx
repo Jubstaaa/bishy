@@ -15,22 +15,20 @@ export function SupportCard({
 }): ReactElement {
     return (
         <SoftCard
-            cardClassName="pb-[300px]"
-            className="h-auto lg:h-[300px]"
+            className="lg:col-span-5"
             image={{
                 alt: imageAlt,
-                className: 'lg:right-20 lg:w-1/4',
+                height: 1529,
                 src: '/images/vpos-3.webp',
+                width: 894,
             }}>
-            <div className="flex h-full w-full flex-col justify-between gap-4 lg:w-3/5">
-                <h2 className="text-[30px] leading-tight font-semibold tracking-tight">
-                    {title}
-                </h2>
-                <p className="relative block text-start text-base leading-relaxed">
-                    {description}
-                </p>
-                <p className="font-bold tracking-wide">{subTitle}</p>
-            </div>
+            <h2 className="text-3xl leading-tight font-semibold tracking-tight">
+                {title}
+            </h2>
+            <p className="max-w-2xl leading-relaxed text-muted-foreground">
+                {description}
+            </p>
+            <p className="font-semibold tracking-wide">{subTitle}</p>
         </SoftCard>
     )
 }

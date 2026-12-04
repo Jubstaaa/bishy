@@ -2,39 +2,61 @@ import type { ReactElement, ReactNode } from 'react'
 
 import Image from 'next/image'
 
-import { AnimatedCard } from '@/components/motion/AnimatedCard'
+import { SURFACE_CARD } from '@/components/layout/surfaces'
 
-const SIDE_IMAGE =
-    'absolute right-1/2 bottom-0 h-[300px] w-1/2 translate-x-1/2 object-cover object-top p-0 pt-5 pb-0 lg:top-0 lg:h-auto lg:translate-x-0 lg:p-12 lg:pt-0'
+export interface CutoutImage {
+    alt: string
+    height: number
+    src: string
+    width: number
+}
 
-export function SoftCard({
-    cardClassName,
-    children,
-    className,
+export function PhotoCard({
+    className = '',
     image,
 }: {
-    cardClassName: string
-    children: ReactNode
-    className: string
-    image?: { alt: string; className: string; src: string }
+    className?: string
+    image: { alt: string; position: string; src: string }
 }): ReactElement {
     return (
-        <AnimatedCard
-            cardClassName={`items-center justify-center gap-8 bg-[#F3F6F8] p-8 lg:gap-16 lg:p-12 ${cardClassName}`}
-            className={className}>
-            <div className="flex h-full flex-col items-start justify-start gap-2 lg:flex-row">
+        <div className={`${SURFACE_CARD} min-h-72 ${className}`}>
+            <Image
+                alt={image.alt}
+                className={`object-cover transition-transform duration-500 group-hover:scale-[1.03] ${image.position}`}
+                fill
+                sizes="(min-width: 1024px) 60vw, 90vw"
+                src={image.src}
+            />
+        </div>
+    )
+}
+
+export function SoftCard({
+    children,
+    className = '',
+    image,
+}: {
+    children: ReactNode
+    className?: string
+    image?: CutoutImage
+}): ReactElement {
+    return (
+        <article
+            className={`${SURFACE_CARD} bg-muted/50 p-8 lg:min-h-[22rem] lg:flex-row lg:p-10 ${className}`}>
+            <div
+                className={`relative z-10 flex flex-col justify-center gap-4 ${image ? 'lg:w-3/5' : ''}`}>
                 {children}
-                {image ? (
-                    <Image
-                        alt={image.alt}
-                        className={`${SIDE_IMAGE} ${image.className}`}
-                        height={1920}
-                        sizes="(min-width: 1024px) 30vw, 50vw"
-                        src={image.src}
-                        width={1920}
-                    />
-                ) : null}
             </div>
-        </AnimatedCard>
+            {image ? (
+                <Image
+                    alt={image.alt}
+                    className="mx-auto -mb-8 mt-8 h-72 w-auto object-contain object-bottom transition-transform duration-500 group-hover:scale-[1.03] lg:absolute lg:right-6 lg:bottom-0 lg:m-0 lg:h-[92%]"
+                    height={image.height}
+                    sizes="(min-width: 1024px) 14rem, 10rem"
+                    src={image.src}
+                    width={image.width}
+                />
+            ) : null}
+        </article>
     )
 }

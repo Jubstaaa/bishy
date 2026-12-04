@@ -7,5 +7,3 @@ export const secondaryButton = buttonClassName({
     color: 'secondary',
     size: 'lg',
 })
-export const link = (className?: string): string =>
-    buttonClassName({ className, color: 'link-gray', size: 'md' })

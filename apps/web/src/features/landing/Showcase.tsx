@@ -3,10 +3,8 @@ import type { ReactElement, ReactNode } from 'react'
 import { getTranslator } from '@bishy/i18n'
 import Image from 'next/image'
 
-import { DarkPanel } from '@/features/landing/DarkPanel'
-
-const CARD =
-    'group relative flex flex-col overflow-hidden rounded-[2rem] border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10'
+import { DarkPanel } from '@/components/layout/DarkPanel'
+import { SURFACE_CARD as CARD } from '@/components/layout/surfaces'
 
 export function Showcase(): ReactElement {
     return (

@@ -5,9 +5,14 @@ import { Button } from '@bishy/ui/components/button'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { DarkPanel } from '@/features/landing/DarkPanel'
+import { DarkPanel } from '@/components/layout/DarkPanel'
+import { StoreButtons } from '@/components/layout/StoreButtons'
+import {
+    GLOW_BUTTON,
+    GRADIENT_TEXT,
+    HERO_TITLE,
+} from '@/components/layout/surfaces'
 import { HeroGlobe } from '@/features/landing/HeroGlobe'
-import { SITE_SETTINGS } from '@/site/siteSettings'
 
 const APP_URL = 'https://app.bishy.com.tr'
 
@@ -17,19 +22,6 @@ const CTA = [
 ] as const
 const PHONE = { height: 1953, width: 1000 }
 const CARD = { height: 971, width: 700 }
-
-const STORES = [
-    {
-        href: SITE_SETTINGS.stores.appStore,
-        icon: 'icon-[mdi--apple]',
-        name: 'App Store',
-    },
-    {
-        href: SITE_SETTINGS.stores.playStore,
-        icon: 'icon-[mdi--google-play]',
-        name: 'Google Play',
-    },
-] as const
 
 export function Hero(): ReactElement {
     const t = getTranslator()
@@ -51,12 +43,10 @@ export function Hero(): ReactElement {
                             className="icon-[lucide--arrow-right] size-4 transition-transform group-hover:translate-x-0.5"
                         />
                     </Link>
-                    <h1
-                        className="text-[clamp(2.75rem,1.6rem+4vw,5rem)] leading-[0.95] font-bold tracking-tight"
-                        id="hero-title">
+                    <h1 className={HERO_TITLE} id="hero-title">
                         {t('home.title1')}
                         <br />
-                        <span className="bg-gradient-to-r from-brand via-sky-300 to-brand bg-clip-text text-transparent">
+                        <span className={GRADIENT_TEXT}>
                             {t('home.title2')}
                         </span>
                     </h1>
@@ -78,7 +68,7 @@ function HeroActions(): ReactElement {
             {CTA.map(cta => (
                 <Button
                     asChild
-                    className={`h-12 rounded-xl bg-brand px-6 text-base text-white shadow-[0_0_40px_-8px] shadow-brand hover:bg-brand/90 ${cta.className}`}
+                    className={`${GLOW_BUTTON} ${cta.className}`}
                     key={cta.href}
                     size="lg">
                     <a
@@ -97,29 +87,7 @@ function HeroActions(): ReactElement {
                     </a>
                 </Button>
             ))}
-            <div className="flex gap-3">
-                {STORES.map(store =>
-                    store.href ? (
-                        <Button
-                            asChild
-                            className="h-12 rounded-xl border-white/20 bg-white/5 px-4 text-white backdrop-blur hover:bg-white/10 hover:text-white"
-                            key={store.name}
-                            size="lg"
-                            variant="outline">
-                            <a
-                                href={store.href}
-                                rel="noreferrer"
-                                target="_blank">
-                                <span
-                                    aria-hidden
-                                    className={`${store.icon} size-5`}
-                                />
-                                {store.name}
-                            </a>
-                        </Button>
-                    ) : null
-                )}
-            </div>
+            <StoreButtons />
         </div>
     )
 }

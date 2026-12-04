@@ -3,6 +3,8 @@ import type { ReactElement } from 'react'
 import { getTranslator } from '@bishy/i18n'
 import Image from 'next/image'
 
+import { SURFACE_CARD } from '@/components/layout/surfaces'
+
 const FEATURES = [
     {
         className: 'lg:col-span-3',
@@ -40,7 +42,7 @@ export function Features(): ReactElement {
         <section className="container mx-auto grid grid-cols-1 gap-5 px-4 md:px-8 lg:grid-cols-5">
             {FEATURES.map(feature => (
                 <article
-                    className={`group relative flex flex-col items-center gap-8 overflow-hidden rounded-[2rem] border bg-card p-8 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 lg:p-10 ${feature.className}`}
+                    className={`${SURFACE_CARD} items-center gap-8 p-8 text-center lg:p-10 ${feature.className}`}
                     key={feature.key}>
                     <div
                         aria-hidden="true"

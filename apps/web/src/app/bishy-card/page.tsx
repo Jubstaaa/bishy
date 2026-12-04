@@ -4,7 +4,8 @@ import type { ReactElement } from 'react'
 import { getTranslator } from '@bishy/i18n'
 import Image from 'next/image'
 
-import { BlurIn } from '@/components/motion/BlurIn'
+import { DarkPanel } from '@/components/layout/DarkPanel'
+import { HERO_TITLE } from '@/components/layout/surfaces'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getEnv } from '@/env'
 import { CardTypes } from '@/features/cards/CardTypes'
@@ -25,43 +26,36 @@ export default async function BishyCardPage(): Promise<ReactElement> {
     const cardTypes = await loadCardTypes(env.API_URL)
     return (
         <>
-            <div className="container relative mx-auto flex flex-col-reverse items-center justify-between rounded-2xl px-4 md:flex-row md:rounded-3xl md:px-8">
-                <section className="my-8 flex flex-col items-center justify-center gap-6 md:my-14">
-                    <div className="flex flex-col gap-6">
-                        <BlurIn
-                            as="h1"
-                            className="text-ui-primary text-start text-[clamp(2.125rem,1.142rem+3.659vw,4rem)] leading-none font-bold whitespace-pre-line"
-                            delay={0.1}
-                            duration={1.6}
-                            offset={{ x: 17 }}>
+            <DarkPanel className="-mt-8 lg:-mt-16" labelledBy="card-title">
+                <div className="container mx-auto grid items-center gap-12 px-6 py-16 md:px-12 lg:grid-cols-[1.3fr_1fr] lg:py-24">
+                    <div className="flex flex-col items-center gap-7 text-center lg:items-start lg:text-left">
+                        <h1
+                            className={`${HERO_TITLE} whitespace-pre-line`}
+                            id="card-title">
                             {t('card.title')}
-                        </BlurIn>
-                        <BlurIn
-                            className="text-ui-secondary text-start text-base md:text-lg md:leading-6"
-                            delay={0.3}
-                            duration={1.7}
-                            offset={{ x: 18 }}>
+                        </h1>
+                        <p className="max-w-xl text-base text-white/70 md:text-lg">
                             {t('card.description')}
-                        </BlurIn>
+                        </p>
                     </div>
-                </section>
-                <BlurIn
-                    className="relative inset-0 w-1/4 shrink-0"
-                    delay={0.1}
-                    duration={1.6}
-                    offset={{ y: 300 }}>
-                    <Image
-                        alt=""
-                        className="h-auto w-full"
-                        fetchPriority="high"
-                        height={2822}
-                        priority
-                        sizes="(min-width: 768px) 25vw, 192px"
-                        src="/images/card.webp"
-                        width={2035}
-                    />
-                </BlurIn>
-            </div>
+                    <div className="relative mx-auto w-56 md:w-64">
+                        <div
+                            aria-hidden="true"
+                            className="absolute inset-0 rounded-full bg-brand/50 blur-3xl"
+                        />
+                        <Image
+                            alt=""
+                            className="relative h-auto w-full -rotate-6 animate-float-slow drop-shadow-[0_30px_60px_rgba(0,140,255,0.35)] motion-reduce:animate-none"
+                            fetchPriority="high"
+                            height={971}
+                            priority
+                            sizes="(min-width: 768px) 16rem, 14rem"
+                            src="/images/card.webp"
+                            width={700}
+                        />
+                    </div>
+                </div>
+            </DarkPanel>
             <CardTypes cardTypes={cardTypes} />
             <JsonLd
                 data={breadcrumbJsonLd(env, [

@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 import { getTranslator } from '@bishy/i18n'
 import Link from 'next/link'
 
-import { DarkPanel } from '@/features/landing/DarkPanel'
+import { DarkPanel } from '@/components/layout/DarkPanel'
 
 interface Solution {
     color: string
