@@ -14,7 +14,7 @@ permissions:
 jobs:
     rollback:
         if: ${{ vars.CLOUDFLARE_DEPLOY == 'true' }}
-        uses: Jubstaaa/deploy-actions/.github/workflows/cloudflare-rollback.yml@680499465e52a0c687f3dd3e6393ef019516208c # v3.0.2
+        uses: Jubstaaa/deploy-actions/.github/workflows/cloudflare-rollback.yml@cc398ee8e797c8fa6b0f31bd202e7b1ea201cae6 # v3.0.3
         with:
             version: ${{ inputs.version }}
             working-directory: apps/web
