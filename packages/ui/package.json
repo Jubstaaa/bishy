@@ -10,7 +10,9 @@
         "./theme.css": "./src/theme.css",
         "./kit": "./src/kit/index.ts",
         "./kit.css": "./src/kit/styles/kit.css",
-        "./kit/assets/*": "./src/kit/logo/assets/*"
+        "./kit/assets/*": "./src/kit/logo/assets/*",
+        "./globals.css": "./src/styles/globals.css",
+        "./components/*": "./src/components/*.tsx"
     },
     "scripts": {
         "lint": "eslint --max-warnings 0 .",
@@ -20,7 +22,11 @@
     "dependencies": {
         "@fontsource-variable/inter": "^5.3.0",
         "@untitledui/icons": "^0.0.23",
+        "class-variance-authority": "^0.7.1",
+        "cn": "^0.5.2",
         "input-otp": "^1.5.0",
+        "lucide-react": "^1.87.0",
+        "radix-ui": "^1.8.1",
         "react": "^19.3.1",
         "react-aria": "^3.53.1",
         "react-aria-components": "^1.22.1",

@@ -41,6 +41,9 @@
                 "eslint-plugin-react-hooks",
                 "eslint-plugin-react-refresh"
             ]
+        },
+        "packages/ui": {
+            "entry": ["src/components/*.tsx"]
         }
     },
     "ignoreIssues": {
