@@ -27,8 +27,8 @@ const filledColors: Record<
     brand: {
         addon: 'text-utility-brand-500',
         addonButton:
-            'hover:bg-utility-brand-100 text-utility-brand-400 hover:text-utility-brand-500',
-        root: 'bg-utility-brand-50 text-utility-brand-700 ring-utility-brand-200',
+            'hover:bg-utility-brand-100 text-utility-brand-700 hover:text-utility-brand-800',
+        root: 'bg-utility-brand-50 text-utility-brand-800 ring-utility-brand-200',
     },
     error: {
         addon: 'text-utility-red-500',
