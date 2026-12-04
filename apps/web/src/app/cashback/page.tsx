@@ -2,13 +2,12 @@ import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
-import Image from 'next/image'
 
-import { StoreBadges } from '@/components/layout/StoreBadges'
+import { SECTION_TITLE, SURFACE_CARD } from '@/components/layout/surfaces'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { card } from '@/components/variants'
 import { getEnv } from '@/env'
 import { Campaigns } from '@/features/cashback/Campaigns'
+import { CashbackHero } from '@/features/cashback/CashbackHero'
 import { InfoBand } from '@/features/cashback/InfoBand'
 import { Faqs } from '@/features/faq/Faqs'
 import { loadCashbacks } from '@/features/landing/loaders'
@@ -50,80 +49,52 @@ export default async function CashbackPage(): Promise<ReactElement> {
     }))
     const faqJsonLd = faqPageJsonLd(faqs)
     return (
-        <div className="flex min-h-screen flex-col">
-            <section className="container mx-auto px-4 pb-16 lg:px-0">
-                <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
-                    <div>
-                        <h1 className="mb-4 text-4xl md:text-6xl">
-                            {t.rich('cashback.hero.title', {
-                                span: chunks => (
-                                    <span className="text-brand-secondary font-bold">
-                                        {chunks}
-                                    </span>
-                                ),
-                            })}
-                        </h1>
-                        <p className="text-ui-secondary mb-8 text-lg">
-                            {t('cashback.hero.description')}
-                        </p>
-                        <StoreBadges
-                            badgeClassName="h-full w-auto object-contain"
-                            className="flex h-9 items-start justify-start gap-2"
-                        />
+        <>
+            <CashbackHero />
+            <div className="flex flex-col gap-20 md:gap-28">
+                <InfoBand
+                    columns="lg:grid-cols-4"
+                    heading={t('cashback.steps.title')}
+                    id="steps"
+                    items={STEPS.map(({ emoji, key }) => ({
+                        description: t(
+                            `cashback.steps.items.${key}.description`
+                        ),
+                        emoji,
+                        title: t(`cashback.steps.items.${key}.title`),
+                    }))}
+                />
+                <Campaigns cashbacks={cashbacks} />
+                <InfoBand
+                    columns="lg:grid-cols-3"
+                    heading={t('cashback.features.title')}
+                    id="features"
+                    items={FEATURES.map(key => ({
+                        description: t(
+                            `cashback.features.items.${key}.description`
+                        ),
+                        title: t(`cashback.features.items.${key}.title`),
+                    }))}
+                />
+                <section
+                    aria-labelledby="terms"
+                    className="container mx-auto px-4 md:px-8">
+                    <h2
+                        className={`${SECTION_TITLE} mb-10 text-center`}
+                        id="terms">
+                        {t('cashback.terms.title')}
+                    </h2>
+                    <div
+                        className={`${SURFACE_CARD} mx-auto max-w-3xl p-8 lg:p-10`}>
+                        <ul className="flex list-disc flex-col gap-4 pl-5 marker:text-primary">
+                            {TERMS.map(key => (
+                                <li className="text-muted-foreground" key={key}>
+                                    {t(`cashback.terms.items.${key}`)}
+                                </li>
+                            ))}
+                        </ul>
                     </div>
-                    <div className="relative">
-                        <Image
-                            alt={t('cashback.hero.imageAlt')}
-                            className="h-auto rounded-3xl"
-                            fetchPriority="high"
-                            height={2000}
-                            priority
-                            sizes="(min-width: 768px) 40vw, 90vw"
-                            src="/images/cashback.webp"
-                            width={500}
-                        />
-                    </div>
-                </div>
-            </section>
-            <InfoBand
-                columns="md:grid-cols-4"
-                heading={t('cashback.steps.title')}
-                id="steps"
-                items={STEPS.map(({ emoji, key }) => ({
-                    description: t(`cashback.steps.items.${key}.description`),
-                    emoji,
-                    title: t(`cashback.steps.items.${key}.title`),
-                }))}
-            />
-            <Campaigns cashbacks={cashbacks} />
-            <InfoBand
-                columns="md:grid-cols-3"
-                heading={t('cashback.features.title')}
-                id="features"
-                items={FEATURES.map(key => ({
-                    description: t(
-                        `cashback.features.items.${key}.description`
-                    ),
-                    title: t(`cashback.features.items.${key}.title`),
-                }))}
-            />
-            <section
-                aria-labelledby="terms"
-                className="container mx-auto px-4 py-16 lg:px-0">
-                <h2 className="mb-12 text-center text-3xl font-bold" id="terms">
-                    {t('cashback.terms.title')}
-                </h2>
-                <div className={card('mx-auto max-w-3xl')}>
-                    <ul className="list-disc space-y-4 pl-6">
-                        {TERMS.map(key => (
-                            <li className="text-ui-secondary" key={key}>
-                                {t(`cashback.terms.items.${key}`)}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </section>
-            <div className="py-16">
+                </section>
                 <Faqs faqs={faqs} />
             </div>
             {faqJsonLd ? <JsonLd data={faqJsonLd} /> : null}
@@ -133,6 +104,6 @@ export default async function CashbackPage(): Promise<ReactElement> {
                     { name: t('nav.cashback'), path: '/cashback' },
                 ])}
             />
-        </div>
+        </>
     )
 }

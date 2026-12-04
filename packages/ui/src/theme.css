@@ -27,5 +27,7 @@
     --shadow-dynamic:
         0 0.8px 4px currentColor, 0 2.4px 12px currentColor,
         0 6.38px 32px currentColor, 0 20px 100px currentColor;
+    --breakpoint-xxs: initial;
+    --breakpoint-xs: initial;
     --breakpoint-2xl: initial;
 }

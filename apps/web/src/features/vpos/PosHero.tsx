@@ -1,62 +1,62 @@
 import type { ReactElement, ReactNode } from 'react'
 
-import { buttonClassName } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { AnimatedCard } from '@/components/motion/AnimatedCard'
-
-export const LARGE_ACTION = buttonClassName({
-    className: 'h-12 rounded-xl px-20 text-xl font-bold md:h-12',
-    color: 'primary',
-    size: 'xl',
-})
+import { DarkPanel } from '@/components/layout/DarkPanel'
+import { GLOW_BUTTON, HERO_TITLE } from '@/components/layout/surfaces'
 
 export function PosHero({
     button,
     description,
     href,
-    imageAlt,
-    imageSrc,
+    image,
     title,
 }: {
     button: string
     description: string
     href: string
-    imageAlt: string
-    imageSrc: string
+    image: { alt: string; height: number; src: string; width: number }
     title: ReactNode
 }): ReactElement {
     return (
-        <div className="relative flex flex-col gap-0 lg:gap-14">
-            <h1 className="px-0 text-center text-4xl leading-tight! font-bold lg:px-16 lg:text-start lg:text-5xl">
-                {title}
-            </h1>
-            <AnimatedCard
-                cardClassName="items-center justify-center gap-8 p-8 lg:gap-16 lg:p-16"
-                className="z-10 order-2 lg:order-1 lg:z-0"
-                reveal={false}>
-                <div className="flex flex-col items-start justify-start gap-6">
-                    <p className="relative block w-full text-justify text-xl leading-normal font-medium lg:w-1/2">
+        <DarkPanel className="-mt-8 lg:-mt-16" labelledBy="pos-title">
+            <div className="container mx-auto grid items-end gap-10 px-6 pt-16 md:px-12 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
+                <div className="flex flex-col items-center gap-7 pb-0 text-center lg:items-start lg:self-center lg:pb-20 lg:text-left">
+                    <h1 className={HERO_TITLE} id="pos-title">
+                        {title}
+                    </h1>
+                    <p className="max-w-xl text-base text-white/70 md:text-lg">
                         {description}
                     </p>
-                    <Link className={LARGE_ACTION} href={href}>
-                        {button}
-                    </Link>
+                    <Button asChild className={GLOW_BUTTON} size="lg">
+                        <Link href={href}>
+                            {button}
+                            <span
+                                aria-hidden
+                                className="icon-[lucide--arrow-down-right] size-5"
+                            />
+                        </Link>
+                    </Button>
                 </div>
-            </AnimatedCard>
-            <Image
-                alt={imageAlt}
-                className="relative right-0 -bottom-10 z-0 block h-auto w-auto max-w-full lg:absolute lg:bottom-0 lg:z-10 lg:h-[120%]"
-                decoding="sync"
-                fetchPriority="high"
-                height={1920}
-                priority
-                sizes="(min-width: 1024px) 50vw, 90vw"
-                src={imageSrc}
-
-                width={1920}
-            />
-        </div>
+                <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
+                    <div
+                        aria-hidden="true"
+                        className="absolute inset-x-8 top-1/4 bottom-0 rounded-full bg-brand/40 blur-3xl"
+                    />
+                    <Image
+                        alt={image.alt}
+                        className="relative h-auto w-full [mask-image:linear-gradient(to_bottom,black_85%,transparent)]"
+                        fetchPriority="high"
+                        height={image.height}
+                        priority
+                        sizes="(min-width: 1024px) 32rem, 90vw"
+                        src={image.src}
+                        width={image.width}
+                    />
+                </div>
+            </div>
+        </DarkPanel>
     )
 }

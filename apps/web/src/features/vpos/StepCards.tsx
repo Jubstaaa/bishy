@@ -1,7 +1,6 @@
-import { getTranslator } from '@bishy/i18n'
 import { Fragment, type ReactElement } from 'react'
 
-import { Carousel } from '@/components/carousel/Carousel'
+import { SURFACE_CARD } from '@/components/layout/surfaces'
 
 export interface Step {
     description: string
@@ -10,47 +9,39 @@ export interface Step {
 }
 
 const ACCENT_FROM = 2
+const COLUMNS = { 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' } as const
 
-export function StepsCarousel({
-    slideClassName,
-    spaceClassName,
+export function StepCards({
+    columns,
     steps,
-    stretch = false,
 }: {
-    slideClassName?: string
-    spaceClassName?: string
+    columns: keyof typeof COLUMNS
     steps: readonly Step[]
-    stretch?: boolean
 }): ReactElement {
-    const t = getTranslator()
     return (
-        <Carousel
-            nextLabel={t('common.next')}
-            previousLabel={t('common.previous')}
-            slideClassName={slideClassName}
-            slides={steps.map(step => (
-                <div
-                    className={`flex flex-col gap-3 ${stretch ? 'h-full' : ''}`}
-                    key={step.title}>
-                    <span aria-hidden className={`${step.icon} size-12`} />
-                    <div
-                        className={`flex flex-col gap-3 ${stretch ? 'h-full justify-between' : ''}`}>
+        <ul
+            className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${COLUMNS[columns]}`}>
+            {steps.map(step => (
+                <li className={`${SURFACE_CARD} gap-6 p-7`} key={step.title}>
+                    <span className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+                        <span aria-hidden className={`${step.icon} size-7`} />
+                    </span>
+                    <div className="flex flex-col gap-3">
                         <Title text={step.title} />
-                        <p className="text-[17px] leading-tight tracking-tight">
+                        <p className="leading-relaxed text-muted-foreground">
                             {step.description}
                         </p>
                     </div>
-                </div>
+                </li>
             ))}
-            spaceClassName={spaceClassName}
-        />
+        </ul>
     )
 }
 
 function Title({ text }: { text: string }): ReactElement {
     const words = text.split(' ')
     return (
-        <h2 className="text-2xl leading-tight font-bold">
+        <h2 className="text-2xl leading-tight font-semibold tracking-tight">
             {words.map((word, index) =>
                 index < ACCENT_FROM ? (
                     <Fragment key={index}>

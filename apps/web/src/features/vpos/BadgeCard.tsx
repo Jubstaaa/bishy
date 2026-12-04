@@ -1,47 +1,35 @@
 import type { ReactElement, ReactNode } from 'react'
 
-import { AnimatedCard } from '@/components/motion/AnimatedCard'
+import { SURFACE_CARD } from '@/components/layout/surfaces'
 
 export function BadgeCard({
     badge,
     button,
-    className,
+    className = '',
     description,
-    descriptionClassName = 'text-lg',
-    reverse = true,
     title,
-    titleClassName,
 }: {
     badge: ReactNode
     button?: ReactNode
-    className: string
+    className?: string
     description: string
-    descriptionClassName?: string
-    reverse?: boolean
     title: ReactNode
-    titleClassName: string
 }): ReactElement {
     return (
-        <AnimatedCard
-            cardClassName="items-center justify-center gap-8 px-8 py-8 lg:gap-16 lg:px-9 lg:py-16"
-            className={className}>
-            <div
-                className={`flex items-start justify-start gap-5 lg:flex-col lg:gap-9 ${reverse ? 'flex-col-reverse' : 'flex-col'}`}>
-                <div className="bg-brand-solid flex size-24 items-center justify-center self-center rounded-full lg:self-start">
-                    {badge}
-                </div>
-                <div className="flex flex-col items-start justify-start gap-3">
-                    <h2
-                        className={`font-semibold tracking-tight ${titleClassName}`}>
-                        {title}
-                    </h2>
-                    <p
-                        className={`relative block text-start text-[#494949] ${descriptionClassName}`}>
-                        {description}
-                    </p>
-                    {button}
-                </div>
+        <article
+            className={`${SURFACE_CARD} justify-between gap-10 p-8 lg:p-10 ${className}`}>
+            <span className="flex size-16 items-center justify-center rounded-2xl bg-brand text-white shadow-[0_0_40px_-8px] shadow-brand transition-transform duration-300 group-hover:scale-105">
+                {badge}
+            </span>
+            <div className="flex flex-col items-start gap-4">
+                <h2 className="text-2xl leading-tight font-semibold tracking-tight lg:text-3xl">
+                    {title}
+                </h2>
+                <p className="leading-relaxed text-muted-foreground">
+                    {description}
+                </p>
+                {button}
             </div>
-        </AnimatedCard>
+        </article>
     )
 }

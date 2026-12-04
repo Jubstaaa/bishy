@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 
-import { card } from '@/components/variants'
+import { SECTION_TITLE, SURFACE_CARD } from '@/components/layout/surfaces'
 
 export interface InfoItem {
     description: string
@@ -8,50 +8,43 @@ export interface InfoItem {
     title: string
 }
 
-const CARD = card('bg-ui-primary/60 p-0 backdrop-blur-lg')
-
 export function InfoBand({
     columns,
     heading,
     id,
     items,
 }: {
-    columns: 'md:grid-cols-3' | 'md:grid-cols-4'
+    columns: 'lg:grid-cols-3' | 'lg:grid-cols-4'
     heading: string
     id: string
     items: readonly InfoItem[]
 }): ReactElement {
-    const centered = items.some(item => item.emoji !== undefined)
     return (
         <section
             aria-labelledby={id}
-            className="bg-ui-secondary px-4 py-16 lg:px-0">
-            <div className="container mx-auto">
-                <h2 className="mb-12 text-center text-3xl font-bold" id={id}>
-                    {heading}
-                </h2>
-                <ul className={`grid grid-cols-1 gap-8 ${columns}`}>
-                    {items.map(({ description, emoji, title }) => (
-                        <li
-                            className={`${CARD} p-6 ${centered ? 'text-center' : ''}`}
-                            key={title}>
-                            {emoji && (
-                                <div aria-hidden className="mb-4 text-2xl">
-                                    {emoji}
-                                </div>
-                            )}
-                            {centered ? (
-                                <h3 className="mb-2 font-semibold">{title}</h3>
-                            ) : (
-                                <h3 className="mb-4 text-xl font-semibold">
-                                    {title}
-                                </h3>
-                            )}
-                            <p className="text-ui-secondary">{description}</p>
-                        </li>
-                    ))}
-                </ul>
-            </div>
+            className="container mx-auto px-4 md:px-8">
+            <h2 className={`${SECTION_TITLE} mb-10 text-center`} id={id}>
+                {heading}
+            </h2>
+            <ul className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${columns}`}>
+                {items.map(({ description, emoji, title }) => (
+                    <li className={`${SURFACE_CARD} gap-4 p-7`} key={title}>
+                        {emoji ? (
+                            <span
+                                aria-hidden
+                                className="flex size-14 items-center justify-center rounded-2xl bg-muted text-3xl transition-transform duration-300 group-hover:scale-105">
+                                {emoji}
+                            </span>
+                        ) : null}
+                        <h3 className="text-xl font-semibold tracking-tight">
+                            {title}
+                        </h3>
+                        <p className="leading-relaxed text-muted-foreground">
+                            {description}
+                        </p>
+                    </li>
+                ))}
+            </ul>
         </section>
     )
 }

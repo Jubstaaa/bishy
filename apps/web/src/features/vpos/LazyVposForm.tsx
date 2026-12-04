@@ -21,8 +21,13 @@ export function LazyVposForm({
 }): ReactElement {
     const { inView, ref } = useInView(NEAR_FORM)
     return (
-        <section aria-labelledby="form-title" className="w-full" id="form">
-            <h2 className="mb-6 text-xl leading-7 font-medium" id="form-title">
+        <section
+            aria-labelledby="form-title"
+            className="mx-auto w-full max-w-3xl scroll-mt-24 rounded-[2rem] border bg-card p-6 shadow-sm md:p-12"
+            id="form">
+            <h2
+                className="mb-8 text-3xl font-semibold tracking-tight lg:text-4xl"
+                id="form-title">
                 {title}
             </h2>
             <div className="min-h-[640px]" ref={ref}>
