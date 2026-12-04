@@ -3,9 +3,9 @@ import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 
-import { PageHeader } from '@/components/layout/PageHeader'
+import { PageHeader } from '@/components/layout/page-header'
 import { SURFACE_CARD } from '@/components/layout/surfaces'
-import { JsonLd } from '@/components/seo/JsonLd'
+import { JsonLd } from '@/components/seo/json-ld'
 import { getEnv } from '@/env'
 import { breadcrumbJsonLd } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/metadata'

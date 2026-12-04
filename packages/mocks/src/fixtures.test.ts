@@ -52,14 +52,14 @@ import {
 } from '@bishy/api/schemas'
 import { describe, expect, it } from 'vitest'
 
-import { employees, permissionGroups, roles } from './accessFixtures'
-import { brandProfile, notifications } from './brandFixtures'
+import { employees, permissionGroups, roles } from './access-fixtures'
+import { brandProfile, notifications } from './brand-fixtures'
 import {
     cardTypes,
     organizationCategories,
     organizations,
-} from './catalogFixtures'
-import { faqs, feedbackTemplates, smsTemplates } from './contentFixtures'
+} from './catalog-fixtures'
+import { faqs, feedbackTemplates, smsTemplates } from './content-fixtures'
 import {
     accountLimits,
     accountSummary,
@@ -68,7 +68,7 @@ import {
     customerAccounts,
     customerProfile,
     transactions,
-} from './customerFixtures'
+} from './customer-fixtures'
 import {
     authorizationAttempts,
     bankAccounts,
@@ -82,7 +82,7 @@ import {
     uncompletedCustomers,
     userNotes,
     wheelSpins,
-} from './customerTabsFixtures'
+} from './customer-tabs-fixtures'
 import {
     accounts,
     currencies,
@@ -92,25 +92,25 @@ import {
     employeeProfile,
     referenceCodes,
 } from './fixtures'
-import { transactions as ledgerTransactions } from './ledgerFixtures'
+import { transactions as ledgerTransactions } from './ledger-fixtures'
 import {
     bankBins,
     banks,
     brands,
     contractedBankAccounts,
     corporates,
-} from './masterFixtures'
+} from './master-fixtures'
 import {
     callRequests,
     contacts,
     feedbacks,
     vposApplies,
-} from './supportFixtures'
+} from './support-fixtures'
 import {
     notificationTemplateConfigs,
     notificationTemplates,
     templateParameters,
-} from './templateFixtures'
+} from './template-fixtures'
 
 function page<T>(items: T[]) {
     return {

@@ -3,11 +3,11 @@ import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 
-import { DarkPanel } from '@/components/layout/DarkPanel'
+import { DarkPanel } from '@/components/layout/dark-panel'
 import { HERO_TITLE } from '@/components/layout/surfaces'
-import { JsonLd } from '@/components/seo/JsonLd'
+import { JsonLd } from '@/components/seo/json-ld'
 import { getEnv } from '@/env'
-import { IconCards } from '@/features/about/IconCards'
+import { IconCards } from '@/features/about/icon-cards'
 import { breadcrumbJsonLd } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/metadata'
 

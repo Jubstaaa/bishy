@@ -6,10 +6,10 @@ import { useForm } from 'react-hook-form'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 
-import { AgreementCheckboxes } from './AgreementCheckboxes'
-import { CardNumberField, PinField } from './kitFields'
-import { agreementsSchema, cardNumberSchema, pinSchema } from './kitSchemas'
-import { OtpStep } from './OtpStep'
+import { AgreementCheckboxes } from './agreement-checkboxes'
+import { CardNumberField, PinField } from './kit-fields'
+import { agreementsSchema, cardNumberSchema, pinSchema } from './kit-schemas'
+import { OtpStep } from './otp-step'
 
 const AGREEMENTS = [
     { id: 'kvkk', label: 'KVKK metni' },

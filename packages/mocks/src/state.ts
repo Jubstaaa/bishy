@@ -29,9 +29,9 @@ import type {
     EmployeeGetVposApplyByIdViewModel,
 } from '@bishy/api'
 
-import type { EmployeeRow } from './accessFixtures'
-import type { TransactionRow } from './ledgerFixtures'
-import type { BankBinRow } from './masterFixtures'
+import type { EmployeeRow } from './access-fixtures'
+import type { TransactionRow } from './ledger-fixtures'
+import type { BankBinRow } from './master-fixtures'
 
 export interface MockApiState {
     accessExpired: boolean

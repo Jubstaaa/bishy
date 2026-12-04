@@ -4,10 +4,10 @@ import { z } from 'zod'
 
 import { t } from '../copy'
 import { notify } from '../notify'
-import { reloadOnceOnPreloadError } from './chunkReload'
-import { CrashBoundary } from './CrashBoundary'
-import { announceNewVersion } from './newVersion'
-import { configureZod } from './zodLocale'
+import { reloadOnceOnPreloadError } from './chunk-reload'
+import { CrashBoundary } from './crash-boundary'
+import { announceNewVersion } from './new-version'
+import { configureZod } from './zod-locale'
 
 const envSchema = z.object({
     VITE_API_URL: z.url(),

@@ -27,7 +27,7 @@ import {
 } from '@bishy/api'
 import { defineResources } from '@bishy/dashboard'
 
-import { CREATED_FIRST } from '@/resource-groups/createdFirst'
+import { CREATED_FIRST } from '@/resource-groups/created-first'
 
 export const masterResources = defineResources({
     bankBins: {

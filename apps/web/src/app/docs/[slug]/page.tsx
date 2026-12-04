@@ -5,7 +5,7 @@ import { campaignLoaders } from '@bishy/content'
 import { campaignDocuments, type CampaignSlug } from '@bishy/content/slugs'
 
 import { CONTRACT_SLUG } from '@/features/documents/contract'
-import { DocumentPage } from '@/features/documents/DocumentPage'
+import { DocumentPage } from '@/features/documents/document-page'
 import { loadDocument } from '@/features/documents/documents'
 import { pageMetadata } from '@/lib/metadata'
 

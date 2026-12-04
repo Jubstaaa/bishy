@@ -3,8 +3,8 @@ import type { ResourceProps } from '@refinedev/core'
 import { Mail, MessageSquare, PhoneCall, ShoppingBasket } from 'lucide-react'
 
 import { t } from '@/copy'
-import { ICON_SIZE } from '@/menu-groups/iconSize'
-import { NewCallRequestBadge, UnresolvedFeedbackBadge } from '@/menuBadges'
+import { NewCallRequestBadge, UnresolvedFeedbackBadge } from '@/menu-badges'
+import { ICON_SIZE } from '@/menu-groups/icon-size'
 
 export const supportMenu: ResourceProps[] = [
     {

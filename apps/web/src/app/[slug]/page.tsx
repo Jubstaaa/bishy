@@ -4,7 +4,7 @@ import type { ReactElement } from 'react'
 import { legalLoaders } from '@bishy/content'
 import { legalDocuments, type LegalSlug } from '@bishy/content/slugs'
 
-import { DocumentPage } from '@/features/documents/DocumentPage'
+import { DocumentPage } from '@/features/documents/document-page'
 import { loadDocument } from '@/features/documents/documents'
 import { pageMetadata } from '@/lib/metadata'
 

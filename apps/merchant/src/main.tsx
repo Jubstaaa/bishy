@@ -1,7 +1,7 @@
 import '@bishy/dashboard/jitless'
 import { mountDashboard } from '@bishy/dashboard'
 
-import { App } from '@/App'
+import { App } from '@/app'
 import { createServices } from '@/services'
 
 import './index.css'

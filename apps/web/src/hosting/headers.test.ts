@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 
-import { metaPixelSnippet } from '@/features/consent/metaPixelEvents'
-import { SITE_SETTINGS } from '@/site/siteSettings'
+import { metaPixelSnippet } from '@/features/consent/meta-pixel-events'
+import { SITE_SETTINGS } from '@/site/site-settings'
 
 import {
     contractHeaders,

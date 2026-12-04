@@ -8,7 +8,7 @@ import type {
     EmployeeGetReferenceCodesViewModel,
 } from '@bishy/api'
 
-import { APP_CONTENT_PERMISSIONS } from './appContentPermissions'
+import { APP_CONTENT_PERMISSIONS } from './app-content-permissions'
 
 export const OTP_CODE = '123456'
 export const WRONG_PASSWORD = 'wrong'

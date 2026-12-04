@@ -9,7 +9,7 @@ import {
 } from 'lucide-react'
 
 import { t } from '@/copy'
-import { ICON_SIZE } from '@/menu-groups/iconSize'
+import { ICON_SIZE } from '@/menu-groups/icon-size'
 
 export const masterMenu: ResourceProps[] = [
     {

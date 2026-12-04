@@ -2,87 +2,87 @@ import { lazyPage } from '@bishy/dashboard'
 import { Route } from 'react-router'
 
 const CustomerAccounts = lazyPage(
-    () => import('@/pages/customer-tabs/CustomerAccounts'),
+    () => import('@/pages/customer-tabs/customer-accounts'),
     'CustomerAccounts'
 )
 const CustomerAuthorizationAttempts = lazyPage(
-    () => import('@/pages/customer-tabs/CustomerAuthorizationAttempts'),
+    () => import('@/pages/customer-tabs/customer-authorization-attempts'),
     'CustomerAuthorizationAttempts'
 )
 const CustomerBankAccounts = lazyPage(
-    () => import('@/pages/customer-tabs/CustomerBankAccounts'),
+    () => import('@/pages/customer-tabs/customer-bank-accounts'),
     'CustomerBankAccounts'
 )
 const CustomerCards = lazyPage(
-    () => import('@/pages/customer-tabs/CustomerCards'),
+    () => import('@/pages/customer-tabs/customer-cards'),
     'CustomerCards'
 )
 const CustomerFeedbacks = lazyPage(
-    () => import('@/pages/customer-tabs/CustomerFeedbacks'),
+    () => import('@/pages/customer-tabs/customer-feedbacks'),
     'CustomerFeedbacks'
 )
 const CustomerNoteCreate = lazyPage(
-    () => import('@/pages/customer-tabs/CustomerNoteCreate'),
+    () => import('@/pages/customer-tabs/customer-note-create'),
     'CustomerNoteCreate'
 )
 const CustomerNotes = lazyPage(
-    () => import('@/pages/customer-tabs/CustomerNotes'),
+    () => import('@/pages/customer-tabs/customer-notes'),
     'CustomerNotes'
 )
 const CustomerNotifications = lazyPage(
-    () => import('@/pages/customer-tabs/CustomerNotifications'),
+    () => import('@/pages/customer-tabs/customer-notifications'),
     'CustomerNotifications'
 )
 const CustomerReferenceCodes = lazyPage(
-    () => import('@/pages/customer-tabs/CustomerReferenceCodes'),
+    () => import('@/pages/customer-tabs/customer-reference-codes'),
     'CustomerReferenceCodes'
 )
 const CustomerSms = lazyPage(
-    () => import('@/pages/customer-tabs/CustomerSms'),
+    () => import('@/pages/customer-tabs/customer-sms'),
     'CustomerSms'
 )
 const CustomerWheelSpins = lazyPage(
-    () => import('@/pages/customer-tabs/CustomerWheelSpins'),
+    () => import('@/pages/customer-tabs/customer-wheel-spins'),
     'CustomerWheelSpins'
 )
 const CustomerEdit = lazyPage(
-    () => import('@/pages/customers/CustomerEdit'),
+    () => import('@/pages/customers/customer-edit'),
     'CustomerEdit'
 )
 const CustomerGeneral = lazyPage(
-    () => import('@/pages/customers/CustomerGeneral'),
+    () => import('@/pages/customers/customer-general'),
     'CustomerGeneral'
 )
 const CustomerLayout = lazyPage(
-    () => import('@/pages/customers/CustomerLayout'),
+    () => import('@/pages/customers/customer-layout'),
     'CustomerLayout'
 )
 const CustomerList = lazyPage(
-    () => import('@/pages/customers/CustomerList'),
+    () => import('@/pages/customers/customer-list'),
     'CustomerList'
 )
 const CustomerPermissions = lazyPage(
-    () => import('@/pages/customers/CustomerPermissions'),
+    () => import('@/pages/customers/customer-permissions'),
     'CustomerPermissions'
 )
 const NotificationCreate = lazyPage(
-    () => import('@/pages/messaging/NotificationCreate'),
+    () => import('@/pages/messaging/notification-create'),
     'NotificationCreate'
 )
 const SmsCreate = lazyPage(
-    () => import('@/pages/messaging/SmsCreate'),
+    () => import('@/pages/messaging/sms-create'),
     'SmsCreate'
 )
 const UncompletedCustomerList = lazyPage(
-    () => import('@/pages/uncompleted-customers/UncompletedCustomerList'),
+    () => import('@/pages/uncompleted-customers/uncompleted-customer-list'),
     'UncompletedCustomerList'
 )
 const UncompletedCustomerShow = lazyPage(
-    () => import('@/pages/uncompleted-customers/UncompletedCustomerShow'),
+    () => import('@/pages/uncompleted-customers/uncompleted-customer-show'),
     'UncompletedCustomerShow'
 )
 const UncompletedNoteCreate = lazyPage(
-    () => import('@/pages/uncompleted-customers/UncompletedNoteCreate'),
+    () => import('@/pages/uncompleted-customers/uncompleted-note-create'),
     'UncompletedNoteCreate'
 )
 

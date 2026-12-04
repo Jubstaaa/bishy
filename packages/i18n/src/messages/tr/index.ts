@@ -7,7 +7,7 @@ import { dashboard } from './dashboard'
 import { errors } from './errors'
 import { home } from './home'
 import { merchant } from './merchant'
-import { payLink } from './payLink'
+import { payLink } from './pay-link'
 import { vpos } from './vpos'
 
 export const tr = {

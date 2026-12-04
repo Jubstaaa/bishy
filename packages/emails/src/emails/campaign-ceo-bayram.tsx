@@ -2,7 +2,7 @@ import type { ReactElement } from 'react'
 
 import { z } from 'zod'
 
-import { CeoMessage } from '../components/CeoMessage'
+import { CeoMessage } from '../components/ceo-message'
 
 export const schema = z.object({ first_name: z.string() })
 

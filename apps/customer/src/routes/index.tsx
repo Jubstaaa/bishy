@@ -2,7 +2,7 @@ import type { RouteObject } from 'react-router'
 
 import { GuestRoute, SessionRoute } from '@bishy/dashboard'
 
-import { profileQuery } from '@/profileQuery'
+import { profileQuery } from '@/profile-query'
 import { accountRoutes } from '@/routes/account'
 import { coreRoutes } from '@/routes/core'
 import { friendRoutes } from '@/routes/friends'
@@ -12,8 +12,8 @@ import { instrumentRoutes } from '@/routes/instruments'
 import { moneyRoutes } from '@/routes/money'
 import { rewardRoutes } from '@/routes/rewards'
 import { supportRoutes } from '@/routes/support'
-import { CustomerLayout } from '@/shell/CustomerLayout'
-import { ProfileGate } from '@/shell/ProfileGate'
+import { CustomerLayout } from '@/shell/customer-layout'
+import { ProfileGate } from '@/shell/profile-gate'
 
 const sessionRoutes: RouteObject[] = [
     ...coreRoutes,

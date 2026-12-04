@@ -7,8 +7,8 @@ import { CONTRACT_PATH, CONTRACT_SLUG } from '@/features/documents/contract'
 import {
     ContractNotice,
     ContractParam,
-} from '@/features/documents/ContractParams'
-import { DocumentPage } from '@/features/documents/DocumentPage'
+} from '@/features/documents/contract-params'
+import { DocumentPage } from '@/features/documents/document-page'
 import { loadDocument } from '@/features/documents/documents'
 import { pageMetadata } from '@/lib/metadata'
 

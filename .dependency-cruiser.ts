@@ -16,7 +16,7 @@ const config: IConfiguration = {
                     '^apps/[^/]+/src/mdx-components[.]tsx$',
                     '^apps/[^/]+/scripts/',
                     '^packages/[^/]+/scripts/',
-                    '^packages/app-config/src/(?:eslint|vitest|vitestSetup)[.]ts$',
+                    '^packages/app-config/src/(?:eslint|vitest|vitest-setup)[.]ts$',
                     '^packages/ui/src/components/[^/]+[.]tsx$',
                 ],
             },

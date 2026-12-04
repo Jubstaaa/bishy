@@ -9,10 +9,10 @@ import type {
 } from 'schema-dts'
 
 import type { Env } from '@/env'
-import type { Faq } from '@/lib/apiTypes'
+import type { Faq } from '@/lib/api-types'
 
 import { LOGO_PATH } from '@/site/site'
-import { SITE_SETTINGS } from '@/site/siteSettings'
+import { SITE_SETTINGS } from '@/site/site-settings'
 
 export interface Crumb {
     name: string

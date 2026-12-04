@@ -5,7 +5,7 @@ import {
     authResetPassword,
 } from '@bishy/api'
 
-import { getDeviceId } from './deviceId'
+import { getDeviceId } from './device-id'
 
 const WEB_PLATFORM = 1
 const skipResponseValidation = { responseValidator: () => Promise.resolve() }

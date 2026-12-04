@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import type { Env } from '@/env'
 
-import { SITE_SETTINGS } from '@/site/siteSettings'
+import { SITE_SETTINGS } from '@/site/site-settings'
 
 import {
     articleJsonLd,

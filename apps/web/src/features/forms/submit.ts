@@ -3,10 +3,10 @@ import {
     commonVposApplyCreateVposApply,
 } from '@bishy/api'
 
-import type { ContactFormValues } from '@/features/contact/contactFields'
+import type { ContactFormValues } from '@/features/contact/contact-fields'
 
-import { vposFormSchema } from '@/features/vpos/vposFields'
-import { toPayload, type VposValues } from '@/features/vpos/vposFlow'
+import { vposFormSchema } from '@/features/vpos/vpos-fields'
+import { toPayload, type VposValues } from '@/features/vpos/vpos-flow'
 
 export type Outcome =
     'idle' | 'rate-limited' | 'rejected' | 'sent' | 'unavailable'

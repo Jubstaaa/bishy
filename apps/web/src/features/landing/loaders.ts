@@ -6,7 +6,7 @@ import {
     limitsResponseSchema,
 } from '@bishy/api'
 
-import type { CardType, Cashback, Faq, Limits } from '@/lib/apiTypes'
+import type { CardType, Cashback, Faq, Limits } from '@/lib/api-types'
 
 const EMPTY_LIMITS: Limits = { fees: [], limits: [] }
 const PAGE = { pageIndex: 1, pageSize: 20 } as const

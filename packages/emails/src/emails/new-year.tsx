@@ -2,7 +2,7 @@ import type { ReactElement } from 'react'
 
 import { z } from 'zod'
 
-import { Notice } from '../components/Notice'
+import { Notice } from '../components/notice'
 import { baseSchema } from '../schema'
 
 export const schema = baseSchema.extend({

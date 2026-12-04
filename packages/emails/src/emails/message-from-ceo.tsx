@@ -5,7 +5,7 @@ import { z } from 'zod'
 
 import type { Copy } from '../schema'
 
-import { CeoMessage } from '../components/CeoMessage'
+import { CeoMessage } from '../components/ceo-message'
 import { baseSchema } from '../schema'
 
 export const schema = baseSchema.extend({ name: z.string() })

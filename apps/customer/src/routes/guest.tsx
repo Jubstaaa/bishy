@@ -2,8 +2,8 @@ import type { RouteObject } from 'react-router'
 
 import { FORGOT_PATH, LOGIN_PATH } from '@bishy/dashboard'
 
-import { CustomerForgotPin } from '@/shell/CustomerForgotPin'
-import { CustomerLogin } from '@/shell/CustomerLogin'
+import { CustomerForgotPin } from '@/shell/customer-forgot-pin'
+import { CustomerLogin } from '@/shell/customer-login'
 
 export const guestRoutes: RouteObject[] = [
     { element: <CustomerLogin />, path: LOGIN_PATH },

@@ -2,20 +2,20 @@ import { lazyPage } from '@bishy/dashboard'
 import { Route } from 'react-router'
 
 const EmployeeForm = lazyPage(
-    () => import('@/pages/employees/EmployeeForm'),
+    () => import('@/pages/employees/employee-form'),
     'EmployeeForm'
 )
 const EmployeeList = lazyPage(
-    () => import('@/pages/employees/EmployeeList'),
+    () => import('@/pages/employees/employee-list'),
     'EmployeeList'
 )
 const EmployeeShow = lazyPage(
-    () => import('@/pages/employees/EmployeeShow'),
+    () => import('@/pages/employees/employee-show'),
     'EmployeeShow'
 )
-const RoleForm = lazyPage(() => import('@/pages/roles/RoleForm'), 'RoleForm')
-const RoleList = lazyPage(() => import('@/pages/roles/RoleList'), 'RoleList')
-const RoleShow = lazyPage(() => import('@/pages/roles/RoleShow'), 'RoleShow')
+const RoleForm = lazyPage(() => import('@/pages/roles/role-form'), 'RoleForm')
+const RoleList = lazyPage(() => import('@/pages/roles/role-list'), 'RoleList')
+const RoleShow = lazyPage(() => import('@/pages/roles/role-show'), 'RoleShow')
 
 export const accessRoutes = (
     <>

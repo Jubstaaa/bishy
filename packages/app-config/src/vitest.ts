@@ -38,7 +38,7 @@ export const dashboardVitestConfig = defineConfig({
                     server: { deps: { inline: [/@refinedev/] } },
                     setupFiles: [
                         fileURLToPath(
-                            new URL('./vitestSetup.ts', import.meta.url)
+                            new URL('./vitest-setup.ts', import.meta.url)
                         ),
                     ],
                     testTimeout: 20_000,

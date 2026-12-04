@@ -1,10 +1,10 @@
-import { customerAccount } from './customerAccount'
-import { customerFriends } from './customerFriends'
-import { customerInstruments } from './customerInstruments'
-import { customerMoney } from './customerMoney'
-import { customerRewards } from './customerRewards'
-import { customerShared } from './customerShared'
-import { customerSupport } from './customerSupport'
+import { customerAccount } from './customer-account'
+import { customerFriends } from './customer-friends'
+import { customerInstruments } from './customer-instruments'
+import { customerMoney } from './customer-money'
+import { customerRewards } from './customer-rewards'
+import { customerShared } from './customer-shared'
+import { customerSupport } from './customer-support'
 
 export const customer = {
     ...customerAccount,

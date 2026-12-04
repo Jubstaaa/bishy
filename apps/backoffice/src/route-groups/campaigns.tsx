@@ -2,23 +2,23 @@ import { lazyPage } from '@bishy/dashboard'
 import { Route } from 'react-router'
 
 const CampaignCreate = lazyPage(
-    () => import('@/pages/campaigns/CampaignCreate'),
+    () => import('@/pages/campaigns/campaign-create'),
     'CampaignCreate'
 )
 const CampaignGeneral = lazyPage(
-    () => import('@/pages/campaigns/CampaignGeneral'),
+    () => import('@/pages/campaigns/campaign-general'),
     'CampaignGeneral'
 )
 const CampaignLayout = lazyPage(
-    () => import('@/pages/campaigns/CampaignLayout'),
+    () => import('@/pages/campaigns/campaign-layout'),
     'CampaignLayout'
 )
 const CampaignList = lazyPage(
-    () => import('@/pages/campaigns/CampaignList'),
+    () => import('@/pages/campaigns/campaign-list'),
     'CampaignList'
 )
 const CampaignMessages = lazyPage(
-    () => import('@/pages/campaigns/CampaignMessages'),
+    () => import('@/pages/campaigns/campaign-messages'),
     'CampaignMessages'
 )
 

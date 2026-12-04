@@ -7,12 +7,12 @@ import {
 } from '@bishy/api'
 import { z } from 'zod'
 
-import { configureCookieClient } from './cookieClient'
-import { getDeviceId } from './deviceId'
+import { configureCookieClient } from './cookie-client'
+import { getDeviceId } from './device-id'
 import { createForgotApi } from './forgot'
 import { createReauth, hasStatus, type Reauth } from './reauth'
 import { installRefreshInterceptors } from './refresh'
-import { createTokenExpiry } from './tokenExpiry'
+import { createTokenExpiry } from './token-expiry'
 
 export const USER_TYPES = {
     brand: 2,

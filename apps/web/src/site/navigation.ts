@@ -1,6 +1,6 @@
 import type { Messages } from '@bishy/i18n'
 
-import { SITE_SETTINGS } from '@/site/siteSettings'
+import { SITE_SETTINGS } from '@/site/site-settings'
 
 export interface NavLink {
     href: string

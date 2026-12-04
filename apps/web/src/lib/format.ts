@@ -1,4 +1,4 @@
-import type { Cashback } from '@/lib/apiTypes'
+import type { Cashback } from '@/lib/api-types'
 
 const AMOUNT = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 })
 

@@ -5,7 +5,7 @@ import { parsePhoneNumberFromString } from 'libphonenumber-js'
 import { z } from 'zod'
 
 import { t } from '@/copy'
-import { isAccountCode } from '@/friends/appLinks'
+import { isAccountCode } from '@/friends/app-links'
 
 export const RECIPIENT_METHODS = [
     'phone',

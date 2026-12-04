@@ -4,7 +4,7 @@ import {
 } from '@bishy/dashboard/testing'
 import { beforeEach } from 'vitest'
 
-import { App } from '@/App'
+import { App } from '@/app'
 import { createServices } from '@/services'
 import { markTourSeen } from '@/tour/seen'
 

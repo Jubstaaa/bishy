@@ -1,0 +1,64 @@
+import { StateMessage } from '@bishy/dashboard'
+import { apiErrorMessage } from '@bishy/dashboard/kit'
+import { useState } from 'react'
+
+import type { FlowSession } from '@/money/types'
+
+import { useAccounts } from '@/accounts'
+import {
+    RECIPIENT_METHODS,
+    type RecipientMethod,
+    type RecipientQuery,
+} from '@/money/recipient'
+import { RecipientForm } from '@/money/recipient-form'
+import { RecipientFriends } from '@/money/recipient-friends'
+
+export function RecipientStep({
+    create,
+    methods = RECIPIENT_METHODS,
+    onStarted,
+}: {
+    create: (
+        query: RecipientQuery & { AccountId: string }
+    ) => Promise<FlowSession>
+    methods?: readonly RecipientMethod[]
+    onStarted: (session: FlowSession) => void
+}) {
+    const { defaultAccount, isError, refetch } = useAccounts()
+    const [error, setError] = useState<null | string>(null)
+    if (isError)
+        return (
+            <StateMessage
+                isError
+                onRetry={() => {
+                    void refetch()
+                }}
+            />
+        )
+    const begin = async (recipient: RecipientQuery) => {
+        if (!defaultAccount) return
+        try {
+            onStarted(
+                await create({ ...recipient, AccountId: defaultAccount.id })
+            )
+        } catch (failure) {
+            setError(apiErrorMessage(failure))
+        }
+    }
+    return (
+        <div className="flex flex-col gap-6">
+            <RecipientForm
+                disabled={!defaultAccount}
+                error={error}
+                methods={methods}
+                onBegin={begin}
+                onError={setError}
+            />
+            <RecipientFriends
+                onPick={friendId => {
+                    void begin({ FriendId: friendId })
+                }}
+            />
+        </div>
+    )
+}
