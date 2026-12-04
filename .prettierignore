@@ -1,7 +1,6 @@
 .claude
 assets.committed.json
 bun.lock
-hero.frames.json
 packages/api/src/generated
 packages/content/src/**/*.mdx
 packages/content/content.manifest.json

@@ -48,12 +48,6 @@ describe('_headers', () => {
         expect(all.join('\n')).toContain("frame-ancestors 'none'")
     })
 
-    it('caches the hashed hero videos for a year', () => {
-        expect(rules.get('/media/*')).toEqual([
-            'Cache-Control: public, max-age=31536000, immutable',
-        ])
-    })
-
     it('leaves chunks on ETag revalidation, so a removed chunk is never cached for a year', () => {
         expect(rules.get('/_next/static/*')).toBeUndefined()
     })

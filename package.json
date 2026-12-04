@@ -15,7 +15,6 @@
     ],
     "scripts": {
         "api:sync": "cd packages/api && bun --env-file=../../.env run generate",
-        "assets:hero": "bun apps/web/scripts/hero.ts",
         "assets:sync": "bun apps/web/scripts/assets.ts sync",
         "audit": "bun audit --audit-level=high",
         "build": "turbo run build",

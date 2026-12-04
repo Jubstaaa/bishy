@@ -13,8 +13,7 @@
                 "@iconify-json/*",
                 "remark-frontmatter",
                 "remark-mdx-frontmatter"
-            ],
-            "ignoreBinaries": ["ffmpeg"]
+            ]
         },
         "packages/*": {
             "ignore": ["src/generated/**"],
