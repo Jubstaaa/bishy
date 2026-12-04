@@ -1,14 +1,12 @@
-import { Button } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
 import type { ForgotUsernameField, SecretKind } from './forgotTypes'
 
-import { PendingButton } from '../components/PendingButton'
 import { t } from '../copy'
-import { CodeFormField } from '../form/CodeFormField'
-import { TextFormField } from '../form/fields'
+import { CodeField, SecretField, SubmitButton, TextField } from './AuthFields'
 import { useCountdown } from './useCountdown'
 
 const CODE_LENGTH = 6
@@ -46,26 +44,25 @@ export function CodeStep({
             onSubmit={event => {
                 void handleSubmit(({ otpCode }) => onSubmit(otpCode))(event)
             }}>
-            <CodeFormField
+            <CodeField
                 control={control}
-                kind="otp"
                 label={t('dashboard.forgot.code')}
                 name="otpCode"
             />
-            <PendingButton isPending={formState.isSubmitting} type="submit">
+            <SubmitButton isPending={formState.isSubmitting}>
                 {t('dashboard.forgot.verify')}
-            </PendingButton>
+            </SubmitButton>
             <div className="flex flex-wrap items-center justify-between gap-2">
-                <Button color="tertiary" onClick={onBack} type="button">
+                <Button onClick={onBack} type="button" variant="ghost">
                     {t('dashboard.login.back')}
                 </Button>
                 <Button
-                    color="secondary"
-                    isDisabled={remaining > 0}
+                    disabled={remaining > 0}
                     onClick={() => {
                         void onResend().then(restart)
                     }}
-                    type="button">
+                    type="button"
+                    variant="outline">
                     {remaining > 0
                         ? t('dashboard.forgot.resendIn', {
                               seconds: String(remaining),
@@ -95,16 +92,16 @@ export function IdentityStep({
             onSubmit={event => {
                 void handleSubmit(({ username }) => onSubmit(username))(event)
             }}>
-            <TextFormField
+            <TextField
                 autoComplete={field.autoComplete}
                 control={control}
                 inputMode={field.inputMode}
                 label={field.label}
                 name="username"
             />
-            <PendingButton isPending={formState.isSubmitting} type="submit">
+            <SubmitButton isPending={formState.isSubmitting}>
                 {t('dashboard.forgot.sendCode')}
-            </PendingButton>
+            </SubmitButton>
         </form>
     )
 }
@@ -120,23 +117,15 @@ export function SecretStep({
         defaultValues: { secret: '', secretVerify: '' },
         resolver: zodResolver(secretSchema(kind)),
     })
-    const field = (name: 'secret' | 'secretVerify', label: string) =>
-        kind === 'pin' ? (
-            <CodeFormField
-                control={control}
-                kind="pin"
-                label={label}
-                name={name}
-            />
-        ) : (
-            <TextFormField
-                autoComplete="new-password"
-                control={control}
-                label={label}
-                name={name}
-                type="password"
-            />
-        )
+    const field = (name: 'secret' | 'secretVerify', label: string) => (
+        <SecretField
+            autoComplete="new-password"
+            control={control}
+            inputMode={kind === 'pin' ? 'numeric' : 'text'}
+            label={label}
+            name={name}
+        />
+    )
     return (
         <form
             className="flex flex-col gap-4"
@@ -146,9 +135,9 @@ export function SecretStep({
             }}>
             {field('secret', t(`dashboard.${kind}.new`))}
             {field('secretVerify', t(`dashboard.${kind}.verify`))}
-            <PendingButton isPending={formState.isSubmitting} type="submit">
+            <SubmitButton isPending={formState.isSubmitting}>
                 {t(`dashboard.forgot.${kind}.submit`)}
-            </PendingButton>
+            </SubmitButton>
         </form>
     )
 }

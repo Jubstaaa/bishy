@@ -1,4 +1,4 @@
-import { Alert, Button, InputField, PinInputField } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { type ReactNode, useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -6,11 +6,16 @@ import { Link } from 'react-router'
 import { useLocalStorage } from 'usehooks-ts'
 import { z } from 'zod'
 
-import { PendingButton } from '../components/PendingButton'
 import { t } from '../copy'
 import { apiErrorMessage } from '../form/apiErrorMessage'
-import { CheckboxFormField } from '../form/fields'
-import { passwordToggleLabels } from '../kitLabels'
+import {
+    AuthAlert,
+    CheckboxField,
+    CodeField,
+    SecretField,
+    SubmitButton,
+    TextField,
+} from './AuthFields'
 import { AuthLayout } from './AuthLayout'
 import { EMPLOYEE_LOGIN_FIELDS, type LoginFields } from './loginFields'
 
@@ -50,45 +55,36 @@ export function LoginPage({
     const [credentials, setCredentials] = useState<Credentials>()
     const [error, setError] = useState<string>()
     return (
-        <AuthLayout subtitle={appName}>
-            <div className="flex flex-col gap-5">
-                <div className="flex flex-col gap-1">
-                    <h1 className="text-display-xs font-semibold text-ui-primary">
-                        {credentials ? t('dashboard.login.otpTitle') : title}
-                    </h1>
-                    <p className="text-sm text-tertiary">
-                        {credentials ? fields.otp.description : description}
-                    </p>
-                </div>
-                {error ? <Alert tone="error">{error}</Alert> : null}
-                {credentials ? (
-                    <CodeStep
-                        completeLogin={completeLogin}
-                        credentials={credentials}
-                        field={fields.otp}
-                        onBack={() => {
-                            setCredentials(undefined)
-                            setError(undefined)
-                        }}
-                        onError={setError}
-                    />
-                ) : (
-                    <CredentialsStep
-                        fields={fields}
-                        onError={setError}
-                        onVerified={setCredentials}
-                        startLogin={startLogin}
-                    />
-                )}
-                {forgot && !credentials ? (
-                    <Link
-                        className="self-center rounded text-sm font-semibold text-brand-secondary outline-focus-ring hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
-                        to={forgot.to}>
-                        {forgot.label}
-                    </Link>
-                ) : null}
-                {credentials ? null : footer}
-            </div>
+        <AuthLayout
+            description={credentials ? fields.otp.description : description}
+            subtitle={appName}
+            title={credentials ? t('dashboard.login.otpTitle') : title}>
+            {error ? <AuthAlert>{error}</AuthAlert> : null}
+            {credentials ? (
+                <CodeStep
+                    completeLogin={completeLogin}
+                    credentials={credentials}
+                    field={fields.otp}
+                    onBack={() => {
+                        setCredentials(undefined)
+                        setError(undefined)
+                    }}
+                    onError={setError}
+                />
+            ) : (
+                <CredentialsStep
+                    fields={fields}
+                    onError={setError}
+                    onVerified={setCredentials}
+                    startLogin={startLogin}
+                />
+            )}
+            {forgot && !credentials ? (
+                <Button asChild className="self-center" variant="link">
+                    <Link to={forgot.to}>{forgot.label}</Link>
+                </Button>
+            ) : null}
+            {credentials ? null : footer}
         </AuthLayout>
     )
 }
@@ -130,20 +126,12 @@ function CodeStep({
                     }
                 })(event)
             }}>
-            <PinInputField
-                control={control}
-                kind="sms"
-                label={field.label}
-                name="otpCode"
-            />
+            <CodeField control={control} label={field.label} name="otpCode" />
             <div className="flex flex-col gap-2">
-                <PendingButton
-                    isPending={formState.isSubmitting}
-                    size="lg"
-                    type="submit">
+                <SubmitButton isPending={formState.isSubmitting}>
                     {t('dashboard.login.verify')}
-                </PendingButton>
-                <Button color="tertiary" onClick={onBack} type="button">
+                </SubmitButton>
+                <Button onClick={onBack} type="button" variant="ghost">
                     {t('dashboard.login.back')}
                 </Button>
             </div>
@@ -197,45 +185,28 @@ function CredentialsStep({
                     }
                 })(event)
             }}>
-            <InputField
+            <TextField
                 autoComplete={fields.username.autoComplete}
                 control={control}
                 inputMode={fields.username.inputMode}
                 label={fields.username.label}
                 name="username"
-                size="lg"
             />
-            {fields.password.pin ? (
-                <PinInputField
-                    control={control}
-                    kind="pin"
-                    label={fields.password.label}
-                    name="password"
-                    size="lg"
-                />
-            ) : (
-                <InputField
-                    autoComplete={fields.password.autoComplete}
-                    control={control}
-                    inputMode={fields.password.inputMode}
-                    label={fields.password.label}
-                    name="password"
-                    passwordToggle={passwordToggleLabels}
-                    size="lg"
-                    type="password"
-                />
-            )}
-            <CheckboxFormField
+            <SecretField
+                autoComplete={fields.password.autoComplete}
+                control={control}
+                inputMode={fields.password.inputMode}
+                label={fields.password.label}
+                name="password"
+            />
+            <CheckboxField
                 control={control}
                 label={t('dashboard.login.remember')}
                 name="remember"
             />
-            <PendingButton
-                isPending={formState.isSubmitting}
-                size="lg"
-                type="submit">
+            <SubmitButton isPending={formState.isSubmitting}>
                 {t('dashboard.login.submit')}
-            </PendingButton>
+            </SubmitButton>
         </form>
     )
 }

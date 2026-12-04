@@ -7,13 +7,14 @@ import { AuthLayout } from './AuthLayout'
 describe('AuthLayout', () => {
     it('shows the logo, the content and the legal line with the company name', () => {
         render(
-            <AuthLayout subtitle="Bishy Yönetim">
-                <h1>Giriş</h1>
+            <AuthLayout subtitle="Bishy Yönetim" title="Giriş">
+                <p>İçerik</p>
             </AuthLayout>
         )
 
         expect(screen.getByRole('img', { name: 'Bishy' })).toBeTruthy()
         expect(screen.getByRole('heading', { name: 'Giriş' })).toBeTruthy()
+        expect(screen.getByText('İçerik')).toBeTruthy()
         expect(
             screen.getByText(
                 `© ${new Date().getFullYear()} Bishy Yazılım Ticaret ve Sanayi Ltd. Tüm hakları saklıdır.`
@@ -26,8 +27,8 @@ describe('AuthLayout', () => {
 
     it('has no axe violations', async () => {
         const { container } = render(
-            <AuthLayout>
-                <h1>Giriş</h1>
+            <AuthLayout description="Hesabınıza giriş yapın" title="Giriş">
+                <p>İçerik</p>
             </AuthLayout>
         )
 
