@@ -1,4 +1,5 @@
-import { Button, Dialog, Modal, ModalOverlay } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import { Dialog, Modal, ModalOverlay } from '@bishy/ui/kit'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useIdleTimer } from 'react-idle-timer'
 
@@ -68,16 +69,18 @@ export function IdleLogout({
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                             <Button
-                                color="secondary"
                                 onClick={signOut}
-                                size="lg">
+                                size="lg"
+                                type="button"
+                                variant="outline">
                                 {t('dashboard.idle.signOut')}
                             </Button>
                             <Button
                                 onClick={() => {
                                     timer.activate()
                                 }}
-                                size="lg">
+                                size="lg"
+                                type="button">
                                 {t('dashboard.idle.stay')}
                             </Button>
                         </div>

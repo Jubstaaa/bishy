@@ -1,4 +1,5 @@
-import { Button, FileUploadDropZone } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import { FileUploadDropZone } from '@bishy/ui/kit'
 import { useEffect } from 'react'
 import {
     type Control,
@@ -76,12 +77,11 @@ export function ImageFormField<T extends FieldValues>({
             />
             {value ? (
                 <Button
-                    color="tertiary"
                     onClick={() => {
                         onChange('')
                     }}
-                    size="sm"
-                    type="button">
+                    type="button"
+                    variant="ghost">
                     {t('dashboard.image.remove')}
                 </Button>
             ) : null}

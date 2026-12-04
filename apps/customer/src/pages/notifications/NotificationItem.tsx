@@ -1,8 +1,10 @@
 import type { CommonGetNotificationsViewModel } from '@bishy/api'
 
 import { formatDateTime } from '@bishy/dashboard'
-import { Button, ButtonUtility } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import { ButtonUtility } from '@bishy/ui/kit'
 import { Trash01 } from '@untitledui/icons'
+import { Link } from 'react-router'
 
 import { t } from '@/copy'
 import { notificationTarget } from '@/pages/notifications/notificationTarget'
@@ -34,16 +36,16 @@ export function NotificationItem({
                 </p>
             </div>
             {target ? (
-                <Button
-                    color="secondary"
-                    href={target}
-                    onClick={item.isRead ? undefined : onMarkRead}
-                    size="sm">
-                    {t('customer.notifications.open')}
+                <Button asChild variant="outline">
+                    <Link
+                        onClick={item.isRead ? undefined : onMarkRead}
+                        to={target}>
+                        {t('customer.notifications.open')}
+                    </Link>
                 </Button>
             ) : null}
             {item.isRead ? null : (
-                <Button color="secondary" onClick={onMarkRead} size="sm">
+                <Button onClick={onMarkRead} type="button" variant="outline">
                     {t('customer.notifications.markRead')}
                 </Button>
             )}

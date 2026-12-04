@@ -1,4 +1,5 @@
-import { Button, EmptyState } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import { EmptyState } from '@bishy/ui/kit'
 import { AlertTriangle, Inbox01, RefreshCw01 } from '@untitledui/icons'
 
 import type { AppErrorKind } from '../errors/appError'
@@ -40,9 +41,10 @@ export function StateMessage({
                 actions={
                     isError && failure.canRetry ? (
                         <Button
-                            color="secondary"
-                            iconLeading={RefreshCw01}
-                            onClick={onRetry}>
+                            onClick={onRetry}
+                            type="button"
+                            variant="outline">
+                            <RefreshCw01 data-icon="inline-start" />
                             {t('dashboard.table.retry')}
                         </Button>
                     ) : undefined

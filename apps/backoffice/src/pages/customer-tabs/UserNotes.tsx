@@ -6,7 +6,7 @@ import {
     LinkButton,
     ResourceListPage,
 } from '@bishy/dashboard'
-import { Button } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import { CanAccess, useDelete } from '@refinedev/core'
 import { createColumnHelper } from '@tanstack/react-table'
 
@@ -27,7 +27,7 @@ function DeleteNote({ id }: { id: string }) {
                     remove({ id, resource: 'userNotes' })
                 }}
                 title={t('backoffice.customerTabs.notes.confirmDelete')}>
-                <Button color="primary-destructive" size="sm">
+                <Button type="button" variant="destructive">
                     {t('dashboard.record.delete')}
                 </Button>
             </ConfirmDialog>

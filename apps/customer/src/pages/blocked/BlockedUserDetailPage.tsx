@@ -11,7 +11,7 @@ import {
     StateMessage,
 } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Button } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import { Skeleton } from '@bishy/ui/kit'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useNavigate, useParams } from 'react-router'
@@ -82,7 +82,7 @@ export function BlockedUserDetailPage() {
                                 })
                             }}
                             title={t('customer.blocked.unblock')}>
-                            <Button color="secondary">
+                            <Button type="button" variant="outline">
                                 {t('customer.blocked.unblockAction', {
                                     action: data.blockActionTitle,
                                 })}
@@ -99,7 +99,7 @@ export function BlockedUserDetailPage() {
                                 })
                             }}
                             title={t('customer.blocked.unblock')}>
-                            <Button color="secondary">
+                            <Button type="button" variant="outline">
                                 {t('customer.blocked.unblockPerson')}
                             </Button>
                         </ConfirmDialog>

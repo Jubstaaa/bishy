@@ -1,6 +1,7 @@
 import { formatAmount } from '@bishy/dashboard'
 import { UserFacingError } from '@bishy/dashboard/kit'
-import { Button, Checkbox } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import { Checkbox } from '@bishy/ui/kit'
 import { useState } from 'react'
 
 import type {
@@ -60,16 +61,16 @@ export function MetalFlow({
                               ].map(([fiat, code]) => (
                                   <Button
                                       aria-pressed={isFiatAmount === fiat}
-                                      color={
-                                          isFiatAmount === fiat
-                                              ? 'primary'
-                                              : 'secondary'
-                                      }
                                       key={String(fiat)}
                                       onClick={() => {
                                           setFiatAmount(fiat as boolean)
                                       }}
-                                      type="button">
+                                      type="button"
+                                      variant={
+                                          isFiatAmount === fiat
+                                              ? 'default'
+                                              : 'outline'
+                                      }>
                                       {code as string}
                                   </Button>
                               ))

@@ -1,5 +1,5 @@
 import { customerFriendGetFriendsOptions } from '@bishy/api'
-import { Button } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
@@ -22,11 +22,11 @@ export function RecipientFriends({
                 {data.items.map(friend => (
                     <li key={friend.id}>
                         <Button
-                            color="secondary"
                             onClick={() => {
                                 onPick(friend.id)
                             }}
-                            type="button">
+                            type="button"
+                            variant="outline">
                             {friend.name} {friend.surname}
                         </Button>
                     </li>

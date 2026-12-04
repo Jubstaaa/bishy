@@ -46,13 +46,15 @@ export function SpreadsheetButton({
                 </p>
             ) : null}
             <PendingButton
-                color="secondary"
                 disabled={!rows}
-                iconLeading={mutation.isPending ? undefined : Download01}
                 isPending={mutation.isPending}
                 onClick={() => {
                     mutation.mutate()
-                }}>
+                }}
+                variant="outline">
+                {mutation.isPending ? null : (
+                    <Download01 data-icon="inline-start" />
+                )}
                 {mutation.isPending
                     ? t('dashboard.download.pending')
                     : t('dashboard.download.excel')}

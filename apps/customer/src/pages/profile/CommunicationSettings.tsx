@@ -4,7 +4,14 @@ import {
 } from '@bishy/api'
 import { notify } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Card, Toggle } from '@bishy/ui/kit'
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@bishy/ui/components/card'
+import { Toggle } from '@bishy/ui/kit'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { t } from '@/copy'
@@ -32,27 +39,35 @@ export function CommunicationSettings() {
         },
     })
     return (
-        <Card
-            description={t('customer.communication.description')}
-            title={t('customer.communication.title')}>
-            {isError ? (
-                <p role="alert">{t('customer.communication.error')}</p>
-            ) : (
-                CHANNELS.map(channel => (
-                    <Toggle
-                        isDisabled={!data || update.isPending}
-                        isSelected={data?.[channel] ?? false}
-                        key={channel}
-                        label={t(`customer.communication.${channel}`)}
-                        onChange={checked => {
-                            if (data)
-                                update.mutate({
-                                    body: { ...data, [channel]: checked },
-                                })
-                        }}
-                    />
-                ))
-            )}
+        <Card>
+            <CardHeader>
+                <CardTitle>
+                    <h2>{t('customer.communication.title')}</h2>
+                </CardTitle>
+                <CardDescription>
+                    {t('customer.communication.description')}
+                </CardDescription>
+            </CardHeader>
+            <CardContent>
+                {isError ? (
+                    <p role="alert">{t('customer.communication.error')}</p>
+                ) : (
+                    CHANNELS.map(channel => (
+                        <Toggle
+                            isDisabled={!data || update.isPending}
+                            isSelected={data?.[channel] ?? false}
+                            key={channel}
+                            label={t(`customer.communication.${channel}`)}
+                            onChange={checked => {
+                                if (data)
+                                    update.mutate({
+                                        body: { ...data, [channel]: checked },
+                                    })
+                            }}
+                        />
+                    ))
+                )}
+            </CardContent>
         </Card>
     )
 }

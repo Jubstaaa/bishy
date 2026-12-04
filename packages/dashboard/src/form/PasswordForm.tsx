@@ -2,11 +2,18 @@ import type { z } from 'zod'
 
 import { commonUserChangePasswordMutation } from '@bishy/api/query'
 import { zUserChangePasswordModel } from '@bishy/api/schemas'
-import { Button, Card, PinInputField } from '@bishy/ui/kit'
+import {
+    Card,
+    CardContent,
+    CardHeader,
+    CardTitle,
+} from '@bishy/ui/components/card'
+import { PinInputField } from '@bishy/ui/kit'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 
+import { PendingButton } from '../components/PendingButton'
 import { t } from '../copy'
 import { notify } from '../notify'
 import { apiErrorMessage } from './apiErrorMessage'
@@ -80,41 +87,47 @@ export function PasswordForm({
         { label: t(`dashboard.${kind}.verify`), name: 'newPasswordVerify' },
     ] as const
     return (
-        <Card title={t(`dashboard.${kind}.title`)}>
-            <form
-                className="flex max-w-sm flex-col gap-4"
-                noValidate
-                onSubmit={event => {
-                    void submit(event)
-                }}>
-                {fields.map(({ label, name }) =>
-                    kind === 'pin' ? (
-                        <PinInputField
-                            control={control}
-                            key={name}
-                            kind="pin"
-                            label={label}
-                            name={name}
-                        />
-                    ) : (
-                        <TextFormField
-                            autoComplete="off"
-                            control={control}
-                            key={name}
-                            label={label}
-                            name={name}
-                            type="password"
-                        />
-                    )
-                )}
-                <Button
-                    className="self-start"
-                    isLoading={formState.isSubmitting}
-                    size="md"
-                    type="submit">
-                    {t(`dashboard.${kind}.submit`)}
-                </Button>
-            </form>
+        <Card>
+            <CardHeader>
+                <CardTitle>
+                    <h2>{t(`dashboard.${kind}.title`)}</h2>
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
+                <form
+                    className="flex max-w-sm flex-col gap-4"
+                    noValidate
+                    onSubmit={event => {
+                        void submit(event)
+                    }}>
+                    {fields.map(({ label, name }) =>
+                        kind === 'pin' ? (
+                            <PinInputField
+                                control={control}
+                                key={name}
+                                kind="pin"
+                                label={label}
+                                name={name}
+                            />
+                        ) : (
+                            <TextFormField
+                                autoComplete="off"
+                                control={control}
+                                key={name}
+                                label={label}
+                                name={name}
+                                type="password"
+                            />
+                        )
+                    )}
+                    <PendingButton
+                        className="self-start"
+                        isPending={formState.isSubmitting}
+                        type="submit">
+                        {t(`dashboard.${kind}.submit`)}
+                    </PendingButton>
+                </form>
+            </CardContent>
         </Card>
     )
 }

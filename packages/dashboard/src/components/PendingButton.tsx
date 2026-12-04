@@ -1,22 +1,20 @@
 import type { ComponentProps } from 'react'
 
-import { Button } from '@bishy/ui/kit'
-
-type ButtonProps = Omit<ComponentProps<typeof Button>, 'href'>
+import { Button } from '@bishy/ui/components/button'
+import { Spinner } from '@bishy/ui/components/spinner'
 
 export function PendingButton({
     children,
     disabled,
-    isDisabled,
     isPending,
     ...props
-}: ButtonProps & { disabled?: boolean; isPending: boolean }) {
+}: ComponentProps<typeof Button> & { isPending: boolean }) {
     return (
         <Button
             {...props}
-            isDisabled={disabled === true || isDisabled === true}
-            isLoading={isPending}
-            showTextWhileLoading>
+            aria-busy={isPending}
+            disabled={disabled === true || isPending}>
+            {isPending ? <Spinner aria-hidden="true" /> : null}
             {children}
         </Button>
     )

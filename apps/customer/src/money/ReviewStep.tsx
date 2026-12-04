@@ -1,5 +1,5 @@
 import { DescriptionList, formatAmount, PendingButton } from '@bishy/dashboard'
-import { Button } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import { type ReactNode, useRef, useState } from 'react'
 
 import type { FlowReview, MoneyFlowCopy } from '@/money/types'
@@ -63,11 +63,11 @@ export function ReviewStep({
             {children}
             <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
                 <Button
-                    color="secondary"
-                    isDisabled={isPending}
+                    disabled={isPending}
                     onClick={onBack}
                     size="lg"
-                    type="button">
+                    type="button"
+                    variant="outline">
                     {t('customer.money.review.cancel')}
                 </Button>
                 <PendingButton

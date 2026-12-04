@@ -1,6 +1,7 @@
+import { StatusAlert } from '@bishy/dashboard'
 import { StateMessage } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Alert, Skeleton } from '@bishy/ui/kit'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useState } from 'react'
 
 import type { FlowSession } from '@/money/types'
@@ -87,7 +88,7 @@ export function MetalAccountStep({
                     </li>
                 ))}
             </ul>
-            {error ? <Alert tone="error">{error}</Alert> : null}
+            {error ? <StatusAlert tone="error">{error}</StatusAlert> : null}
         </div>
     )
 }

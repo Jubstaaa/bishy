@@ -5,7 +5,7 @@ import {
     agreementsSchema,
     apiErrorMessage,
 } from '@bishy/dashboard/kit'
-import { Button } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
@@ -54,7 +54,7 @@ export function WheelAgreements() {
                 control={control}
                 name="accepted"
             />
-            <Button isDisabled={accept.isPending} size="lg" type="submit">
+            <Button disabled={accept.isPending} size="lg" type="submit">
                 {t('customer.wheel.agreements.accept')}
             </Button>
         </form>

@@ -1,5 +1,6 @@
 import { formatAmount, PageHeader, StateMessage } from '@bishy/dashboard'
-import { EmptyState, Skeleton } from '@bishy/ui/kit'
+import { Skeleton } from '@bishy/ui/components/skeleton'
+import { EmptyState } from '@bishy/ui/kit'
 
 import { useAccounts } from '@/accounts'
 import { t } from '@/copy'

@@ -8,7 +8,8 @@ import {
     PageHeader,
     StateMessage,
 } from '@bishy/dashboard'
-import { Card, Skeleton } from '@bishy/ui/kit'
+import { Card, CardContent } from '@bishy/ui/components/card'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
 
@@ -81,24 +82,26 @@ function ProductCard({
     const image = imageUrlOf(product.lightImageUrl)
     return (
         <Card className="relative h-full gap-3">
-            {image ? (
-                <img
-                    alt=""
-                    className="aspect-video w-full rounded-lg object-contain"
-                    src={image}
-                />
-            ) : null}
-            <h2 className="text-lg font-semibold">
-                <Link
-                    className="rounded text-ui-primary outline-focus-ring after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2"
-                    to={`/market/${product.id}`}>
-                    {product.name}
-                </Link>
-            </h2>
-            <p className="text-sm text-tertiary">{product.description}</p>
-            <p className="mt-auto font-semibold text-brand-secondary tabular-nums">
-                {formatNumber(product.amount)}
-            </p>
+            <CardContent>
+                {image ? (
+                    <img
+                        alt=""
+                        className="aspect-video w-full rounded-lg object-contain"
+                        src={image}
+                    />
+                ) : null}
+                <h2 className="text-lg font-semibold">
+                    <Link
+                        className="rounded text-ui-primary outline-focus-ring after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2"
+                        to={`/market/${product.id}`}>
+                        {product.name}
+                    </Link>
+                </h2>
+                <p className="text-sm text-tertiary">{product.description}</p>
+                <p className="mt-auto font-semibold text-brand-secondary tabular-nums">
+                    {formatNumber(product.amount)}
+                </p>
+            </CardContent>
         </Card>
     )
 }

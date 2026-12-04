@@ -1,6 +1,7 @@
 import type { Column, Table } from '@tanstack/react-table'
 
-import { Button, Input, Select } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import { Input, Select } from '@bishy/ui/kit'
 import { ChevronDown, XClose } from '@untitledui/icons'
 import { useId, useState } from 'react'
 import { I18nProvider } from 'react-aria-components'
@@ -34,12 +35,13 @@ export function DataTableFilters<T>({
                         aria-controls={panelId}
                         aria-expanded={open}
                         className="self-start"
-                        color="secondary"
-                        iconTrailing={ChevronDown}
                         onClick={() => {
                             setOpen(current => !current)
-                        }}>
+                        }}
+                        type="button"
+                        variant="outline">
                         {t('dashboard.table.filters')}
+                        <ChevronDown data-icon="inline-end" />
                     </Button>
                 ) : null}
                 <div
@@ -55,13 +57,14 @@ export function DataTableFilters<T>({
                         />
                     ))}
                     <Button
-                        color="tertiary"
-                        iconLeading={XClose}
-                        isDisabled={table.getState().columnFilters.length === 0}
+                        disabled={table.getState().columnFilters.length === 0}
                         onClick={() => {
                             table.resetColumnFilters()
                             setResetKey(key => key + 1)
-                        }}>
+                        }}
+                        type="button"
+                        variant="ghost">
+                        <XClose data-icon="inline-start" />
                         {t('dashboard.table.clearFilters')}
                     </Button>
                 </div>

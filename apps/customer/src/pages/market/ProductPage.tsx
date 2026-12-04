@@ -12,7 +12,8 @@ import {
     StateMessage,
 } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Button, Skeleton } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useParams } from 'react-router'
 
@@ -145,8 +146,9 @@ function PurchaseSection({
                     title={t('customer.market.confirm.title')}
                     variant="default">
                     <Button
-                        isDisabled={balance < amount || isPending}
-                        size="lg">
+                        disabled={balance < amount || isPending}
+                        size="lg"
+                        type="button">
                         {t('customer.market.buy')}
                     </Button>
                 </ConfirmDialog>

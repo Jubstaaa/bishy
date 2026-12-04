@@ -1,4 +1,4 @@
-import { Button } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import { useBack } from '@refinedev/core'
 
 import { t } from '../copy'
@@ -6,7 +6,7 @@ import { t } from '../copy'
 export function BackButton() {
     const back = useBack()
     return (
-        <Button color="secondary" onClick={back}>
+        <Button onClick={back} type="button" variant="outline">
             {t('dashboard.record.backToPrevious')}
         </Button>
     )

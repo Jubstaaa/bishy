@@ -1,7 +1,7 @@
 import { customerCallRequestCreateCallRequestMutation } from '@bishy/api'
 import { ConfirmDialog, notify } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Button } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import { useMutation } from '@tanstack/react-query'
 
 import { t } from '@/copy'
@@ -27,7 +27,10 @@ export function CallRequestButton() {
                 request.mutate({})
             }}
             title={t('customer.callRequest.confirmTitle')}>
-            <Button color="secondary" isDisabled={request.isPending}>
+            <Button
+                disabled={request.isPending}
+                type="button"
+                variant="outline">
                 {t('customer.callRequest.button')}
             </Button>
         </ConfirmDialog>

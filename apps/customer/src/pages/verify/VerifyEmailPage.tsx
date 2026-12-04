@@ -3,9 +3,9 @@ import {
     customerVerificationEmailVerificationCustomerVerificationsEmailMutation,
     customerVerificationEmailVerificationVerifyCustomerVerificationsEmailCompleteMutation,
 } from '@bishy/api'
+import { StatusAlert } from '@bishy/dashboard'
 import { PageHeader, PendingButton } from '@bishy/dashboard'
 import { apiErrorMessage, OtpStep } from '@bishy/dashboard/kit'
-import { Alert } from '@bishy/ui/kit'
 import {
     useMutation,
     useQueryClient,
@@ -48,9 +48,9 @@ export function VerifyEmailPage() {
                 title={t('customer.verifyEmail.title')}
             />
             {done || profile.isEmailVerified ? (
-                <Alert tone="success">
+                <StatusAlert tone="success">
                     {t('customer.verifyEmail.success')}
-                </Alert>
+                </StatusAlert>
             ) : challenge ? (
                 <OtpStep
                     description={t('customer.verifyEmail.otpDescription', {
@@ -75,7 +75,9 @@ export function VerifyEmailPage() {
                             email: profile.email,
                         })}
                     </p>
-                    {error ? <Alert tone="error">{error}</Alert> : null}
+                    {error ? (
+                        <StatusAlert tone="error">{error}</StatusAlert>
+                    ) : null}
                     <PendingButton
                         className="self-start"
                         isPending={send.isPending}

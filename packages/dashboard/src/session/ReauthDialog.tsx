@@ -1,6 +1,5 @@
+import { Button } from '@bishy/ui/components/button'
 import {
-    Alert,
-    Button,
     Dialog,
     InputField,
     Modal,
@@ -17,6 +16,7 @@ import type { SessionServices } from '../app/services'
 import type { SecretKind } from '../form/PasswordForm'
 
 import { PendingButton } from '../components/PendingButton'
+import { StatusAlert } from '../components/StatusAlert'
 import { t } from '../copy'
 import { secretSchemas } from '../form/secretSchemas'
 import { passwordToggleLabels } from '../kitLabels'
@@ -122,12 +122,12 @@ function PasswordStep({
                 title={t('dashboard.reauth.title')}
             />
             {error ? (
-                <Alert tone="error">
+                <StatusAlert tone="error">
                     {error.message}
                     {showHint ? (
                         <> {t(`dashboard.reauth.${secret}.hint`)}</>
                     ) : null}
-                </Alert>
+                </StatusAlert>
             ) : null}
             {secret === 'pin' ? (
                 <PinInputField
@@ -149,10 +149,10 @@ function PasswordStep({
             )}
             <div className="grid grid-cols-2 gap-3">
                 <Button
-                    color="secondary"
                     onClick={onSignOut}
                     size="lg"
-                    type="button">
+                    type="button"
+                    variant="outline">
                     {t('dashboard.reauth.signOut')}
                 </Button>
                 <PendingButton isPending={isPending} size="lg" type="submit">

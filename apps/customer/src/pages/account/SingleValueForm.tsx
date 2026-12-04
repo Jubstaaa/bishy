@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import type { z } from 'zod'
 
+import { StatusAlert } from '@bishy/dashboard'
 import { PendingButton } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Alert } from '@bishy/ui/kit'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { type Control, useForm } from 'react-hook-form'
@@ -42,7 +42,7 @@ export function SingleValueForm({
                     }
                 })(event)
             }}>
-            {error ? <Alert tone="error">{error}</Alert> : null}
+            {error ? <StatusAlert tone="error">{error}</StatusAlert> : null}
             {renderField(control)}
             <PendingButton
                 className="self-start"

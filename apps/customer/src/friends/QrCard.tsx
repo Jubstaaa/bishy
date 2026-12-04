@@ -1,5 +1,5 @@
 import { notify } from '@bishy/dashboard'
-import { Button } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import { QRCodeSVG } from 'qrcode.react'
 
 export function QrCard({
@@ -25,19 +25,21 @@ export function QrCard({
             <p className="text-sm break-all text-tertiary">{url}</p>
             <div className="flex flex-wrap justify-center gap-2">
                 <Button
-                    color="secondary"
                     onClick={() => {
                         void navigator.clipboard.writeText(url).then(() => {
                             notify({ message: copied, type: 'success' })
                         })
-                    }}>
+                    }}
+                    type="button"
+                    variant="outline">
                     {copy}
                 </Button>
                 {typeof navigator.share === 'function' ? (
                     <Button
                         onClick={() => {
                             void navigator.share({ text: shareText })
-                        }}>
+                        }}
+                        type="button">
                         {share}
                     </Button>
                 ) : null}

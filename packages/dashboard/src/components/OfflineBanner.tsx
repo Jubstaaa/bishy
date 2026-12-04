@@ -1,8 +1,8 @@
-import { Alert } from '@bishy/ui/kit'
 import { onlineManager } from '@tanstack/react-query'
 import { useSyncExternalStore } from 'react'
 
 import { t } from '../copy'
+import { StatusAlert } from './StatusAlert'
 
 export function OfflineBanner() {
     const online = useSyncExternalStore(
@@ -11,8 +11,8 @@ export function OfflineBanner() {
     )
     if (online) return null
     return (
-        <Alert className="rounded-none" tone="warning">
+        <StatusAlert className="rounded-none" tone="warning">
             {t('errors.offline')}
-        </Alert>
+        </StatusAlert>
     )
 }

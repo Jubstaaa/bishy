@@ -12,7 +12,8 @@ import {
     TextFormField,
 } from '@bishy/dashboard'
 import { apiErrorMessage, CardNumberField } from '@bishy/dashboard/kit'
-import { Button, Skeleton } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowLeft } from '@untitledui/icons'
@@ -220,7 +221,7 @@ function EditBankCardForm({
                         )
                     }}
                     title={t('customer.bankCards.delete.title')}>
-                    <Button color="secondary" type="button">
+                    <Button type="button" variant="outline">
                         {t('customer.bankCards.delete.confirm')}
                     </Button>
                 </ConfirmDialog>

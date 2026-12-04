@@ -2,9 +2,10 @@ import {
     customerBankAccountGetBankAccountsOptions,
     customerTransferCreateFiatWithdrawMutation,
 } from '@bishy/api'
+import { StatusAlert } from '@bishy/dashboard'
 import { LinkButton, StateMessage } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Alert, Skeleton } from '@bishy/ui/kit'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 
@@ -97,7 +98,7 @@ export function BankAccountStep({
                     </li>
                 ))}
             </ul>
-            {error ? <Alert tone="error">{error}</Alert> : null}
+            {error ? <StatusAlert tone="error">{error}</StatusAlert> : null}
             <LinkButton to="/bank-accounts/new">
                 {t('customer.bankAccounts.addFromWithdraw')}
             </LinkButton>

@@ -3,7 +3,8 @@ import {
     limitsResponseSchema,
 } from '@bishy/api'
 import { formatAmount, PageHeader, StateMessage } from '@bishy/dashboard'
-import { Card, Skeleton } from '@bishy/ui/kit'
+import { Card, CardContent } from '@bishy/ui/components/card'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
@@ -41,30 +42,32 @@ export function LimitsPage() {
                             {data.limits.map(limit => (
                                 <li key={limit.title}>
                                     <Card className="gap-3">
-                                        <div>
-                                            <p className="font-medium">
-                                                {limit.title}
-                                            </p>
-                                            <p className="text-sm text-tertiary">
-                                                {limit.description}
-                                            </p>
-                                        </div>
-                                        <dl className="grid grid-cols-2 gap-3">
-                                            <Amount
-                                                currency={limit.currency}
-                                                label={t(
-                                                    'customer.limits.daily'
-                                                )}
-                                                value={limit.daily}
-                                            />
-                                            <Amount
-                                                currency={limit.currency}
-                                                label={t(
-                                                    'customer.limits.monthly'
-                                                )}
-                                                value={limit.monthly}
-                                            />
-                                        </dl>
+                                        <CardContent>
+                                            <div>
+                                                <p className="font-medium">
+                                                    {limit.title}
+                                                </p>
+                                                <p className="text-sm text-tertiary">
+                                                    {limit.description}
+                                                </p>
+                                            </div>
+                                            <dl className="grid grid-cols-2 gap-3">
+                                                <Amount
+                                                    currency={limit.currency}
+                                                    label={t(
+                                                        'customer.limits.daily'
+                                                    )}
+                                                    value={limit.daily}
+                                                />
+                                                <Amount
+                                                    currency={limit.currency}
+                                                    label={t(
+                                                        'customer.limits.monthly'
+                                                    )}
+                                                    value={limit.monthly}
+                                                />
+                                            </dl>
+                                        </CardContent>
                                     </Card>
                                 </li>
                             ))}
@@ -75,22 +78,24 @@ export function LimitsPage() {
                             {data.fees.map(fee => (
                                 <li key={fee.title}>
                                     <Card className="flex-row items-center justify-between gap-3">
-                                        <div className="min-w-0">
-                                            <p className="font-medium">
-                                                {fee.title}
+                                        <CardContent>
+                                            <div className="min-w-0">
+                                                <p className="font-medium">
+                                                    {fee.title}
+                                                </p>
+                                                <p className="text-sm text-tertiary">
+                                                    {fee.description}
+                                                </p>
+                                            </div>
+                                            <p className="shrink-0 font-semibold tabular-nums">
+                                                {fee.amount === 0
+                                                    ? t('customer.limits.free')
+                                                    : formatAmount(
+                                                          fee.amount,
+                                                          fee.currency
+                                                      )}
                                             </p>
-                                            <p className="text-sm text-tertiary">
-                                                {fee.description}
-                                            </p>
-                                        </div>
-                                        <p className="shrink-0 font-semibold tabular-nums">
-                                            {fee.amount === 0
-                                                ? t('customer.limits.free')
-                                                : formatAmount(
-                                                      fee.amount,
-                                                      fee.currency
-                                                  )}
-                                        </p>
+                                        </CardContent>
                                     </Card>
                                 </li>
                             ))}

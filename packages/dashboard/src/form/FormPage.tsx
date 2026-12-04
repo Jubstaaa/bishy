@@ -1,4 +1,5 @@
-import { Card, Skeleton } from '@bishy/ui/kit'
+import { Card, CardContent } from '@bishy/ui/components/card'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useBack } from '@refinedev/core'
 import { type ReactNode, type SubmitEvent, useRef } from 'react'
 
@@ -29,23 +30,25 @@ export function FormPage({
                 <Skeleton className="h-64 w-full rounded-xl" />
             ) : (
                 <Card>
-                    <form
-                        className="flex flex-col gap-5"
-                        noValidate
-                        onSubmit={event => {
-                            onSubmit(event).catch(() => undefined)
-                        }}
-                        ref={form}>
-                        {children}
-                        <FormActions
-                            confirmation={confirmation}
-                            isPending={isPending}
-                            onCancel={back}
-                            onConfirmedSubmit={() => {
-                                form.current?.requestSubmit()
+                    <CardContent>
+                        <form
+                            className="flex flex-col gap-5"
+                            noValidate
+                            onSubmit={event => {
+                                onSubmit(event).catch(() => undefined)
                             }}
-                        />
-                    </form>
+                            ref={form}>
+                            {children}
+                            <FormActions
+                                confirmation={confirmation}
+                                isPending={isPending}
+                                onCancel={back}
+                                onConfirmedSubmit={() => {
+                                    form.current?.requestSubmit()
+                                }}
+                            />
+                        </form>
+                    </CardContent>
                 </Card>
             )}
         </div>

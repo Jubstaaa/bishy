@@ -1,5 +1,5 @@
 import { PageHeader } from '@bishy/dashboard'
-import { Card } from '@bishy/ui/kit'
+import { Card, CardContent } from '@bishy/ui/components/card'
 import { Bank, CreditCard01 } from '@untitledui/icons'
 import { Link } from 'react-router'
 
@@ -31,16 +31,18 @@ export function DepositPage() {
                     <li key={to}>
                         <Link className="block h-full" to={to}>
                             <Card className="h-full gap-2">
-                                <Icon
-                                    aria-hidden="true"
-                                    className="size-6 text-fg-brand-primary"
-                                />
-                                <p className="font-medium text-ui-primary">
-                                    {title}
-                                </p>
-                                <p className="text-sm text-tertiary">
-                                    {description}
-                                </p>
+                                <CardContent>
+                                    <Icon
+                                        aria-hidden="true"
+                                        className="size-6 text-fg-brand-primary"
+                                    />
+                                    <p className="font-medium text-ui-primary">
+                                        {title}
+                                    </p>
+                                    <p className="text-sm text-tertiary">
+                                        {description}
+                                    </p>
+                                </CardContent>
                             </Card>
                         </Link>
                     </li>

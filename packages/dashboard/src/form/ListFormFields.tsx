@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
-import { Button, Input } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import { Input } from '@bishy/ui/kit'
 import {
     type Control,
     type FieldPath,
@@ -106,11 +107,11 @@ function ListFormField<T extends FieldValues>({
                             )}
                             <Button
                                 aria-label={`${itemLabel}: ${t('dashboard.list.remove')}`}
-                                color="tertiary"
                                 onClick={() => {
                                     set(items.filter((_, at) => at !== index))
                                 }}
-                                type="button">
+                                type="button"
+                                variant="ghost">
                                 {t('dashboard.list.remove')}
                             </Button>
                         </li>
@@ -119,11 +120,11 @@ function ListFormField<T extends FieldValues>({
             </ul>
             <Button
                 className="self-start"
-                color="secondary"
                 onClick={() => {
                     set([...items, initial])
                 }}
-                type="button">
+                type="button"
+                variant="outline">
                 {t('dashboard.list.add')}
             </Button>
         </fieldset>

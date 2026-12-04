@@ -1,4 +1,4 @@
-import { Button } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import { CanAccess, useDelete, useGo } from '@refinedev/core'
 
 import { t } from '../copy'
@@ -45,7 +45,7 @@ export function RecordActions({
                                 }
                             )
                         }}>
-                        <Button color="primary-destructive">
+                        <Button type="button" variant="destructive">
                             {t('dashboard.record.delete')}
                         </Button>
                     </ConfirmDialog>
