@@ -1,6 +1,6 @@
 import { customerFaqGetFaqsForCustomerOptions } from '@bishy/api'
 import { PageHeader, StateMessage } from '@bishy/dashboard'
-import { Skeleton } from '@bishy/ui/kit'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'

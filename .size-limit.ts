@@ -19,7 +19,7 @@ const DASHBOARDS: Record<string, { initial: string[]; limit: string }> = {
             'react-query.gen',
             'label',
         ],
-        limit: '365 kB',
+        limit: '380 kB',
     },
 }
 

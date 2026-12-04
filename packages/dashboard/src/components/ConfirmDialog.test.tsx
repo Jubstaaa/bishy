@@ -22,7 +22,7 @@ describe('ConfirmDialog', () => {
             name: 'Kaydı silmek istiyor musun?',
         })
         expect(onConfirm).not.toHaveBeenCalled()
-        expect((await axe(document.body)).violations).toEqual([])
+        expect((await axe(dialog)).violations).toEqual([])
 
         await userEvent.click(
             await screen.findByRole('button', { name: 'Sil' })

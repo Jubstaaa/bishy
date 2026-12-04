@@ -9,7 +9,8 @@ import {
     PageHeader,
     StateMessage,
 } from '@bishy/dashboard'
-import { Button, Skeleton } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowLeft, Printer } from '@untitledui/icons'
 import { Link, useParams } from 'react-router'
@@ -145,11 +146,12 @@ function Receipt({ id }: { id: string }) {
             />
             <Button
                 className="self-start print:hidden"
-                color="secondary"
-                iconLeading={Printer}
                 onClick={() => {
                     window.print()
-                }}>
+                }}
+                type="button"
+                variant="outline">
+                <Printer data-icon="inline-start" />
                 {t('customer.transactions.receipt.print')}
             </Button>
         </Section>

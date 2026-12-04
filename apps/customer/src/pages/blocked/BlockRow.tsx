@@ -4,7 +4,7 @@ import {
 } from '@bishy/api'
 import { ConfirmDialog, LinkButton, notify } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Button } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { t } from '@/copy'
@@ -52,7 +52,8 @@ export function BlockRow({
                     title={t('customer.blocked.unblock')}>
                     <Button
                         aria-label={`${name} ${t('customer.blocked.unblock')}`}
-                        color="secondary">
+                        type="button"
+                        variant="outline">
                         {t('customer.blocked.unblock')}
                     </Button>
                 </ConfirmDialog>

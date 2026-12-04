@@ -9,7 +9,8 @@ import {
     useSignOut,
 } from '@bishy/dashboard'
 import { formatDateTime } from '@bishy/dashboard'
-import { Button, Skeleton } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
 import { LogOut01 } from '@untitledui/icons'
 import { useNavigate } from 'react-router'
@@ -28,17 +29,7 @@ export function ProfilePage() {
         <div className="flex max-w-3xl flex-col gap-6">
             <PageTitle title={t('customer.profile.title')} />
             <PageHeader
-                actions={
-                    <ConfirmDialog
-                        confirmLabel={t('customer.profile.logout.confirm')}
-                        description={t('customer.profile.logout.description')}
-                        onConfirm={signOut}
-                        title={t('customer.profile.logout.title')}>
-                        <Button color="secondary" iconLeading={LogOut01}>
-                            {t('dashboard.shell.logout')}
-                        </Button>
-                    </ConfirmDialog>
-                }
+                actions={<LogoutButton onConfirm={signOut} />}
                 title={t('customer.profile.title')}
             />
             {isError ? (
@@ -109,13 +100,29 @@ export function ProfilePage() {
             <LinkButton to="/faq">{t('customer.faq.title')}</LinkButton>
             <Button
                 className="self-start"
-                color="secondary"
                 onClick={() => {
                     void navigate('/', { state: { tour: true } })
-                }}>
+                }}
+                type="button"
+                variant="outline">
                 {t('customer.tour.restart')}
             </Button>
             <PasswordForm kind="pin" />
         </div>
+    )
+}
+
+function LogoutButton({ onConfirm }: { onConfirm: () => void }) {
+    return (
+        <ConfirmDialog
+            confirmLabel={t('customer.profile.logout.confirm')}
+            description={t('customer.profile.logout.description')}
+            onConfirm={onConfirm}
+            title={t('customer.profile.logout.title')}>
+            <Button type="button" variant="outline">
+                <LogOut01 data-icon="inline-start" />
+                {t('dashboard.shell.logout')}
+            </Button>
+        </ConfirmDialog>
     )
 }

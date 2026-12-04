@@ -5,7 +5,7 @@ import {
     StateMessage,
 } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Skeleton } from '@bishy/ui/kit'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 

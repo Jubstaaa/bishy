@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
-import { Button, EmptyState } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import { EmptyState } from '@bishy/ui/kit'
 import { AlertTriangle, RefreshCw01 } from '@untitledui/icons'
 import { ErrorBoundary } from 'react-error-boundary'
 
@@ -18,11 +19,12 @@ function CrashPage() {
             <EmptyState
                 actions={
                     <Button
-                        color="secondary"
-                        iconLeading={RefreshCw01}
                         onClick={() => {
                             window.location.reload()
-                        }}>
+                        }}
+                        type="button"
+                        variant="outline">
+                        <RefreshCw01 data-icon="inline-start" />
                         {t('errors.reload')}
                     </Button>
                 }

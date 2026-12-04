@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { StatusAlert } from '@bishy/dashboard'
 import { PageHeader, PendingButton } from '@bishy/dashboard'
 import {
     AgreementCheckboxes,
@@ -8,7 +9,6 @@ import {
     useWizard,
     WizardSteps,
 } from '@bishy/dashboard/kit'
-import { Alert } from '@bishy/ui/kit'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -84,7 +84,7 @@ export function ChangeContactWizard({
                 ) : null}
                 {wizard.index === 3 ? (
                     <div className="flex flex-col gap-4">
-                        <Alert tone="success">{success}</Alert>
+                        <StatusAlert tone="success">{success}</StatusAlert>
                         <PendingButton
                             className="self-start"
                             isPending={false}
@@ -117,9 +117,9 @@ function AcknowledgeStep({
             onSubmit={event => {
                 void handleSubmit(onNext)(event)
             }}>
-            <Alert tone="warning">
+            <StatusAlert tone="warning">
                 {t('customer.contactChange.liability')} {warning}
-            </Alert>
+            </StatusAlert>
             <AgreementCheckboxes
                 agreements={[
                     {

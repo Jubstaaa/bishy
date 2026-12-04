@@ -6,10 +6,10 @@ import { Link } from 'react-router'
 import { useLocalStorage } from 'usehooks-ts'
 import { z } from 'zod'
 
+import { StatusAlert } from '../components/StatusAlert'
 import { t } from '../copy'
 import { apiErrorMessage } from '../form/apiErrorMessage'
 import {
-    AuthAlert,
     CheckboxField,
     CodeField,
     SecretField,
@@ -59,7 +59,7 @@ export function LoginPage({
             description={credentials ? fields.otp.description : description}
             subtitle={appName}
             title={credentials ? t('dashboard.login.otpTitle') : title}>
-            {error ? <AuthAlert>{error}</AuthAlert> : null}
+            {error ? <StatusAlert tone="error">{error}</StatusAlert> : null}
             {credentials ? (
                 <CodeStep
                     completeLogin={completeLogin}

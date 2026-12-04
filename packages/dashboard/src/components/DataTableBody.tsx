@@ -1,4 +1,5 @@
-import { Skeleton, Table } from '@bishy/ui/kit'
+import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Table } from '@bishy/ui/kit'
 import {
     type Cell,
     flexRender,

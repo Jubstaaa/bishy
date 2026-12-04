@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { Skeleton } from '@bishy/ui/kit'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 
 import { t } from '../copy'
 import { KpiCard } from './KpiCard'

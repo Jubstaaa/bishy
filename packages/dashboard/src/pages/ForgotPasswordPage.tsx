@@ -5,9 +5,9 @@ import { Link } from 'react-router'
 
 import type { ForgotApi, ForgotUsernameField, SecretKind } from './forgotTypes'
 
+import { StatusAlert } from '../components/StatusAlert'
 import { t } from '../copy'
 import { LOGIN_PATH } from '../session/paths'
-import { AuthAlert } from './AuthFields'
 import { AuthLayout } from './AuthLayout'
 import { CodeStep, IdentityStep, SecretStep } from './ForgotSteps'
 
@@ -44,7 +44,7 @@ export function ForgotPasswordPage({
             description={hintOf(stage, kind, username)}
             subtitle={appName}
             title={t(`dashboard.forgot.${kind}.title`)}>
-            {error ? <AuthAlert>{error}</AuthAlert> : null}
+            {error ? <StatusAlert tone="error">{error}</StatusAlert> : null}
             {stage === 'identity' ? (
                 <IdentityStep
                     field={username}

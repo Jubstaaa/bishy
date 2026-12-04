@@ -1,6 +1,6 @@
 import { commonNotificationGetNotificationsOptions } from '@bishy/api'
 import { ConfirmDialog, PageHeader, StateMessage } from '@bishy/dashboard'
-import { Button } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import { Skeleton } from '@bishy/ui/kit'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
@@ -34,13 +34,14 @@ export function NotificationsPage() {
                 actions={
                     <div className="flex flex-wrap gap-2">
                         <Button
-                            color="secondary"
-                            isDisabled={
+                            disabled={
                                 unreadIds.length === 0 || actions.isMarking
                             }
                             onClick={() => {
                                 actions.markRead(unreadIds)
-                            }}>
+                            }}
+                            type="button"
+                            variant="outline">
                             {t('customer.notifications.markAllRead')}
                         </Button>
                         <ConfirmDialog
@@ -50,7 +51,7 @@ export function NotificationsPage() {
                             )}
                             onConfirm={actions.removeAll}
                             title={t('customer.notifications.deleteAllTitle')}>
-                            <Button color="secondary">
+                            <Button type="button" variant="outline">
                                 {t('customer.notifications.deleteAll')}
                             </Button>
                         </ConfirmDialog>
@@ -123,22 +124,24 @@ function Pager({
             aria-label={t('customer.notifications.pagination')}
             className="flex items-center justify-between">
             <Button
-                color="secondary"
-                isDisabled={pageIndex <= 1}
+                disabled={pageIndex <= 1}
                 onClick={() => {
                     onChange(pageIndex - 1)
-                }}>
+                }}
+                type="button"
+                variant="outline">
                 {t('customer.notifications.previous')}
             </Button>
             <span className="text-sm text-tertiary">
                 {pageIndex} / {pageCount}
             </span>
             <Button
-                color="secondary"
-                isDisabled={!hasNext}
+                disabled={!hasNext}
                 onClick={() => {
                     onChange(pageIndex + 1)
-                }}>
+                }}
+                type="button"
+                variant="outline">
                 {t('customer.notifications.next')}
             </Button>
         </nav>

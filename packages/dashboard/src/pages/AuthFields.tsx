@@ -1,5 +1,3 @@
-import { Alert, AlertDescription } from '@bishy/ui/components/alert'
-import { Button } from '@bishy/ui/components/button'
 import { Checkbox } from '@bishy/ui/components/checkbox'
 import { Field, FieldError, FieldLabel } from '@bishy/ui/components/field'
 import { Input } from '@bishy/ui/components/input'
@@ -14,8 +12,7 @@ import {
     InputOTPGroup,
     InputOTPSlot,
 } from '@bishy/ui/components/input-otp'
-import { Spinner } from '@bishy/ui/components/spinner'
-import { CircleAlert, Eye, EyeOff } from 'lucide-react'
+import { Eye, EyeOff } from 'lucide-react'
 import { type ReactNode, useId, useState } from 'react'
 import {
     type Control,
@@ -27,6 +24,7 @@ import {
 
 import type { InputMode } from '../form/fields'
 
+import { PendingButton } from '../components/PendingButton'
 import { passwordToggleLabels } from '../kitLabels'
 
 const CODE_LENGTH = 6
@@ -41,15 +39,6 @@ interface FieldProps<T extends FieldValues> {
 interface TypedFieldProps<T extends FieldValues> extends FieldProps<T> {
     autoComplete?: string
     inputMode?: InputMode
-}
-
-export function AuthAlert({ children }: { children: ReactNode }) {
-    return (
-        <Alert variant="destructive">
-            <CircleAlert aria-hidden="true" />
-            <AlertDescription>{children}</AlertDescription>
-        </Alert>
-    )
 }
 
 export function CheckboxField<T extends FieldValues>({
@@ -158,15 +147,13 @@ export function SubmitButton({
     isPending: boolean
 }) {
     return (
-        <Button
-            aria-busy={isPending}
+        <PendingButton
             className="w-full"
-            disabled={isPending}
+            isPending={isPending}
             size="lg"
             type="submit">
-            {isPending ? <Spinner aria-hidden="true" /> : null}
             {children}
-        </Button>
+        </PendingButton>
     )
 }
 

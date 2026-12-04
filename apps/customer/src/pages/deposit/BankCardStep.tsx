@@ -1,7 +1,8 @@
 import { customerTransferCreateFiatDepositMutation } from '@bishy/api'
+import { StatusAlert } from '@bishy/dashboard'
 import { ConfirmDialog, LinkButton, StateMessage } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Alert, Skeleton } from '@bishy/ui/kit'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 
@@ -101,7 +102,7 @@ export function BankCardStep({
                     </li>
                 ))}
             </ul>
-            {error ? <Alert tone="error">{error}</Alert> : null}
+            {error ? <StatusAlert tone="error">{error}</StatusAlert> : null}
             <AddCardLink />
         </div>
     )

@@ -9,7 +9,8 @@ import {
     StateMessage,
     useQueryTable,
 } from '@bishy/dashboard'
-import { Select, Skeleton } from '@bishy/ui/kit'
+import { Skeleton } from '@bishy/ui/components/skeleton'
+import { Select } from '@bishy/ui/kit'
 import { createColumnHelper } from '@tanstack/react-table'
 import { useMemo, useState } from 'react'
 

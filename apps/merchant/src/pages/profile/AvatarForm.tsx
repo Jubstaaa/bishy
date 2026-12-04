@@ -3,7 +3,12 @@ import {
     commonUserUpdateUserMutation,
 } from '@bishy/api'
 import { ImageFormField, notify, PendingButton } from '@bishy/dashboard'
-import { Card } from '@bishy/ui/kit'
+import {
+    Card,
+    CardContent,
+    CardHeader,
+    CardTitle,
+} from '@bishy/ui/components/card'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useForm, useWatch } from 'react-hook-form'
 
@@ -44,25 +49,32 @@ export function AvatarForm({ imageUrl }: { imageUrl: unknown }) {
         }
     })
     return (
-        <Card title={t('merchant.profile.avatar.current')}>
-            <form
-                className="flex max-w-sm flex-col gap-4"
-                onSubmit={event => {
-                    void submit(event)
-                }}>
-                <ImageFormField
-                    control={control}
-                    label={t('merchant.profile.avatar.current')}
-                    name="image"
-                />
-                <PendingButton
-                    className="self-start"
-                    disabled={!hasNewImage}
-                    isPending={formState.isSubmitting}
-                    type="submit">
-                    {t('merchant.profile.avatar.submit')}
-                </PendingButton>
-            </form>
+        <Card>
+            <CardHeader>
+                <CardTitle>
+                    <h2>{t('merchant.profile.avatar.current')}</h2>
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
+                <form
+                    className="flex max-w-sm flex-col gap-4"
+                    onSubmit={event => {
+                        void submit(event)
+                    }}>
+                    <ImageFormField
+                        control={control}
+                        label={t('merchant.profile.avatar.current')}
+                        name="image"
+                    />
+                    <PendingButton
+                        className="self-start"
+                        disabled={!hasNewImage}
+                        isPending={formState.isSubmitting}
+                        type="submit">
+                        {t('merchant.profile.avatar.submit')}
+                    </PendingButton>
+                </form>
+            </CardContent>
         </Card>
     )
 }

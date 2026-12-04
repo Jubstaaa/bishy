@@ -12,7 +12,8 @@ import {
     TextFormField,
 } from '@bishy/dashboard'
 import { apiErrorMessage, IbanField } from '@bishy/dashboard/kit'
-import { Button, Skeleton } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowLeft } from '@untitledui/icons'
@@ -169,7 +170,7 @@ function BankAccountForm({
                             )
                         }}
                         title={t('customer.bankAccounts.delete.title')}>
-                        <Button color="secondary" type="button">
+                        <Button type="button" variant="outline">
                             {t('customer.bankAccounts.delete.confirm')}
                         </Button>
                     </ConfirmDialog>

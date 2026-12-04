@@ -2,7 +2,14 @@ import type { CustomerCard } from '@bishy/api'
 
 import { ConfirmDialog, notify } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Button, Card, Toggle } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import {
+    Card,
+    CardContent,
+    CardHeader,
+    CardTitle,
+} from '@bishy/ui/components/card'
+import { Toggle } from '@bishy/ui/kit'
 
 import {
     useCardAuthSettings,
@@ -42,67 +49,77 @@ export function CardOptions({ card }: { card: OptionsCard }) {
     }
 
     return (
-        <Card title={t('customer.cards.options.title')}>
-            <OptionSwitch
-                checked={card.isActive}
-                disabled={busy || card.isBlocked}
-                label={t('customer.cards.options.active')}
-                onChange={value => {
-                    status.mutate({
-                        path: { cardId: card.id },
-                        query: { status: value },
-                    })
-                }}
-            />
-            <OptionSwitch
-                checked={card.useOnlinePayment}
-                disabled={busy || card.isBlocked}
-                label={t('customer.cards.details.online')}
-                onChange={value => {
-                    toggle('useOnlinePayment', value)
-                }}
-            />
-            <OptionSwitch
-                checked={card.useContactlessPayment}
-                disabled={busy || card.isBlocked}
-                label={t('customer.cards.details.contactless')}
-                onChange={value => {
-                    toggle('useContactlessPayment', value)
-                }}
-            />
-            {failure ? (
-                <p className="text-sm text-error-primary" role="alert">
-                    {apiErrorMessage(failure.error)}
-                </p>
-            ) : null}
-            {card.isBlocked ? null : (
-                <ConfirmDialog
-                    confirmLabel={t('customer.cards.options.reportConfirm')}
-                    description={t('customer.cards.options.reportDescription')}
-                    onConfirm={() => {
-                        report.mutate(
-                            { path: { id: card.id } },
-                            {
-                                onSuccess: () => {
-                                    notify({
-                                        message: t(
-                                            'customer.cards.options.reported'
-                                        ),
-                                        type: 'success',
-                                    })
-                                },
-                            }
-                        )
+        <Card>
+            <CardHeader>
+                <CardTitle>
+                    <h2>{t('customer.cards.options.title')}</h2>
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
+                <OptionSwitch
+                    checked={card.isActive}
+                    disabled={busy || card.isBlocked}
+                    label={t('customer.cards.options.active')}
+                    onChange={value => {
+                        status.mutate({
+                            path: { cardId: card.id },
+                            query: { status: value },
+                        })
                     }}
-                    title={t('customer.cards.options.reportTitle')}>
-                    <Button
-                        className="w-fit"
-                        color="secondary"
-                        isDisabled={busy}>
-                        {t('customer.cards.options.report')}
-                    </Button>
-                </ConfirmDialog>
-            )}
+                />
+                <OptionSwitch
+                    checked={card.useOnlinePayment}
+                    disabled={busy || card.isBlocked}
+                    label={t('customer.cards.details.online')}
+                    onChange={value => {
+                        toggle('useOnlinePayment', value)
+                    }}
+                />
+                <OptionSwitch
+                    checked={card.useContactlessPayment}
+                    disabled={busy || card.isBlocked}
+                    label={t('customer.cards.details.contactless')}
+                    onChange={value => {
+                        toggle('useContactlessPayment', value)
+                    }}
+                />
+                {failure ? (
+                    <p className="text-sm text-error-primary" role="alert">
+                        {apiErrorMessage(failure.error)}
+                    </p>
+                ) : null}
+                {card.isBlocked ? null : (
+                    <ConfirmDialog
+                        confirmLabel={t('customer.cards.options.reportConfirm')}
+                        description={t(
+                            'customer.cards.options.reportDescription'
+                        )}
+                        onConfirm={() => {
+                            report.mutate(
+                                { path: { id: card.id } },
+                                {
+                                    onSuccess: () => {
+                                        notify({
+                                            message: t(
+                                                'customer.cards.options.reported'
+                                            ),
+                                            type: 'success',
+                                        })
+                                    },
+                                }
+                            )
+                        }}
+                        title={t('customer.cards.options.reportTitle')}>
+                        <Button
+                            className="w-fit"
+                            disabled={busy}
+                            type="button"
+                            variant="outline">
+                            {t('customer.cards.options.report')}
+                        </Button>
+                    </ConfirmDialog>
+                )}
+            </CardContent>
         </Card>
     )
 }

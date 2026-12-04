@@ -1,6 +1,6 @@
+import { StatusAlert } from '@bishy/dashboard'
 import { formatAmount, LinkButton, PageHeader } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Alert } from '@bishy/ui/kit'
 import { useQueryClient } from '@tanstack/react-query'
 import { CheckCircle } from '@untitledui/icons'
 import { useState } from 'react'
@@ -54,7 +54,7 @@ export function MoneyFlow({
         <div className="flex max-w-xl flex-col gap-6">
             <PageTitle title={copy.title} />
             <PageHeader title={copy.title} />
-            {error ? <Alert tone="error">{error}</Alert> : null}
+            {error ? <StatusAlert tone="error">{error}</StatusAlert> : null}
             {stage.kind === 'start'
                 ? renderStart(start => {
                       setError(null)

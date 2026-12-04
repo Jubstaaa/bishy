@@ -9,7 +9,8 @@ import {
     StateMessage,
 } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Button, Skeleton } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 
@@ -52,6 +53,30 @@ export function WheelPage() {
                 <WheelAgreements />
             )}
         </div>
+    )
+}
+
+function SpinControl({
+    onSpin,
+    remainingMs,
+    spinning,
+}: {
+    onSpin: () => void
+    remainingMs: number
+    spinning: boolean
+}) {
+    if (remainingMs > 0)
+        return (
+            <p className="font-medium text-ui-primary tabular-nums">
+                {t('customer.wheel.countdown', {
+                    time: formatRemaining(remainingMs),
+                })}
+            </p>
+        )
+    return (
+        <Button disabled={spinning} onClick={onSpin} size="lg" type="button">
+            {t(spinning ? 'customer.wheel.spinning' : 'customer.wheel.spin')}
+        </Button>
     )
 }
 
@@ -137,19 +162,11 @@ function SpinSection({ spinDate }: { spinDate: null | string | undefined }) {
                     })}
                 </p>
             ) : null}
-            {remainingMs > 0 ? (
-                <p className="font-medium text-ui-primary tabular-nums">
-                    {t('customer.wheel.countdown', {
-                        time: formatRemaining(remainingMs),
-                    })}
-                </p>
-            ) : (
-                <Button isDisabled={spinning} onClick={startSpin} size="lg">
-                    {spinning
-                        ? t('customer.wheel.spinning')
-                        : t('customer.wheel.spin')}
-                </Button>
-            )}
+            <SpinControl
+                onSpin={startSpin}
+                remainingMs={remainingMs}
+                spinning={spinning}
+            />
         </section>
     )
 }

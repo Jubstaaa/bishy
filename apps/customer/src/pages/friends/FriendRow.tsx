@@ -4,7 +4,7 @@ import {
 } from '@bishy/api'
 import { ConfirmDialog, notify } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
-import { Button } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { t } from '@/copy'
@@ -34,7 +34,8 @@ export function FriendRow({ friend }: { friend: CustomerGetFriendsViewModel }) {
                 title={t('customer.friends.deleteTitle')}>
                 <Button
                     aria-label={`${name} ${t('customer.friends.delete')}`}
-                    color="secondary">
+                    type="button"
+                    variant="outline">
                     {t('customer.friends.delete')}
                 </Button>
             </ConfirmDialog>

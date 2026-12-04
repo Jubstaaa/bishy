@@ -1,4 +1,4 @@
-import { Button } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import {
     type ArrayPath,
     type Control,
@@ -91,12 +91,11 @@ export function LocalizationFields<T extends FieldValues>({
                         {removable ? (
                             <Button
                                 className="self-start"
-                                color="tertiary"
                                 onClick={() => {
                                     remove(index)
                                 }}
-                                size="sm"
-                                type="button">
+                                type="button"
+                                variant="ghost">
                                 {t('dashboard.localization.remove', {
                                     language: language?.label ?? '',
                                 })}
@@ -109,13 +108,12 @@ export function LocalizationFields<T extends FieldValues>({
                 ({ code, label }) => (
                     <Button
                         className="self-start"
-                        color="secondary"
                         key={code}
                         onClick={() => {
                             append({ languageCode: code, status: 0 } as never)
                         }}
-                        size="sm"
-                        type="button">
+                        type="button"
+                        variant="outline">
                         {t('dashboard.localization.add', { language: label })}
                     </Button>
                 )

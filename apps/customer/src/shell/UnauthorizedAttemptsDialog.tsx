@@ -1,5 +1,6 @@
 import { formatDateTime } from '@bishy/dashboard'
-import { Button, Dialog, Modal, ModalOverlay } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import { Dialog, Modal, ModalOverlay } from '@bishy/ui/kit'
 
 import { t } from '@/copy'
 import { useUnauthorizedAttempts } from '@/shell/unauthorizedAttempts'
@@ -34,7 +35,7 @@ export function UnauthorizedAttemptsDialog() {
                                 </li>
                             ))}
                         </ul>
-                        <Button onClick={dismiss} size="lg">
+                        <Button onClick={dismiss} size="lg" type="button">
                             {t('customer.gates.attempts.ok')}
                         </Button>
                     </div>

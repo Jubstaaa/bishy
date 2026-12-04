@@ -1,7 +1,8 @@
 import { customerContractedBankAccountGetContractedBankAccountsforCustomerOptions } from '@bishy/api'
 import { DescriptionList, PageHeader, StateMessage } from '@bishy/dashboard'
 import { notify } from '@bishy/dashboard'
-import { Button, Skeleton } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
 import { Copy01 } from '@untitledui/icons'
 
@@ -54,11 +55,12 @@ export function TransferDepositPage() {
                         />
                         <Button
                             className="self-start"
-                            color="secondary"
-                            iconLeading={Copy01}
                             onClick={() => {
                                 copyIban(bank.iban)
-                            }}>
+                            }}
+                            type="button"
+                            variant="outline">
+                            <Copy01 data-icon="inline-start" />
                             {t('customer.deposit.copy', {
                                 bank: bank.bankName,
                             })}

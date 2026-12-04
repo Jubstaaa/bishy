@@ -1,4 +1,5 @@
-import { Button, Input } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import { Input } from '@bishy/ui/kit'
 import { TZDate } from '@date-fns/tz'
 import { useEffect } from 'react'
 import {
@@ -65,11 +66,11 @@ export function DateTimeFormField<T extends FieldValues>({
                 />
                 {clearable && moment ? (
                     <Button
-                        color="tertiary"
                         onClick={() => {
                             field.onChange(null)
                         }}
-                        type="button">
+                        type="button"
+                        variant="ghost">
                         {t('dashboard.dateTime.clear')}
                     </Button>
                 ) : null}
