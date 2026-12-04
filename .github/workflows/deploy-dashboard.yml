@@ -1,0 +1,88 @@
+name: Deploy dashboard
+
+on:
+    workflow_call:
+        inputs:
+            app:
+                description: 'Dashboard app under apps/: backoffice, customer or merchant.'
+                type: string
+                required: true
+            environment:
+                description: 'dev (test hostnames, smoke afterwards) or production.'
+                type: string
+                required: true
+        secrets:
+            CLOUDFLARE_API_TOKEN:
+                required: true
+            CLOUDFLARE_ACCOUNT_ID:
+                required: true
+            SMOKE_ACCESS_TOKEN:
+                required: true
+
+permissions:
+    contents: read
+
+jobs:
+    deploy:
+        if: ${{ vars.CLOUDFLARE_DEPLOY == 'true' }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        environment: ${{ inputs.environment }}
+        concurrency:
+            group: deploy-${{ inputs.app }}-${{ inputs.environment }}
+            cancel-in-progress: false
+        steps:
+            - name: Check inputs
+              env:
+                  APP: ${{ inputs.app }}
+                  DEPLOY_ENV: ${{ inputs.environment }}
+              run: |
+                  case "$APP" in backoffice | customer | merchant) ;; *) echo "::error::unknown app '$APP'"; exit 1 ;; esac
+                  case "$DEPLOY_ENV" in dev | production) ;; *) echo "::error::unknown environment '$DEPLOY_ENV'"; exit 1 ;; esac
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  node-version-file: .node-version
+                  package-manager-cache: false
+            - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+              with:
+                  bun-version-file: package.json
+                  no-cache: true
+            - run: bun install --frozen-lockfile
+            - run: bun run ${{ inputs.environment == 'dev' && 'build:dev' || 'build' }}
+              working-directory: apps/${{ inputs.app }}
+            - name: Deploy to the dev Worker
+              if: ${{ inputs.environment == 'dev' }}
+              uses: Jubstaaa/deploy-actions/cloudflare@0fae65b8b056efbf112ca8ea3d22b2a7bf4099f8 # v3.1.2
+              env:
+                  CLOUDFLARE_ENV: dev
+              with:
+                  api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+                  working-directory: apps/${{ inputs.app }}
+            - name: Deploy to the production Worker
+              if: ${{ inputs.environment == 'production' }}
+              uses: Jubstaaa/deploy-actions/cloudflare@0fae65b8b056efbf112ca8ea3d22b2a7bf4099f8 # v3.1.2
+              with:
+                  api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+                  working-directory: apps/${{ inputs.app }}
+
+    smoke:
+        needs: deploy
+        if: ${{ inputs.environment == 'dev' }}
+        permissions:
+            contents: read
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@0fae65b8b056efbf112ca8ea3d22b2a7bf4099f8 # v3.1.2
+        with:
+            base-urls: https://test-${{ fromJSON('{"backoffice":"employee","customer":"app","merchant":"brand"}')[inputs.app] }}.bishy.com.tr
+            wait-for-url: 60
+            header-name: Authorization
+            ignore-platform-csp-violations: true
+            expected-statuses: |
+                401:/${{ fromJSON('{"backoffice":"Employee","customer":"Customer","merchant":"Brand"}')[inputs.app] }}/Users/Profile
+                401:/Auth/Cookie/RefreshToken
+        secrets:
+            header-value: ${{ secrets.SMOKE_ACCESS_TOKEN }}

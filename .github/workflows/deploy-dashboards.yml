@@ -1,0 +1,30 @@
+name: Deploy dashboards production
+
+on:
+    workflow_dispatch:
+        inputs:
+            app:
+                description: 'Dashboard to deploy, or all of them.'
+                type: choice
+                options: [all, backoffice, customer, merchant]
+                default: all
+
+permissions:
+    contents: read
+
+jobs:
+    deploy:
+        permissions:
+            contents: read
+        strategy:
+            fail-fast: false
+            matrix:
+                app: ${{ inputs.app == 'all' && fromJSON('["backoffice","customer","merchant"]') || fromJSON(format('["{0}"]', inputs.app)) }}
+        uses: ./.github/workflows/deploy-dashboard.yml
+        with:
+            app: ${{ matrix.app }}
+            environment: production
+        secrets:
+            CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+            CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+            SMOKE_ACCESS_TOKEN: ${{ secrets.SMOKE_ACCESS_TOKEN }}
