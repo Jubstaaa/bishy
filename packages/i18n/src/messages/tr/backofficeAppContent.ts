@@ -1,4 +1,21 @@
 export const backofficeAppContent = {
+    changelogStories: {
+        columns: {
+            androidAppVersion: 'Android sürümü',
+            createDate: 'Oluşturulma',
+            file: 'Görsel veya video',
+            harmonyOsAppVersion: 'HarmonyOS sürümü',
+            iosAppVersion: 'iOS sürümü',
+            name: 'Ad',
+            sequence: 'Sıra',
+            status: 'Durum',
+        },
+        create: { title: 'Sürüm hikayesi ekle' },
+        edit: { title: 'Sürüm hikayesini düzenle' },
+        filters: { name: 'Ad', sequence: 'Sıra', status: 'Durum' },
+        show: { title: 'Sürüm hikayesi detayı' },
+        title: 'Uygulama sürüm hikayeleri',
+    },
     currencies: {
         columns: {
             accountDarkGradientColors: 'Koyu tema renkleri',
@@ -69,6 +86,52 @@ export const backofficeAppContent = {
         filters: { name: 'Ad', status: 'Durum' },
         show: { title: 'Açılış ekranı detayı' },
         title: 'Açılış ekranları',
+    },
+    stories: {
+        columns: {
+            category: 'Kategori',
+            content: 'İçerik',
+            createDate: 'Oluşturulma',
+            description: 'Açıklama',
+            endDate: 'Bitiş',
+            file: 'Görsel veya video',
+            platformType: 'Platform',
+            sequence: 'Sıra',
+            startDate: 'Başlangıç',
+            status: 'Durum',
+            type: 'Tür',
+            userType: 'Kullanıcı tipi',
+        },
+        create: { title: 'Hikaye ekle' },
+        edit: { title: 'Hikayeyi düzenle' },
+        filters: {
+            content: 'İçerik',
+            platformType: 'Platform',
+            status: 'Durum',
+        },
+        show: { title: 'Hikaye detayı' },
+        title: 'Hikayeler',
+        types: {
+            cashback: 'Nakit iade',
+            fortuneWheel: 'Bishy Çark',
+            none: 'Yok',
+            web: 'Web',
+        },
+    },
+    storyCategories: {
+        columns: {
+            createDate: 'Oluşturulma',
+            darkImage: 'Koyu tema görseli',
+            lightImage: 'Açık tema görseli',
+            sequence: 'Sıra',
+            status: 'Durum',
+            title: 'Başlık',
+        },
+        create: { title: 'Hikaye kategorisi ekle' },
+        edit: { title: 'Hikaye kategorisini düzenle' },
+        filters: { sequence: 'Sıra', status: 'Durum', title: 'Başlık' },
+        show: { title: 'Hikaye kategorisi detayı' },
+        title: 'Hikaye kategorileri',
     },
     userFortuneWheels: {
         columns: {

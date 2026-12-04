@@ -20,12 +20,15 @@ import type {
     EmployeeGetRoleByIdViewModel,
     EmployeeGetSmsTemplateByIdViewModel,
     EmployeeGetSplashByIdViewModel,
+    EmployeeGetStoryByIdViewModel,
+    EmployeeGetStoryCategoryByIdViewModel,
     EmployeeGetTemplateParameterByIdViewModel,
     EmployeeGetUserFortuneWheelsViewModel,
     EmployeeGetVposApplyByIdViewModel,
 } from '@bishy/api'
 
 import type { EmployeeRow } from './accessFixtures'
+import type { ChangelogStoryRow } from './appContentFixtures'
 import type { TransactionRow } from './ledgerFixtures'
 import type { BankBinRow } from './masterFixtures'
 
@@ -36,6 +39,7 @@ export interface MockApiState {
     brands: EmployeeGetBrandByIdViewModel[]
     callRequests: EmployeeGetCallRequestByIdViewModel[]
     cardTypes: EmployeeGetCardTypeByIdViewModel[]
+    changelogStories: ChangelogStoryRow[]
     communication: { email: boolean; sms: boolean }
     contacts: EmployeeGetContactByIdViewModel[]
     contractedBankAccounts: EmployeeGetContractedBankAccountByIdViewModel[]
@@ -62,6 +66,8 @@ export interface MockApiState {
     signedIn: boolean
     smsTemplates: EmployeeGetSmsTemplateByIdViewModel[]
     splashes: EmployeeGetSplashByIdViewModel[]
+    stories: EmployeeGetStoryByIdViewModel[]
+    storyCategories: EmployeeGetStoryCategoryByIdViewModel[]
     templateParameters: EmployeeGetTemplateParameterByIdViewModel[]
     transactions: TransactionRow[]
     userFortuneWheels: EmployeeGetUserFortuneWheelsViewModel[]

@@ -10,6 +10,7 @@ import { z } from 'zod'
 
 import { t } from '../copy'
 import { CarriedFormField, TextFormField } from './fields'
+import { FileFormField } from './FileFormField'
 import { ImageFormField } from './ImageFormField'
 
 const rowSchema = z.object({
@@ -19,6 +20,7 @@ const rowSchema = z.object({
 })
 
 export interface LocalizedField {
+    file?: boolean
     image?: boolean
     label: string
     multiline?: boolean
@@ -71,6 +73,15 @@ export function LocalizationFields<T extends FieldValues>({
                         {fields.map(field => {
                             const fieldName =
                                 `${name}.${String(index)}.${field.name}` as FieldPath<T>
+                            if (field.file === true)
+                                return (
+                                    <FileFormField
+                                        control={control}
+                                        key={field.name}
+                                        label={field.label}
+                                        path={`${name}.${String(index)}`}
+                                    />
+                                )
                             return field.image === true ? (
                                 <ImageFormField
                                     control={control}

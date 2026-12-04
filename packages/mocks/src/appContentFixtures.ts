@@ -1,7 +1,10 @@
 import type {
+    EmployeeGetByIdChangelogStoryViewModel,
     EmployeeGetCurrencyByIdViewModel,
     EmployeeGetFortuneWheelsViewModel,
     EmployeeGetSplashByIdViewModel,
+    EmployeeGetStoryByIdViewModel,
+    EmployeeGetStoryCategoryByIdViewModel,
     EmployeeGetUserFortuneWheelsViewModel,
 } from '@bishy/api'
 
@@ -119,5 +122,79 @@ export const currencyRows: EmployeeGetCurrencyByIdViewModel[] = [
         ],
         pattern: TRY_CURRENCY.pattern,
         type: TRY_CURRENCY.type,
+    },
+]
+
+export const storyCategories: EmployeeGetStoryCategoryByIdViewModel[] = [
+    {
+        ...stamp,
+        id: '57000000-0000-4000-8000-000000000001',
+        localizations: [
+            {
+                ...stamp,
+                darkImageUrl: image('kampanya-dark'),
+                id: '57100000-0000-4000-8000-000000000001',
+                languageCode: 'tr',
+                lightImageUrl: image('kampanya-light'),
+                title: 'Kampanyalar',
+            },
+        ],
+        sequence: 1,
+    },
+]
+
+export const stories: EmployeeGetStoryByIdViewModel[] = [
+    {
+        ...stamp,
+        content: 'https://bishy.com.tr/cashback',
+        id: '57000000-0000-4000-8000-000000000011',
+        localizations: [
+            {
+                ...stamp,
+                description: 'Yaz fırsatları başladı',
+                id: '57100000-0000-4000-8000-000000000011',
+                imageUrl: image('yaz-story'),
+                languageCode: 'tr',
+            },
+        ],
+        platformType: 0,
+        sequence: 1,
+        startDate: '2026-06-01T00:00:00Z',
+        storyCategory: {
+            ...stamp,
+            darkImageUrl: image('kampanya-dark'),
+            id: '57000000-0000-4000-8000-000000000001',
+            lightImageUrl: image('kampanya-light'),
+            sequence: 1,
+            title: 'Kampanyalar',
+        },
+        type: 1,
+        userType: 0,
+    },
+]
+
+export type ChangelogStoryRow = EmployeeGetByIdChangelogStoryViewModel & {
+    createDate: string
+    id: string
+}
+
+export const changelogStories: ChangelogStoryRow[] = [
+    {
+        ...stamp,
+        androidAppVersion: '2.4.0',
+        harmonyOsAppVersion: '2.4.0',
+        id: '57000000-0000-4000-8000-000000000021',
+        iosAppVersion: '2.4.1',
+        localizations: [
+            {
+                id: '57100000-0000-4000-8000-000000000021',
+                imageUrl: image('surum-241'),
+                languageCode: 'tr',
+                status: 0,
+            },
+        ],
+        name: 'Sürüm 2.4',
+        sequence: 1,
+        status: 0,
     },
 ]

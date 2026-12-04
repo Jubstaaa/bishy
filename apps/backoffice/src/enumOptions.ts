@@ -110,3 +110,10 @@ export const CURRENCY_TYPES = [
     { label: t('backoffice.currencies.types.preciousMetal'), value: 2 },
     { label: t('backoffice.currencies.types.crypto'), value: 3 },
 ]
+
+export const STORY_TYPES = [
+    { label: t('backoffice.stories.types.none'), value: 0 },
+    { label: t('backoffice.stories.types.web'), value: 1 },
+    { label: t('backoffice.stories.types.cashback'), value: 2 },
+    { label: t('backoffice.stories.types.fortuneWheel'), value: 3 },
+]

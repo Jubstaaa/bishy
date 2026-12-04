@@ -7,9 +7,12 @@ import type { MockApiState } from './state'
 import { employees, roles } from './accessFixtures'
 import { accessHandlers } from './accessHandlers'
 import {
+    changelogStories,
     currencyRows,
     fortuneWheels,
     splashes,
+    stories,
+    storyCategories,
     userFortuneWheels,
 } from './appContentFixtures'
 import { appContentHandlers } from './appContentHandlers'
@@ -83,6 +86,7 @@ export function createMockApi(baseUrl: string): MockApi {
         brands: structuredClone(brands),
         callRequests: structuredClone(callRequests),
         cardTypes: structuredClone(cardTypes),
+        changelogStories: structuredClone(changelogStories),
         communication: { email: true, sms: false },
         contacts: structuredClone(contacts),
         contractedBankAccounts: structuredClone(contractedBankAccounts),
@@ -111,6 +115,8 @@ export function createMockApi(baseUrl: string): MockApi {
         signedIn: false,
         smsTemplates: structuredClone(smsTemplates),
         splashes: structuredClone(splashes),
+        stories: structuredClone(stories),
+        storyCategories: structuredClone(storyCategories),
         templateParameters: structuredClone(templateParameters),
         transactions: structuredClone(transactions),
         userFortuneWheels: structuredClone(userFortuneWheels),

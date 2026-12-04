@@ -1,4 +1,9 @@
 import {
+    employeeChangelogStoryCreateChangelogStory,
+    employeeChangelogStoryDeleteChangelogStory,
+    employeeChangelogStoryGetChangelogStories,
+    employeeChangelogStoryGetChangelogStoryById,
+    employeeChangelogStoryUpdateChangelogStory,
     employeeCurrencyCreateCurrency,
     employeeCurrencyDeleteCurrency,
     employeeCurrencyGetCurrencies,
@@ -14,6 +19,16 @@ import {
     employeeSplashGetSplashById,
     employeeSplashGetSplashes,
     employeeSplashUpdateSplash,
+    employeeStoryCategoryCreateStoryCategory,
+    employeeStoryCategoryDeleteStoryCategory,
+    employeeStoryCategoryGetStoryCategories,
+    employeeStoryCategoryGetStoryCategoryById,
+    employeeStoryCategoryUpdateStoryCategory,
+    employeeStoryCreateStory,
+    employeeStoryDeleteStory,
+    employeeStoryGetStories,
+    employeeStoryGetStoryById,
+    employeeStoryUpdateStory,
     employeeUserFortuneWheelGetUserFortuneWheels,
 } from '@bishy/api'
 import { defineResources } from '@bishy/dashboard'
@@ -21,6 +36,28 @@ import { defineResources } from '@bishy/dashboard'
 import { CREATED_FIRST } from '@/resourceGroups/createdFirst'
 
 export const appContentResources = defineResources({
+    changelogStories: {
+        create: employeeChangelogStoryCreateChangelogStory,
+        list: {
+            call: employeeChangelogStoryGetChangelogStories,
+            filters: {
+                name: 'NameQuery',
+                sequence: 'Sequence',
+                status: 'Status',
+            },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeChangelogStoryGetChangelogStoryById,
+        permissions: {
+            create: 'CreateChangelogStory',
+            delete: 'DeleteChangelogStory',
+            edit: 'UpdateChangelogStory',
+            list: 'DisplayChangelogStory',
+            show: 'DisplayChangelogStoryDetail',
+        },
+        remove: employeeChangelogStoryDeleteChangelogStory,
+        update: employeeChangelogStoryUpdateChangelogStory,
+    },
     currencies: {
         create: employeeCurrencyCreateCurrency,
         list: {
@@ -89,6 +126,52 @@ export const appContentResources = defineResources({
         },
         remove: employeeSplashDeleteSplash,
         update: employeeSplashUpdateSplash,
+    },
+    stories: {
+        create: employeeStoryCreateStory,
+        list: {
+            call: employeeStoryGetStories,
+            filters: {
+                content: 'ContentQuery',
+                from: 'StartDate',
+                platformType: 'EntityPlatformType',
+                status: 'Status',
+                to: 'EndDate',
+            },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeStoryGetStoryById,
+        permissions: {
+            create: 'CreateStory',
+            delete: 'DeleteStory',
+            edit: 'UpdateStory',
+            list: 'DisplayStory',
+            show: 'DisplayStoryDetail',
+        },
+        remove: employeeStoryDeleteStory,
+        update: employeeStoryUpdateStory,
+    },
+    storyCategories: {
+        create: employeeStoryCategoryCreateStoryCategory,
+        list: {
+            call: employeeStoryCategoryGetStoryCategories,
+            filters: {
+                sequence: 'Sequence',
+                status: 'Status',
+                title: 'TitleQuery',
+            },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeStoryCategoryGetStoryCategoryById,
+        permissions: {
+            create: 'CreateStoryCategory',
+            delete: 'DeleteStoryCategory',
+            edit: 'UpdateStoryCategory',
+            list: 'DisplayStoryCategory',
+            show: 'DisplayStoryCategoryDetail',
+        },
+        remove: employeeStoryCategoryDeleteStoryCategory,
+        update: employeeStoryCategoryUpdateStoryCategory,
     },
     userFortuneWheels: {
         list: {

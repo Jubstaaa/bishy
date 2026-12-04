@@ -4,7 +4,13 @@ import type { HttpHandler } from 'msw'
 import type { Guarded, Path } from './helpers'
 import type { MockApiState } from './state'
 
-import { sampleSplash, sampleWheel } from './appContentFixtures'
+import {
+    changelogStories,
+    sampleSplash,
+    sampleWheel,
+    stories,
+    storyCategories,
+} from './appContentFixtures'
 import {
     collectionHandlers,
     contains,
@@ -57,6 +63,81 @@ export function appContentHandlers(
                     matchesNumber(row.sequence, query.get('Sequence')),
                 route: '/Employee/FortuneWheels',
                 rows: () => state.fortuneWheels,
+            },
+            ALL_OPERATIONS
+        ),
+        ...collectionHandlers(
+            {
+                ...common,
+                build: (body: object, id) => ({
+                    ...changelogStories[0]!,
+                    ...body,
+                    ...fresh(id),
+                }),
+                commit: rows => (state.changelogStories = rows),
+                matches: (row, query) =>
+                    contains(row.name, query.get('NameQuery')),
+                route: '/Employee/ChangelogStories',
+                rows: () => state.changelogStories,
+                toListItem: row => ({
+                    ...row,
+                    imageUrl: row.localizations[0]?.imageUrl ?? {},
+                }),
+            },
+            ALL_OPERATIONS
+        ),
+        ...collectionHandlers(
+            {
+                ...common,
+                build: (body: object, id) => ({
+                    ...stories[0]!,
+                    ...body,
+                    ...fresh(id),
+                }),
+                commit: rows => (state.stories = rows),
+                matches: (row, query) =>
+                    contains(row.content, query.get('ContentQuery')) &&
+                    matchesNumber(
+                        row.platformType,
+                        query.get('EntityPlatformType')
+                    ),
+                route: '/Employee/Stories',
+                rows: () => state.stories,
+                toListItem: row => ({
+                    ...row,
+                    description: row.localizations[0]?.description ?? '',
+                    imageUrl: row.localizations[0]?.imageUrl ?? {},
+                    storyCategoryId: row.storyCategory.id,
+                    storyCategoryTitle: row.storyCategory.title,
+                }),
+            },
+            ALL_OPERATIONS
+        ),
+        ...collectionHandlers(
+            {
+                ...common,
+                build: (body: object, id) => ({
+                    ...storyCategories[0]!,
+                    ...body,
+                    ...fresh(id),
+                }),
+                commit: rows => (state.storyCategories = rows),
+                matches: (row, query) =>
+                    contains(
+                        withDefaultLanguage(row.localizations).title,
+                        query.get('TitleQuery')
+                    ),
+                route: '/Employee/StoryCategories',
+                rows: () => state.storyCategories,
+                toListItem: row => {
+                    const own = withDefaultLanguage(row.localizations)
+                    return {
+                        ...row,
+                        darkImageUrl: own.darkImageUrl,
+                        lightImageUrl: own.lightImageUrl,
+                        title: own.title,
+                    }
+                },
             },
             ALL_OPERATIONS
         ),

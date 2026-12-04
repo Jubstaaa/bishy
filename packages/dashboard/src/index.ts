@@ -23,6 +23,8 @@ export { ImageThumb } from './components/ImageThumb'
 export { KpiGrid } from './components/KpiGrid'
 export { LinkButton } from './components/LinkButton'
 export { localizedItems } from './components/localizedItems'
+export { localizedMediaItems } from './components/localizedMediaItems'
+export { MediaThumb } from './components/MediaThumb'
 export { Navigation, type NavItem } from './components/Navigation'
 export { PageHeader } from './components/PageHeader'
 export { PendingButton } from './components/PendingButton'
@@ -44,6 +46,7 @@ export {
     SwitchFormField,
     TextFormField,
 } from './form/fields'
+export { FileFormField } from './form/FileFormField'
 export { FormPage } from './form/FormPage'
 export { ImageFormField } from './form/ImageFormField'
 

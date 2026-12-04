@@ -74,6 +74,11 @@ export const dashboard = {
         username: 'E-posta',
         verify: 'Giriş yap',
     },
+    media: {
+        picked: 'Seçilen dosya: {name}',
+        remove: 'Dosyayı kaldır',
+        video: 'Videoyu aç',
+    },
     notFound: {
         description: 'Aradığın sayfa bulunamadı.',
         title: 'Sayfa bulunamadı',
