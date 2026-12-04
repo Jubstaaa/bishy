@@ -86,6 +86,17 @@ Apps import packages by workspace name and reach their own code through the `@/`
 
 The dashboard apps load every page through `lazyPage` (`React.lazy` behind one `RouteBoundary` with spinner and retry) and split vendor code into `vendor-*` chunks (`dashboardViteConfig` in `packages/app-config`); a chunk that fails to load after a deploy reloads the page once. A new route imports its page with `lazyPage(() => import('@/pages/...'), 'Name')`, never statically. `.size-limit.ts` holds the gzip budget of each app's initial load (entry, vendor and copy chunks, CSS) and a looser budget for all chunks together, set just above the measured size; pull requests run `bun run size` after the build, so growth beyond that fails. When an app legitimately grows (the dashboards are moving to a new UI kit), retune its `limit` in that one file. After each dev deploy, a `smoke` job in that deploy workflow opens the deployed hostname in a browser with the shared `playwright-smoke` workflow of deploy-actions: HTTP 200, no console or CSP errors, no serious accessibility violations. It needs no credentials and sends no writes; a manual run of a dev deploy workflow runs it too.
 
+### Dependency overrides
+
+The root `overrides` lift a vulnerable version that a dependency pins exactly. Each can go once that dependency stops pinning it; `bun audit` shows when.
+
+| Package                   | Override  | Pinned by                                         | Why                                                       |
+| ------------------------- | --------- | ------------------------------------------------- | --------------------------------------------------------- |
+| `cross-spawn`             | `^7.1.0`  | `@hey-api/shared` 0.5.0 (`7.0.6`)                 | GHSA-ghv9-86vm-4v8m                                       |
+| `js-yaml`                 | `^4.3.2`  | `@hey-api/json-schema-ref-parser` 1.4.4 (`4.2.0`) | the advisory on 4.2.0; 4.3 fixes it without the jump to 5 |
+| `postcss-selector-parser` | `^6.1.6`  | `@tailwindcss/typography` (`6.0.10`)              | GHSA-rj75-hqrm-r3gf (below 6.1.5)                         |
+| `ws`                      | `^8.23.1` | `miniflare` (`8.21.0`)                            | the advisory on 8.21                                      |
+
 ### Structure and naming
 
 Code is organised by feature, not by kind: each feature folder (`apps/web/src/features/<feature>`, `apps/<dashboard>/src/pages/<feature>`) holds its components, hooks, helpers and tests, and code moves up to a shared folder only when a second feature needs it. Inside apps and features there are no `index.ts` barrels; a package exposes one public entry through its `exports` field.
