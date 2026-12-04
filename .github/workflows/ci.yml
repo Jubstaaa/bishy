@@ -3,6 +3,10 @@ name: CI
 on:
     pull_request:
 
+concurrency:
+    group: ci-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
+
 permissions:
     contents: read
 
@@ -17,7 +21,31 @@ jobs:
             env: |
                 API_URL=http://127.0.0.1:9
 
+    web-changed:
+        runs-on: ubuntu-latest
+        timeout-minutes: 2
+        permissions:
+            pull-requests: read
+        outputs:
+            web: ${{ steps.filter.outputs.web }}
+        steps:
+            - id: filter
+              uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+              with:
+                  filters: |
+                      web:
+                        - apps/web/**
+                        - packages/api/**
+                        - packages/app-config/**
+                        - packages/content/**
+                        - packages/ui/**
+                        - package.json
+                        - bun.lock
+                        - .github/workflows/ci.yml
+
     lighthouse:
+        needs: web-changed
+        if: needs.web-changed.outputs.web == 'true'
         runs-on: ubuntu-latest
         timeout-minutes: 20
         env:
@@ -47,7 +75,7 @@ jobs:
                   retention-days: 7
 
     check:
-        needs: [gate, lighthouse]
+        needs: [gate, web-changed, lighthouse]
         if: ${{ !cancelled() }}
         runs-on: ubuntu-latest
         timeout-minutes: 2
@@ -55,4 +83,4 @@ jobs:
             - env:
                   GATE_RESULT: ${{ needs.gate.result }}
                   LIGHTHOUSE_RESULT: ${{ needs.lighthouse.result }}
-              run: test "$GATE_RESULT" = success && test "$LIGHTHOUSE_RESULT" = success
+              run: test "$GATE_RESULT" = success && { test "$LIGHTHOUSE_RESULT" = success || test "$LIGHTHOUSE_RESULT" = skipped; }
