@@ -3,5 +3,7 @@ import { defineConfig, mergeConfig } from 'vitest/config'
 
 export default mergeConfig(
     dashboardVitestConfig,
-    defineConfig({ test: { coverage: { exclude: ['src/components/**'] } } })
+    defineConfig({
+        test: { coverage: { exclude: ['src/components/**', 'src/hooks/**'] } },
+    })
 )

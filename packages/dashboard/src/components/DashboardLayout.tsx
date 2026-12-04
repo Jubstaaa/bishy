@@ -1,7 +1,13 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
-import { AppHeader, ButtonUtility, Sidebar } from '@bishy/ui/kit'
-import { Menu02 } from '@untitledui/icons'
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarGroup,
+    SidebarHeader,
+    SidebarProvider,
+} from '@bishy/ui/components/sidebar'
+import { Menu } from 'lucide-react'
 import { useState } from 'react'
 import { useLocation } from 'react-router'
 
@@ -9,6 +15,7 @@ import type { NavVariant } from './Navigation'
 
 import { t } from '../copy'
 import { Brand } from './Brand'
+import { IconButton } from './IconButton'
 import { MobileDrawer } from './MobileDrawer'
 
 export interface DashboardLayoutProps {
@@ -19,6 +26,8 @@ export interface DashboardLayoutProps {
     navigation: (variant: NavVariant) => ReactNode
     userMenu: ReactNode
 }
+
+const SIDEBAR_WIDTH = { '--sidebar-width': '16.25rem' } as CSSProperties
 
 export function DashboardLayout({
     appName,
@@ -32,42 +41,45 @@ export function DashboardLayout({
     const [menuPath, setMenuPath] = useState<string>()
     const hasBottomNavigation = mobileNavigation === 'bottom'
     return (
-        <div className="min-h-dvh bg-ui-secondary">
+        <SidebarProvider
+            className="block min-h-dvh bg-muted/40"
+            style={SIDEBAR_WIDTH}>
             <a
-                className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded-lg focus:bg-ui-primary focus:px-3 focus:py-2"
+                className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded-lg focus:bg-background focus:px-3 focus:py-2"
                 href="#content">
                 {t('dashboard.shell.skipToContent')}
             </a>
-            <div className="fixed inset-y-0 left-0 z-20 hidden w-65 lg:block print:hidden">
-                <Sidebar
-                    logo={<Brand appName={appName} />}
-                    navigationLabel={t('dashboard.shell.mainNavigation')}>
-                    {navigation('sidebar')}
+            <aside className="fixed inset-y-0 left-0 z-20 hidden lg:block print:hidden">
+                <Sidebar className="h-dvh border-r" collapsible="none">
+                    <SidebarHeader className="px-4 py-5">
+                        <Brand appName={appName} />
+                    </SidebarHeader>
+                    <SidebarContent>
+                        <nav aria-label={t('dashboard.shell.mainNavigation')}>
+                            <SidebarGroup>{navigation('sidebar')}</SidebarGroup>
+                        </nav>
+                    </SidebarContent>
                 </Sidebar>
-            </div>
-            <div className="flex min-h-dvh min-w-0 flex-col lg:pl-65">
-                <AppHeader
-                    className="h-14 px-4 lg:px-8 print:hidden"
-                    leading={
-                        hasBottomNavigation ? (
-                            <div className="lg:hidden">
-                                <Brand appName={appName} />
-                            </div>
-                        ) : (
-                            <ButtonUtility
-                                className="lg:hidden"
-                                color="tertiary"
-                                icon={Menu02}
-                                onClick={() => {
-                                    setMenuPath(pathname)
-                                }}
-                                tooltip={t('dashboard.shell.openMenu')}
-                            />
-                        )
-                    }
-                    trailing={userMenu}>
-                    <div className="min-w-0">{header}</div>
-                </AppHeader>
+            </aside>
+            <div className="flex min-h-dvh min-w-0 flex-col lg:pl-(--sidebar-width)">
+                <header className="sticky top-0 z-10 flex h-14 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur lg:px-8 print:hidden">
+                    {hasBottomNavigation ? (
+                        <div className="lg:hidden">
+                            <Brand appName={appName} />
+                        </div>
+                    ) : (
+                        <IconButton
+                            className="lg:hidden"
+                            icon={Menu}
+                            label={t('dashboard.shell.openMenu')}
+                            onClick={() => {
+                                setMenuPath(pathname)
+                            }}
+                        />
+                    )}
+                    <div className="min-w-0 flex-1">{header}</div>
+                    <div className="flex items-center gap-2">{userMenu}</div>
+                </header>
                 <main
                     className={`mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-6 lg:px-8 ${hasBottomNavigation ? 'pb-[calc(4rem+env(safe-area-inset-bottom)+1.5rem)] lg:pb-6' : ''}`}
                     id="content">
@@ -75,7 +87,7 @@ export function DashboardLayout({
                 </main>
             </div>
             {hasBottomNavigation ? (
-                <div className="fixed inset-x-0 bottom-0 z-20 border-t border-ui-secondary bg-ui-primary/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden print:hidden">
+                <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-background/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden print:hidden">
                     {navigation('bottom')}
                 </div>
             ) : (
@@ -88,6 +100,6 @@ export function DashboardLayout({
                     {navigation('sidebar')}
                 </MobileDrawer>
             )}
-        </div>
+        </SidebarProvider>
     )
 }

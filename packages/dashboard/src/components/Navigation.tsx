@@ -1,6 +1,11 @@
 import type { ReactNode } from 'react'
 
-import { NavItem as KitNavItem } from '@bishy/ui/kit'
+import {
+    SidebarMenu,
+    SidebarMenuBadge,
+    SidebarMenuButton,
+    SidebarMenuItem,
+} from '@bishy/ui/components/sidebar'
 import { NavLink, useMatch } from 'react-router'
 
 import { t } from '../copy'
@@ -15,7 +20,7 @@ export interface NavItem {
 export type NavVariant = 'bottom' | 'sidebar'
 
 const BOTTOM_LINK =
-    'flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl px-1 text-xs font-medium text-tertiary outline-focus-ring transition-colors hover:text-ui-primary focus-visible:outline-2 aria-[current=page]:text-brand-secondary [&>svg]:size-6'
+    'flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl px-1 text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-[current=page]:text-primary [&>svg]:size-6'
 
 export function Navigation({
     items,
@@ -52,11 +57,15 @@ export function NavigationLink({
             </li>
         )
     return (
-        <li className="py-px">
-            <KitNavItem badge={badge} current={isActive} href={to} icon={icon}>
-                {label}
-            </KitNavItem>
-        </li>
+        <SidebarMenuItem>
+            <SidebarMenuButton asChild isActive={isActive}>
+                <NavLink end={to === '/'} to={to}>
+                    {icon}
+                    <span>{label}</span>
+                </NavLink>
+            </SidebarMenuButton>
+            {badge ? <SidebarMenuBadge>{badge}</SidebarMenuBadge> : null}
+        </SidebarMenuItem>
     )
 }
 
@@ -75,5 +84,5 @@ export function NavigationList({
                 </ul>
             </nav>
         )
-    return <ul className="flex flex-col">{children}</ul>
+    return <SidebarMenu>{children}</SidebarMenu>
 }

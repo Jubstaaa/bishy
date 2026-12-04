@@ -13,7 +13,8 @@
         "./kit/assets/*": "./src/kit/logo/assets/*",
         "./globals.css": "./src/styles/globals.css",
         "./components/*": "./src/components/*.tsx",
-        "./tokens.css": "./src/styles/tokens.css"
+        "./tokens.css": "./src/styles/tokens.css",
+        "./hooks/*": "./src/hooks/*.ts"
     },
     "scripts": {
         "lint": "eslint --max-warnings 0 .",
