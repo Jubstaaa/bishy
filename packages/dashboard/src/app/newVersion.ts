@@ -1,4 +1,4 @@
-export const VERSION_PATH = '/version.json'
+const VERSION_PATH = '/version.json'
 
 interface VisibilitySource {
     addEventListener: (type: 'visibilitychange', listener: () => void) => void
