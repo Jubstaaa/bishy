@@ -5,20 +5,20 @@ import { getTranslator } from '@bishy/i18n'
 import { Button } from '@bishy/ui/components/button'
 import Link from 'next/link'
 
-import { JsonLd } from '@/components/seo/JsonLd'
+import { JsonLd } from '@/components/seo/json-ld'
 import { getEnv } from '@/env'
-import { BadgeCard } from '@/features/vpos/BadgeCard'
-import { MaskIcon } from '@/features/vpos/MaskIcon'
-import { PosHero } from '@/features/vpos/PosHero'
-import { ReasonsCard } from '@/features/vpos/ReasonsCard'
+import { BadgeCard } from '@/features/vpos/badge-card'
+import { MaskIcon } from '@/features/vpos/mask-icon'
+import { PosHero } from '@/features/vpos/pos-hero'
+import { ReasonsCard } from '@/features/vpos/reasons-card'
 import {
     accent,
     accentOnNewLine,
     glowOnNewLine,
-} from '@/features/vpos/richText'
-import { PhotoCard } from '@/features/vpos/SoftCard'
-import { StepCards } from '@/features/vpos/StepCards'
-import { SupportCard } from '@/features/vpos/SupportCard'
+} from '@/features/vpos/rich-text'
+import { PhotoCard } from '@/features/vpos/soft-card'
+import { StepCards } from '@/features/vpos/step-cards'
+import { SupportCard } from '@/features/vpos/support-card'
 import { breadcrumbJsonLd } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/metadata'
 

@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import type { ContactFormValues } from '@/features/contact/contactFields'
+import type { ContactFormValues } from '@/features/contact/contact-fields'
 
-import { EMPTY_VPOS, type VposValues } from '@/features/vpos/vposFlow'
+import { EMPTY_VPOS, type VposValues } from '@/features/vpos/vpos-flow'
 
 import { outcomeFor, submitContact, submitVpos } from './submit'
 

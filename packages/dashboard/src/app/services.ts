@@ -16,9 +16,9 @@ import {
 
 import type { ResourceLoader } from '../refine/resources'
 
-import { createQueryClient } from '../errors/createQueryClient'
-import { createAccessControlProvider } from '../refine/accessControl'
-import { createResourceDataProvider } from '../refine/dataProvider'
+import { createQueryClient } from '../errors/create-query-client'
+import { createAccessControlProvider } from '../refine/access-control'
+import { createResourceDataProvider } from '../refine/data-provider'
 import { LOGIN_PATH } from '../session/paths'
 
 const HOME_PATH = '/'

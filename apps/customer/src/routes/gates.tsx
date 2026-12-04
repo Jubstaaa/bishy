@@ -2,14 +2,14 @@ import type { RouteObject } from 'react-router'
 
 import { lazyPage } from '@bishy/dashboard'
 
-import { CHANGE_PIN_PATH, VERIFY_ADDRESS_PATH } from '@/shell/gatePaths'
+import { CHANGE_PIN_PATH, VERIFY_ADDRESS_PATH } from '@/shell/gate-paths'
 
 const ChangeExpiredPinPage = lazyPage(
-    () => import('@/pages/verify/ChangeExpiredPinPage'),
+    () => import('@/pages/verify/change-expired-pin-page'),
     'ChangeExpiredPinPage'
 )
 const VerifyAddressPage = lazyPage(
-    () => import('@/pages/verify/VerifyAddressPage'),
+    () => import('@/pages/verify/verify-address-page'),
     'VerifyAddressPage'
 )
 

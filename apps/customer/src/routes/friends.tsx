@@ -3,31 +3,34 @@ import type { RouteObject } from 'react-router'
 import { lazyPage } from '@bishy/dashboard'
 import { Navigate } from 'react-router'
 
-import { TransferLink } from '@/friends/TransferLink'
+import { TransferLink } from '@/friends/transfer-link'
 
 const BlockedUserDetailPage = lazyPage(
-    () => import('@/pages/blocked/BlockedUserDetailPage'),
+    () => import('@/pages/blocked/blocked-user-detail-page'),
     'BlockedUserDetailPage'
 )
 const BlockedUsersPage = lazyPage(
-    () => import('@/pages/blocked/BlockedUsersPage'),
+    () => import('@/pages/blocked/blocked-users-page'),
     'BlockedUsersPage'
 )
 const AddFriendPage = lazyPage(
-    () => import('@/pages/friends/AddFriendPage'),
+    () => import('@/pages/friends/add-friend-page'),
     'AddFriendPage'
 )
 const FriendsPage = lazyPage(
-    () => import('@/pages/friends/FriendsPage'),
+    () => import('@/pages/friends/friends-page'),
     'FriendsPage'
 )
 const InviteFriendPage = lazyPage(
-    () => import('@/pages/friends/InviteFriendPage'),
+    () => import('@/pages/friends/invite-friend-page'),
     'InviteFriendPage'
 )
-const MyQrPage = lazyPage(() => import('@/pages/friends/MyQrPage'), 'MyQrPage')
+const MyQrPage = lazyPage(
+    () => import('@/pages/friends/my-qr-page'),
+    'MyQrPage'
+)
 const PayWithQrPage = lazyPage(
-    () => import('@/pages/pay/PayWithQrPage'),
+    () => import('@/pages/pay/pay-with-qr-page'),
     'PayWithQrPage'
 )
 

@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
 import { defaultLocale, getMessages, getTranslator, locales } from './index'
-import { customerAccount } from './messages/tr/customerAccount'
-import { customerFriends } from './messages/tr/customerFriends'
-import { customerInstruments } from './messages/tr/customerInstruments'
-import { customerMoney } from './messages/tr/customerMoney'
-import { customerRewards } from './messages/tr/customerRewards'
-import { customerShared } from './messages/tr/customerShared'
-import { customerSupport } from './messages/tr/customerSupport'
+import { customerAccount } from './messages/tr/customer-account'
+import { customerFriends } from './messages/tr/customer-friends'
+import { customerInstruments } from './messages/tr/customer-instruments'
+import { customerMoney } from './messages/tr/customer-money'
+import { customerRewards } from './messages/tr/customer-rewards'
+import { customerShared } from './messages/tr/customer-shared'
+import { customerSupport } from './messages/tr/customer-support'
 
 describe('i18n', () => {
     it('is Turkish only', () => {

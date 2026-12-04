@@ -3,27 +3,27 @@ import type { RouteObject } from 'react-router'
 import { lazyPage } from '@bishy/dashboard'
 
 const AccountPage = lazyPage(
-    () => import('@/pages/account/AccountPage'),
+    () => import('@/pages/account/account-page'),
     'AccountPage'
 )
 const AgreementsPage = lazyPage(
-    () => import('@/pages/account/AgreementsPage'),
+    () => import('@/pages/account/agreements-page'),
     'AgreementsPage'
 )
 const ChangeEmailPage = lazyPage(
-    () => import('@/pages/account/ChangeEmailPage'),
+    () => import('@/pages/account/change-email-page'),
     'ChangeEmailPage'
 )
 const ChangePhonePage = lazyPage(
-    () => import('@/pages/account/ChangePhonePage'),
+    () => import('@/pages/account/change-phone-page'),
     'ChangePhonePage'
 )
 const ProfilePage = lazyPage(
-    () => import('@/pages/profile/ProfilePage'),
+    () => import('@/pages/profile/profile-page'),
     'ProfilePage'
 )
 const VerifyEmailPage = lazyPage(
-    () => import('@/pages/verify/VerifyEmailPage'),
+    () => import('@/pages/verify/verify-email-page'),
     'VerifyEmailPage'
 )
 

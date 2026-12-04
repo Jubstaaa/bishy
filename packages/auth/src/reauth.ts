@@ -1,8 +1,8 @@
 import { ApiError } from './errors'
-import { createReauthWait, type ReauthState } from './reauthWait'
-import { isPasswordRequired, type TokenExpiry } from './tokenExpiry'
+import { createReauthWait, type ReauthState } from './reauth-wait'
+import { isPasswordRequired, type TokenExpiry } from './token-expiry'
 
-export type { ReauthState } from './reauthWait'
+export type { ReauthState } from './reauth-wait'
 
 export interface Reauth {
     abandon: () => void

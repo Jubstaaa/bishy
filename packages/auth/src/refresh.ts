@@ -1,6 +1,6 @@
 import { client } from '@bishy/api'
 
-import { isExpired, type TokenExpiry } from './tokenExpiry'
+import { isExpired, type TokenExpiry } from './token-expiry'
 
 const AUTH_PATH = '/Auth/'
 

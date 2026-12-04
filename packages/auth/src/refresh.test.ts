@@ -18,7 +18,7 @@ import {
     createCookieSession,
     type UserType,
 } from './session'
-import { createTokenExpiry } from './tokenExpiry'
+import { createTokenExpiry } from './token-expiry'
 
 const BASE_URL = 'https://api.test'
 const PIN = '123456'

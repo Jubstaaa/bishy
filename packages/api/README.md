@@ -46,7 +46,7 @@ No spec patch is applied: the previous snapshot was the backend's own output, no
 
 ### Limitation
 
-Most success responses are typed, and the generated SDK validates responses and requests with the generated Zod schemas (`validator: true`). Roughly ten operations (file downloads and dynamic bodies, among them `/Common/Accounts/Limits`) still have no response schema, so their type is `unknown`. The app reads only `/Common/Accounts/Limits` of those, through `src/backendSchemas.ts`; typecheck fails once the spec types that response, which is the signal to delete the stub.
+Most success responses are typed, and the generated SDK validates responses and requests with the generated Zod schemas (`validator: true`). Roughly ten operations (file downloads and dynamic bodies, among them `/Common/Accounts/Limits`) still have no response schema, so their type is `unknown`. The app reads only `/Common/Accounts/Limits` of those, through `src/backend-schemas.ts`; typecheck fails once the spec types that response, which is the signal to delete the stub.
 
 The spec's server URL is a placeholder and is not baked into the client: every caller passes `baseUrl` from configuration (`API_URL`).
 

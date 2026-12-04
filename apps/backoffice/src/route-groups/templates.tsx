@@ -3,41 +3,41 @@ import { Route } from 'react-router'
 
 const NotificationTemplateConfigForm = lazyPage(
     () =>
-        import('@/pages/notification-template-configs/NotificationTemplateConfigForm'),
+        import('@/pages/notification-template-configs/notification-template-config-form'),
     'NotificationTemplateConfigForm'
 )
 const NotificationTemplateConfigList = lazyPage(
     () =>
-        import('@/pages/notification-template-configs/NotificationTemplateConfigList'),
+        import('@/pages/notification-template-configs/notification-template-config-list'),
     'NotificationTemplateConfigList'
 )
 const NotificationTemplateConfigShow = lazyPage(
     () =>
-        import('@/pages/notification-template-configs/NotificationTemplateConfigShow'),
+        import('@/pages/notification-template-configs/notification-template-config-show'),
     'NotificationTemplateConfigShow'
 )
 const NotificationTemplateForm = lazyPage(
-    () => import('@/pages/notification-templates/NotificationTemplateForm'),
+    () => import('@/pages/notification-templates/notification-template-form'),
     'NotificationTemplateForm'
 )
 const NotificationTemplateList = lazyPage(
-    () => import('@/pages/notification-templates/NotificationTemplateList'),
+    () => import('@/pages/notification-templates/notification-template-list'),
     'NotificationTemplateList'
 )
 const NotificationTemplateShow = lazyPage(
-    () => import('@/pages/notification-templates/NotificationTemplateShow'),
+    () => import('@/pages/notification-templates/notification-template-show'),
     'NotificationTemplateShow'
 )
 const TemplateParameterForm = lazyPage(
-    () => import('@/pages/template-parameters/TemplateParameterForm'),
+    () => import('@/pages/template-parameters/template-parameter-form'),
     'TemplateParameterForm'
 )
 const TemplateParameterList = lazyPage(
-    () => import('@/pages/template-parameters/TemplateParameterList'),
+    () => import('@/pages/template-parameters/template-parameter-list'),
     'TemplateParameterList'
 )
 const TemplateParameterShow = lazyPage(
-    () => import('@/pages/template-parameters/TemplateParameterShow'),
+    () => import('@/pages/template-parameters/template-parameter-show'),
     'TemplateParameterShow'
 )
 

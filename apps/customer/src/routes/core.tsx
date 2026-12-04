@@ -4,14 +4,14 @@ import { lazyPage, NotFoundPage } from '@bishy/dashboard'
 
 import { t } from '@/copy'
 
-const HomePage = lazyPage(() => import('@/pages/home/HomePage'), 'HomePage')
+const HomePage = lazyPage(() => import('@/pages/home/home-page'), 'HomePage')
 const LimitsPage = lazyPage(
-    () => import('@/pages/limits/LimitsPage'),
+    () => import('@/pages/limits/limits-page'),
     'LimitsPage'
 )
-const MenuPage = lazyPage(() => import('@/pages/menu/MenuPage'), 'MenuPage')
+const MenuPage = lazyPage(() => import('@/pages/menu/menu-page'), 'MenuPage')
 const TransfersHubPage = lazyPage(
-    () => import('@/pages/transfers/TransfersHubPage'),
+    () => import('@/pages/transfers/transfers-hub-page'),
     'TransfersHubPage'
 )
 

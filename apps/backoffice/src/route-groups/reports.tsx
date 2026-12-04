@@ -2,19 +2,19 @@ import { lazyPage } from '@bishy/dashboard'
 import { Route } from 'react-router'
 
 const CustomerEventReportList = lazyPage(
-    () => import('@/pages/reports/CustomerEventReportList'),
+    () => import('@/pages/reports/customer-event-report-list'),
     'CustomerEventReportList'
 )
 const CustomerReportList = lazyPage(
-    () => import('@/pages/reports/CustomerReportList'),
+    () => import('@/pages/reports/customer-report-list'),
     'CustomerReportList'
 )
 const NotificationLogList = lazyPage(
-    () => import('@/pages/reports/NotificationLogList'),
+    () => import('@/pages/reports/notification-log-list'),
     'NotificationLogList'
 )
 const SmsLogList = lazyPage(
-    () => import('@/pages/reports/SmsLogList'),
+    () => import('@/pages/reports/sms-log-list'),
     'SmsLogList'
 )
 

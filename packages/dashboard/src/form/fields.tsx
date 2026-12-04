@@ -23,10 +23,10 @@ import {
 } from 'react-hook-form'
 
 import { t } from '../copy'
-import { passwordToggleLabels } from '../kitLabels'
-import { CheckboxItem } from './CheckboxItem'
-import { OptionSelect } from './OptionSelect'
-import { SwitchItem } from './SwitchItem'
+import { passwordToggleLabels } from '../kit-labels'
+import { CheckboxItem } from './checkbox-item'
+import { OptionSelect } from './option-select'
+import { SwitchItem } from './switch-item'
 
 export type InputMode = 'decimal' | 'email' | 'numeric' | 'tel' | 'text'
 

@@ -1,5 +1,5 @@
 import { accessRoutes } from '@/route-groups/access'
-import { appContentRoutes } from '@/route-groups/appContent'
+import { appContentRoutes } from '@/route-groups/app-content'
 import { campaignsRoutes } from '@/route-groups/campaigns'
 import { contentRoutes } from '@/route-groups/content'
 import { coreRoutes } from '@/route-groups/core'

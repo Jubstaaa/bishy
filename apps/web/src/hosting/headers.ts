@@ -5,9 +5,9 @@ import {
 } from '@bishy/app-config/headers'
 import { createHash } from 'node:crypto'
 
-import { metaPixelSnippet } from '@/features/consent/metaPixelEvents'
+import { metaPixelSnippet } from '@/features/consent/meta-pixel-events'
 import { CONTRACT_PATH } from '@/features/documents/contract'
-import { SITE_SETTINGS } from '@/site/siteSettings'
+import { SITE_SETTINGS } from '@/site/site-settings'
 
 export interface HeaderOptions {
     deployEnv: 'dev' | 'production'

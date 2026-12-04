@@ -4,7 +4,7 @@ import { getTranslator } from '@bishy/i18n'
 import { Button } from '@bishy/ui/components/button'
 import Link from 'next/link'
 
-import { PageHeader } from '@/components/layout/PageHeader'
+import { PageHeader } from '@/components/layout/page-header'
 
 export default function NotFound(): ReactElement {
     const t = getTranslator()

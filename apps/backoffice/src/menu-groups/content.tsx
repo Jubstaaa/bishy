@@ -3,7 +3,7 @@ import type { ResourceProps } from '@refinedev/core'
 import { CircleHelp, MessageSquareText, Phone } from 'lucide-react'
 
 import { t } from '@/copy'
-import { ICON_SIZE } from '@/menu-groups/iconSize'
+import { ICON_SIZE } from '@/menu-groups/icon-size'
 
 export const contentMenu: ResourceProps[] = [
     {

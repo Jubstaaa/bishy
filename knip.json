@@ -46,7 +46,7 @@
         }
     },
     "ignoreIssues": {
-        "packages/dashboard/src/form/{kit,kitFields,kitSchemas,useWizard,WizardSteps,OtpStep,AgreementCheckboxes}.{ts,tsx}": [
+        "packages/dashboard/src/form/{kit,kit-fields,kit-schemas,use-wizard,wizard-steps,otp-step,agreement-checkboxes}.{ts,tsx}": [
             "exports",
             "types"
         ]

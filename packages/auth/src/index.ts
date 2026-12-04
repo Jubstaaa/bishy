@@ -3,10 +3,10 @@ export {
     type CookieAuthProviderOptions,
     createCookieAuthProvider,
     type Identity,
-} from './refineAuthProvider'
+} from './refine-auth-provider'
 export {
     type CookieSession,
     createCookieSession,
     type UserType,
 } from './session'
-export { signOut } from './signOut'
+export { signOut } from './sign-out'

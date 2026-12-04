@@ -5,7 +5,7 @@ import { projectLoaders } from '@bishy/content'
 import { getTranslator } from '@bishy/i18n'
 
 import { listDocuments } from '@/features/documents/documents'
-import { PostIndex } from '@/features/documents/PostIndex'
+import { PostIndex } from '@/features/documents/post-index'
 import { pageMetadata } from '@/lib/metadata'
 
 const t = getTranslator()

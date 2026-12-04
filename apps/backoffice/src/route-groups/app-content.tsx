@@ -1,0 +1,67 @@
+import { lazyPage } from '@bishy/dashboard'
+import { Route } from 'react-router'
+
+const CurrencyForm = lazyPage(
+    () => import('@/pages/currencies/currency-form'),
+    'CurrencyForm'
+)
+const CurrencyList = lazyPage(
+    () => import('@/pages/currencies/currency-list'),
+    'CurrencyList'
+)
+const CurrencyShow = lazyPage(
+    () => import('@/pages/currencies/currency-show'),
+    'CurrencyShow'
+)
+const FortuneWheelForm = lazyPage(
+    () => import('@/pages/fortune-wheels/fortune-wheel-form'),
+    'FortuneWheelForm'
+)
+const FortuneWheelList = lazyPage(
+    () => import('@/pages/fortune-wheels/fortune-wheel-list'),
+    'FortuneWheelList'
+)
+const FortuneWheelShow = lazyPage(
+    () => import('@/pages/fortune-wheels/fortune-wheel-show'),
+    'FortuneWheelShow'
+)
+const SplashForm = lazyPage(
+    () => import('@/pages/splashes/splash-form'),
+    'SplashForm'
+)
+const SplashList = lazyPage(
+    () => import('@/pages/splashes/splash-list'),
+    'SplashList'
+)
+const SplashShow = lazyPage(
+    () => import('@/pages/splashes/splash-show'),
+    'SplashShow'
+)
+const UserFortuneWheelList = lazyPage(
+    () => import('@/pages/user-fortune-wheels/user-fortune-wheel-list'),
+    'UserFortuneWheelList'
+)
+
+export const appContentRoutes = (
+    <>
+        <Route path="/splashes">
+            <Route element={<SplashList />} index />
+            <Route element={<SplashForm mode="create" />} path="create" />
+            <Route element={<SplashShow />} path="show/:id" />
+            <Route element={<SplashForm mode="edit" />} path="edit/:id" />
+        </Route>
+        <Route path="/fortune-wheels">
+            <Route element={<FortuneWheelList />} index />
+            <Route element={<FortuneWheelForm mode="create" />} path="create" />
+            <Route element={<FortuneWheelShow />} path="show/:id" />
+            <Route element={<FortuneWheelForm mode="edit" />} path="edit/:id" />
+        </Route>
+        <Route element={<UserFortuneWheelList />} path="/user-fortune-wheels" />
+        <Route path="/currencies">
+            <Route element={<CurrencyList />} index />
+            <Route element={<CurrencyForm mode="create" />} path="create" />
+            <Route element={<CurrencyShow />} path="show/:id" />
+            <Route element={<CurrencyForm mode="edit" />} path="edit/:id" />
+        </Route>
+    </>
+)

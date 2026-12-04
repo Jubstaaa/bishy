@@ -3,67 +3,67 @@ import type { RouteObject } from 'react-router'
 import { lazyPage } from '@bishy/dashboard'
 
 const AccountDetailsPage = lazyPage(
-    () => import('@/pages/account/AccountDetailsPage'),
+    () => import('@/pages/account/account-details-page'),
     'AccountDetailsPage'
 )
 const AccountsPage = lazyPage(
-    () => import('@/pages/accounts/AccountsPage'),
+    () => import('@/pages/accounts/accounts-page'),
     'AccountsPage'
 )
 const CardDepositPage = lazyPage(
-    () => import('@/pages/deposit/CardDepositPage'),
+    () => import('@/pages/deposit/card-deposit-page'),
     'CardDepositPage'
 )
 const DepositPage = lazyPage(
-    () => import('@/pages/deposit/DepositPage'),
+    () => import('@/pages/deposit/deposit-page'),
     'DepositPage'
 )
 const DepositResultPage = lazyPage(
-    () => import('@/pages/deposit/DepositResultPage'),
+    () => import('@/pages/deposit/deposit-result-page'),
     'DepositResultPage'
 )
 const TransferDepositPage = lazyPage(
-    () => import('@/pages/deposit/TransferDepositPage'),
+    () => import('@/pages/deposit/transfer-deposit-page'),
     'TransferDepositPage'
 )
 const BuyMetalPage = lazyPage(
-    () => import('@/pages/metals/BuyMetalPage'),
+    () => import('@/pages/metals/buy-metal-page'),
     'BuyMetalPage'
 )
 const SellMetalPage = lazyPage(
-    () => import('@/pages/metals/SellMetalPage'),
+    () => import('@/pages/metals/sell-metal-page'),
     'SellMetalPage'
 )
 const ApproveRequestPage = lazyPage(
-    () => import('@/pages/requests/ApproveRequestPage'),
+    () => import('@/pages/requests/approve-request-page'),
     'ApproveRequestPage'
 )
 const NewRequestPage = lazyPage(
-    () => import('@/pages/requests/NewRequestPage'),
+    () => import('@/pages/requests/new-request-page'),
     'NewRequestPage'
 )
 const RequestDetailPage = lazyPage(
-    () => import('@/pages/requests/RequestDetailPage'),
+    () => import('@/pages/requests/request-detail-page'),
     'RequestDetailPage'
 )
 const RequestsPage = lazyPage(
-    () => import('@/pages/requests/RequestsPage'),
+    () => import('@/pages/requests/requests-page'),
     'RequestsPage'
 )
 const SendMoneyPage = lazyPage(
-    () => import('@/pages/send/SendMoneyPage'),
+    () => import('@/pages/send/send-money-page'),
     'SendMoneyPage'
 )
 const TransactionDetailPage = lazyPage(
-    () => import('@/pages/transactions/TransactionDetailPage'),
+    () => import('@/pages/transactions/transaction-detail-page'),
     'TransactionDetailPage'
 )
 const TransactionsPage = lazyPage(
-    () => import('@/pages/transactions/TransactionsPage'),
+    () => import('@/pages/transactions/transactions-page'),
     'TransactionsPage'
 )
 const WithdrawPage = lazyPage(
-    () => import('@/pages/withdraw/WithdrawPage'),
+    () => import('@/pages/withdraw/withdraw-page'),
     'WithdrawPage'
 )
 

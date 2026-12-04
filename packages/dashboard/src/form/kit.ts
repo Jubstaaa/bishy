@@ -1,6 +1,6 @@
-export { UserFacingError } from '../errors/userFacingError'
-export { type Agreement, AgreementCheckboxes } from './AgreementCheckboxes'
-export { apiErrorMessage } from './apiErrorMessage'
+export { UserFacingError } from '../errors/user-facing-error'
+export { type Agreement, AgreementCheckboxes } from './agreement-checkboxes'
+export { apiErrorMessage } from './api-error-message'
 export {
     AmountField,
     CardNumberField,
@@ -9,7 +9,7 @@ export {
     PhoneField,
     PinField,
     TcknField,
-} from './kitFields'
+} from './kit-fields'
 export {
     agreementsSchema,
     amountSchema,
@@ -21,7 +21,7 @@ export {
     phoneSchema,
     pinSchema,
     tcknSchema,
-} from './kitSchemas'
-export { OtpStep } from './OtpStep'
-export { useWizard } from './useWizard'
-export { WizardSteps } from './WizardSteps'
+} from './kit-schemas'
+export { OtpStep } from './otp-step'
+export { useWizard } from './use-wizard'
+export { WizardSteps } from './wizard-steps'

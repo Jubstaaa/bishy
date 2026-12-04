@@ -3,10 +3,10 @@ import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 
-import { PageHeader } from '@/components/layout/PageHeader'
-import { JsonLd } from '@/components/seo/JsonLd'
+import { PageHeader } from '@/components/layout/page-header'
+import { JsonLd } from '@/components/seo/json-ld'
 import { getEnv } from '@/env'
-import { FeesAndLimits } from '@/features/fees-and-limits/FeesAndLimits'
+import { FeesAndLimits } from '@/features/fees-and-limits/fees-and-limits'
 import { loadLimits } from '@/features/landing/loaders'
 import { breadcrumbJsonLd } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/metadata'

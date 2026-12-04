@@ -2,8 +2,8 @@ import type { ReactElement } from 'react'
 
 import { z } from 'zod'
 
-import { Accent } from '../components/Accent'
-import { Announcement } from '../components/Announcement'
+import { Accent } from '../components/accent'
+import { Announcement } from '../components/announcement'
 
 export const schema = z.object({})
 

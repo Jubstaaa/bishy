@@ -2,43 +2,43 @@ import { lazyPage } from '@bishy/dashboard'
 import { Route } from 'react-router'
 
 const CallRequestEdit = lazyPage(
-    () => import('@/pages/call-requests/CallRequestEdit'),
+    () => import('@/pages/call-requests/call-request-edit'),
     'CallRequestEdit'
 )
 const CallRequestList = lazyPage(
-    () => import('@/pages/call-requests/CallRequestList'),
+    () => import('@/pages/call-requests/call-request-list'),
     'CallRequestList'
 )
 const CallRequestShow = lazyPage(
-    () => import('@/pages/call-requests/CallRequestShow'),
+    () => import('@/pages/call-requests/call-request-show'),
     'CallRequestShow'
 )
 const ContactList = lazyPage(
-    () => import('@/pages/contacts/ContactList'),
+    () => import('@/pages/contacts/contact-list'),
     'ContactList'
 )
 const ContactShow = lazyPage(
-    () => import('@/pages/contacts/ContactShow'),
+    () => import('@/pages/contacts/contact-show'),
     'ContactShow'
 )
 const FeedbackEdit = lazyPage(
-    () => import('@/pages/feedbacks/FeedbackEdit'),
+    () => import('@/pages/feedbacks/feedback-edit'),
     'FeedbackEdit'
 )
 const FeedbackList = lazyPage(
-    () => import('@/pages/feedbacks/FeedbackList'),
+    () => import('@/pages/feedbacks/feedback-list'),
     'FeedbackList'
 )
 const FeedbackShow = lazyPage(
-    () => import('@/pages/feedbacks/FeedbackShow'),
+    () => import('@/pages/feedbacks/feedback-show'),
     'FeedbackShow'
 )
 const VposApplyList = lazyPage(
-    () => import('@/pages/vpos-applies/VposApplyList'),
+    () => import('@/pages/vpos-applies/vpos-apply-list'),
     'VposApplyList'
 )
 const VposApplyShow = lazyPage(
-    () => import('@/pages/vpos-applies/VposApplyShow'),
+    () => import('@/pages/vpos-applies/vpos-apply-show'),
     'VposApplyShow'
 )
 

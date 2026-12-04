@@ -4,26 +4,26 @@ import { http, type HttpHandler, HttpResponse } from 'msw'
 
 import type { MockApiState } from './state'
 
-import { employees, roles } from './accessFixtures'
-import { accessHandlers } from './accessHandlers'
-import { currencyRows, fortuneWheels, splashes } from './appContentFixtures'
-import { appContentHandlers } from './appContentHandlers'
-import { notifications } from './brandFixtures'
-import { brandHandlers } from './brandHandlers'
-import { campaignHandlers } from './campaignHandlers'
+import { employees, roles } from './access-fixtures'
+import { accessHandlers } from './access-handlers'
+import { currencyRows, fortuneWheels, splashes } from './app-content-fixtures'
+import { appContentHandlers } from './app-content-handlers'
+import { notifications } from './brand-fixtures'
+import { brandHandlers } from './brand-handlers'
+import { campaignHandlers } from './campaign-handlers'
 import {
     cardTypes,
     organizationCategories,
     organizations,
-} from './catalogFixtures'
-import { catalogHandlers } from './catalogHandlers'
-import { communicationHandlers } from './communicationHandlers'
-import { faqs, feedbackTemplates, smsTemplates } from './contentFixtures'
-import { contentHandlers } from './contentHandlers'
-import { cards } from './customerFixtures'
-import { customerHandlers } from './customerHandlers'
-import { customerTabsHandlers } from './customerTabsHandlers'
-import { depositHandlers } from './depositHandlers'
+} from './catalog-fixtures'
+import { catalogHandlers } from './catalog-handlers'
+import { communicationHandlers } from './communication-handlers'
+import { faqs, feedbackTemplates, smsTemplates } from './content-fixtures'
+import { contentHandlers } from './content-handlers'
+import { cards } from './customer-fixtures'
+import { customerHandlers } from './customer-handlers'
+import { customerTabsHandlers } from './customer-tabs-handlers'
+import { depositHandlers } from './deposit-handlers'
 import {
     accounts,
     customerDetail,
@@ -33,7 +33,7 @@ import {
     OTP_CODE,
     referenceCodes,
 } from './fixtures'
-import { forgotHandlers } from './forgotHandlers'
+import { forgotHandlers } from './forgot-handlers'
 import {
     type Guarded,
     isWrongSecret,
@@ -45,34 +45,34 @@ import {
     bankAccounts,
     bankCards,
     customerCardTypes,
-} from './instrumentFixtures'
-import { instrumentHandlers } from './instrumentHandlers'
-import { transactions } from './ledgerFixtures'
-import { ledgerHandlers } from './ledgerHandlers'
+} from './instrument-fixtures'
+import { instrumentHandlers } from './instrument-handlers'
+import { transactions } from './ledger-fixtures'
+import { ledgerHandlers } from './ledger-handlers'
 import {
     bankBins,
     banks,
     brands,
     contractedBankAccounts,
     corporates,
-} from './masterFixtures'
-import { bankHandlers, partyHandlers } from './masterHandlers'
-import { metalHandlers } from './metalHandlers'
-import { reportHandlers } from './reportHandlers'
-import { customerFeedbacks } from './supportCustomerFixtures'
+} from './master-fixtures'
+import { bankHandlers, partyHandlers } from './master-handlers'
+import { metalHandlers } from './metal-handlers'
+import { reportHandlers } from './report-handlers'
+import { customerFeedbacks } from './support-customer-fixtures'
 import {
     callRequests,
     contacts,
     feedbacks,
     vposApplies,
-} from './supportFixtures'
-import { supportHandlers } from './supportHandlers'
+} from './support-fixtures'
+import { supportHandlers } from './support-handlers'
 import {
     notificationTemplateConfigs,
     notificationTemplates,
     templateParameters,
-} from './templateFixtures'
-import { templateHandlers } from './templateHandlers'
+} from './template-fixtures'
+import { templateHandlers } from './template-handlers'
 
 export type { MockApiState } from './state'
 

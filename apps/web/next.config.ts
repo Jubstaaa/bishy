@@ -30,7 +30,7 @@ export default function config(phase: string): NextConfig {
         experimental: { sri: { algorithm: 'sha256' } },
         images: {
             loader: 'custom',
-            loaderFile: './src/lib/imageLoader.ts',
+            loaderFile: './src/lib/image-loader.ts',
         },
         output: 'export',
         poweredByHeader: false,
