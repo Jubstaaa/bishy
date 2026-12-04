@@ -1,5 +1,10 @@
 export const VERSION_PATH = '/version.json'
 
+interface VisibilitySource {
+    addEventListener: (type: 'visibilitychange', listener: () => void) => void
+    readonly visibilityState: DocumentVisibilityState
+}
+
 export function announceNewVersion({
     current,
     document: page = document,
@@ -12,7 +17,7 @@ export function announceNewVersion({
     onNewVersion,
 }: {
     current: string
-    document?: Pick<Document, 'addEventListener' | 'visibilityState'>
+    document?: VisibilitySource
     fetchVersion?: () => Promise<string | undefined>
     onNewVersion: () => void
 }): void {
