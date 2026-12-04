@@ -3,9 +3,6 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-import { DEVICES, MEDIA_DIRECTORY } from '@/features/landing/heroMedia'
-import heroMedia from '@/features/landing/heroMedia.json'
-
 import {
     type AssetEntry,
     COMMITTED_MANIFEST,
@@ -40,16 +37,11 @@ describe('committed assets', () => {
         }
     })
 
-    it('are the only files under public apart from the well-known files and the hero videos', () => {
+    it('are the only files under public apart from the well-known files', () => {
         const known = new Set(committed.map(entry => entry.key))
         const stray = files(PUBLIC)
             .map(path => relative(PUBLIC, path))
-            .filter(
-                key =>
-                    !known.has(key) &&
-                    !key.startsWith('.well-known/') &&
-                    !key.startsWith(`${MEDIA_DIRECTORY}/`)
-            )
+            .filter(key => !known.has(key) && !key.startsWith('.well-known/'))
         expect(stray).toEqual([])
     })
 
@@ -110,43 +102,5 @@ describe('committed assets', () => {
                 key => !code.includes(`/${key}`) && !code.includes(`'${key}'`)
             )
         expect(unused).toEqual([])
-    })
-})
-
-describe('hero videos', () => {
-    it.each(DEVICES)(
-        '%s video matches its recorded hash, is content-addressed and is small',
-        device => {
-            const entry = heroMedia[device]
-            const path = join(PUBLIC, MEDIA_DIRECTORY, entry.file)
-            expect(sha256(path)).toBe(entry.sha256)
-            expect(entry.file).toContain(entry.sha256.slice(0, 12))
-            expect(statSync(path).size).toBe(entry.size)
-            expect(entry.size).toBeLessThan(8 * 1024 * 1024)
-        }
-    )
-
-    it('keeps no stale video next to the current ones', () => {
-        const current = new Set(DEVICES.map(device => heroMedia[device].file))
-        expect(
-            readdirSync(join(PUBLIC, MEDIA_DIRECTORY)).filter(
-                name => !current.has(name)
-            )
-        ).toEqual([])
-    })
-
-    it('are built from the frames recorded in the source manifest', () => {
-        const frames = JSON.parse(
-            readFileSync(join(ROOT, 'hero.frames.json'), 'utf8')
-        ) as { key: string; sha256: string }[]
-        expect(
-            frames.filter(frame => frame.key.startsWith('desktop/tr/'))
-        ).toHaveLength(158)
-        expect(
-            frames.filter(frame => frame.key.startsWith('mobile/tr/'))
-        ).toHaveLength(153)
-        expect(frames.every(frame => /^[0-9a-f]{64}$/.test(frame.sha256))).toBe(
-            true
-        )
     })
 })

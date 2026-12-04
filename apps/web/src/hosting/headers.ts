@@ -47,7 +47,6 @@ export function headerPolicy(): string {
 export function headerRules(options: HeaderOptions): HeaderRule[] {
     return [
         { headers: securityHeaders(options), source: '/*' },
-        { headers: immutableCacheHeaders(), source: '/media/*' },
         { headers: contractHeaders(), source: CONTRACT_PATH },
     ]
 }
@@ -81,12 +80,6 @@ function connectSrc(apiOrigin: string | undefined): string {
     return ["connect-src 'self'", PIXEL_SCRIPTS, PIXEL_EVENTS, apiOrigin]
         .filter(source => source !== undefined)
         .join(' ')
-}
-
-function immutableCacheHeaders(): Header[] {
-    return [
-        { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-    ]
 }
 
 function scriptSrc(inlineScripts: readonly string[]): string {
