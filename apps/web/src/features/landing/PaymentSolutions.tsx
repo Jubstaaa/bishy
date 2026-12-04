@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
+import Link from 'next/link'
 
-import { AnimatedCard } from '@/components/motion/AnimatedCard'
-import { DragIcon } from '@/features/landing/DragIcon'
+import { DarkPanel } from '@/features/landing/DarkPanel'
 
 interface Solution {
     color: string
@@ -70,41 +70,59 @@ const SOLUTIONS: readonly Solution[] = [
     },
 ]
 
+const CARD =
+    'group relative flex h-full flex-col gap-3 rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.07]'
+
 export function PaymentSolutions(): ReactElement {
     const t = getTranslator()
     return (
-        <section
-            aria-labelledby="solutions"
-            className="container mx-auto flex flex-col items-center justify-center gap-10 px-4 md:px-8">
-            <div className="flex flex-col items-center justify-center gap-5">
-                <DragIcon icon="icon-[ph--credit-card-duotone]" />
+        <DarkPanel labelledBy="solutions">
+            <div className="container mx-auto flex flex-col items-center gap-12 px-2 py-14 md:px-12 lg:py-24">
                 <h2
-                    className="text-ui-primary relative block text-center text-4xl font-medium lg:text-5xl"
+                    className="max-w-2xl text-center text-4xl font-semibold tracking-tight text-balance lg:text-6xl"
                     id="solutions">
                     {t('home.solutions.title')}
                 </h2>
+                <ul className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    {SOLUTIONS.map(({ color, href, icon, key }) => {
+                        const body = (
+                            <>
+                                <span className="flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
+                                    <span
+                                        aria-hidden
+                                        className={`${icon} ${color} size-6`}
+                                    />
+                                </span>
+                                <h3 className="text-xl font-semibold">
+                                    {t(`home.solutions.items.${key}.title`)}
+                                </h3>
+                                <p className="text-sm leading-relaxed text-white/65">
+                                    {t(
+                                        `home.solutions.items.${key}.description`
+                                    )}
+                                </p>
+                                {href ? (
+                                    <span
+                                        aria-hidden
+                                        className="icon-[lucide--arrow-up-right] absolute top-6 right-6 size-5 text-white/40 transition-colors group-hover:text-white"
+                                    />
+                                ) : null}
+                            </>
+                        )
+                        return (
+                            <li key={key}>
+                                {href ? (
+                                    <Link className={CARD} href={href}>
+                                        {body}
+                                    </Link>
+                                ) : (
+                                    <div className={CARD}>{body}</div>
+                                )}
+                            </li>
+                        )
+                    })}
+                </ul>
             </div>
-            <ul className="grid w-full grid-cols-1 gap-5 lg:grid-cols-3">
-                {SOLUTIONS.map(({ color, href, icon, key }) => (
-                    <li className="flex" key={key}>
-                        <AnimatedCard
-                            cardClassName="gap-3 p-4 pb-7"
-                            className="w-full"
-                            href={href}>
-                            <h3 className="flex items-center gap-1.5 text-xl font-medium">
-                                <span
-                                    aria-hidden
-                                    className={`${icon} ${color} size-6`}
-                                />
-                                {t(`home.solutions.items.${key}.title`)}
-                            </h3>
-                            <p className="text-ui-secondary relative block w-full text-base">
-                                {t(`home.solutions.items.${key}.description`)}
-                            </p>
-                        </AnimatedCard>
-                    </li>
-                ))}
-            </ul>
-        </section>
+        </DarkPanel>
     )
 }

@@ -34,27 +34,27 @@ export function CashbackStrip({
             aria-labelledby="cashback-strip"
             className="flex flex-col gap-10">
             <h2
-                className="text-ui-primary relative block text-center text-4xl font-medium lg:text-5xl"
+                className="mx-auto max-w-3xl px-4 text-center text-4xl font-semibold tracking-tight text-balance text-foreground lg:text-5xl"
                 id="cashback-strip">
                 {t.rich('home.cashbackStrip', {
                     span: chunks => (
-                        <span className="text-brand-secondary">{chunks}</span>
+                        <span className="text-primary">{chunks}</span>
                     ),
                 })}
             </h2>
-            <div className="overflow-hidden">
+            <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
                 <div
                     className="animate-marquee flex w-max motion-reduce:animate-none"
                     style={{ animationDuration: duration }}>
                     {[false, true].map(hidden => (
                         <ul
                             aria-hidden={hidden || undefined}
-                            className="flex shrink-0 gap-[50px] pe-[50px]"
+                            className="flex shrink-0 gap-6 pe-6"
                             key={String(hidden)}>
                             {Array.from({ length: COPIES_OF_LIST }, (_, copy) =>
                                 logos.map(logo => (
                                     <li
-                                        className="flex size-32 flex-none shrink-0 justify-center"
+                                        className="flex size-32 flex-none shrink-0 items-center justify-center rounded-3xl border bg-card p-4 shadow-sm transition-transform hover:-translate-y-1"
                                         key={`${String(copy)}-${logo.id}`}>
                                         <Image
                                             alt={

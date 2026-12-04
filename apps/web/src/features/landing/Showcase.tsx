@@ -3,143 +3,114 @@ import type { ReactElement, ReactNode } from 'react'
 import { getTranslator } from '@bishy/i18n'
 import Image from 'next/image'
 
-import { AnimatedCard } from '@/components/motion/AnimatedCard'
-import { FadeSpan } from '@/features/landing/FadeSpan'
-import { ScrollFade } from '@/features/landing/ScrollFade'
-import { SecurityStage } from '@/features/landing/SecurityStage'
+import { DarkPanel } from '@/features/landing/DarkPanel'
 
-const GLOW =
-    'before:absolute before:inset-0 before:z-10 before:size-full before:overflow-hidden before:bg-brand-600/10 before:blur-3xl'
-
-const LEFT_SQUARES: Record<string, string> = {
-    '1-3': 'bg-[#ee1ac6] text-[#ee1ac6] shadow-dynamic',
-    '2-1': 'bg-[#a0ffb4] text-[#a0ffb4] shadow-dynamic',
-    '3-2': 'bg-[#189aac] text-[#189aac] shadow-dynamic',
-}
-
-const RIGHT_SQUARES: Record<string, string> = {
-    '1-0': 'bg-[#ffc600] text-[#ffc600] shadow-dynamic',
-    '5-5': 'bg-[#24ff7b] text-[#24ff7b] shadow-dynamic',
-}
-
-const COLUMNS = 7
+const CARD =
+    'group relative flex flex-col overflow-hidden rounded-[2rem] border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10'
 
 export function Showcase(): ReactElement {
     return (
-        <div className="bg-ui-primary relative mx-auto flex w-full flex-col gap-20 transition-colors duration-500">
+        <>
             <Security />
             <Highlights />
             <GetApp />
-        </div>
+        </>
     )
 }
 
 function GetApp(): ReactElement {
     const t = getTranslator()
     return (
-        <section
-            aria-labelledby="get-app-title"
-            className="relative mt-[50dvh] hidden w-full justify-between px-4 lg:flex lg:px-8"
-            id="get-app">
-            <div className="flex flex-col items-center justify-center gap-8 lg:absolute lg:top-1/2 lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:gap-14">
-                <div className="flex flex-col items-center justify-center gap-6 text-center">
+        <DarkPanel
+            className="hidden lg:block"
+            id="get-app"
+            labelledBy="get-app-title">
+            <div className="container mx-auto flex items-center justify-between gap-16 px-12 py-20">
+                <div className="flex max-w-xl flex-col gap-5">
                     <h2
-                        className="bg-linear-to-t from-white to-white/40 bg-clip-text text-[50px] leading-none font-semibold tracking-tighter text-transparent lg:text-[80px]"
+                        className="bg-gradient-to-b from-white to-white/50 bg-clip-text text-7xl leading-none font-semibold tracking-tighter text-transparent"
                         id="get-app-title">
                         {t('home.getApp.title')}
                     </h2>
-                    <p className="text-ui-secondary mx-auto text-lg md:leading-6 lg:text-[22px]">
+                    <p className="text-xl text-white/70">
                         {t('home.getApp.description')}
                     </p>
                 </div>
-                <Image
-                    alt={t('home.getApp.qrAlt')}
-                    className="size-[250px]"
-                    height={500}
-                    sizes="250px"
-                    src="/images/qr.png"
-                    width={500}
-                />
+                <div className="relative rounded-[2rem] border border-white/15 bg-white/5 p-5 shadow-[0_0_80px_-20px] shadow-brand backdrop-blur">
+                    <Image
+                        alt={t('home.getApp.qrAlt')}
+                        className="size-56 rounded-2xl bg-white p-3"
+                        height={500}
+                        sizes="224px"
+                        src="/images/qr.png"
+                        width={500}
+                    />
+                </div>
             </div>
-            <Squares colors={LEFT_SQUARES} count={column => COLUMNS - column} />
-            <Squares colors={RIGHT_SQUARES} count={column => column + 1} />
-        </section>
+        </DarkPanel>
     )
 }
 
 function Highlights(): ReactElement {
     const t = getTranslator()
     const fade = (chunks: ReactNode): ReactElement => (
-        <span className="opacity-30">{chunks}</span>
+        <span className="text-muted-foreground">{chunks}</span>
     )
     return (
-        <div className="container mx-auto flex flex-col gap-6 px-4 lg:px-8">
-            <AnimatedCard
-                cardClassName={`items-center justify-start gap-9 p-8 lg:p-16 ${GLOW}`}>
-                <div className="flex h-full w-full flex-col items-center justify-start gap-2 lg:items-start">
-                    <h2 className="text-ui-primary relative block text-center text-5xl font-semibold lg:text-6xl">
+        <div className="container mx-auto grid grid-cols-1 gap-5 px-4 md:px-8 lg:grid-cols-5">
+            <article className={`${CARD} lg:col-span-3`}>
+                <div className="flex flex-col gap-6 p-8 lg:p-12">
+                    <h2 className="max-w-md text-4xl font-semibold tracking-tight lg:text-5xl">
                         {t.rich('home.highlights.cashback', {
-                            span: chunks => (
-                                <>
-                                    <br />
-                                    {fade(chunks)}
-                                    <br />
-                                </>
-                            ),
+                            span: fade,
                         })}
                     </h2>
                 </div>
                 <Image
                     alt={t('home.highlights.cashbackAlt')}
-                    className="relative top-0 right-0 h-auto lg:absolute"
+                    className="mt-auto ml-auto h-auto max-h-96 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                     height={500}
-                    sizes="(min-width: 1024px) 500px, 90vw"
+                    sizes="(min-width: 1024px) 30vw, 80vw"
                     src="/images/cashback_mockup.webp"
                     width={500}
                 />
-            </AnimatedCard>
-            <div className="grid grid-cols-1 grid-rows-none gap-6 lg:grid-cols-2 lg:grid-rows-2">
-                <AnimatedCard
-                    cardClassName={`items-center justify-start gap-8 p-8 lg:gap-16 lg:p-16 ${GLOW}`}
-                    className="lg:row-span-2">
-                    <div className="flex flex-col items-center justify-center gap-2">
-                        <p className="text-ui-primary relative block text-center text-xl font-semibold lg:text-2xl">
-                            {t.rich('home.highlights.about', { span: fade })}
-                        </p>
-                    </div>
-                    <Image
-                        alt={t('home.highlights.aboutAlt')}
-                        className="h-auto w-1/2 rotate-12"
-                        height={500}
-                        sizes="(min-width: 1024px) 250px, 50vw"
-                        src="/images/hero.webp"
-                        width={500}
-                    />
-                </AnimatedCard>
-                <AnimatedCard
-                    cardClassName="bg-brand-solid items-center justify-center gap-8 p-8 lg:gap-16 lg:p-16"
-                    className="lg:row-span-1">
-                    <div className="flex flex-col items-center justify-center gap-2">
-                        <ScrollFade className="text-ui-primary relative block text-center text-4xl font-semibold lg:text-6xl">
-                            {t.rich('home.highlights.smart', {
-                                span: chunks => <FadeSpan>{chunks}</FadeSpan>,
-                                spanInverted: chunks => (
-                                    <FadeSpan inverted>{chunks}</FadeSpan>
-                                ),
-                            })}
-                        </ScrollFade>
-                    </div>
-                </AnimatedCard>
-                <AnimatedCard
-                    cardClassName={`items-center justify-center gap-16 p-8 lg:p-16 ${GLOW}`}
-                    className="row-span-1">
-                    <div className="flex flex-col items-center justify-center gap-2">
-                        <p className="text-ui-primary relative block text-center text-2xl font-semibold lg:text-3xl">
-                            {t.rich('home.highlights.support', { span: fade })}
-                        </p>
-                    </div>
-                </AnimatedCard>
-            </div>
+            </article>
+            <article
+                className={`${CARD} items-center justify-between gap-8 p-8 text-center lg:col-span-2 lg:p-12`}>
+                <p className="text-xl font-semibold lg:text-2xl">
+                    {t.rich('home.highlights.about', { span: fade })}
+                </p>
+                <Image
+                    alt={t('home.highlights.aboutAlt')}
+                    className="h-auto max-h-80 w-auto rotate-6 drop-shadow-2xl transition-transform duration-500 group-hover:rotate-3"
+                    height={500}
+                    sizes="(min-width: 1024px) 15vw, 50vw"
+                    src="/images/hero.webp"
+                    width={500}
+                />
+            </article>
+            <article className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand to-primary p-8 text-white shadow-lg shadow-primary/20 lg:col-span-3 lg:p-12">
+                <p className="text-4xl font-semibold tracking-tight text-balance lg:text-6xl">
+                    {t.rich('home.highlights.smart', {
+                        span: chunks => (
+                            <span className="text-white/60">{chunks}</span>
+                        ),
+                        spanInverted: chunks => <span>{chunks}</span>,
+                    })}
+                </p>
+            </article>
+            <article
+                className={`${CARD} justify-center p-8 lg:col-span-2 lg:p-12`}>
+                <p className="text-2xl font-semibold lg:text-3xl">
+                    {t.rich('home.highlights.support', {
+                        span: chunks => (
+                            <span className="mt-3 block text-base font-normal text-muted-foreground">
+                                {chunks}
+                            </span>
+                        ),
+                    })}
+                </p>
+            </article>
         </div>
     )
 }
@@ -147,59 +118,41 @@ function Highlights(): ReactElement {
 function Security(): ReactElement {
     const t = getTranslator()
     return (
-        <SecurityStage
-            lock={
+        <section
+            aria-labelledby="security-title"
+            className="container mx-auto grid items-center gap-10 px-4 md:px-8 lg:grid-cols-2">
+            <div className="flex flex-col items-center gap-5 text-center lg:items-start lg:text-left">
                 <Image
                     alt=""
-                    className="w-full"
-                    height={1000}
-                    sizes="(min-width: 768px) 768px, 90vw"
-                    src="/images/lock.png"
-                    width={1000}
+                    className="size-14"
+                    height={200}
+                    sizes="56px"
+                    src="/images/secure_star.png"
+                    width={200}
                 />
-            }>
-            <Image
-                alt=""
-                className="size-16 lg:size-24"
-                height={200}
-                sizes="96px"
-                src="/images/secure_star.png"
-                width={200}
-            />
-            <div className="flex flex-col items-center justify-center gap-2 lg:gap-4">
-                <h2 className="from-brand-600 to-brand-600/40 bg-linear-to-t bg-clip-text text-[50px] leading-none font-medium tracking-tighter text-transparent lg:text-[100px]">
+                <h2
+                    className="bg-gradient-to-br from-primary to-brand bg-clip-text text-5xl leading-[1.05] font-semibold tracking-tighter text-balance text-transparent lg:text-6xl"
+                    id="security-title">
                     {t('home.security.title')}
                 </h2>
-                <p className="text-ui-secondary text-lg font-medium">
+                <p className="max-w-md text-lg text-muted-foreground">
                     {t('home.security.description')}
                 </p>
             </div>
-        </SecurityStage>
-    )
-}
-
-function Squares({
-    colors,
-    count,
-}: {
-    colors: Record<string, string>
-    count: (column: number) => number
-}): ReactElement {
-    return (
-        <div aria-hidden className="hidden gap-2 lg:flex">
-            {Array.from({ length: COLUMNS }, (_, column) => (
-                <div className="flex flex-col justify-end gap-2" key={column}>
-                    {Array.from({ length: count(column) }, (__, row) => (
-                        <div
-                            className={`size-16 rounded-2xl ${
-                                colors[`${String(column)}-${String(row)}`] ??
-                                'bg-[#161616]'
-                            }`}
-                            key={row}
-                        />
-                    ))}
-                </div>
-            ))}
-        </div>
+            <div className="relative flex items-center justify-center overflow-hidden rounded-[2rem] bg-[#030a17] p-10 lg:p-14">
+                <div
+                    aria-hidden="true"
+                    className="absolute size-80 rounded-full bg-brand/40 blur-3xl"
+                />
+                <Image
+                    alt=""
+                    className="relative w-full max-w-xs drop-shadow-[0_30px_60px_rgba(0,140,255,0.45)]"
+                    height={1000}
+                    sizes="320px"
+                    src="/images/lock.png"
+                    width={1000}
+                />
+            </div>
+        </section>
     )
 }
