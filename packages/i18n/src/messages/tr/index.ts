@@ -131,6 +131,7 @@ export const tr = {
         blog: 'Blog',
         card: 'Bishy Kart',
         cashback: 'Cashback',
+        closeMenu: 'Menüyü kapat',
         contact: 'İletişim',
         corporate: 'Kurumsal',
         faq: 'SSS',

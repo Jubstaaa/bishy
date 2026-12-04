@@ -5,6 +5,9 @@
 
 @import './tokens.css';
 
+@source '../components';
+@source '../brand';
+
 @layer base {
     * {
         @apply border-border outline-ring/50;

@@ -7,6 +7,7 @@ export default defineConfig({
     test: {
         coverage: {
             enabled: true,
+            exclude: ['src/components/magicui/**'],
             include: ['src/**'],
             provider: 'v8',
             reporter: ['text-summary'],

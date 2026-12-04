@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
-import { buttonClassName } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -9,8 +9,7 @@ import { DesktopMenus, MobileMenu } from '@/components/layout/HeaderMenus'
 import { HEADER_MENUS, POS_APPLY_HREF } from '@/site/navigation'
 import { HEADER_LOGO_PATH, LOGO_SIZE } from '@/site/site'
 
-const LOGO_HEIGHT = 44
-const MENU_TOGGLE = buttonClassName({ color: 'tertiary', size: 'md' })
+const LOGO_HEIGHT = 36
 
 export function SiteHeader(): ReactElement {
     const t = getTranslator()
@@ -22,18 +21,18 @@ export function SiteHeader(): ReactElement {
         })),
     }))
     return (
-        <header className="bg-ui-primary sticky top-0 z-[950] mb-10 h-20 w-full transition-colors duration-500 lg:mb-20">
+        <header className="sticky top-0 z-40 mb-14 w-full border-b border-border/60 bg-background/75 backdrop-blur-xl lg:mb-24">
             <nav
                 aria-label={t('nav.label')}
-                className="flex h-full w-full items-center justify-between gap-4 px-4 py-4 lg:px-20">
-                <div className="flex items-center gap-10">
-                    <Link href="/">
+                className="flex h-16 w-full items-center justify-between gap-4 px-4 md:px-8 lg:px-12">
+                <div className="flex items-center gap-8">
+                    <Link className="shrink-0" href="/">
                         <Image
                             alt={t('common.appName')}
-                            className="h-11 w-auto object-cover"
+                            className="h-9 w-auto"
                             height={LOGO_HEIGHT}
                             loading="eager"
-                            sizes="110px"
+                            sizes="92px"
                             src={HEADER_LOGO_PATH}
                             width={Math.round(
                                 (LOGO_HEIGHT * LOGO_SIZE.width) /
@@ -43,22 +42,15 @@ export function SiteHeader(): ReactElement {
                     </Link>
                     <DesktopMenus menus={menus} />
                 </div>
-                <div className="flex items-center gap-4">
-                    <Link
-                        className={buttonClassName({
-                            className:
-                                'text-brand-secondary ring-brand rounded-xl md:h-10',
-                            color: 'secondary',
-                            size: 'md',
-                        })}
-                        href={POS_APPLY_HREF}>
-                        {t('nav.posApply')}
-                    </Link>
+                <div className="flex items-center gap-2">
+                    <Button asChild className="rounded-xl">
+                        <Link href={POS_APPLY_HREF}>{t('nav.posApply')}</Link>
+                    </Button>
                     <MobileMenu
+                        closeLabel={t('nav.closeMenu')}
                         menus={menus}
                         openLabel={t('nav.menu')}
                         title={t('nav.menu')}
-                        toggleClassName={MENU_TOGGLE}
                     />
                 </div>
             </nav>

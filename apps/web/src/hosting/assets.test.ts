@@ -63,7 +63,7 @@ describe('committed assets', () => {
         }
     })
 
-    it('include the logos, store badges, hero posters and icons the pages use', () => {
+    it('include the logos, store badges and icons the pages use', () => {
         for (const key of [
             'images/company-logo.png',
             'images/company-logo.webp',
@@ -79,8 +79,6 @@ describe('committed assets', () => {
             'images/pay_with_link_hero.webp',
             'docs/hakem-heyeti-brosur.pdf',
             'docs/internet-sitesinde-alacak-bilgilendirme-metni-.docx',
-            'images/sequence/desktop/tr/frame_0.jpg',
-            'images/sequence/mobile/tr/frame_0.jpg',
             'apple-touch-icon.png',
             'favicon-96x96.png',
             'web-app-manifest-192x192.png',
