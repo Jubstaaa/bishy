@@ -26,7 +26,7 @@ const SOCIAL_ICONS: Record<string, string> = {
 
 export function ContactDetails(): ReactElement {
     return (
-        <aside aria-labelledby="reach" className={card('p-11')}>
+        <aside aria-labelledby="reach" className={card('p-6 lg:p-11')}>
             <div className="flex flex-col items-start justify-start gap-5 lg:gap-6">
                 <h2
                     className="w-full pb-2 text-center text-3xl font-bold"
