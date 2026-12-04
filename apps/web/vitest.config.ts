@@ -5,6 +5,18 @@ const EXPORT_TESTS = 'src/**/*.export.test.ts'
 export default defineConfig({
     resolve: { tsconfigPaths: true },
     test: {
+        coverage: {
+            enabled: true,
+            include: ['src/**'],
+            provider: 'v8',
+            reporter: ['text-summary'],
+            thresholds: {
+                branches: 75,
+                functions: 75,
+                lines: 75,
+                statements: 75,
+            },
+        },
         projects: [
             {
                 extends: true,

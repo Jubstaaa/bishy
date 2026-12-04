@@ -1,7 +1,7 @@
 import { customerAccounts, TRANSFER_IBAN, TRANSFER_PHONE } from '@bishy/mocks'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { http, HttpResponse } from 'msw'
+import { delay, http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
 
@@ -44,7 +44,7 @@ describe('send money', () => {
         app.server.use(
             http.put(`${API_URL}/Customer/Transfers/Complete`, async () => {
                 completed += 1
-                await new Promise(resolve => setTimeout(resolve, 50))
+                await delay(50)
                 return HttpResponse.json({})
             })
         )

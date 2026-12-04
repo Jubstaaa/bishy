@@ -4,6 +4,18 @@ import { defineConfig } from 'vitest/config'
 export const dashboardVitestConfig = defineConfig({
     resolve: { tsconfigPaths: true },
     test: {
+        coverage: {
+            enabled: true,
+            include: ['src/**'],
+            provider: 'v8',
+            reporter: ['text-summary'],
+            thresholds: {
+                branches: 60,
+                functions: 80,
+                lines: 85,
+                statements: 85,
+            },
+        },
         globals: true,
         projects: [
             {

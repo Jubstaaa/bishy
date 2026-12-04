@@ -12,7 +12,7 @@
         "start": "serve out --listen 3000",
         "test": "vitest run --project node --project dom",
         "test:e2e": "playwright test",
-        "test:export": "vitest run --project export",
+        "test:export": "vitest run --project export --coverage.enabled=false",
         "typecheck": "next typegen && tsc --noEmit"
     },
     "dependencies": {
@@ -67,6 +67,7 @@
         "@types/mdx": "^2.0.14",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
+        "@vitest/coverage-v8": "5.1.2",
         "entities": "^8.0.0",
         "eslint-config-next": "16.4.6",
         "happy-dom": "^21.0.4",
