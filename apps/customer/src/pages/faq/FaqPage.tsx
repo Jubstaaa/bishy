@@ -36,11 +36,11 @@ export function FaqPage() {
                         .sort((a, b) => a.sequence - b.sequence)
                         .map(item => (
                             <li key={item.id}>
-                                <details className="rounded-2xl bg-ui-primary p-4 ring-1 ring-ui-secondary">
+                                <details className="rounded-2xl bg-card p-4 ring-1 ring-border">
                                     <summary className="cursor-pointer font-medium">
                                         {item.question}
                                     </summary>
-                                    <p className="mt-2 text-tertiary">
+                                    <p className="mt-2 text-muted-foreground">
                                         {item.answer}
                                     </p>
                                 </details>

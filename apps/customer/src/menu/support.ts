@@ -1,4 +1,4 @@
-import { Headphones01, HelpCircle } from '@untitledui/icons'
+import { CircleHelp, Headphones } from 'lucide-react'
 
 import type { MenuEntry } from '@/menu/types'
 
@@ -8,7 +8,7 @@ export const supportEntries: MenuEntry[] = [
     {
         areas: ['menu'],
         description: t('customer.faq.menuDescription'),
-        icon: HelpCircle,
+        icon: CircleHelp,
         id: 'faq',
         label: t('customer.faq.title'),
         to: '/faq',
@@ -16,7 +16,7 @@ export const supportEntries: MenuEntry[] = [
     {
         areas: ['menu'],
         description: t('customer.support.menuDescription'),
-        icon: Headphones01,
+        icon: Headphones,
         id: 'support',
         label: t('customer.support.title'),
         to: '/support',

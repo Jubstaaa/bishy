@@ -1,4 +1,4 @@
-import { QrCode01, Scan, ShieldOff, Users01 } from '@untitledui/icons'
+import { QrCode, ScanLine, ShieldOff, Users } from 'lucide-react'
 
 import type { MenuEntry } from '@/menu/types'
 
@@ -8,7 +8,7 @@ export const friendEntries: MenuEntry[] = [
     {
         areas: ['home', 'menu'],
         description: t('customer.friends.menuDescription'),
-        icon: Users01,
+        icon: Users,
         id: 'friends',
         label: t('customer.friends.title'),
         to: '/friends',
@@ -16,7 +16,7 @@ export const friendEntries: MenuEntry[] = [
     {
         areas: ['menu'],
         description: t('customer.qr.mine.menuDescription'),
-        icon: QrCode01,
+        icon: QrCode,
         id: 'my-qr',
         label: t('customer.qr.mine.show'),
         to: '/friends/qr',
@@ -24,7 +24,7 @@ export const friendEntries: MenuEntry[] = [
     {
         areas: ['transfers', 'menu'],
         description: t('customer.qr.pay.menuDescription'),
-        icon: Scan,
+        icon: ScanLine,
         id: 'pay-qr',
         label: t('customer.qr.pay.title'),
         to: '/pay/qr',

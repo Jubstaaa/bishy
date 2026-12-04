@@ -1,6 +1,6 @@
 import type { ResourceProps } from '@refinedev/core'
 
-import { HelpCircle, MessageTextSquare01, Phone01 } from '@untitledui/icons'
+import { CircleHelp, MessageSquareText, Phone } from 'lucide-react'
 
 import { t } from '@/copy'
 import { ICON_SIZE } from '@/menu-groups/iconSize'
@@ -11,7 +11,7 @@ export const contentMenu: ResourceProps[] = [
         edit: '/faqs/edit/:id',
         list: '/faqs',
         meta: {
-            icon: <HelpCircle size={ICON_SIZE} />,
+            icon: <CircleHelp size={ICON_SIZE} />,
             label: t('backoffice.resources.faqs'),
         },
         name: 'faqs',
@@ -22,7 +22,7 @@ export const contentMenu: ResourceProps[] = [
         edit: '/sms-templates/edit/:id',
         list: '/sms-templates',
         meta: {
-            icon: <Phone01 size={ICON_SIZE} />,
+            icon: <Phone size={ICON_SIZE} />,
             label: t('backoffice.resources.smsTemplates'),
         },
         name: 'smsTemplates',
@@ -33,7 +33,7 @@ export const contentMenu: ResourceProps[] = [
         edit: '/feedback-templates/edit/:id',
         list: '/feedback-templates',
         meta: {
-            icon: <MessageTextSquare01 size={ICON_SIZE} />,
+            icon: <MessageSquareText size={ICON_SIZE} />,
             label: t('backoffice.resources.feedbackTemplates'),
         },
         name: 'feedbackTemplates',

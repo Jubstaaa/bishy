@@ -1,12 +1,12 @@
 import type { ResourceProps } from '@refinedev/core'
 
 import {
-    Bank,
-    BankNote01,
-    Building02,
-    CreditCard01,
-    ShoppingBag02,
-} from '@untitledui/icons'
+    Banknote,
+    Building,
+    CreditCard,
+    Landmark,
+    ShoppingBasket,
+} from 'lucide-react'
 
 import { t } from '@/copy'
 import { ICON_SIZE } from '@/menu-groups/iconSize'
@@ -17,7 +17,7 @@ export const masterMenu: ResourceProps[] = [
         edit: '/banks/edit/:id',
         list: '/banks',
         meta: {
-            icon: <Bank size={ICON_SIZE} />,
+            icon: <Landmark size={ICON_SIZE} />,
             label: t('backoffice.resources.banks'),
         },
         name: 'banks',
@@ -28,7 +28,7 @@ export const masterMenu: ResourceProps[] = [
         edit: '/bank-bins/edit/:id',
         list: '/bank-bins',
         meta: {
-            icon: <CreditCard01 size={ICON_SIZE} />,
+            icon: <CreditCard size={ICON_SIZE} />,
             label: t('backoffice.resources.bankBins'),
         },
         name: 'bankBins',
@@ -39,7 +39,7 @@ export const masterMenu: ResourceProps[] = [
         edit: '/contracted-bank-accounts/edit/:id',
         list: '/contracted-bank-accounts',
         meta: {
-            icon: <BankNote01 size={ICON_SIZE} />,
+            icon: <Banknote size={ICON_SIZE} />,
             label: t('backoffice.resources.contractedBankAccounts'),
         },
         name: 'contractedBankAccounts',
@@ -50,7 +50,7 @@ export const masterMenu: ResourceProps[] = [
         edit: '/brands/edit/:id',
         list: '/brands',
         meta: {
-            icon: <ShoppingBag02 size={ICON_SIZE} />,
+            icon: <ShoppingBasket size={ICON_SIZE} />,
             label: t('backoffice.resources.brands'),
         },
         name: 'brands',
@@ -61,7 +61,7 @@ export const masterMenu: ResourceProps[] = [
         edit: '/corporates/edit/:id',
         list: '/corporates',
         meta: {
-            icon: <Building02 size={ICON_SIZE} />,
+            icon: <Building size={ICON_SIZE} />,
             label: t('backoffice.resources.corporates'),
         },
         name: 'corporates',

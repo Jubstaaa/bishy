@@ -37,7 +37,7 @@ export function MarketPage() {
                 title={t('customer.market.title')}
             />
             {pointAccount ? (
-                <p className="font-semibold text-ui-primary tabular-nums">
+                <p className="font-semibold text-foreground tabular-nums">
                     {t('customer.market.points', {
                         points: formatNumber(pointAccount.balance),
                     })}
@@ -92,13 +92,15 @@ function ProductCard({
                 ) : null}
                 <h2 className="text-lg font-semibold">
                     <Link
-                        className="rounded text-ui-primary outline-focus-ring after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2"
+                        className="rounded text-foreground outline-ring after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2"
                         to={`/market/${product.id}`}>
                         {product.name}
                     </Link>
                 </h2>
-                <p className="text-sm text-tertiary">{product.description}</p>
-                <p className="mt-auto font-semibold text-brand-secondary tabular-nums">
+                <p className="text-sm text-muted-foreground">
+                    {product.description}
+                </p>
+                <p className="mt-auto font-semibold text-primary tabular-nums">
                     {formatNumber(product.amount)}
                 </p>
             </CardContent>

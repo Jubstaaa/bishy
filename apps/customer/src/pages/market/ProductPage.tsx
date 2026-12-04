@@ -85,7 +85,7 @@ export function ProductPage() {
                     max={amount}
                     value={Math.min(balance, amount)}
                 />
-                <p className="text-sm text-tertiary tabular-nums">
+                <p className="text-sm text-muted-foreground tabular-nums">
                     {t('customer.market.progress', {
                         points: formatNumber(balance),
                         price: formatNumber(amount),
@@ -122,7 +122,7 @@ function PurchaseSection({
         <>
             {isSuccess ? (
                 <div className="flex flex-col gap-3" role="status">
-                    <p className="text-lg font-semibold text-ui-primary">
+                    <p className="text-lg font-semibold text-foreground">
                         {t('customer.market.success.title')}
                     </p>
                     <div className="flex gap-2">
@@ -154,7 +154,7 @@ function PurchaseSection({
                 </ConfirmDialog>
             )}
             {balance < amount && !isSuccess ? (
-                <p className="text-sm text-tertiary">
+                <p className="text-sm text-muted-foreground">
                     {t('customer.market.notEnoughPoints')}
                 </p>
             ) : null}

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 import { Button } from '@bishy/ui/components/button'
-import { AlertTriangle, RefreshCw01 } from '@untitledui/icons'
+import { RefreshCw, TriangleAlert } from 'lucide-react'
 import { ErrorBoundary } from 'react-error-boundary'
 
 import { EmptyState } from '../components/EmptyState'
@@ -24,12 +24,12 @@ function CrashPage() {
                         }}
                         type="button"
                         variant="outline">
-                        <RefreshCw01 data-icon="inline-start" />
+                        <RefreshCw data-icon="inline-start" />
                         {t('errors.reload')}
                     </Button>
                 }
                 description={t('errors.crash')}
-                icon={AlertTriangle}
+                icon={TriangleAlert}
                 title={t('errors.crashTitle')}
             />
         </div>

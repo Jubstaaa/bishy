@@ -23,7 +23,7 @@ export function FormActions({
 }) {
     const label = t(isPending ? 'dashboard.form.saving' : 'dashboard.form.save')
     return (
-        <div className="flex gap-3 pt-2 max-sm:sticky max-sm:bottom-0 max-sm:-mx-5 max-sm:-mb-5 max-sm:border-t max-sm:border-ui-secondary max-sm:bg-ui-primary max-sm:px-5 max-sm:py-3">
+        <div className="flex gap-3 pt-2 max-sm:sticky max-sm:bottom-0 max-sm:-mx-5 max-sm:-mb-5 max-sm:border-t max-sm:border-border max-sm:bg-card max-sm:px-5 max-sm:py-3">
             {confirmation ? (
                 <ConfirmDialog {...confirmation} onConfirm={onConfirmedSubmit}>
                     <PendingButton isPending={isPending} type="button">

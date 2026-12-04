@@ -68,7 +68,7 @@ export function CardCreatePage() {
                         </legend>
                         {types.data.items.map(type => (
                             <label
-                                className="grid cursor-pointer grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-xl p-4 ring-1 ring-ui-secondary has-checked:ring-2 has-checked:ring-brand has-focus-visible:ring-2 has-focus-visible:outline-2 focus-visible:outline-focus-ring"
+                                className="grid cursor-pointer grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-xl p-4 ring-1 ring-border has-checked:ring-2 has-checked:ring-brand has-focus-visible:ring-2 has-focus-visible:outline-2 focus-visible:outline-ring"
                                 htmlFor={`card-type-${type.id}`}
                                 key={type.id}>
                                 <input
@@ -83,7 +83,7 @@ export function CardCreatePage() {
                                     value={type.id}
                                 />
                                 <span className="font-medium">{type.name}</span>
-                                <span className="text-sm text-tertiary">
+                                <span className="text-sm text-muted-foreground">
                                     {type.description}
                                 </span>
                             </label>

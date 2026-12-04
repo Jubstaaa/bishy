@@ -4,7 +4,7 @@ import { customerStoryUpdateStoryAsViewedMutation } from '@bishy/api'
 import { IconButton, ModalDialog } from '@bishy/dashboard'
 import { imageUrlOf, LinkButton } from '@bishy/dashboard'
 import { useMutation } from '@tanstack/react-query'
-import { ChevronLeft, ChevronRight } from '@untitledui/icons'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useEffect, useEffectEvent, useState } from 'react'
 
 import { t } from '@/copy'
@@ -107,12 +107,12 @@ function StoryBody({ onEnded, story }: { onEnded: () => void; story: Story }) {
             ) : image ? (
                 <img
                     alt={story.description ?? ''}
-                    className="aspect-[9/16] w-full rounded-lg bg-ui-secondary object-cover"
+                    className="aspect-[9/16] w-full rounded-lg bg-muted object-cover"
                     src={image}
                 />
             ) : null}
             {story.description ? (
-                <p className="text-sm text-ui-primary">{story.description}</p>
+                <p className="text-sm text-foreground">{story.description}</p>
             ) : null}
             {story.type === WHEEL_STORY_TYPE ? (
                 <LinkButton to="/wheel" variant="default">
@@ -153,7 +153,7 @@ function StoryPanel({
             <div aria-hidden="true" className="flex gap-1">
                 {category.stories.map((item, index) => (
                     <span
-                        className={`h-1 flex-1 rounded-full ${index < itemIndex ? 'bg-brand-solid' : index === itemIndex ? 'bg-brand-solid/70' : 'bg-tertiary'}`}
+                        className={`h-1 flex-1 rounded-full ${index < itemIndex ? 'bg-primary' : index === itemIndex ? 'bg-primary/70' : 'bg-muted'}`}
                         key={item.id}
                     />
                 ))}

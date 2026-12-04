@@ -43,10 +43,10 @@ export function WheelAgreements() {
                     accept.mutate({})
                 })(event)
             }}>
-            <h2 className="text-lg font-semibold text-ui-primary">
+            <h2 className="text-lg font-semibold text-foreground">
                 {t('customer.wheel.agreements.title')}
             </h2>
-            <p className="text-tertiary">
+            <p className="text-muted-foreground">
                 {t('customer.wheel.agreements.description')}
             </p>
             <AgreementCheckboxes

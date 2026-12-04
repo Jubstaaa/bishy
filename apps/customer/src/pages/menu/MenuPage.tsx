@@ -1,5 +1,5 @@
 import { PageHeader } from '@bishy/dashboard'
-import { ChevronRight } from '@untitledui/icons'
+import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { t } from '@/copy'
@@ -19,26 +19,26 @@ export function MenuPage() {
                 {entries.map(({ description, icon: Icon, id, label, to }) => (
                     <li key={id}>
                         <Link
-                            className="flex items-center gap-4 rounded-2xl bg-ui-primary p-4 ring-1 ring-ui-secondary outline-none transition-colors hover:bg-primary_hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                            className="flex items-center gap-4 rounded-2xl bg-card p-4 ring-1 ring-border outline-none transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                             to={to}>
                             <span
                                 aria-hidden="true"
-                                className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-solid/10 text-fg-brand-primary">
+                                className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/10 text-brand">
                                 <Icon className="size-5" />
                             </span>
                             <span className="flex flex-1 flex-col gap-0.5">
-                                <span className="font-medium text-ui-primary">
+                                <span className="font-medium text-foreground">
                                     {label}
                                 </span>
                                 {description ? (
-                                    <span className="text-sm text-tertiary">
+                                    <span className="text-sm text-muted-foreground">
                                         {description}
                                     </span>
                                 ) : null}
                             </span>
                             <ChevronRight
                                 aria-hidden="true"
-                                className="size-5 text-fg-quaternary"
+                                className="size-5 text-muted-foreground"
                             />
                         </Link>
                     </li>

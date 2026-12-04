@@ -4,7 +4,7 @@ import { notify } from '@bishy/dashboard'
 import { Button } from '@bishy/ui/components/button'
 import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
-import { Copy01 } from '@untitledui/icons'
+import { Copy } from 'lucide-react'
 
 import { t } from '@/copy'
 import { PageTitle } from '@/shell/PageTitle'
@@ -17,7 +17,9 @@ export function TransferDepositPage() {
         <div className="flex max-w-3xl flex-col gap-6">
             <PageTitle title={t('customer.deposit.transferTitle')} />
             <PageHeader title={t('customer.deposit.transferTitle')} />
-            <p className="text-tertiary">{t('customer.deposit.description')}</p>
+            <p className="text-muted-foreground">
+                {t('customer.deposit.description')}
+            </p>
             {isError ? (
                 <StateMessage
                     isError
@@ -60,7 +62,7 @@ export function TransferDepositPage() {
                             }}
                             type="button"
                             variant="outline">
-                            <Copy01 data-icon="inline-start" />
+                            <Copy data-icon="inline-start" />
                             {t('customer.deposit.copy', {
                                 bank: bank.bankName,
                             })}

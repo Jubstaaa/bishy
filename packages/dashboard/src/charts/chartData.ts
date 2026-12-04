@@ -1,4 +1,4 @@
-import { chartSeriesColor, type ChartSeriesColor } from '@bishy/ui/kit'
+import type { ChartConfig } from '@bishy/ui/components/chart'
 
 export interface ChartDatum {
     key: string
@@ -13,13 +13,16 @@ export interface ChartSource {
     onRetry: () => void
 }
 
-const SERIES: ChartSeriesColor[] = [
-    'brand',
-    'green',
-    'orange',
-    'purple',
-    'pink',
-]
+const SERIES_COUNT = 5
+
+export function chartConfig(data: ChartDatum[]): ChartConfig {
+    return Object.fromEntries(
+        data.map(({ key, label }, index) => [
+            key,
+            { color: seriesColor(index), label },
+        ])
+    )
+}
 
 export function hasValues(data: ChartDatum[]): boolean {
     return data.some(({ value }) => value > 0)
@@ -30,5 +33,5 @@ export function withFill(data: ChartDatum[]) {
 }
 
 function seriesColor(index: number): string {
-    return chartSeriesColor[SERIES[index % SERIES.length] ?? 'brand']
+    return `var(--chart-${String((index % SERIES_COUNT) + 1)})`
 }

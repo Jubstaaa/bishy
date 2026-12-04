@@ -5,7 +5,6 @@ import { describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 
 import { Button } from './Button'
-import { ButtonUtility } from './ButtonUtility'
 
 describe('Button', () => {
     it('renders a button that does not submit by default', () => {
@@ -50,15 +49,5 @@ describe('Button', () => {
         )
 
         expect((await axe(container)).violations).toEqual([])
-    })
-})
-
-describe('ButtonUtility', () => {
-    it('labels the icon button with its tooltip text', () => {
-        render(<ButtonUtility icon={Mail01} tooltip="E-posta gönder" />)
-
-        expect(
-            screen.getByRole('button', { name: 'E-posta gönder' })
-        ).toBeTruthy()
     })
 })

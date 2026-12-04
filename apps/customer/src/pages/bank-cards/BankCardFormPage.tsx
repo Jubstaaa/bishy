@@ -16,7 +16,7 @@ import { Button } from '@bishy/ui/components/button'
 import { Skeleton } from '@bishy/ui/components/skeleton'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft } from '@untitledui/icons'
+import { ArrowLeft } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate, useParams } from 'react-router'
@@ -60,7 +60,7 @@ export function BankCardFormPage() {
         <div className="flex max-w-xl flex-col gap-6">
             <PageTitle title={title} />
             <Link
-                className="flex w-fit items-center gap-2 rounded text-sm font-medium text-brand-secondary outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                className="flex w-fit items-center gap-2 rounded text-sm font-medium text-primary outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 to="/bank-cards">
                 <ArrowLeft aria-hidden="true" size={16} />
                 {t('customer.bankCards.title')}
@@ -188,7 +188,7 @@ function EditBankCardForm({
                     await finish(t('customer.bankCards.saved'))
                 })(event).catch(() => undefined)
             }}>
-            <p className="text-sm text-tertiary tabular-nums">
+            <p className="text-sm text-muted-foreground tabular-nums">
                 {t('customer.cardFields.number')}: {maskedNumber(card.lastFour)}
             </p>
             <TextFormField

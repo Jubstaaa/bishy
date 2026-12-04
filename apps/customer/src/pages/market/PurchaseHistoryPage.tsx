@@ -45,21 +45,21 @@ export function PurchaseHistoryPage() {
                     onRetry={() => undefined}
                 />
             ) : (
-                <ul className="flex flex-col divide-y rounded-2xl ring-1 bg-ui-primary ring-ui-secondary">
+                <ul className="flex flex-col divide-y rounded-2xl ring-1 bg-card ring-border">
                     {data.items.map(item => (
                         <li
                             className="flex items-center gap-3 p-3"
                             key={item.id}>
                             <PurchaseImage image={item.lightImageUrl} />
                             <div className="flex-1">
-                                <p className="font-medium text-ui-primary">
+                                <p className="font-medium text-foreground">
                                     {item.name}
                                 </p>
-                                <p className="text-sm text-tertiary">
+                                <p className="text-sm text-muted-foreground">
                                     {formatDateTime(item.purchaseDate)}
                                 </p>
                             </div>
-                            <p className="font-semibold text-ui-primary tabular-nums">
+                            <p className="font-semibold text-foreground tabular-nums">
                                 {formatNumber(item.purchaseAmount)}
                             </p>
                         </li>

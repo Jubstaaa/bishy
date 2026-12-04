@@ -67,7 +67,7 @@ function SpinControl({
 }) {
     if (remainingMs > 0)
         return (
-            <p className="font-medium text-ui-primary tabular-nums">
+            <p className="font-medium text-foreground tabular-nums">
                 {t('customer.wheel.countdown', {
                     time: formatRemaining(remainingMs),
                 })}
@@ -151,12 +151,12 @@ function SpinSection({ spinDate }: { spinDate: null | string | undefined }) {
             />
             <p
                 aria-live="polite"
-                className="text-xl font-semibold text-ui-primary"
+                className="text-xl font-semibold text-foreground"
                 role="status">
                 {spinning ? '' : earned}
             </p>
             {pointAccount ? (
-                <p className="text-tertiary">
+                <p className="text-muted-foreground">
                     {t('customer.wheel.totalPoint', {
                         points: formatNumber(pointAccount.balance),
                     })}

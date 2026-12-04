@@ -1,5 +1,5 @@
 import { LinkButton, PageHeader } from '@bishy/dashboard'
-import { AlertCircle, CheckCircle } from '@untitledui/icons'
+import { CircleAlert, CircleCheck } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 
 import { t } from '@/copy'
@@ -23,21 +23,21 @@ export function DepositResultPage() {
 }
 
 function Outcome({ outcome }: { outcome: 'fail' | 'ok' }) {
-    const Icon = outcome === 'ok' ? CheckCircle : AlertCircle
+    const Icon = outcome === 'ok' ? CircleCheck : CircleAlert
     return (
         <div className="flex flex-col items-center gap-3 py-6 text-center">
             <Icon
                 aria-hidden="true"
                 className={
                     outcome === 'ok'
-                        ? 'size-12 text-success-primary'
-                        : 'size-12 text-error-primary'
+                        ? 'size-12 text-emerald-600'
+                        : 'size-12 text-destructive'
                 }
             />
-            <p className="text-lg font-semibold text-ui-primary" role="status">
+            <p className="text-lg font-semibold text-foreground" role="status">
                 {t(`customer.deposit.result.${outcome}.title`)}
             </p>
-            <p className="text-tertiary">
+            <p className="text-muted-foreground">
                 {t(`customer.deposit.result.${outcome}.description`)}
             </p>
             <div className="mt-2 flex gap-3">

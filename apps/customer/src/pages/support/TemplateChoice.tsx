@@ -11,7 +11,7 @@ export function TemplateChoice({
 }) {
     const inputId = `template-${template.id}`
     return (
-        <div className="flex items-start gap-3 rounded-2xl bg-ui-primary p-4 ring-1 ring-ui-secondary has-[:checked]:ring-2 has-[:checked]:ring-brand">
+        <div className="flex items-start gap-3 rounded-2xl bg-card p-4 ring-1 ring-border has-[:checked]:ring-2 has-[:checked]:ring-brand">
             <input
                 checked={checked}
                 className="mt-1"
@@ -22,7 +22,7 @@ export function TemplateChoice({
             />
             <label className="cursor-pointer" htmlFor={inputId}>
                 <span className="block font-medium">{template.title}</span>
-                <span className="block text-sm text-tertiary">
+                <span className="block text-sm text-muted-foreground">
                     {template.message}
                 </span>
             </label>

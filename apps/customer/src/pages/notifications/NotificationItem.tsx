@@ -2,7 +2,7 @@ import type { CommonGetNotificationsViewModel } from '@bishy/api'
 
 import { formatDateTime, IconButton } from '@bishy/dashboard'
 import { Button } from '@bishy/ui/components/button'
-import { Trash01 } from '@untitledui/icons'
+import { Trash2 } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { t } from '@/copy'
@@ -19,18 +19,18 @@ export function NotificationItem({
 }) {
     const target = notificationTarget(item)
     return (
-        <li className="flex items-start gap-3 rounded-2xl bg-ui-primary p-4 ring-1 ring-ui-secondary">
+        <li className="flex items-start gap-3 rounded-2xl bg-card p-4 ring-1 ring-border">
             <div className="min-w-0 flex-1">
                 <p className="font-medium">
                     {item.title}
                     {item.isRead ? null : (
-                        <span className="ml-2 rounded-full bg-brand-solid px-2 py-0.5 text-xs text-white">
+                        <span className="ml-2 rounded-full bg-primary px-2 py-0.5 text-xs text-white">
                             {t('customer.notifications.unread')}
                         </span>
                     )}
                 </p>
-                <p className="text-sm text-tertiary">{item.content}</p>
-                <p className="mt-1 text-xs text-tertiary">
+                <p className="text-sm text-muted-foreground">{item.content}</p>
+                <p className="mt-1 text-xs text-muted-foreground">
                     {formatDateTime(item.date)}
                 </p>
             </div>
@@ -49,7 +49,7 @@ export function NotificationItem({
                 </Button>
             )}
             <IconButton
-                icon={Trash01}
+                icon={Trash2}
                 label={t('customer.notifications.delete')}
                 onClick={onRemove}
             />

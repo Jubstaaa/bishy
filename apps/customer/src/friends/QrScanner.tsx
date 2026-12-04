@@ -1,6 +1,6 @@
 import type { IScannerError } from '@yudiel/react-qr-scanner'
 
-import { FileUploadDropZone } from '@bishy/ui/kit'
+import { FileDropZone } from '@bishy/dashboard'
 import { Scanner } from '@yudiel/react-qr-scanner'
 import { BarcodeDetector, prepareZXingModule } from 'barcode-detector/ponyfill'
 import { useState } from 'react'
@@ -58,15 +58,14 @@ export function QrScanner({
                     sound={false}
                 />
             )}
-            <FileUploadDropZone
+            <FileDropZone
                 accept="image/*"
-                allowsMultiple={false}
                 browseLabel={t('dashboard.kit.uploadBrowse')}
                 dropLabel={t('dashboard.kit.uploadDrop')}
                 hint={t('customer.qr.image.hint')}
                 inputLabel={t('customer.qr.image.label')}
-                onDropFiles={([file]) => {
-                    if (file) void readImage(file)
+                onFile={file => {
+                    void readImage(file)
                 }}
             />
             {imageProblem ? (

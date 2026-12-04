@@ -83,7 +83,7 @@ export function CardOptions({ card }: { card: OptionsCard }) {
                     }}
                 />
                 {failure ? (
-                    <p className="text-sm text-error-primary" role="alert">
+                    <p className="text-sm text-destructive" role="alert">
                         {apiErrorMessage(failure.error)}
                     </p>
                 ) : null}

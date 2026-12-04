@@ -41,21 +41,21 @@ export function WheelHistory() {
                     onRetry={() => undefined}
                 />
             ) : (
-                <ul className="flex flex-col divide-y rounded-2xl ring-1 bg-ui-primary ring-ui-secondary">
+                <ul className="flex flex-col divide-y rounded-2xl ring-1 bg-card ring-border">
                     {data.items.map(item => (
                         <li
                             className="flex items-baseline justify-between gap-3 p-3"
                             key={item.id}>
                             <div>
-                                <p className="font-medium text-ui-primary">
+                                <p className="font-medium text-foreground">
                                     {t(TYPE_LABEL[item.type])}
                                 </p>
-                                <p className="text-sm text-tertiary">
+                                <p className="text-sm text-muted-foreground">
                                     {formatDateTime(item.date)}
                                 </p>
                             </div>
                             {item.amount > 0 ? (
-                                <p className="font-semibold text-success-primary tabular-nums">
+                                <p className="font-semibold text-emerald-600 tabular-nums">
                                     +{formatNumber(item.amount)}
                                 </p>
                             ) : null}

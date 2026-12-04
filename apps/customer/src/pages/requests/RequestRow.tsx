@@ -14,17 +14,17 @@ export function RequestRow({
     >
 }) {
     return (
-        <div className="flex flex-col gap-3 rounded-2xl bg-ui-primary p-4 shadow-xs ring-1 ring-ui-secondary sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-3 rounded-2xl bg-card p-4 shadow-xs ring-1 ring-border sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1">
-                <p className="truncate font-medium text-ui-primary">
+                <p className="truncate font-medium text-foreground">
                     {name} {surname}
                 </p>
-                <p className="truncate text-sm text-tertiary">
+                <p className="truncate text-sm text-muted-foreground">
                     {formatDateTime(date)}
                     {description ? ` · ${description}` : ''}
                 </p>
             </div>
-            <p className="font-semibold text-ui-primary tabular-nums">
+            <p className="font-semibold text-foreground tabular-nums">
                 {formatAmount(amount, currency)}
             </p>
             <div className="flex gap-2">{actions}</div>

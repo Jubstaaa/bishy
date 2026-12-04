@@ -5,15 +5,15 @@ import { labelPosition, segmentPath } from '@/pages/wheel/wheelGeometry'
 import { WHEEL_TYPE, wheelItemLabel } from '@/pages/wheel/wheelItemLabel'
 
 const SEGMENT_FILL = {
-    [WHEEL_TYPE.pass]: 'fill-utility-neutral-200',
-    [WHEEL_TYPE.reward]: 'fill-brand-700',
-    [WHEEL_TYPE.tryAgain]: 'fill-utility-brand-100',
+    [WHEEL_TYPE.pass]: 'fill-neutral-200',
+    [WHEEL_TYPE.reward]: 'fill-primary',
+    [WHEEL_TYPE.tryAgain]: 'fill-primary/15',
 } as const
 
 const SEGMENT_TEXT = {
-    [WHEEL_TYPE.pass]: 'fill-utility-neutral-700',
+    [WHEEL_TYPE.pass]: 'fill-neutral-700',
     [WHEEL_TYPE.reward]: 'fill-white',
-    [WHEEL_TYPE.tryAgain]: 'fill-utility-brand-700',
+    [WHEEL_TYPE.tryAgain]: 'fill-primary',
 } as const
 
 export function FortuneWheel({
@@ -35,7 +35,7 @@ export function FortuneWheel({
             />
             <svg
                 aria-label={t('customer.wheel.title')}
-                className="size-full rounded-full ring-4 ring-ui-secondary"
+                className="size-full rounded-full ring-4 ring-border"
                 onTransitionEnd={onSettled}
                 role="img"
                 style={{

@@ -41,7 +41,7 @@ export function StoriesRow() {
                                 }}
                                 type="button">
                                 <span
-                                    className={`flex size-16 items-center justify-center overflow-hidden rounded-full bg-muted ring-2 ring-offset-2 ring-offset-background ${unviewed ? 'ring-ui-primary' : 'ring-border'}`}>
+                                    className={`flex size-16 items-center justify-center overflow-hidden rounded-full bg-muted ring-2 ring-offset-2 ring-offset-background ${unviewed ? 'ring-border' : 'ring-border'}`}>
                                     {image ? (
                                         <img
                                             alt=""

@@ -20,7 +20,7 @@
         "@refinedev/core": "^5.0.12",
         "@tanstack/react-query": "^5.108.4",
         "@tanstack/react-table": "^8.21.3",
-        "@untitledui/icons": "^0.0.23",
+        "lucide-react": "^1.87.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "react-hook-form": "^7.92.0",

@@ -1,6 +1,6 @@
 import type { ResourceProps } from '@refinedev/core'
 
-import { Coins01, Image01, PieChart01, Target01 } from '@untitledui/icons'
+import { ChartPie, Coins, ImageIcon, Target } from 'lucide-react'
 
 import { t } from '@/copy'
 import { ICON_SIZE } from '@/menu-groups/iconSize'
@@ -11,7 +11,7 @@ export const appContentMenu: ResourceProps[] = [
         edit: '/splashes/edit/:id',
         list: '/splashes',
         meta: {
-            icon: <Image01 size={ICON_SIZE} />,
+            icon: <ImageIcon size={ICON_SIZE} />,
             label: t('backoffice.splashes.title'),
         },
         name: 'splashes',
@@ -22,7 +22,7 @@ export const appContentMenu: ResourceProps[] = [
         edit: '/fortune-wheels/edit/:id',
         list: '/fortune-wheels',
         meta: {
-            icon: <Target01 size={ICON_SIZE} />,
+            icon: <Target size={ICON_SIZE} />,
             label: t('backoffice.fortuneWheels.title'),
         },
         name: 'fortuneWheels',
@@ -31,7 +31,7 @@ export const appContentMenu: ResourceProps[] = [
     {
         list: '/user-fortune-wheels',
         meta: {
-            icon: <PieChart01 size={ICON_SIZE} />,
+            icon: <ChartPie size={ICON_SIZE} />,
             label: t('backoffice.userFortuneWheels.title'),
         },
         name: 'userFortuneWheels',
@@ -41,7 +41,7 @@ export const appContentMenu: ResourceProps[] = [
         edit: '/currencies/edit/:id',
         list: '/currencies',
         meta: {
-            icon: <Coins01 size={ICON_SIZE} />,
+            icon: <Coins size={ICON_SIZE} />,
             label: t('backoffice.currencies.title'),
         },
         name: 'currencies',

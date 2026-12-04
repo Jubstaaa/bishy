@@ -14,8 +14,10 @@ export function DescriptionList({ items }: { items: DescriptionItem[] }) {
                 <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
                     {items.map(({ label, value }) => (
                         <div className="flex flex-col gap-1" key={label}>
-                            <dt className="text-sm text-tertiary">{label}</dt>
-                            <dd className="font-medium break-words text-ui-primary">
+                            <dt className="text-sm text-muted-foreground">
+                                {label}
+                            </dt>
+                            <dd className="font-medium break-words text-foreground">
                                 {value}
                             </dd>
                         </div>

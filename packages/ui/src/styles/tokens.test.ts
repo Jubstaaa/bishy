@@ -15,6 +15,8 @@ describe('shadcn theme', () => {
     })
 
     it('sets Maven Pro first in the sans stack', () => {
-        expect(css).toMatch(/--font-sans:\s*var\(--font-maven-pro\)/)
+        expect(css).toMatch(
+            /--font-sans:\s*var\(--font-maven-pro, 'Maven Pro Variable'\)/
+        )
     })
 })

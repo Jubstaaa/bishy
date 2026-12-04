@@ -2,10 +2,9 @@ import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
 
-import { Alert } from '../alert/Alert'
 import { Card } from './Card'
 
-describe('Card and Alert', () => {
+describe('Card', () => {
     it('renders the card title, description, actions and content', () => {
         render(
             <Card
@@ -20,26 +19,8 @@ describe('Card and Alert', () => {
         expect(screen.getByText('İçerik')).toBeTruthy()
     })
 
-    it('announces errors as alerts and the rest as status', () => {
-        render(
-            <>
-                <Alert title="Hata" tone="error">
-                    Kaydedilemedi
-                </Alert>
-                <Alert tone="success">Kaydedildi</Alert>
-            </>
-        )
-
-        expect(screen.getByRole('alert').textContent).toContain('Kaydedilemedi')
-        expect(screen.getByRole('status').textContent).toContain('Kaydedildi')
-    })
-
     it('has no axe violations', async () => {
-        const { container } = render(
-            <Card title="Profil">
-                <Alert tone="warning">Dikkat</Alert>
-            </Card>
-        )
+        const { container } = render(<Card title="Profil">İçerik</Card>)
 
         expect((await axe(container)).violations).toEqual([])
     })

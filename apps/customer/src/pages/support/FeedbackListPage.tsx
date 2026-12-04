@@ -49,13 +49,13 @@ export function FeedbackListPage() {
                     {data.items.map(item => (
                         <li key={item.id}>
                             <Link
-                                className="flex items-start justify-between gap-3 rounded-2xl bg-ui-primary p-4 outline-none ring-1 ring-ui-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                                className="flex items-start justify-between gap-3 rounded-2xl bg-card p-4 outline-none ring-1 ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                                 to={`/support/feedback/${item.id}`}>
                                 <span className="min-w-0">
                                     <span className="block font-medium">
                                         {item.title}
                                     </span>
-                                    <span className="block text-xs text-tertiary">
+                                    <span className="block text-xs text-muted-foreground">
                                         {formatDateTime(item.date)}
                                     </span>
                                 </span>

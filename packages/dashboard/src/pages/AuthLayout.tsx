@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { LegalFooter, Wordmark } from '@bishy/ui/brand'
 import {
     Card,
     CardContent,
@@ -7,7 +8,6 @@ import {
     CardHeader,
     CardTitle,
 } from '@bishy/ui/components/card'
-import { LegalFooter, Wordmark } from '@bishy/ui/kit'
 
 import { t } from '../copy'
 import { legalLinks } from '../kitLabels'

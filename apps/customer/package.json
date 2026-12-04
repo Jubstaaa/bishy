@@ -21,7 +21,6 @@
         "@hookform/resolvers": "^7.0.9",
         "@tanstack/react-query": "^5.108.4",
         "@tanstack/react-table": "^8.21.3",
-        "@untitledui/icons": "^0.0.23",
         "@yudiel/react-qr-scanner": "^2.6.0",
         "barcode-detector": "^3.2.5",
         "driver.js": "^1.14.0",

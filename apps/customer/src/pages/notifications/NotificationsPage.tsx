@@ -132,7 +132,7 @@ function Pager({
                 variant="outline">
                 {t('customer.notifications.previous')}
             </Button>
-            <span className="text-sm text-tertiary">
+            <span className="text-sm text-muted-foreground">
                 {pageIndex} / {pageCount}
             </span>
             <Button

@@ -70,7 +70,7 @@ export function MetalAccountStep({
     }
     return (
         <div className="flex flex-col gap-3">
-            <h2 className="text-sm font-medium text-ui-primary">
+            <h2 className="text-sm font-medium text-foreground">
                 {t('customer.metals.choose')}
             </h2>
             <ul className="flex flex-col gap-3">
@@ -81,7 +81,7 @@ export function MetalAccountStep({
                             onClick={() => {
                                 start(account.id, account.title)
                             }}>
-                            <span className="font-medium text-ui-primary">
+                            <span className="font-medium text-foreground">
                                 {account.title}
                             </span>
                         </ChoiceButton>

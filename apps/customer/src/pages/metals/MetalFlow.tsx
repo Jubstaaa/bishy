@@ -43,7 +43,7 @@ export function MetalFlow({
             renderAmountExtra={() => (
                 <div className="flex flex-col gap-2">
                     {quote ? (
-                        <p className="text-sm text-tertiary">
+                        <p className="text-sm text-muted-foreground">
                             {t('customer.metals.rate')}:{' '}
                             {formatAmount(quote.fixedPrice, quote.currency)} ·{' '}
                             {t('customer.metals.rateFixed')}
@@ -126,17 +126,19 @@ function MetalSummary({
     return (
         <div className="flex flex-col gap-3">
             <dl className="grid grid-cols-2 gap-2 text-sm">
-                <dt className="text-tertiary">
+                <dt className="text-muted-foreground">
                     {t('customer.metals.metalAmount')}
                 </dt>
-                <dd className="text-ui-primary">
+                <dd className="text-foreground">
                     {formatAmount(
                         quote.preciousMetalAmount,
                         quote.preciousMetalCurrency
                     )}
                 </dd>
-                <dt className="text-tertiary">{t('customer.metals.rate')}</dt>
-                <dd className="text-ui-primary">
+                <dt className="text-muted-foreground">
+                    {t('customer.metals.rate')}
+                </dt>
+                <dd className="text-foreground">
                     {formatAmount(quote.fixedPrice, quote.currency)}
                 </dd>
                 {quote.point > 0 ? (

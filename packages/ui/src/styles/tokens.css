@@ -1,6 +1,8 @@
 @source '../components';
+@source '../brand';
 
 :root {
+    color-scheme: light;
     --radius: 0.625rem;
     --brand: oklch(0.641 0.197 253);
     --background: oklch(1 0 0);
@@ -38,7 +40,7 @@
 
 @theme inline {
     --font-sans:
-        var(--font-maven-pro), 'Maven Pro Variable', ui-sans-serif, system-ui,
+        var(--font-maven-pro, 'Maven Pro Variable'), ui-sans-serif, system-ui,
         sans-serif;
     --color-brand: var(--brand);
     --color-background: var(--background);

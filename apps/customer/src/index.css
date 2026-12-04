@@ -3,8 +3,8 @@
 @utility bg-hero {
     background-image: linear-gradient(
         135deg,
-        var(--color-brand-500),
-        var(--color-brand-800)
+        var(--color-brand),
+        color-mix(in oklch, var(--color-brand), black 40%)
     );
 }
 
@@ -17,8 +17,8 @@
 }
 
 .driver-popover.bishy-tour {
-    background: var(--color-bg-primary);
-    color: var(--color-text-primary);
+    background: var(--color-popover);
+    color: var(--color-popover-foreground);
     border-radius: var(--radius-xl);
     font-family: inherit;
 }
@@ -29,14 +29,14 @@
 
 .driver-popover.bishy-tour .driver-popover-description,
 .driver-popover.bishy-tour .driver-popover-progress-text {
-    color: var(--color-text-tertiary);
+    color: var(--color-muted-foreground);
 }
 
 .driver-popover.bishy-tour .driver-popover-arrow-side-bottom,
 .driver-popover.bishy-tour .driver-popover-arrow-side-top,
 .driver-popover.bishy-tour .driver-popover-arrow-side-left,
 .driver-popover.bishy-tour .driver-popover-arrow-side-right {
-    border-color: var(--color-bg-primary);
+    border-color: var(--color-popover);
 }
 
 .driver-popover.bishy-tour button {
@@ -45,18 +45,18 @@
 }
 
 .driver-popover.bishy-tour .driver-popover-next-btn {
-    background: var(--color-bg-brand-solid);
-    border-color: var(--color-bg-brand-solid);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
     color: white;
 }
 
 .driver-popover.bishy-tour .driver-popover-prev-btn {
-    background: var(--color-bg-primary);
-    border-color: var(--color-border-primary);
-    color: var(--color-text-primary);
+    background: var(--color-popover);
+    border-color: var(--color-border);
+    color: var(--color-popover-foreground);
 }
 
 .driver-popover.bishy-tour button:focus-visible {
-    outline: 2px solid var(--color-focus-ring);
+    outline: 2px solid var(--color-ring);
     outline-offset: 2px;
 }

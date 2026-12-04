@@ -54,9 +54,9 @@ export function LocalizationFields<T extends FieldValues>({
                 const removable = !language?.required && !row.id
                 return (
                     <fieldset
-                        className="flex flex-col gap-4 rounded-xl p-4 ring-1 ring-ui-secondary"
+                        className="flex flex-col gap-4 rounded-xl p-4 ring-1 ring-border"
                         key={row.fieldKey}>
-                        <legend className="px-1 text-sm font-semibold text-ui-primary">
+                        <legend className="px-1 text-sm font-semibold text-foreground">
                             {language?.label}
                         </legend>
                         {['id', 'status'].map(carried => (
