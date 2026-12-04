@@ -127,6 +127,10 @@ export const dashboard = {
         description: 'Aradığın sayfa bulunamadı.',
         title: 'Sayfa bulunamadı',
     },
+    newVersion: {
+        message: 'Yeni sürüm hazır',
+        reload: 'Yenile',
+    },
     notifications: {
         all: 'Tüm bildirimler',
         bell: 'Bildirimler, {count} okunmamış',
