@@ -3,19 +3,19 @@ import type { RouteObject } from 'react-router'
 import { lazyPage } from '@bishy/dashboard'
 
 const BankAccountFormPage = lazyPage(
-    () => import('@/pages/bankAccounts/BankAccountFormPage'),
+    () => import('@/pages/bank-accounts/BankAccountFormPage'),
     'BankAccountFormPage'
 )
 const BankAccountsPage = lazyPage(
-    () => import('@/pages/bankAccounts/BankAccountsPage'),
+    () => import('@/pages/bank-accounts/BankAccountsPage'),
     'BankAccountsPage'
 )
 const BankCardFormPage = lazyPage(
-    () => import('@/pages/bankCards/BankCardFormPage'),
+    () => import('@/pages/bank-cards/BankCardFormPage'),
     'BankCardFormPage'
 )
 const BankCardsPage = lazyPage(
-    () => import('@/pages/bankCards/BankCardsPage'),
+    () => import('@/pages/bank-cards/BankCardsPage'),
     'BankCardsPage'
 )
 const CardActivationPage = lazyPage(

@@ -6,6 +6,5 @@ export function dashboardEslintConfig(
 ): ReturnType<typeof defineConfig> {
     return defineConfig([
         ...react({ tsconfigRootDir }),
-        { rules: { 'check-file/folder-naming-convention': 'off' } },
     ])
 }
