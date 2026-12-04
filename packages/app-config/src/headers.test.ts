@@ -21,10 +21,13 @@ describe('security headers', () => {
     it('renders one block per source with indented header lines', () => {
         const text = renderHeaders(headerRules(API_ORIGIN))
         expect(text).toMatch(/^\/\*\n {2}Content-Security-Policy: /)
-        expect(text).toContain(
-            '\n\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n'
-        )
         expect(text.endsWith('\n')).toBe(true)
+    })
+
+    it('leaves chunks on ETag revalidation, so a removed chunk is never cached for a year', () => {
+        expect(renderHeaders(headerRules(API_ORIGIN))).not.toContain(
+            'immutable'
+        )
     })
 
     it('keeps every app out of search engines', () => {

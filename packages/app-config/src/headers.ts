@@ -66,15 +66,6 @@ export function headerRules(apiOrigin: string): HeaderRule[] {
             ],
             source: '/*',
         },
-        {
-            headers: [
-                {
-                    key: 'Cache-Control',
-                    value: 'public, max-age=31536000, immutable',
-                },
-            ],
-            source: '/assets/*',
-        },
     ]
 }
 
