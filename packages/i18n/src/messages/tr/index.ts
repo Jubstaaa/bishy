@@ -102,9 +102,6 @@ export const tr = {
         title: 'TÖDEB Hakem Heyeti',
     },
     home,
-    landing: {
-        faqs: 'SSS',
-    },
     merchant,
     meta: {
         cardDescription:

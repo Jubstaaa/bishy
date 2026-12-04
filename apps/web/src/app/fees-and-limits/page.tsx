@@ -3,6 +3,7 @@ import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 
+import { PageHeader } from '@/components/layout/PageHeader'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getEnv } from '@/env'
 import { FeesAndLimits } from '@/features/fees-and-limits/FeesAndLimits'
@@ -22,9 +23,11 @@ export default async function FeesAndLimitsPage(): Promise<ReactElement> {
     const env = getEnv()
     const data = await loadLimits(env.API_URL)
     return (
-        <section className="container relative mx-auto">
-            <h1 className="sr-only">{t('fees.title')}</h1>
-            <FeesAndLimits data={data} />
+        <section className="flex flex-col gap-12">
+            <PageHeader title={t('fees.title')} />
+            <div className="container mx-auto px-4 md:px-8">
+                <FeesAndLimits data={data} />
+            </div>
             <JsonLd
                 data={breadcrumbJsonLd(env, [
                     { name: t('nav.home'), path: '/' },

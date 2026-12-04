@@ -48,7 +48,7 @@ describe('cashback page', () => {
         await vi.waitFor(
             () => {
                 expect(
-                    container.querySelectorAll('h3 > button[slot="trigger"]')
+                    container.querySelectorAll('h3 > button[aria-expanded]')
                 ).toHaveLength(3)
             },
             { timeout: 10_000 }

@@ -1,21 +1,16 @@
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
-import { buttonClassName } from '@bishy/ui/kit'
 
-import { card } from '@/components/variants'
 import { SOCIAL_LINKS } from '@/site/navigation'
 
 const t = getTranslator()
 
 const MAP_URL = 'https://maps.app.goo.gl/7dei9fmyjD2nLHfN9'
-const LINK = 'text-lg text-center'
-const SOCIAL_BUTTON = buttonClassName({
-    className:
-        'size-8 min-w-8 rounded-full bg-black p-0 text-white hover:bg-black/80 md:size-8',
-    color: 'tertiary',
-    size: 'sm',
-})
+const ROW =
+    'group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-colors hover:border-white/25 hover:bg-white/[0.07]'
+const ICON =
+    'flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand text-white shadow-[0_0_30px_-8px] shadow-brand'
 const SOCIAL_ICONS: Record<string, string> = {
     Facebook: 'icon-[fa6-brands--facebook-f]',
     Instagram: 'icon-[fa6-brands--instagram]',
@@ -25,55 +20,73 @@ const SOCIAL_ICONS: Record<string, string> = {
 }
 
 export function ContactDetails(): ReactElement {
+    const contacts = [
+        {
+            className: 'text-lg font-semibold',
+            href: `tel:${t('contact.phoneNumber').replaceAll(' ', '')}`,
+            icon: 'icon-[lucide--phone]',
+            label: t('contact.phoneNumber'),
+        },
+        {
+            className: 'text-lg font-semibold',
+            href: `mailto:${t('contact.emailAddress')}`,
+            icon: 'icon-[lucide--mail]',
+            label: t('contact.emailAddress'),
+        },
+        {
+            className: 'text-sm text-white/80',
+            href: MAP_URL,
+            icon: 'icon-[lucide--map-pin]',
+            label: t('contact.address'),
+        },
+    ]
     return (
-        <aside aria-labelledby="reach" className={card('p-6 lg:p-11')}>
-            <div className="flex flex-col items-start justify-start gap-5 lg:gap-6">
-                <h2
-                    className="w-full pb-2 text-center text-3xl font-bold"
-                    id="reach">
-                    {t('contact.reach')}
-                </h2>
-                <address className="flex flex-col items-center gap-3 not-italic">
+        <aside
+            aria-labelledby="reach"
+            className="relative isolate flex flex-col gap-8 overflow-hidden rounded-[2rem] bg-[#030a17] p-6 text-white md:p-10">
+            <div
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 bg-[radial-gradient(40rem_30rem_at_100%_0%,--alpha(var(--color-brand)/35%),transparent)]"
+            />
+            <h2
+                className="text-3xl font-semibold tracking-tight lg:text-4xl"
+                id="reach">
+                {t('contact.reach')}
+            </h2>
+            <address className="flex flex-col gap-3 not-italic">
+                {contacts.map(contact => (
                     <a
-                        className={`${LINK} font-bold`}
-                        href={`tel:${t('contact.phoneNumber').replaceAll(' ', '')}`}
+                        className={ROW}
+                        href={contact.href}
+                        key={contact.href}
                         rel="noreferrer"
                         target="_blank">
-                        {t('contact.phoneNumber')}
+                        <span aria-hidden className={ICON}>
+                            <span className={`${contact.icon} size-5`} />
+                        </span>
+                        <span className={contact.className}>
+                            {contact.label}
+                        </span>
                     </a>
-                    <a
-                        className={`${LINK} font-bold`}
-                        href={`mailto:${t('contact.emailAddress')}`}
-                        rel="noreferrer"
-                        target="_blank">
-                        {t('contact.emailAddress')}
-                    </a>
-                    <a
-                        className={`${LINK} font-medium`}
-                        href={MAP_URL}
-                        rel="noreferrer"
-                        target="_blank">
-                        {t('contact.address')}
-                    </a>
-                </address>
-                <ul className="flex w-full items-center justify-center gap-1.5">
-                    {SOCIAL_LINKS.map(item => (
-                        <li key={item.name}>
-                            <a
-                                aria-label={item.name}
-                                className={SOCIAL_BUTTON}
-                                href={item.href}
-                                rel="noreferrer"
-                                target="_blank">
-                                <span
-                                    aria-hidden
-                                    className={`${SOCIAL_ICONS[item.name] ?? ''} size-4 text-white`}
-                                />
-                            </a>
-                        </li>
-                    ))}
-                </ul>
-            </div>
+                ))}
+            </address>
+            <ul className="mt-auto flex flex-wrap gap-2">
+                {SOCIAL_LINKS.map(item => (
+                    <li key={item.name}>
+                        <a
+                            aria-label={item.name}
+                            className="flex size-10 items-center justify-center rounded-full border border-white/15 bg-white/5 transition-colors hover:border-white/30 hover:bg-white/15"
+                            href={item.href}
+                            rel="noreferrer"
+                            target="_blank">
+                            <span
+                                aria-hidden
+                                className={`${SOCIAL_ICONS[item.name] ?? ''} size-4`}
+                            />
+                        </a>
+                    </li>
+                ))}
+            </ul>
         </aside>
     )
 }

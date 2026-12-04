@@ -45,12 +45,12 @@ export function SiteFooter(): ReactElement {
                         <nav
                             aria-label={t(column.heading)}
                             key={column.heading}>
-                            <h3 className={HEADING}>{t(column.heading)}</h3>
+                            <h2 className={HEADING}>{t(column.heading)}</h2>
                             <FooterLinks links={column.links} />
                         </nav>
                     ))}
                     <div className="col-span-2 flex flex-col gap-6 lg:col-span-1">
-                        <h3 className={HEADING}>{t('footer.getItFree')}</h3>
+                        <h2 className={HEADING}>{t('footer.getItFree')}</h2>
                         <StoreBadges
                             badgeClassName="h-10 w-auto object-contain"
                             className="grid grid-flow-col justify-start gap-3 lg:grid-flow-row"

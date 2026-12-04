@@ -28,9 +28,7 @@ function Notice(): null | ReactElement {
         return null
     }
     return (
-        <p
-            className="border-ui-secondary bg-ui-primary rounded-lg border px-4 py-3 text-sm"
-            role="note">
+        <p className="rounded-xl border bg-muted px-4 py-3 text-sm" role="note">
             {getTranslator()('contract.notice')}
         </p>
     )
