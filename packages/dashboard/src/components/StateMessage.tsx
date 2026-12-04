@@ -1,11 +1,11 @@
 import { Button } from '@bishy/ui/components/button'
-import { EmptyState } from '@bishy/ui/kit'
 import { AlertTriangle, Inbox01, RefreshCw01 } from '@untitledui/icons'
 
 import type { AppErrorKind } from '../errors/appError'
 
 import { t } from '../copy'
 import { classifyError } from '../errors/classifyError'
+import { EmptyState } from './EmptyState'
 
 export interface EmptyCopy {
     hint: string

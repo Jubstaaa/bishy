@@ -1,7 +1,11 @@
 import { customerAccountGetAccountDetailsOptions } from '@bishy/api'
-import { DescriptionList, PageHeader, StateMessage } from '@bishy/dashboard'
+import {
+    DescriptionList,
+    EmptyState,
+    PageHeader,
+    StateMessage,
+} from '@bishy/dashboard'
 import { Skeleton } from '@bishy/ui/components/skeleton'
-import { EmptyState } from '@bishy/ui/kit'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'

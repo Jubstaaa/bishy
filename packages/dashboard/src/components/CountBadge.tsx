@@ -1,4 +1,4 @@
-import { Badge } from '@bishy/ui/kit'
+import { Badge } from '@bishy/ui/components/badge'
 
 export function CountBadge({
     count,
@@ -9,10 +9,8 @@ export function CountBadge({
 }) {
     if (!count) return null
     return (
-        <span aria-label={label} className="ml-auto" role="img">
-            <Badge color="brand" size="sm" type="pill-color">
-                {count}
-            </Badge>
-        </span>
+        <Badge aria-label={label} className="ml-auto" role="img" variant="info">
+            {count}
+        </Badge>
     )
 }

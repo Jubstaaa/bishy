@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 
 import { Button } from '@bishy/ui/components/button'
-import { EmptyState } from '@bishy/ui/kit'
 import { AlertTriangle, RefreshCw01 } from '@untitledui/icons'
 import { ErrorBoundary } from 'react-error-boundary'
 
+import { EmptyState } from '../components/EmptyState'
 import { t } from '../copy'
 
 export function CrashBoundary({ children }: { children: ReactNode }) {

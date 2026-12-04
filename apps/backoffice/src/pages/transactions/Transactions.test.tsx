@@ -36,7 +36,8 @@ describe('transactions', () => {
     it('opens the detail of a transaction', async () => {
         app.mock.state.signedIn = true
         app.open(ACCOUNT_PATH)
-        await userEvent.click(await screen.findByText('Maaş yatırma'))
+        const row = await screen.findByRole('row', { name: /Maaş yatırma/ })
+        await userEvent.click(within(row).getByRole('link'))
 
         expect(await screen.findByText('Bishy Market A.Ş.')).toBeTruthy()
         expect(await screen.findByText('Para yatırma')).toBeTruthy()

@@ -46,7 +46,9 @@ describe('communication campaigns', () => {
             expect(names).toEqual(['CommunicationCampaigns.xlsx'])
         })
 
-        await userEvent.click(row)
+        await userEvent.click(
+            within(row).getByRole('link', { name: /Yaz kampanyası/ })
+        )
 
         await waitFor(() => {
             expect(window.location.pathname).toBe(

@@ -1,5 +1,4 @@
-import { EmptyState } from '@bishy/ui/kit'
-
+import { EmptyState } from '../components/EmptyState'
 import { LinkButton } from '../components/LinkButton'
 import { t } from '../copy'
 

@@ -1,10 +1,16 @@
+import type { ReactNode } from 'react'
+
 import { Skeleton } from '@bishy/ui/components/skeleton'
-import { Table } from '@bishy/ui/kit'
+import { TableBody, TableCell, TableRow } from '@bishy/ui/components/table'
 import {
     type Cell,
     flexRender,
     type Table as TanstackTable,
 } from '@tanstack/react-table'
+import { Link } from 'react-router'
+
+const ROW_TARGET =
+    'outline-none after:absolute after:inset-0 focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50 focus-visible:after:ring-inset'
 
 export function DataTableBody<T>({
     columnCount,
@@ -23,49 +29,86 @@ export function DataTableBody<T>({
 }) {
     if (isLoading)
         return (
-            <Table.Body key="loading">
+            <TableBody>
                 {Array.from({ length: skeletonRows }, (_, row) => (
-                    <Table.Row id={`skeleton-${String(row)}`} key={row}>
+                    <TableRow key={row}>
                         {Array.from(
                             { length: columnCount },
                             (_cell, column) => (
-                                <Table.Cell key={column}>
+                                <TableCell key={column}>
                                     <Skeleton className="h-4 w-full" />
-                                </Table.Cell>
+                                </TableCell>
                             )
                         )}
-                    </Table.Row>
+                    </TableRow>
                 ))}
-            </Table.Body>
+            </TableBody>
         )
+    const interactive = Boolean(rowHref ?? onRowSelect)
     return (
-        <Table.Body key="rows">
+        <TableBody>
             {table.getRowModel().rows.map(row => (
-                <Table.Row
+                <TableRow
                     className={
-                        rowHref || onRowSelect ? 'cursor-pointer' : undefined
+                        interactive ? 'relative cursor-pointer' : undefined
                     }
-                    href={rowHref?.(row.original)}
-                    id={row.id}
-                    key={row.id}
-                    onAction={
-                        onRowSelect && !rowHref
-                            ? () => {
-                                  onRowSelect(row.original)
-                              }
-                            : undefined
-                    }>
+                    key={row.id}>
                     {row.getVisibleCells().map((cell, index) => (
-                        <Table.Cell
-                            className="whitespace-nowrap text-ui-primary"
+                        <TableCell
+                            className={
+                                index > 0 && interactive
+                                    ? '[&_a]:relative [&_a]:z-10 [&_button]:relative [&_button]:z-10'
+                                    : undefined
+                            }
                             key={cell.id}>
-                            {cellContent(cell, index === 0)}
-                        </Table.Cell>
+                            {index === 0 ? (
+                                <RowTarget
+                                    href={rowHref?.(row.original)}
+                                    onSelect={
+                                        onRowSelect
+                                            ? () => {
+                                                  onRowSelect(row.original)
+                                              }
+                                            : undefined
+                                    }>
+                                    {cellContent(cell, true)}
+                                </RowTarget>
+                            ) : (
+                                cellContent(cell, false)
+                            )}
+                        </TableCell>
                     ))}
-                </Table.Row>
+                </TableRow>
             ))}
-        </Table.Body>
+        </TableBody>
     )
+}
+
+function RowTarget({
+    children,
+    href,
+    onSelect,
+}: {
+    children: ReactNode
+    href: string | undefined
+    onSelect: (() => void) | undefined
+}) {
+    if (href)
+        return (
+            <Link className={ROW_TARGET} to={href}>
+                {children}
+            </Link>
+        )
+    if (onSelect)
+        return (
+            <button
+                className={`text-left ${ROW_TARGET}`}
+                onClick={onSelect}
+                type="button">
+                {children}
+            </button>
+        )
+    return children
 }
 
 const EMPTY_CELL = '-'

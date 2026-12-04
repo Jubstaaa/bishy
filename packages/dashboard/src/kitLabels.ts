@@ -1,18 +1,4 @@
-import type { PaginationLabels } from '@bishy/ui/kit'
-
 import { t } from './copy'
-
-export const paginationLabels: PaginationLabels = {
-    navigation: t('dashboard.table.pagination'),
-    next: t('dashboard.table.next'),
-    page: page => t('dashboard.table.page', { page: String(page) }),
-    previous: t('dashboard.table.previous'),
-    status: (page, count) =>
-        t('dashboard.table.pageOf', {
-            count: String(count),
-            page: String(page),
-        }),
-}
 
 export const passwordToggleLabels = {
     hide: t('dashboard.kit.passwordHide'),
