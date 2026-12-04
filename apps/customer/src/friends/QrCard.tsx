@@ -18,11 +18,11 @@ export function QrCard({
     url: string
 }) {
     return (
-        <div className="flex max-w-sm flex-col items-center gap-4 rounded-2xl bg-ui-primary p-6 ring-1 ring-ui-secondary">
+        <div className="flex max-w-sm flex-col items-center gap-4 rounded-2xl bg-card p-6 ring-1 ring-border">
             <div className="rounded-xl bg-white p-3">
                 <QRCodeSVG level="Q" role="img" title={label} value={url} />
             </div>
-            <p className="text-sm break-all text-tertiary">{url}</p>
+            <p className="text-sm break-all text-muted-foreground">{url}</p>
             <div className="flex flex-wrap justify-center gap-2">
                 <Button
                     onClick={() => {

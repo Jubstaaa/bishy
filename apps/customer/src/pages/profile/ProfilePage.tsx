@@ -12,7 +12,7 @@ import { formatDateTime } from '@bishy/dashboard'
 import { Button } from '@bishy/ui/components/button'
 import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
-import { LogOut01 } from '@untitledui/icons'
+import { LogOut } from 'lucide-react'
 import { useNavigate } from 'react-router'
 
 import { t } from '@/copy'
@@ -120,7 +120,7 @@ function LogoutButton({ onConfirm }: { onConfirm: () => void }) {
             onConfirm={onConfirm}
             title={t('customer.profile.logout.title')}>
             <Button type="button" variant="outline">
-                <LogOut01 data-icon="inline-start" />
+                <LogOut data-icon="inline-start" />
                 {t('dashboard.shell.logout')}
             </Button>
         </ConfirmDialog>

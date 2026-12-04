@@ -21,6 +21,7 @@ export { DataTable } from './components/DataTable'
 export { DescriptionList } from './components/DescriptionList'
 export { DownloadButton } from './components/DownloadButton'
 export { EmptyState } from './components/EmptyState'
+export { FileDropZone } from './components/FileDropZone'
 export {
     dateRangeColumns,
     filterOnlyColumn,

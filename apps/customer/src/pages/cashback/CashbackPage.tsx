@@ -71,17 +71,17 @@ function Campaign({
                 <div className="flex items-baseline justify-between gap-3">
                     <h2 className="text-lg font-semibold">
                         <Link
-                            className="rounded text-ui-primary outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2"
+                            className="rounded text-foreground outline-ring focus-visible:outline-2 focus-visible:outline-offset-2"
                             to={`/cashback/${campaign.id}`}>
                             {campaign.title}
                         </Link>
                     </h2>
-                    <p className="shrink-0 font-semibold text-success-primary tabular-nums">
+                    <p className="shrink-0 font-semibold text-emerald-600 tabular-nums">
                         {discountLabel(campaign)}
                     </p>
                 </div>
                 <p>{campaign.description}</p>
-                <p className="text-sm text-tertiary">
+                <p className="text-sm text-muted-foreground">
                     {campaign.maxDiscountAmount
                         ? `${t('customer.cashback.maxDiscount', {
                               amount: formatAmount(
@@ -97,10 +97,10 @@ function Campaign({
                         : t('customer.cashback.ongoing')}
                 </p>
                 <details>
-                    <summary className="cursor-pointer text-sm font-medium text-brand-secondary">
+                    <summary className="cursor-pointer text-sm font-medium text-primary">
                         {t('customer.cashback.terms')}
                     </summary>
-                    <p className="mt-2 text-sm text-tertiary">
+                    <p className="mt-2 text-sm text-muted-foreground">
                         {campaign.termsOfUse}
                     </p>
                 </details>

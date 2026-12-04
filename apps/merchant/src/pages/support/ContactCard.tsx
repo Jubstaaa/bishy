@@ -32,17 +32,17 @@ export function ContactCard({
                         {image === undefined ? null : (
                             <ImageThumb image={image} />
                         )}
-                        <span className="font-medium text-ui-primary">
+                        <span className="font-medium text-foreground">
                             {name}
                         </span>
                     </div>
                     <a
-                        className="text-brand-secondary underline"
+                        className="text-primary underline"
                         href={`tel:${phone.replaceAll(' ', '')}`}>
                         {phone}
                     </a>
                     <a
-                        className="text-brand-secondary underline"
+                        className="text-primary underline"
                         href={`mailto:${email}`}>
                         {email}
                     </a>

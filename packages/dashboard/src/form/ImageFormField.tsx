@@ -1,5 +1,4 @@
 import { Button } from '@bishy/ui/components/button'
-import { FileUploadDropZone } from '@bishy/ui/kit'
 import { useEffect } from 'react'
 import {
     type Control,
@@ -9,6 +8,7 @@ import {
 } from 'react-hook-form'
 import { z } from 'zod'
 
+import { FileDropZone } from '../components/FileDropZone'
 import { imageUrlOf } from '../components/imageUrl'
 import { t } from '../copy'
 import { uploadLabels } from '../kitLabels'
@@ -42,27 +42,22 @@ export function ImageFormField<T extends FieldValues>({
           : undefined
     return (
         <div className="flex flex-col gap-1.5">
-            <span className="text-sm font-medium text-ui-secondary">
-                {label}
-            </span>
+            <span className="text-sm font-medium text-foreground">{label}</span>
             {preview ? (
                 <img
                     alt=""
-                    className="size-24 rounded-md bg-ui-secondary object-contain"
+                    className="size-24 rounded-md bg-muted object-contain"
                     height={96}
                     src={preview}
                     width={96}
                 />
             ) : null}
-            <FileUploadDropZone
+            <FileDropZone
                 {...uploadLabels}
                 accept="image/*"
-                allowsMultiple={false}
                 hint={t('dashboard.image.hint')}
                 inputLabel={label}
-                onDropFiles={files => {
-                    const file = files[0]
-                    if (!file) return
+                onFile={file => {
                     const reader = new FileReader()
                     reader.addEventListener('load', () => {
                         onChange(

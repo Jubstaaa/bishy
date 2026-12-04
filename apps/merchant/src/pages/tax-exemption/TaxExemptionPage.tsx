@@ -50,7 +50,7 @@ export function TaxExemptionPage() {
                     </form>
                     <p
                         aria-live="polite"
-                        className="mt-2 text-lg text-ui-primary">
+                        className="mt-2 text-lg text-foreground">
                         {t('merchant.taxExemption.result')}:{' '}
                         <strong>
                             {savings === undefined ? '-' : formatMoney(savings)}

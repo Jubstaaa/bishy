@@ -21,7 +21,7 @@ export function Section({
                 </h2>
                 {action ? (
                     <Link
-                        className="rounded text-sm font-medium text-brand-secondary outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                        className="rounded text-sm font-medium text-primary outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                         to={action.to}>
                         {action.label}
                     </Link>

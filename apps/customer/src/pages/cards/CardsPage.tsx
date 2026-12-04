@@ -56,7 +56,7 @@ export function CardsPage() {
                         <li key={card.id}>
                             <Link
                                 aria-label={card.name}
-                                className="block rounded-3xl outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                                className="block rounded-3xl outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                                 to={`/cards/${card.id}`}>
                                 <CardVisual card={card} />
                             </Link>

@@ -69,7 +69,7 @@ export function CashbackDetailPage() {
                     src={image}
                 />
             ) : null}
-            <p className="text-2xl font-semibold text-success-primary tabular-nums">
+            <p className="text-2xl font-semibold text-emerald-600 tabular-nums">
                 {discountLabel(campaign)}
             </p>
             <DescriptionList
@@ -107,10 +107,10 @@ export function CashbackDetailPage() {
                 ]}
             />
             <section className="flex flex-col gap-2">
-                <h2 className="text-lg font-semibold text-ui-primary">
+                <h2 className="text-lg font-semibold text-foreground">
                     {t('customer.cashback.detail.terms')}
                 </h2>
-                <p className="whitespace-pre-line text-tertiary">
+                <p className="whitespace-pre-line text-muted-foreground">
                     {campaign.termsOfUse}
                 </p>
             </section>

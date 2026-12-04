@@ -35,7 +35,7 @@ export function CustomerPermissions() {
         <div className="flex flex-col gap-4">
             {groups.map(group => (
                 <section aria-label={group.name} key={group.key}>
-                    <h2 className="text-sm font-medium text-tertiary">
+                    <h2 className="text-sm font-medium text-muted-foreground">
                         {group.name}
                     </h2>
                     <ul className="mt-1 list-disc pl-5">

@@ -70,7 +70,7 @@ export function VerifyEmailPage() {
                 />
             ) : (
                 <div className="flex flex-col gap-4">
-                    <p className="text-sm text-tertiary">
+                    <p className="text-sm text-muted-foreground">
                         {t('customer.verifyEmail.sendDescription', {
                             email: profile.email,
                         })}

@@ -1,5 +1,5 @@
 import { Button } from '@bishy/ui/components/button'
-import { AlertTriangle, Inbox01, RefreshCw01 } from '@untitledui/icons'
+import { Inbox, RefreshCw, TriangleAlert } from 'lucide-react'
 
 import type { AppErrorKind } from '../errors/appError'
 
@@ -44,14 +44,14 @@ export function StateMessage({
                             onClick={onRetry}
                             type="button"
                             variant="outline">
-                            <RefreshCw01 data-icon="inline-start" />
+                            <RefreshCw data-icon="inline-start" />
                             {t('dashboard.table.retry')}
                         </Button>
                     ) : undefined
                 }
                 className="py-10"
                 description={hint}
-                icon={isError ? AlertTriangle : Inbox01}
+                icon={isError ? TriangleAlert : Inbox}
                 title={title}
             />
         </div>

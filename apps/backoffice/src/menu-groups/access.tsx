@@ -1,6 +1,6 @@
 import type { ResourceProps } from '@refinedev/core'
 
-import { ShieldTick, UsersEdit } from '@untitledui/icons'
+import { ShieldCheck, UserPen } from 'lucide-react'
 
 import { t } from '@/copy'
 import { ICON_SIZE } from '@/menu-groups/iconSize'
@@ -11,7 +11,7 @@ export const accessMenu: ResourceProps[] = [
         edit: '/employees/edit/:id',
         list: '/employees',
         meta: {
-            icon: <UsersEdit size={ICON_SIZE} />,
+            icon: <UserPen size={ICON_SIZE} />,
             label: t('backoffice.resources.employees'),
         },
         name: 'employees',
@@ -22,7 +22,7 @@ export const accessMenu: ResourceProps[] = [
         edit: '/roles/edit/:id',
         list: '/roles',
         meta: {
-            icon: <ShieldTick size={ICON_SIZE} />,
+            icon: <ShieldCheck size={ICON_SIZE} />,
             label: t('backoffice.resources.roles'),
         },
         name: 'roles',

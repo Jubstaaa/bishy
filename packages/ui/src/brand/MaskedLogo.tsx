@@ -1,11 +1,11 @@
 import type { CSSProperties, ReactElement } from 'react'
 
-import { cx } from '../utils/cx'
+import { cn } from 'cn'
 
 export type LogoTone = 'brand' | 'white'
 
 const toneClass: Record<LogoTone, string> = {
-    brand: 'text-fg-brand-primary',
+    brand: 'text-brand',
     white: 'text-white',
 }
 
@@ -30,7 +30,7 @@ export const MaskedLogo = ({
     return (
         <span
             aria-label={alt}
-            className={cx(
+            className={cn(
                 'relative inline-block h-6 shrink-0',
                 toneClass[tone],
                 className

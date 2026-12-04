@@ -30,10 +30,10 @@ export function BlockRow({
     })
     const name = `${block.name} ${block.surname}`
     return (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-ui-primary p-4 ring-1 ring-ui-secondary">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-card p-4 ring-1 ring-border">
             <div className="min-w-0">
                 <p className="truncate font-medium">{name}</p>
-                <p className="truncate text-sm text-tertiary">
+                <p className="truncate text-sm text-muted-foreground">
                     {block.actions.map(action => action.name).join(', ')}
                 </p>
             </div>

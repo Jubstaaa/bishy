@@ -23,7 +23,7 @@ export function AccountPage() {
                 <LinkButton to="/support/feedback/new">
                     {t('customer.account.deleteAccount.title')}
                 </LinkButton>
-                <p className="text-sm text-tertiary">
+                <p className="text-sm text-muted-foreground">
                     {t('customer.account.deleteAccount.description')}
                 </p>
             </nav>

@@ -1,17 +1,9 @@
 'use client'
 
-import type { ReactElement, ReactNode } from 'react'
-import type { CheckboxFieldProps as AriaCheckboxFieldProps } from 'react-aria-components'
+import type { ReactElement } from 'react'
 
-import {
-    CheckboxButton as AriaCheckboxButton,
-    CheckboxField as AriaCheckboxField,
-} from 'react-aria-components'
+import type { ControlSize } from '../form/controlSize'
 
-import type { ControlSize } from '../form/ControlText'
-
-import { ControlHint, controlTextStyles } from '../form/ControlText'
-import { ControlLabel } from '../form/ControlText'
 import { cx } from '../utils/cx'
 
 export interface CheckboxBaseProps {
@@ -86,45 +78,3 @@ export const CheckboxBase = ({
         </div>
     )
 }
-
-interface CheckboxProps extends Omit<AriaCheckboxFieldProps, 'children'> {
-    hint?: ReactNode
-    label?: ReactNode
-    size?: ControlSize
-}
-
-export const Checkbox = ({
-    className,
-    hint,
-    label,
-    size = 'sm',
-    ...props
-}: CheckboxProps): ReactElement => (
-    <AriaCheckboxField
-        {...props}
-        className={state =>
-            cx(
-                'relative flex flex-col gap-0.5',
-                state.isDisabled && 'cursor-not-allowed',
-                typeof className === 'function' ? className(state) : className
-            )
-        }>
-        <AriaCheckboxButton
-            className={cx('flex items-start', controlTextStyles[size].root)}>
-            {({ isDisabled, isFocusVisible, isIndeterminate, isSelected }) => (
-                <>
-                    <CheckboxBase
-                        className={label ? 'mt-0.5' : undefined}
-                        isDisabled={isDisabled}
-                        isFocusVisible={isFocusVisible}
-                        isIndeterminate={isIndeterminate}
-                        isSelected={isSelected}
-                        size={size}
-                    />
-                    {label && <ControlLabel size={size}>{label}</ControlLabel>}
-                </>
-            )}
-        </AriaCheckboxButton>
-        {hint && <ControlHint size={size}>{hint}</ControlHint>}
-    </AriaCheckboxField>
-)

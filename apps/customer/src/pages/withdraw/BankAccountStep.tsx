@@ -58,7 +58,7 @@ export function BankAccountStep({
         )
     return (
         <div className="flex flex-col gap-3">
-            <h2 className="text-sm font-medium text-ui-primary">
+            <h2 className="text-sm font-medium text-foreground">
                 {t('customer.withdraw.choose')}
             </h2>
             <ul className="flex flex-col gap-3">
@@ -88,10 +88,10 @@ export function BankAccountStep({
                                         setError(apiErrorMessage(failure))
                                     })
                             }}>
-                            <span className="font-medium text-ui-primary">
+                            <span className="font-medium text-foreground">
                                 {bank.bankName} · {bank.name}
                             </span>
-                            <span className="text-sm text-tertiary">
+                            <span className="text-sm text-muted-foreground">
                                 {bank.iban}
                             </span>
                         </ChoiceButton>

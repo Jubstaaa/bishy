@@ -12,7 +12,7 @@ describe('legal name of the footer', () => {
         ]) {
             const source = readFileSync(
                 new URL(
-                    `../../../../content/src/legal/${document}.mdx`,
+                    `../../../content/src/legal/${document}.mdx`,
                     import.meta.url
                 ),
                 'utf8'

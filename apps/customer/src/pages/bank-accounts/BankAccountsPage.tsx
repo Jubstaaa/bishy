@@ -44,12 +44,12 @@ export function BankAccountsPage() {
                     {data.items.map(account => (
                         <li key={account.id}>
                             <Link
-                                className="flex flex-col gap-1 rounded-xl bg-ui-primary p-4 shadow-xs ring-1 ring-ui-secondary outline-none transition-colors hover:bg-primary_hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                                className="flex flex-col gap-1 rounded-xl bg-card p-4 shadow-xs ring-1 ring-border outline-none transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                                 to={`/bank-accounts/${account.id}`}>
-                                <span className="font-medium text-ui-primary">
+                                <span className="font-medium text-foreground">
                                     {account.name}
                                 </span>
-                                <span className="text-sm text-tertiary">
+                                <span className="text-sm text-muted-foreground">
                                     {account.bankName}
                                 </span>
                                 <span className="text-sm tabular-nums">

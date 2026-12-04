@@ -85,7 +85,7 @@ function ListFormField<T extends FieldValues>({
     }
     return (
         <fieldset className="flex flex-col gap-2">
-            <legend className="mb-1 text-sm font-medium text-ui-secondary">
+            <legend className="mb-1 text-sm font-medium text-foreground">
                 {label}
             </legend>
             <ul className="flex flex-col gap-2">

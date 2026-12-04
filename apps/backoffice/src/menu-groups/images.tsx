@@ -1,6 +1,6 @@
 import type { ResourceProps } from '@refinedev/core'
 
-import { Building01, Folder, Passport } from '@untitledui/icons'
+import { Building2, Folder, IdCard } from 'lucide-react'
 
 import { t } from '@/copy'
 import { ICON_SIZE } from '@/menu-groups/iconSize'
@@ -22,7 +22,7 @@ export const imagesMenu: ResourceProps[] = [
         edit: '/organizations/edit/:id',
         list: '/organizations',
         meta: {
-            icon: <Building01 size={ICON_SIZE} />,
+            icon: <Building2 size={ICON_SIZE} />,
             label: t('backoffice.resources.organizations'),
         },
         name: 'organizations',
@@ -33,7 +33,7 @@ export const imagesMenu: ResourceProps[] = [
         edit: '/card-types/edit/:id',
         list: '/card-types',
         meta: {
-            icon: <Passport size={ICON_SIZE} />,
+            icon: <IdCard size={ICON_SIZE} />,
             label: t('backoffice.resources.cardTypes'),
         },
         name: 'cardTypes',

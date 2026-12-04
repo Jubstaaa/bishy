@@ -47,7 +47,7 @@ export function LimitsPage() {
                                                 <p className="font-medium">
                                                     {limit.title}
                                                 </p>
-                                                <p className="text-sm text-tertiary">
+                                                <p className="text-sm text-muted-foreground">
                                                     {limit.description}
                                                 </p>
                                             </div>
@@ -83,7 +83,7 @@ export function LimitsPage() {
                                                 <p className="font-medium">
                                                     {fee.title}
                                                 </p>
-                                                <p className="text-sm text-tertiary">
+                                                <p className="text-sm text-muted-foreground">
                                                     {fee.description}
                                                 </p>
                                             </div>
@@ -118,7 +118,7 @@ function Amount({
 }) {
     return (
         <div>
-            <dt className="text-sm text-tertiary">{label}</dt>
+            <dt className="text-sm text-muted-foreground">{label}</dt>
             <dd className="font-semibold tabular-nums">
                 {value == null
                     ? t('customer.limits.unlimited')

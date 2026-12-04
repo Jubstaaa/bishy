@@ -1,11 +1,6 @@
 import type { ResourceProps } from '@refinedev/core'
 
-import {
-    Bell01,
-    Calendar,
-    MessageTextSquare01,
-    SearchLg,
-} from '@untitledui/icons'
+import { Bell, Calendar, MessageSquareText, Search } from 'lucide-react'
 
 import { t } from '@/copy'
 import { ICON_SIZE } from '@/menu-groups/iconSize'
@@ -14,7 +9,7 @@ export const reportsMenu: ResourceProps[] = [
     {
         list: '/customer-reports',
         meta: {
-            icon: <SearchLg size={ICON_SIZE} />,
+            icon: <Search size={ICON_SIZE} />,
             label: t('backoffice.resources.customerReports'),
         },
         name: 'customerReports',
@@ -30,7 +25,7 @@ export const reportsMenu: ResourceProps[] = [
     {
         list: '/sms-logs',
         meta: {
-            icon: <MessageTextSquare01 size={ICON_SIZE} />,
+            icon: <MessageSquareText size={ICON_SIZE} />,
             label: t('backoffice.resources.smsLogs'),
         },
         name: 'smsLogs',
@@ -38,7 +33,7 @@ export const reportsMenu: ResourceProps[] = [
     {
         list: '/notification-logs',
         meta: {
-            icon: <Bell01 size={ICON_SIZE} />,
+            icon: <Bell size={ICON_SIZE} />,
             label: t('backoffice.resources.notificationLogs'),
         },
         name: 'notificationLogs',

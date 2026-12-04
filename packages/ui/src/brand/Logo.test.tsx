@@ -20,7 +20,7 @@ describe('logo', () => {
         )
 
         expect(screen.getByRole('img', { name: 'Marka' }).className).toContain(
-            'text-fg-brand-primary'
+            'text-brand'
         )
         expect(screen.getByRole('img', { name: 'Beyaz' }).className).toContain(
             'text-white'

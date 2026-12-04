@@ -72,7 +72,7 @@ export function BankCardStep({
     }
     return (
         <div className="flex flex-col gap-3">
-            <h2 className="text-sm font-medium text-ui-primary">
+            <h2 className="text-sm font-medium text-foreground">
                 {t('customer.deposit.card.choose')}
             </h2>
             <ul className="flex flex-col gap-3">
@@ -91,10 +91,10 @@ export function BankCardStep({
                             title={t('customer.deposit.card.warning.title')}>
                             <ChoiceButton
                                 disabled={!defaultAccount || create.isPending}>
-                                <span className="font-medium text-ui-primary">
+                                <span className="font-medium text-foreground">
                                     {card.name}
                                 </span>
-                                <span className="text-sm text-tertiary">
+                                <span className="text-sm text-muted-foreground">
                                     {maskedNumber(card.lastFour)}
                                 </span>
                             </ChoiceButton>

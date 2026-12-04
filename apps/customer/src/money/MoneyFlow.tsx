@@ -2,7 +2,7 @@ import { StatusAlert } from '@bishy/dashboard'
 import { formatAmount, LinkButton, PageHeader } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
 import { useQueryClient } from '@tanstack/react-query'
-import { CheckCircle } from '@untitledui/icons'
+import { CircleCheck } from 'lucide-react'
 import { useState } from 'react'
 
 import type {
@@ -130,17 +130,17 @@ function DoneStep({
 }) {
     return (
         <div className="flex flex-col items-center gap-3 py-6 text-center">
-            <CheckCircle
+            <CircleCheck
                 aria-hidden="true"
-                className="size-12 text-success-primary"
+                className="size-12 text-emerald-600"
             />
-            <p className="text-lg font-semibold text-ui-primary" role="status">
+            <p className="text-lg font-semibold text-foreground" role="status">
                 {copy.done}
             </p>
-            <p className="text-tertiary">
+            <p className="text-muted-foreground">
                 {formatAmount(review.total, review.currency)} · {review.label}
             </p>
-            <p className="text-sm text-tertiary">{copy.doneHint}</p>
+            <p className="text-sm text-muted-foreground">{copy.doneHint}</p>
             <div className="mt-2 flex gap-3">
                 <LinkButton to="/" variant="default">
                     {t('customer.money.done.home')}

@@ -1,9 +1,8 @@
 import type { Column, Table } from '@tanstack/react-table'
 
 import { Button } from '@bishy/ui/components/button'
-import { ChevronDown, XClose } from '@untitledui/icons'
+import { ChevronDown, X } from 'lucide-react'
 import { useId, useState } from 'react'
-import { I18nProvider } from 'react-aria-components'
 
 import type { FilterMetaOption } from './tableMeta'
 
@@ -12,7 +11,6 @@ import { LabelledInput } from '../form/LabelledInput'
 import { LabelledSelect } from '../form/LabelledSelect'
 
 const ALL = '__all'
-const LOCALE = 'tr-TR'
 
 export function DataTableFilters<T>({
     collapsed = false,
@@ -29,7 +27,7 @@ export function DataTableFilters<T>({
         .filter(column => column.columnDef.meta?.filter)
     if (columns.length === 0) return null
     return (
-        <I18nProvider locale={LOCALE}>
+        <>
             <div className="flex w-full flex-col gap-3 sm:w-auto">
                 {collapsed ? (
                     <Button
@@ -65,12 +63,12 @@ export function DataTableFilters<T>({
                         }}
                         type="button"
                         variant="ghost">
-                        <XClose data-icon="inline-start" />
+                        <X data-icon="inline-start" />
                         {t('dashboard.table.clearFilters')}
                     </Button>
                 </div>
             </div>
-        </I18nProvider>
+        </>
     )
 }
 

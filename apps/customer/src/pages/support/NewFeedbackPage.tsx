@@ -98,7 +98,7 @@ export function NewFeedbackPage() {
                         ))}
                         {missing ? (
                             <p
-                                className="text-sm text-error-primary"
+                                className="text-sm text-destructive"
                                 role="alert">
                                 {t('customer.feedback.create.templateRequired')}
                             </p>

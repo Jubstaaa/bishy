@@ -23,7 +23,7 @@ export function FriendRow({ friend }: { friend: CustomerGetFriendsViewModel }) {
     })
     const name = `${friend.name} ${friend.surname}`
     return (
-        <div className="flex items-center justify-between gap-3 rounded-2xl bg-ui-primary p-4 ring-1 ring-ui-secondary">
+        <div className="flex items-center justify-between gap-3 rounded-2xl bg-card p-4 ring-1 ring-border">
             <span className="truncate font-medium">{name}</span>
             <ConfirmDialog
                 confirmLabel={t('customer.friends.delete')}

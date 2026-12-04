@@ -1,6 +1,6 @@
 import { commonNotificationGetUnreadNotificationCountOptions } from '@bishy/api'
 import { useQuery } from '@tanstack/react-query'
-import { Bell01 } from '@untitledui/icons'
+import { Bell } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { t } from '@/copy'
@@ -18,13 +18,13 @@ export function NotificationBell() {
                       })
                     : t('customer.notifications.title')
             }
-            className="relative ml-auto flex size-10 items-center justify-center rounded-lg text-fg-quaternary outline-focus-ring hover:bg-primary_hover hover:text-fg-quaternary_hover focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="relative ml-auto flex size-10 items-center justify-center rounded-lg text-muted-foreground outline-ring hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
             to="/notifications">
-            <Bell01 aria-hidden="true" className="size-5" />
+            <Bell aria-hidden="true" className="size-5" />
             {unread > 0 ? (
                 <span
                     aria-hidden="true"
-                    className="absolute -top-0.5 -right-0.5 grid min-w-4 place-items-center rounded-full bg-brand-solid px-1 text-[10px] leading-4 font-semibold text-white ring-2 ring-white">
+                    className="absolute -top-0.5 -right-0.5 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] leading-4 font-semibold text-white ring-2 ring-white">
                     {unread}
                 </span>
             ) : null}

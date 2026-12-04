@@ -36,14 +36,14 @@ export function AccountsPage() {
                 <ul className="flex flex-col gap-3">
                     {data.map(account => (
                         <li
-                            className="flex flex-col gap-3 rounded-2xl bg-ui-primary p-4 shadow-xs ring-1 ring-ui-secondary sm:flex-row sm:items-center"
+                            className="flex flex-col gap-3 rounded-2xl bg-card p-4 shadow-xs ring-1 ring-border sm:flex-row sm:items-center"
                             key={account.id}>
                             <div className="min-w-0 flex-1">
-                                <p className="truncate font-medium text-ui-primary">
+                                <p className="truncate font-medium text-foreground">
                                     {account.title}
                                 </p>
                                 {account.isCreated ? (
-                                    <p className="text-sm text-tertiary">
+                                    <p className="text-sm text-muted-foreground">
                                         {t('customer.accounts.balance')}:{' '}
                                         {formatAmount(
                                             account.balance,

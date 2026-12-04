@@ -102,7 +102,7 @@ export function PayWithQrPage() {
                 </div>
             ) : (
                 <>
-                    <p className="text-sm text-tertiary">
+                    <p className="text-sm text-muted-foreground">
                         {t('customer.qr.scannerTip')}
                     </p>
                     <QrScanner

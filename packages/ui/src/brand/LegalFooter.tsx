@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 
-import { cx } from '../utils/cx'
+import { cn } from 'cn'
 
 export interface LegalLink {
     href: string
@@ -25,12 +25,12 @@ export const LegalFooter = ({
     year,
 }: LegalFooterProps): ReactElement => (
     <footer
-        className={cx(
+        className={cn(
             'flex flex-col items-center gap-1 text-center',
             className
         )}>
         <nav aria-label={navigationLabel}>
-            <ul className="flex flex-wrap justify-center gap-x-4 text-xs text-tertiary">
+            <ul className="flex flex-wrap justify-center gap-x-4 text-xs text-muted-foreground">
                 {links.map(link => (
                     <li key={link.href}>
                         <a className="hover:underline" href={link.href}>
@@ -40,7 +40,7 @@ export const LegalFooter = ({
                 ))}
             </ul>
         </nav>
-        <p className="text-xs text-quaternary">
+        <p className="text-xs text-muted-foreground">
             {`© ${year} ${legalName} ${rightsReserved}`}
         </p>
     </footer>

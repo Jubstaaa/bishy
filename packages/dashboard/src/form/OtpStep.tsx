@@ -66,7 +66,7 @@ export function OtpStep({
                 })(event)
             }}>
             {description ? (
-                <p className="text-sm text-tertiary">{description}</p>
+                <p className="text-sm text-muted-foreground">{description}</p>
             ) : null}
             {error ? <StatusAlert tone="error">{error}</StatusAlert> : null}
             {expireDate && seconds === 0 ? (
