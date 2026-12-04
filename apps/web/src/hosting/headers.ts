@@ -1,5 +1,8 @@
-import type { Header, HeaderRule } from '@bishy/app-config/headers'
-
+import {
+    baseSecurityHeaders,
+    type Header,
+    type HeaderRule,
+} from '@bishy/app-config/headers'
 import { createHash } from 'node:crypto'
 
 import { metaPixelSnippet } from '@/features/consent/metaPixelEvents'
@@ -24,20 +27,6 @@ const PAGE_DIRECTIVES = [
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob: https: ${PIXEL_EVENTS}`,
 ]
-
-const PERMISSIONS = [
-    'accelerometer',
-    'autoplay',
-    'camera',
-    'display-capture',
-    'geolocation',
-    'gyroscope',
-    'magnetometer',
-    'microphone',
-    'payment',
-    'publickey-credentials-get',
-    'usb',
-].map(feature => `${feature}=()`)
 
 export function contractHeaders(): Header[] {
     return [
@@ -81,16 +70,7 @@ export function scriptHash(source: string): string {
 export function securityHeaders(options: HeaderOptions): Header[] {
     return [
         { key: 'Content-Security-Policy', value: headerPolicy() },
-        {
-            key: 'Strict-Transport-Security',
-            value: 'max-age=31536000; includeSubDomains',
-        },
-        { key: 'X-Content-Type-Options', value: 'nosniff' },
-        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-        { key: 'Permissions-Policy', value: PERMISSIONS.join(', ') },
-        { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-        { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
-        { key: 'X-Frame-Options', value: 'DENY' },
+        ...baseSecurityHeaders(),
         ...(options.deployEnv === 'dev'
             ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]
             : []),
