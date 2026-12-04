@@ -123,13 +123,13 @@ export const dashboard = {
         username: 'E-posta',
         verify: 'Giriş yap',
     },
-    notFound: {
-        description: 'Aradığın sayfa bulunamadı.',
-        title: 'Sayfa bulunamadı',
-    },
     newVersion: {
         message: 'Yeni sürüm hazır',
         reload: 'Yenile',
+    },
+    notFound: {
+        description: 'Aradığın sayfa bulunamadı.',
+        title: 'Sayfa bulunamadı',
     },
     notifications: {
         all: 'Tüm bildirimler',
