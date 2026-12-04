@@ -37,7 +37,7 @@ jobs:
             - run: bun install --frozen-lockfile
             - run: bun run build:dev
               working-directory: apps/merchant
-            - uses: Jubstaaa/deploy-actions/cloudflare@680499465e52a0c687f3dd3e6393ef019516208c # v3.0.2
+            - uses: Jubstaaa/deploy-actions/cloudflare@cc398ee8e797c8fa6b0f31bd202e7b1ea201cae6 # v3.0.3
               env:
                   CLOUDFLARE_ENV: dev
               with:
@@ -49,7 +49,7 @@ jobs:
         needs: deploy
         permissions:
             contents: read
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@680499465e52a0c687f3dd3e6393ef019516208c # v3.0.2
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@cc398ee8e797c8fa6b0f31bd202e7b1ea201cae6 # v3.0.3
         with:
             base-urls: https://test-brand.bishy.com.tr
             wait-for-url: 60
