@@ -17,6 +17,7 @@ const config: IConfiguration = {
                     '^apps/[^/]+/scripts/',
                     '^packages/[^/]+/scripts/',
                     '^packages/app-config/src/(?:eslint|vitest|vitestSetup)[.]ts$',
+                    '^packages/ui/src/components/[^/]+[.]tsx$',
                 ],
             },
             name: 'no-orphans',
