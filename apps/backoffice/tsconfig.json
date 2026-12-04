@@ -1,16 +1,9 @@
 {
-    "extends": "@jubstaa/config/tsconfig/library",
+    "extends": "@bishy/app-config/tsconfig/dashboard",
     "compilerOptions": {
-        "allowImportingTsExtensions": true,
-        "noEmit": true,
-        "exactOptionalPropertyTypes": false,
-        "declaration": false,
-        "declarationMap": false,
-        "sourceMap": false,
-        "jsx": "react-jsx",
-        "lib": ["ESNext", "DOM", "DOM.Iterable"],
-        "paths": { "@/*": ["./src/*"] },
-        "types": ["bun", "node", "vite/client", "vitest/globals"]
+        "paths": {
+            "@/*": ["./src/*"]
+        }
     },
     "include": ["src", "scripts", "*.ts"]
 }
