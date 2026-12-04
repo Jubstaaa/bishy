@@ -5,6 +5,7 @@ import { z } from 'zod'
 
 import { t } from '../copy'
 import { formatNumber } from '../format'
+import { digitsOnly } from './digits'
 import { secretSchemas } from './secretSchemas'
 
 const PHONE_REGION = 'TR'
@@ -15,8 +16,6 @@ const MAX_AMOUNT = 9_999_999
 const TCKN_LENGTH = 11
 const TCKN_BODY_LENGTH = 9
 const DECIMAL_AMOUNT = /^\d+([.,]\d{1,2})?$/
-
-export const digitsOnly = (text: string) => text.replaceAll(/\D/g, '')
 
 export const otpSchema = z
     .string()

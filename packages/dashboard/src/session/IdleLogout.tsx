@@ -1,10 +1,10 @@
 import { Button } from '@bishy/ui/components/button'
-import { Dialog, Modal, ModalOverlay } from '@bishy/ui/kit'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useIdleTimer } from 'react-idle-timer'
 
 import type { SessionServices } from '../app/services'
 
+import { BlockingDialog } from '../components/ModalDialog'
 import { t } from '../copy'
 import { useSignOut } from './useSignOut'
 
@@ -46,48 +46,34 @@ export function IdleLogout({
         timeout: timeoutMs,
     })
     return (
-        <ModalOverlay
-            isDismissable={false}
-            isKeyboardDismissDisabled
-            isOpen={prompted}>
-            <Modal className="max-w-100">
-                <Dialog
-                    aria-label={t('dashboard.idle.title')}
-                    role="alertdialog">
-                    <div className="flex flex-col gap-5 p-6">
-                        <div className="flex flex-col gap-1">
-                            <h2 className="text-lg font-semibold text-ui-primary">
-                                {t('dashboard.idle.title')}
-                            </h2>
-                            <p className="text-sm text-tertiary">
-                                <SecondsLeft
-                                    getRemainingTime={() =>
-                                        timer.getRemainingTime()
-                                    }
-                                />
-                            </p>
-                        </div>
-                        <div className="grid grid-cols-2 gap-3">
-                            <Button
-                                onClick={signOut}
-                                size="lg"
-                                type="button"
-                                variant="outline">
-                                {t('dashboard.idle.signOut')}
-                            </Button>
-                            <Button
-                                onClick={() => {
-                                    timer.activate()
-                                }}
-                                size="lg"
-                                type="button">
-                                {t('dashboard.idle.stay')}
-                            </Button>
-                        </div>
-                    </div>
-                </Dialog>
-            </Modal>
-        </ModalOverlay>
+        <BlockingDialog
+            alert
+            className="sm:max-w-sm"
+            description={
+                <SecondsLeft
+                    getRemainingTime={() => timer.getRemainingTime()}
+                />
+            }
+            open={prompted}
+            title={t('dashboard.idle.title')}>
+            <div className="grid grid-cols-2 gap-3">
+                <Button
+                    onClick={signOut}
+                    size="lg"
+                    type="button"
+                    variant="outline">
+                    {t('dashboard.idle.signOut')}
+                </Button>
+                <Button
+                    onClick={() => {
+                        timer.activate()
+                    }}
+                    size="lg"
+                    type="button">
+                    {t('dashboard.idle.stay')}
+                </Button>
+            </div>
+        </BlockingDialog>
     )
 }
 

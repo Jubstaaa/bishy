@@ -35,9 +35,13 @@ function setup(reauthStatus: 'idle' | 'password' = 'idle') {
 
 async function warning() {
     await vi.advanceTimersByTimeAsync(TIMEOUT_MS - PROMPT_MS)
-    return screen.findByRole('alertdialog', {
+    const dialog = await screen.findByRole('alertdialog', {
         name: 'Oturumun kapanmak üzere',
     })
+    await waitFor(() => {
+        expect(dialog.style.pointerEvents).toBe('auto')
+    })
+    return dialog
 }
 
 const user = () =>

@@ -26,11 +26,13 @@ export {
     filterOnlyColumn,
     numberRangeColumns,
 } from './components/filterOnlyColumns'
+export { IconButton } from './components/IconButton'
 export { ImageThumb } from './components/ImageThumb'
 export { imageUrlOf } from './components/imageUrl'
 export { KpiGrid, type KpiItem } from './components/KpiGrid'
 export { LinkButton } from './components/LinkButton'
 export { localizedItems } from './components/localizedItems'
+export { ModalDialog } from './components/ModalDialog'
 export { ModeTabs } from './components/ModeTabs'
 export { Navigation, type NavItem } from './components/Navigation'
 export { PageHeader } from './components/PageHeader'

@@ -1,6 +1,17 @@
-import { Avatar, Dropdown } from '@bishy/ui/kit'
-import { LogOut01, User01 } from '@untitledui/icons'
-import { Button as AriaButton } from 'react-aria-components'
+import {
+    Avatar,
+    AvatarFallback,
+    AvatarImage,
+} from '@bishy/ui/components/avatar'
+import { Button } from '@bishy/ui/components/button'
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from '@bishy/ui/components/dropdown-menu'
+import { LogOut, User } from 'lucide-react'
+import { Link } from 'react-router'
 
 import { t } from '../copy'
 
@@ -20,40 +31,41 @@ export function UserMenu({
 }) {
     const name = identity?.name ?? ''
     return (
-        <Dropdown.Root>
-            <AriaButton
-                aria-label={t('dashboard.shell.userMenu')}
-                className="flex cursor-pointer items-center gap-2 rounded-full p-1 outline-focus-ring hover:bg-primary_hover focus-visible:outline-2 sm:pr-3">
-                <Avatar
-                    initials={initials(name)}
-                    size="sm"
-                    src={identity?.avatar}
-                />
-                <span className="hidden text-sm font-medium text-ui-secondary sm:inline">
-                    {name}
-                </span>
-            </AriaButton>
-            <Dropdown.Popover placement="bottom end">
-                <Dropdown.Menu
-                    onAction={key => {
-                        if (key === 'logout') onLogout()
-                    }}>
-                    {profilePath ? (
-                        <Dropdown.Item
-                            href={profilePath}
-                            icon={User01}
-                            id="profile"
-                            label={t('dashboard.shell.profile')}
-                        />
-                    ) : null}
-                    <Dropdown.Item
-                        icon={LogOut01}
-                        id="logout"
-                        label={t('dashboard.shell.logout')}
-                    />
-                </Dropdown.Menu>
-            </Dropdown.Popover>
-        </Dropdown.Root>
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button
+                    aria-label={t('dashboard.shell.userMenu')}
+                    className="h-auto rounded-full p-1 sm:pr-3"
+                    type="button"
+                    variant="ghost">
+                    <Avatar className="size-8">
+                        {identity?.avatar ? (
+                            <AvatarImage alt="" src={identity.avatar} />
+                        ) : null}
+                        <AvatarFallback className="text-xs">
+                            {initials(name)}
+                        </AvatarFallback>
+                    </Avatar>
+                    <span className="hidden text-sm font-medium sm:inline">
+                        {name}
+                    </span>
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="min-w-48">
+                {profilePath ? (
+                    <DropdownMenuItem asChild>
+                        <Link to={profilePath}>
+                            <User aria-hidden />
+                            {t('dashboard.shell.profile')}
+                        </Link>
+                    </DropdownMenuItem>
+                ) : null}
+                <DropdownMenuItem onSelect={onLogout}>
+                    <LogOut aria-hidden />
+                    {t('dashboard.shell.logout')}
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
     )
 }
 
