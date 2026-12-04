@@ -1,11 +1,15 @@
-import { Table, TableCard } from '@bishy/ui/kit'
+import {
+    Table,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '@bishy/ui/components/table'
 import {
     flexRender,
     type Header,
     type Table as TanstackTable,
 } from '@tanstack/react-table'
-import { RouterProvider, type SortDescriptor } from 'react-aria-components'
-import { useNavigate } from 'react-router'
+import { ArrowDown, ArrowUp, ChevronsUpDown } from 'lucide-react'
 
 import { DataTableBody } from './DataTableBody'
 import { DataTableColumnMenu } from './DataTableColumnMenu'
@@ -40,67 +44,36 @@ export function DataTable<T>({
     table,
     total,
 }: DataTableProps<T>) {
-    const navigate = useNavigate()
     const headers = table.getHeaderGroups()[0]?.headers ?? []
     const hasRows = table.getRowModel().rows.length > 0
     const skeletonRows = Math.min(
         table.getState().pagination.pageSize,
         MAX_SKELETON_ROWS
     )
-    const sorting = table.getState().sorting[0]
-    const sortDescriptor: SortDescriptor | undefined = sorting
-        ? {
-              column: sorting.id,
-              direction: sorting.desc ? 'descending' : 'ascending',
-          }
-        : undefined
     return (
         <div aria-busy={isLoading} className="flex flex-col gap-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
                 <DataTableFilters collapsed={filtersCollapsed} table={table} />
                 <DataTableColumnMenu table={table} />
             </div>
-            <TableCard.Root>
-                <RouterProvider
-                    navigate={to => {
-                        void navigate(to)
-                    }}>
-                    <Table
-                        aria-label={label}
-                        onSortChange={descriptor => {
-                            table
-                                .getColumn(String(descriptor.column))
-                                ?.toggleSorting(
-                                    descriptor.direction === 'descending',
-                                    false
-                                )
-                        }}
-                        size="sm"
-                        sortDescriptor={sortDescriptor}>
-                        <Table.Header>
-                            {headers.map((header, index) => (
-                                <Table.Head
-                                    allowsSorting={header.column.getCanSort()}
-                                    id={header.id}
-                                    isRowHeader={index === 0}
-                                    key={header.id}
-                                    label={headerLabel(header)}>
-                                    {headerLabel(header) === undefined
-                                        ? renderHeader(header)
-                                        : null}
-                                </Table.Head>
+            <div className="overflow-hidden rounded-xl border bg-card">
+                <Table aria-label={label}>
+                    <TableHeader className="bg-muted/50">
+                        <TableRow>
+                            {headers.map(header => (
+                                <ColumnHead header={header} key={header.id} />
                             ))}
-                        </Table.Header>
-                        <DataTableBody
-                            columnCount={headers.length}
-                            isLoading={isLoading}
-                            onRowSelect={onRowSelect}
-                            rowHref={rowHref}
-                            skeletonRows={skeletonRows}
-                            table={table}
-                        />
-                    </Table>
-                </RouterProvider>
+                        </TableRow>
+                    </TableHeader>
+                    <DataTableBody
+                        columnCount={headers.length}
+                        isLoading={isLoading}
+                        onRowSelect={onRowSelect}
+                        rowHref={rowHref}
+                        skeletonRows={skeletonRows}
+                        table={table}
+                    />
+                </Table>
                 {!isLoading && !hasRows ? (
                     <StateMessage
                         error={error}
@@ -109,20 +82,49 @@ export function DataTable<T>({
                     />
                 ) : null}
                 <DataTablePagination
-                    className="px-4 pb-4"
+                    className="border-t p-4"
                     table={table}
                     total={total}
                 />
-            </TableCard.Root>
+            </div>
         </div>
     )
 }
 
-function headerLabel<T>(header: Header<T, unknown>): string | undefined {
-    const { header: definition } = header.column.columnDef
-    return typeof definition === 'string' ? definition : undefined
-}
+const SORT_ICONS = {
+    asc: ArrowUp,
+    desc: ArrowDown,
+    none: ChevronsUpDown,
+} as const
 
-function renderHeader<T>(header: Header<T, unknown>) {
-    return flexRender(header.column.columnDef.header, header.getContext())
+function ColumnHead<T>({ header }: { header: Header<T, unknown> }) {
+    const content = flexRender(
+        header.column.columnDef.header,
+        header.getContext()
+    )
+    if (!header.column.getCanSort())
+        return <TableHead className="text-xs">{content}</TableHead>
+    const direction = header.column.getIsSorted() || 'none'
+    const Icon = SORT_ICONS[direction]
+    return (
+        <TableHead
+            aria-sort={
+                direction === 'none'
+                    ? 'none'
+                    : direction === 'asc'
+                      ? 'ascending'
+                      : 'descending'
+            }
+            className="text-xs">
+            <button
+                className="-mx-1 inline-flex items-center gap-1 rounded px-1 outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                onClick={() => {
+                    header.column.toggleSorting(direction === 'asc', false)
+                }}
+                type="button">
+                {content}
+                <Icon aria-hidden className="size-3.5" />
+            </button>
+        </TableHead>
+    )
 }

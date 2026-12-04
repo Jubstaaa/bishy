@@ -1,6 +1,6 @@
-import { EmptyState } from '@bishy/ui/kit'
 import { Lock01 } from '@untitledui/icons'
 
+import { EmptyState } from '../components/EmptyState'
 import { t } from '../copy'
 
 export function ForbiddenPage() {

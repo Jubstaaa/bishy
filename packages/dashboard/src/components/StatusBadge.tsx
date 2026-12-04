@@ -1,16 +1,16 @@
 import type { ReactNode } from 'react'
 
-import { Badge } from '@bishy/ui/kit'
+import { Badge } from '@bishy/ui/components/badge'
 
-const COLORS = {
-    danger: 'error',
-    info: 'brand',
-    neutral: 'gray',
+const VARIANTS = {
+    danger: 'danger',
+    info: 'info',
+    neutral: 'secondary',
     success: 'success',
     warning: 'warning',
 } as const
 
-export type StatusTone = keyof typeof COLORS
+export type StatusTone = keyof typeof VARIANTS
 
 export function StatusBadge({
     children,
@@ -19,9 +19,5 @@ export function StatusBadge({
     children: ReactNode
     tone: StatusTone
 }) {
-    return (
-        <Badge color={COLORS[tone]} size="sm" type="pill-color">
-            {children}
-        </Badge>
-    )
+    return <Badge variant={VARIANTS[tone]}>{children}</Badge>
 }

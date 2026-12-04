@@ -5,11 +5,10 @@ import {
     customerTransferRequestGetIncomingTransferRequestsOptions,
     customerTransferRequestGetTransferRequestsCustomerTransferRequestsOptions,
 } from '@bishy/api'
-import { LinkButton, notify, StateMessage } from '@bishy/dashboard'
+import { EmptyState, LinkButton, notify, StateMessage } from '@bishy/dashboard'
 import { apiErrorMessage } from '@bishy/dashboard/kit'
 import { Button } from '@bishy/ui/components/button'
 import { Skeleton } from '@bishy/ui/components/skeleton'
-import { EmptyState } from '@bishy/ui/kit'
 import {
     type QueryClient,
     useMutation,

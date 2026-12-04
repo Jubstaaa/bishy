@@ -72,7 +72,7 @@ describe('DataTable', () => {
 
     it('renders loading skeleton rows', () => {
         render(<Harness data={[]} isLoading />)
-        expect(screen.getByRole('grid').getAttribute('aria-label')).toBe(
+        expect(screen.getByRole('table').getAttribute('aria-label')).toBe(
             'Kişiler'
         )
     })

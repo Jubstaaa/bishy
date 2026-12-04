@@ -16,7 +16,9 @@ describe('event reports and communication logs', () => {
         const row = await screen.findByRole('row', { name: /Mehmet/ }, WAIT)
         expect((await axe(document.body)).violations).toEqual([])
 
-        await userEvent.click(row)
+        await userEvent.click(
+            within(row).getByRole('button', { name: /Mehmet/ })
+        )
 
         const dialog = await screen.findByRole('dialog', {
             name: 'Olay ayrıntısı',
@@ -30,7 +32,7 @@ describe('event reports and communication logs', () => {
         app.open('/sms-logs')
 
         await userEvent.click(
-            await screen.findByRole('row', { name: /Mehmet Yılmaz/ }, WAIT)
+            await screen.findByRole('button', { name: /Mehmet Yılmaz/ }, WAIT)
         )
 
         const dialog = await screen.findByRole(
