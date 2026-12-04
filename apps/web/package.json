@@ -12,7 +12,7 @@
         "start": "serve out --listen 3000",
         "test": "vitest run --project node --project dom",
         "test:e2e": "playwright test",
-        "test:export": "vitest run --project export",
+        "test:export": "vitest run --project export --coverage.enabled=false",
         "typecheck": "next typegen && tsc --noEmit"
     },
     "dependencies": {
