@@ -70,6 +70,10 @@ export function headerRules(apiOrigin: string): HeaderRule[] {
             ],
             source: '/*',
         },
+        {
+            headers: [{ key: 'Cache-Control', value: 'no-store' }],
+            source: '/version.json',
+        },
     ]
 }
 

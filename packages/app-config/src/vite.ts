@@ -1,7 +1,12 @@
 import optimizeLocales from '@react-aria/optimize-locales-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig, loadEnv, type UserConfigFnObject } from 'vite'
+import {
+    defineConfig,
+    loadEnv,
+    type Plugin,
+    type UserConfigFnObject,
+} from 'vite'
 
 import { securityHeaders } from './headers.ts'
 
@@ -25,6 +30,8 @@ export function dashboardViteConfig({
 }): UserConfigFnObject {
     return defineConfig(({ mode }) => {
         const { VITE_API_URL: apiUrl = '' } = loadEnv(mode, root)
+        const build = process.env.GITHUB_SHA ?? new Date().toISOString()
+        process.env.VITE_BUILD_ID = build
         return {
             build: {
                 rolldownOptions: {
@@ -47,9 +54,24 @@ export function dashboardViteConfig({
                     enforce: 'pre',
                 },
                 securityHeaders(apiUrl),
+                buildVersion(build),
             ],
             resolve: { tsconfigPaths: true },
             server: { port },
         }
     })
+}
+
+function buildVersion(build: string): Plugin {
+    return {
+        apply: 'build',
+        generateBundle() {
+            this.emitFile({
+                fileName: 'version.json',
+                source: JSON.stringify({ build }),
+                type: 'asset',
+            })
+        },
+        name: 'bishy-build-version',
+    }
 }

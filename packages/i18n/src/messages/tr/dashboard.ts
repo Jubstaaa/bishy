@@ -123,6 +123,10 @@ export const dashboard = {
         username: 'E-posta',
         verify: 'Giriş yap',
     },
+    newVersion: {
+        message: 'Yeni sürüm hazır',
+        reload: 'Yenile',
+    },
     notFound: {
         description: 'Aradığın sayfa bulunamadı.',
         title: 'Sayfa bulunamadı',
