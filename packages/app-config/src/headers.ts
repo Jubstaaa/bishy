@@ -20,10 +20,26 @@ const PERMISSIONS = [
     'magnetometer',
     'microphone',
     'payment',
+    'publickey-credentials-get',
     'usb',
 ]
     .map(feature => `${feature}=()`)
     .join(', ')
+
+export function baseSecurityHeaders(): Header[] {
+    return [
+        {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=31536000; includeSubDomains',
+        },
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        { key: 'Permissions-Policy', value: PERMISSIONS },
+        { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+        { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
+        { key: 'X-Frame-Options', value: 'DENY' },
+    ]
+}
 
 export function contentSecurityPolicy(apiOrigin: string): string {
     return [
@@ -49,19 +65,7 @@ export function headerRules(apiOrigin: string): HeaderRule[] {
                     key: 'Content-Security-Policy',
                     value: contentSecurityPolicy(apiOrigin),
                 },
-                {
-                    key: 'Strict-Transport-Security',
-                    value: 'max-age=31536000; includeSubDomains',
-                },
-                { key: 'X-Content-Type-Options', value: 'nosniff' },
-                {
-                    key: 'Referrer-Policy',
-                    value: 'strict-origin-when-cross-origin',
-                },
-                { key: 'Permissions-Policy', value: PERMISSIONS },
-                { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-                { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
-                { key: 'X-Frame-Options', value: 'DENY' },
+                ...baseSecurityHeaders(),
                 { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
             ],
             source: '/*',
