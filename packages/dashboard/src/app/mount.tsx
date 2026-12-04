@@ -7,6 +7,7 @@ import { notify } from '../notify'
 import { reloadOnceOnPreloadError } from './chunkReload'
 import { CrashBoundary } from './CrashBoundary'
 import { announceNewVersion } from './newVersion'
+import { configureZod } from './zodLocale'
 
 const envSchema = z.object({
     VITE_API_URL: z.url(),
@@ -24,7 +25,7 @@ export function mountDashboard<TServices extends object>({
     createServices: (apiUrl: string) => TServices
     env: unknown
 }): void {
-    z.config(z.locales.tr())
+    configureZod()
     window.addEventListener('vite:preloadError', reloadOnceOnPreloadError())
     const root = document.getElementById('root')
     if (!root) throw new Error('Missing #root element')

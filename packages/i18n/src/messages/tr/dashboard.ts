@@ -52,6 +52,7 @@ export const dashboard = {
     },
     form: {
         cancel: 'Vazgeç',
+        required: 'Bu alan zorunlu.',
         save: 'Kaydet',
         saving: 'Kaydediliyor',
         selectPlaceholder: 'Seçin',
