@@ -1,6 +1,11 @@
 import type { ReactNode } from 'react'
 
-import { Tabs } from '@bishy/ui/kit'
+import {
+    Tabs,
+    TabsContent,
+    TabsList,
+    TabsTrigger,
+} from '@bishy/ui/components/tabs'
 
 export interface TabSection {
     content: ReactNode
@@ -11,18 +16,18 @@ export interface TabSection {
 export function SectionTabs({ sections }: { sections: TabSection[] }) {
     const [first] = sections
     return (
-        <Tabs defaultSelectedKey={first?.id}>
-            <Tabs.List aria-label={first?.label} type="button-brand">
+        <Tabs defaultValue={first?.id}>
+            <TabsList aria-label={first?.label}>
                 {sections.map(({ id, label }) => (
-                    <Tabs.Item id={id} key={id}>
+                    <TabsTrigger key={id} value={id}>
                         {label}
-                    </Tabs.Item>
+                    </TabsTrigger>
                 ))}
-            </Tabs.List>
+            </TabsList>
             {sections.map(({ content, id }) => (
-                <Tabs.Panel className="mt-4" id={id} key={id}>
+                <TabsContent className="mt-4" key={id} value={id}>
                     {content}
-                </Tabs.Panel>
+                </TabsContent>
             ))}
         </Tabs>
     )

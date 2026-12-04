@@ -1,8 +1,7 @@
 import type { CommonGetNotificationsViewModel } from '@bishy/api'
 
-import { formatDateTime } from '@bishy/dashboard'
+import { formatDateTime, IconButton } from '@bishy/dashboard'
 import { Button } from '@bishy/ui/components/button'
-import { ButtonUtility } from '@bishy/ui/kit'
 import { Trash01 } from '@untitledui/icons'
 import { Link } from 'react-router'
 
@@ -49,11 +48,10 @@ export function NotificationItem({
                     {t('customer.notifications.markRead')}
                 </Button>
             )}
-            <ButtonUtility
-                color="tertiary"
+            <IconButton
                 icon={Trash01}
+                label={t('customer.notifications.delete')}
                 onClick={onRemove}
-                tooltip={t('customer.notifications.delete')}
             />
         </li>
     )

@@ -6,10 +6,18 @@ import {
     commonNotificationGetUnreadNotificationCountQueryKey,
     commonNotificationUpdateNotificationsAsReadMutation,
 } from '@bishy/api'
-import { Dropdown } from '@bishy/ui/kit'
+import { Button } from '@bishy/ui/components/button'
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from '@bishy/ui/components/dropdown-menu'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Bell01 } from '@untitledui/icons'
-import { Button as AriaButton } from 'react-aria-components'
+import { Bell } from 'lucide-react'
+import { Link } from 'react-router'
 
 import { t } from '../copy'
 import { formatDateTime } from '../format'
@@ -49,81 +57,94 @@ export function NotificationBell({
     })
     const items = latest.data?.items ?? []
     return (
-        <Dropdown.Root>
-            <AriaButton
-                aria-label={t('dashboard.notifications.bell', {
-                    count: String(unread),
-                })}
-                className="relative flex size-10 cursor-pointer items-center justify-center rounded-lg text-fg-quaternary outline-focus-ring hover:bg-primary_hover hover:text-fg-quaternary_hover focus-visible:outline-2 focus-visible:outline-offset-2">
-                <Bell01 aria-hidden="true" className="size-5" />
-                {unread > 0 ? (
-                    <span
-                        aria-hidden="true"
-                        className="absolute top-0.5 right-0.5 grid min-w-4 place-items-center rounded-full bg-brand-solid px-1 text-[10px] leading-4 font-semibold text-white">
-                        {Math.min(unread, MAX_SHOWN_COUNT)}
-                    </span>
-                ) : null}
-            </AriaButton>
-            <Dropdown.Popover className="w-80" placement="bottom end">
-                <p className="px-4 pt-3 pb-1 text-sm font-semibold text-ui-primary">
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button
+                    aria-label={t('dashboard.notifications.bell', {
+                        count: String(unread),
+                    })}
+                    className="relative"
+                    size="icon"
+                    type="button"
+                    variant="ghost">
+                    <Bell aria-hidden className="size-5" />
+                    {unread > 0 ? (
+                        <span
+                            aria-hidden="true"
+                            className="absolute top-0.5 right-0.5 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] leading-4 font-semibold text-primary-foreground">
+                            {Math.min(unread, MAX_SHOWN_COUNT)}
+                        </span>
+                    ) : null}
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-80">
+                <DropdownMenuLabel>
                     {t('dashboard.notifications.title')}
-                </p>
+                </DropdownMenuLabel>
                 {latest.isError ? (
                     <p
-                        className="px-4 py-3 text-sm text-error-primary"
+                        className="px-2 py-1.5 text-sm text-destructive"
                         role="alert">
                         {t('dashboard.notifications.error')}
                     </p>
                 ) : null}
                 {!latest.isError && items.length === 0 ? (
-                    <p className="px-4 py-3 text-sm text-tertiary">
+                    <p className="px-2 py-1.5 text-sm text-muted-foreground">
                         {t('dashboard.notifications.empty')}
                     </p>
                 ) : null}
-                <Dropdown.Menu
-                    onAction={key => {
-                        const item = items.find(entry => entry.id === key)
-                        if (item && !item.isRead) {
-                            markRead.mutate({ body: [item.id] })
-                        }
-                    }}>
-                    {items.map(item => (
-                        <NotificationItem item={item} key={item.id} />
-                    ))}
-                    {allPath ? (
-                        <Dropdown.Item
-                            href={allPath}
-                            id="all"
-                            label={t('dashboard.notifications.all')}
-                        />
-                    ) : null}
-                </Dropdown.Menu>
-            </Dropdown.Popover>
-        </Dropdown.Root>
+                {items.map(item => (
+                    <NotificationItem
+                        item={item}
+                        key={item.id}
+                        onSelect={() => {
+                            if (!item.isRead)
+                                markRead.mutate({ body: [item.id] })
+                        }}
+                    />
+                ))}
+                {allPath ? (
+                    <>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem asChild>
+                            <Link to={allPath}>
+                                {t('dashboard.notifications.all')}
+                            </Link>
+                        </DropdownMenuItem>
+                    </>
+                ) : null}
+            </DropdownMenuContent>
+        </DropdownMenu>
     )
 }
 
-function NotificationItem({ item }: { item: CommonGetNotificationsViewModel }) {
+function NotificationItem({
+    item,
+    onSelect,
+}: {
+    item: CommonGetNotificationsViewModel
+    onSelect: () => void
+}) {
     return (
-        <Dropdown.Item id={item.id} textValue={item.title}>
+        <DropdownMenuItem onSelect={onSelect} textValue={item.title}>
             <span className="flex flex-col items-start gap-0.5 whitespace-normal">
-                <span className="flex w-full items-center gap-2 font-medium text-ui-primary">
+                <span className="flex w-full items-center gap-2 font-medium ">
                     {item.isRead ? null : (
                         <span
                             aria-label={t('dashboard.notifications.unread')}
-                            className="size-2 shrink-0 rounded-full bg-brand-solid"
+                            className="size-2 shrink-0 rounded-full bg-primary"
                             role="img"
                         />
                     )}
                     <span className="truncate">{item.title}</span>
                 </span>
-                <span className="line-clamp-2 text-xs font-normal text-tertiary">
+                <span className="line-clamp-2 text-xs font-normal text-muted-foreground">
                     {item.content}
                 </span>
-                <span className="text-xs font-normal text-tertiary">
+                <span className="text-xs font-normal text-muted-foreground">
                     {formatDateTime(item.date)}
                 </span>
             </span>
-        </Dropdown.Item>
+        </DropdownMenuItem>
     )
 }

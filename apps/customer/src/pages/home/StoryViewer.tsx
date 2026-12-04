@@ -1,8 +1,8 @@
 import type { CustomerGetStoryCategoriesForCustomerViewModel } from '@bishy/api'
 
 import { customerStoryUpdateStoryAsViewedMutation } from '@bishy/api'
+import { IconButton, ModalDialog } from '@bishy/dashboard'
 import { imageUrlOf, LinkButton } from '@bishy/dashboard'
-import { ButtonUtility, Dialog, Modal, ModalOverlay } from '@bishy/ui/kit'
 import { useMutation } from '@tanstack/react-query'
 import { ChevronLeft, ChevronRight } from '@untitledui/icons'
 import { useEffect, useEffectEvent, useState } from 'react'
@@ -73,24 +73,21 @@ export function StoryViewer({
 
     if (!category || !story) return null
     return (
-        <ModalOverlay
-            isDismissable
-            isOpen
+        <ModalDialog
+            className="sm:max-w-sm"
             onOpenChange={open => {
                 if (!open) onClose()
-            }}>
-            <Modal className="max-w-sm">
-                <Dialog aria-label={category.title}>
-                    <StoryPanel
-                        category={category}
-                        itemIndex={itemIndex}
-                        next={next}
-                        previous={previous}
-                        story={story}
-                    />
-                </Dialog>
-            </Modal>
-        </ModalOverlay>
+            }}
+            open
+            title={category.title}>
+            <StoryPanel
+                category={category}
+                itemIndex={itemIndex}
+                next={next}
+                previous={previous}
+                story={story}
+            />
+        </ModalDialog>
     )
 }
 
@@ -141,15 +138,12 @@ function StoryPanel({
 }) {
     return (
         <div
-            className="flex flex-col gap-3 p-4"
+            className="flex flex-col gap-3"
             onKeyDown={event => {
                 if (event.key === 'ArrowRight') next()
                 if (event.key === 'ArrowLeft') previous()
             }}
             role="presentation">
-            <h2 className="text-lg font-semibold text-ui-primary">
-                {category.title}
-            </h2>
             <p className="sr-only">
                 {t('customer.stories.progress', {
                     current: String(itemIndex + 1),
@@ -166,15 +160,17 @@ function StoryPanel({
             </div>
             <StoryBody onEnded={next} story={story} />
             <div className="flex justify-between">
-                <ButtonUtility
+                <IconButton
                     icon={ChevronLeft}
+                    label={t('customer.stories.previous')}
                     onClick={previous}
-                    tooltip={t('customer.stories.previous')}
+                    variant="outline"
                 />
-                <ButtonUtility
+                <IconButton
                     icon={ChevronRight}
+                    label={t('customer.stories.next')}
                     onClick={next}
-                    tooltip={t('customer.stories.next')}
+                    variant="outline"
                 />
             </div>
         </div>

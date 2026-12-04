@@ -1,6 +1,11 @@
 import type { ReactNode } from 'react'
 
-import { Tabs } from '@bishy/ui/kit'
+import {
+    Tabs,
+    TabsContent,
+    TabsList,
+    TabsTrigger,
+} from '@bishy/ui/components/tabs'
 
 export interface ModeOption<T extends string> {
     label: string
@@ -22,26 +27,21 @@ export function ModeTabs<T extends string>({
 }) {
     return (
         <Tabs
-            onSelectionChange={key => {
+            onValueChange={key => {
                 const next = options.find(option => option.value === key)
                 if (next) onChange(next.value)
             }}
-            selectedKey={value}>
-            <Tabs.List aria-label={label} type="button-brand">
+            value={value}>
+            <TabsList aria-label={label}>
                 {options.map(option => (
-                    <Tabs.Item id={option.value} key={option.value}>
+                    <TabsTrigger key={option.value} value={option.value}>
                         {option.label}
-                    </Tabs.Item>
+                    </TabsTrigger>
                 ))}
-            </Tabs.List>
-            {options.map(option => (
-                <Tabs.Panel
-                    className="flex flex-col gap-5 pt-4"
-                    id={option.value}
-                    key={option.value}>
-                    {option.value === value ? children : null}
-                </Tabs.Panel>
-            ))}
+            </TabsList>
+            <TabsContent className="flex flex-col gap-5 pt-4" value={value}>
+                {children}
+            </TabsContent>
         </Tabs>
     )
 }

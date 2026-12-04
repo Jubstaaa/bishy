@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
-import { Toaster } from '@bishy/ui/kit'
+import { Toaster } from '@bishy/ui/components/sonner'
+import { TooltipProvider } from '@bishy/ui/components/tooltip'
 import { I18nProvider, RouterProvider } from 'react-aria-components'
 import { useHref, useNavigate } from 'react-router'
 
@@ -16,9 +17,13 @@ export function DashboardProviders({ children }: { children: ReactNode }) {
                     void navigate(to, options)
                 }}
                 useHref={useHref}>
-                <OfflineBanner />
-                {children}
-                <Toaster label={t('dashboard.kit.notifications')} />
+                <TooltipProvider>
+                    <OfflineBanner />
+                    {children}
+                    <Toaster
+                        containerAriaLabel={t('dashboard.kit.notifications')}
+                    />
+                </TooltipProvider>
             </RouterProvider>
         </I18nProvider>
     )

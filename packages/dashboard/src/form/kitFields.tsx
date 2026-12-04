@@ -1,8 +1,8 @@
 import type { Control, FieldPath, FieldValues } from 'react-hook-form'
 
 import { t } from '../copy'
+import { digitsOnly } from './digits'
 import { TextFormField } from './fields'
-import { digitsOnly } from './kitSchemas'
 
 const PIN_LENGTH = 6
 const OTP_LENGTH = 6
