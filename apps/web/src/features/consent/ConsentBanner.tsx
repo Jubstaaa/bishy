@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
+import { buttonVariants } from '@bishy/ui/components/button'
 import Link from 'next/link'
 
-import { primaryAction, secondaryButton } from '@/components/variants'
 import { ConsentChoice, ConsentGate } from '@/features/consent/ConsentControls'
 
 export function ConsentBanner(): ReactElement {
@@ -12,25 +12,29 @@ export function ConsentBanner(): ReactElement {
         <ConsentGate>
             <section
                 aria-labelledby="consent-title"
-                className="bg-ui-primary border-ui-secondary fixed inset-x-0 bottom-0 z-50 border-t p-4 shadow-lg">
-                <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-4">
+                className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border bg-background/95 p-4 shadow-xl backdrop-blur md:bottom-6 md:p-5">
+                <div className="flex flex-wrap items-center gap-3">
                     <div className="min-w-64 flex-1">
                         <h2 className="font-semibold" id="consent-title">
                             {t('consent.title')}
                         </h2>
-                        <p className="text-xs">
+                        <p className="text-sm text-muted-foreground">
                             {t('consent.description')}{' '}
                             <Link
-                                className="underline"
+                                className="text-foreground underline underline-offset-4"
                                 href="/cerez-politikasi">
                                 {t('consent.policy')}
                             </Link>
                         </p>
                     </div>
-                    <ConsentChoice className={secondaryButton} value="declined">
+                    <ConsentChoice
+                        className={buttonVariants({ variant: 'outline' })}
+                        value="declined">
                         {t('consent.decline')}
                     </ConsentChoice>
-                    <ConsentChoice className={primaryAction} value="accepted">
+                    <ConsentChoice
+                        className={buttonVariants()}
+                        value="accepted">
                         {t('consent.accept')}
                     </ConsentChoice>
                 </div>

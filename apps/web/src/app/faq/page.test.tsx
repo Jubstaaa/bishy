@@ -36,13 +36,13 @@ describe('faq page', () => {
                 expect(
                     [
                         ...container.querySelectorAll(
-                            'h3 > button[slot="trigger"]'
+                            'h3 > button[aria-expanded]'
                         ),
                     ].map(node => node.textContent)
                 ).toEqual(['a?', 'b?'])
                 expect(
                     container
-                        .querySelector('h3 > button[slot="trigger"]')
+                        .querySelector('h3 > button[aria-expanded]')
                         ?.closest('h3')?.parentElement?.className
                 ).toContain('whitespace-pre-line')
             },

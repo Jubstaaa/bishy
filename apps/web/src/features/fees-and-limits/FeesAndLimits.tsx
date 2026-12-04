@@ -1,44 +1,56 @@
-'use client'
-
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
-import { Tabs } from '@bishy/ui/kit'
+import {
+    Tabs,
+    TabsContent,
+    TabsList,
+    TabsTrigger,
+} from '@bishy/ui/components/tabs'
 
 import type { Limits } from '@/lib/apiTypes'
 
-import { card } from '@/components/variants'
 import { formatAmount } from '@/lib/format'
 
-const PANEL = 'w-full px-4'
-const CARD = card('p-4')
+const CARD = 'rounded-2xl border bg-card p-6 shadow-sm'
+const TRIGGER = 'h-full rounded-full px-5 text-sm data-[state=active]:shadow-sm'
+const FREE = 'text-emerald-700'
+const PAID = 'text-primary'
 
 export function FeesAndLimits({ data }: { data: Limits }): ReactElement {
     const t = getTranslator()
     if (data.fees.length === 0 && data.limits.length === 0) {
         return (
-            <p className="text-tertiary py-12 text-center" role="status">
+            <p
+                className="py-12 text-center text-muted-foreground"
+                role="status">
                 {t('fees.empty')}
             </p>
         )
     }
     return (
-        <Tabs className="w-full">
-            <Tabs.List aria-label={t('fees.title')} size="md" type="underline">
-                <Tabs.Item id="fees">{t('fees.process')}</Tabs.Item>
-                <Tabs.Item id="limits">{t('fees.limits')}</Tabs.Item>
-            </Tabs.List>
-            <Tabs.Panel className={PANEL} id="fees">
-                <ul className="mt-4 space-y-4">
+        <Tabs className="mx-auto w-full max-w-3xl gap-8" defaultValue="fees">
+            <TabsList
+                aria-label={t('fees.title')}
+                className="mx-auto h-12 rounded-full p-1">
+                <TabsTrigger className={TRIGGER} value="fees">
+                    {t('fees.process')}
+                </TabsTrigger>
+                <TabsTrigger className={TRIGGER} value="limits">
+                    {t('fees.limits')}
+                </TabsTrigger>
+            </TabsList>
+            <TabsContent value="fees">
+                <ul className="flex flex-col gap-3">
                     {data.fees.map(fee => (
                         <li
                             className={CARD}
                             key={`${fee.title}-${fee.currency.code}`}>
-                            <h2 className="text-brand-secondary mb-2 text-lg font-semibold">
+                            <h2 className="mb-2 text-lg font-semibold">
                                 {fee.title}
                             </h2>
-                            <div className="flex items-center justify-between gap-2">
-                                <p className="text-ui-secondary mb-2 text-sm">
+                            <div className="flex items-center justify-between gap-4">
+                                <p className="text-sm text-muted-foreground">
                                     {fee.description}
                                 </p>
                                 <Amount
@@ -49,17 +61,17 @@ export function FeesAndLimits({ data }: { data: Limits }): ReactElement {
                         </li>
                     ))}
                 </ul>
-            </Tabs.Panel>
-            <Tabs.Panel className={PANEL} id="limits">
-                <ul className="mt-4 space-y-4">
+            </TabsContent>
+            <TabsContent value="limits">
+                <ul className="flex flex-col gap-3">
                     {data.limits.map(limit => (
                         <li
                             className={CARD}
                             key={`${limit.title}-${limit.currency.code}`}>
-                            <h2 className="text-brand-secondary mb-4 text-lg font-semibold">
+                            <h2 className="mb-4 text-lg font-semibold">
                                 {limit.title}
                             </h2>
-                            <dl className="space-y-4">
+                            <dl className="flex flex-col gap-3">
                                 <Row
                                     label={t('fees.monthly')}
                                     symbol={limit.currency.symbol}
@@ -76,7 +88,7 @@ export function FeesAndLimits({ data }: { data: Limits }): ReactElement {
                         </li>
                     ))}
                 </ul>
-            </Tabs.Panel>
+            </TabsContent>
         </Tabs>
     )
 }
@@ -88,9 +100,9 @@ function Amount({
     symbol: string
     value: null | number | undefined
 }): ReactElement {
-    const tone = value === 0 ? 'text-success-primary' : 'text-brand-secondary'
     return (
-        <p className={`shrink-0 text-right font-semibold ${tone}`}>
+        <p
+            className={`shrink-0 text-right text-lg font-semibold ${value === 0 ? FREE : PAID}`}>
             {amountLabel(value, symbol)}
         </p>
     )
@@ -118,14 +130,11 @@ function Row({
     symbol: string
     value: null | number | undefined
 }): ReactElement {
-    const tone =
-        value === 0 || value === null
-            ? 'text-success-primary'
-            : 'text-brand-secondary'
     return (
-        <div className="flex items-center justify-between">
-            <dt className="text-ui-secondary text-sm">{label}</dt>
-            <dd className={`font-semibold ${tone}`}>
+        <div className="flex items-center justify-between border-t pt-3">
+            <dt className="text-sm text-muted-foreground">{label}</dt>
+            <dd
+                className={`font-semibold ${value === 0 || value === null ? FREE : PAID}`}>
                 {amountLabel(value, symbol)}
             </dd>
         </div>

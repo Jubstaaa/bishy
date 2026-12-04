@@ -1,19 +1,25 @@
 import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
+import { Button } from '@bishy/ui/components/button'
 import Link from 'next/link'
 
-import { primaryAction } from '@/components/variants'
+import { PageHeader } from '@/components/layout/PageHeader'
 
 export default function NotFound(): ReactElement {
     const t = getTranslator()
     return (
-        <section className="py-16">
-            <h1 className="text-3xl font-bold">{t('notFound.title')}</h1>
-            <p className="text-tertiary mt-4">{t('notFound.description')}</p>
-            <Link className={`${primaryAction} mt-8 inline-flex`} href="/">
-                {t('notFound.back')}
-            </Link>
+        <section className="flex flex-col items-center gap-8 py-16">
+            <PageHeader
+                description={t('notFound.description')}
+                title={t('notFound.title')}
+            />
+            <Button
+                asChild
+                className="h-12 rounded-xl px-6 text-base"
+                size="lg">
+                <Link href="/">{t('notFound.back')}</Link>
+            </Button>
         </section>
     )
 }

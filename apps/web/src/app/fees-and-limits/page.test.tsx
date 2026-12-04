@@ -58,7 +58,9 @@ describe('fees-and-limits page', () => {
             ...container.querySelectorAll('[role="tabpanel"] li'),
         ].map(item => item.querySelector('p:last-child')?.textContent)
         expect(fees).toEqual(['Ücretsiz', '1,5 ₺'])
-        fireEvent.click(screen.getByRole('tab', { name: 'Hesap Limitleri' }))
+        fireEvent.mouseDown(
+            screen.getByRole('tab', { name: 'Hesap Limitleri' })
+        )
         const limits = [
             ...container.querySelectorAll('[role="tabpanel"] li'),
         ].map(item =>

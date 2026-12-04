@@ -1,6 +1,7 @@
 @import '@bishy/ui/tokens.css';
+@import 'tw-animate-css';
 @import '@bishy/ui/theme.css';
-@source '../../../../packages/ui/src/components/{button,navigation-menu,sheet}.tsx';
+@source '../../../../packages/ui/src/components/{accordion,button,navigation-menu,sheet,tabs}.tsx';
 @plugin "@iconify/tailwind4";
 @plugin "@tailwindcss/typography";
 

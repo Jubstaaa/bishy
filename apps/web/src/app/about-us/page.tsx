@@ -3,6 +3,8 @@ import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 
+import { DarkPanel } from '@/components/layout/DarkPanel'
+import { HERO_TITLE } from '@/components/layout/surfaces'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getEnv } from '@/env'
 import { IconCards } from '@/features/about/IconCards'
@@ -39,45 +41,48 @@ export const metadata: Metadata = pageMetadata({
 export default function AboutPage(): ReactElement {
     return (
         <>
-            <section
-                aria-labelledby="history"
-                className="container mx-auto flex flex-col items-center justify-center gap-4 px-4 pt-20 sm:flex-row-reverse sm:gap-20 sm:px-16 md:justify-evenly md:px-0 md:py-0">
-                <div className="flex flex-col items-center">
-                    <h1 className="sr-only">{t('about.title')}</h1>
-                    <h2
-                        className="text-2xl font-semibold uppercase"
-                        id="history">
-                        {t('about.history.title')}
-                    </h2>
-                    <p className="max-w-2xl text-center text-gray-500">
-                        {t('about.history.text')}
-                    </p>
-                    <div className="flex flex-wrap justify-center gap-5 py-10">
+            <DarkPanel className="-mt-8 lg:-mt-16" labelledBy="history">
+                <div className="container mx-auto flex flex-col items-center gap-12 px-6 py-16 text-center md:px-12 lg:py-24">
+                    <div className="flex flex-col items-center gap-6">
+                        <h1 className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm text-white/80 backdrop-blur">
+                            {t('about.title')}
+                        </h1>
+                        <h2 className={HERO_TITLE} id="history">
+                            {t('about.history.title')}
+                        </h2>
+                        <p className="max-w-3xl text-base text-white/70 md:text-lg">
+                            {t('about.history.text')}
+                        </p>
+                    </div>
+                    <div className="grid w-full max-w-5xl gap-5 text-left md:grid-cols-2">
                         {STATEMENTS.map(({ icon, key }) => (
-                            <div className="flex items-start gap-3" key={key}>
-                                <span
-                                    aria-hidden
-                                    className={`${icon} size-6 flex-shrink-0`}
-                                />
-                                <div className="flex flex-col gap-1">
-                                    <h3 className="text-lg leading-none font-medium">
-                                        {t(`about.${key}.title`)}
-                                    </h3>
-                                    <p className="max-w-xs text-gray-500">
-                                        {t(`about.${key}.text`)}
-                                    </p>
-                                </div>
+                            <div
+                                className="flex flex-col gap-4 rounded-3xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur"
+                                key={key}>
+                                <span className="flex size-12 items-center justify-center rounded-2xl bg-brand shadow-[0_0_40px_-8px] shadow-brand">
+                                    <span
+                                        aria-hidden
+                                        className={`${icon} size-6`}
+                                    />
+                                </span>
+                                <h3 className="text-xl font-semibold">
+                                    {t(`about.${key}.title`)}
+                                </h3>
+                                <p className="leading-relaxed text-white/70">
+                                    {t(`about.${key}.text`)}
+                                </p>
                             </div>
                         ))}
                     </div>
                 </div>
-            </section>
+            </DarkPanel>
             <IconCards
                 cards={VALUES.map(({ icon, key }) => ({
                     content: t(`about.values.items.${key}.description`),
                     icon,
                     title: t(`about.values.items.${key}.title`),
                 }))}
+                columns="lg:grid-cols-4"
                 id="values"
                 title={t('about.values.title')}
             />
@@ -87,6 +92,7 @@ export default function AboutPage(): ReactElement {
                     icon,
                     title: t(`about.goals.items.${key}.title`),
                 }))}
+                columns="lg:grid-cols-3"
                 id="goals"
                 title={t('about.goals.title')}
             />

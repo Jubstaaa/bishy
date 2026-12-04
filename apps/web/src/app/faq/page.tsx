@@ -25,7 +25,9 @@ export default async function FaqPage(): Promise<ReactElement> {
     return (
         <>
             {faqs.length === 0 ? (
-                <p className="text-tertiary py-12 text-center" role="status">
+                <p
+                    className="py-12 text-center text-muted-foreground"
+                    role="status">
                     {t('faq.empty')}
                 </p>
             ) : (
