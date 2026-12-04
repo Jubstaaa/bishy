@@ -53,10 +53,10 @@ jobs:
         with:
             base-urls: https://test-app.bishy.com.tr
             wait-for-url: 60
-            header-name: x-smoke-token
+            header-name: Authorization
             ignore-platform-csp-violations: true
             expected-statuses: |
                 401:/Customer/Users/Profile
                 401:/Auth/Cookie/RefreshToken
         secrets:
-            header-value: ${{ secrets.SMOKE_TOKEN }}
+            header-value: ${{ secrets.SMOKE_ACCESS_TOKEN }}
