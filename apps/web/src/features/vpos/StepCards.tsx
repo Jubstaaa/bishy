@@ -54,7 +54,7 @@ function Title({ text }: { text: string }): ReactElement {
                         )}
                     </Fragment>
                 ) : (
-                    <span className="text-brand-secondary" key={index}>
+                    <span className="text-primary" key={index}>
                         {word}
                         {index < words.length - 1 ? ' ' : ''}
                     </span>

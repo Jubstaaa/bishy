@@ -1,16 +1,31 @@
-@import '@bishy/ui/tokens.css';
+@import 'tailwindcss';
 @import 'tw-animate-css';
-@import '@bishy/ui/theme.css';
-@source '../../../../packages/ui/src/components/{accordion,button,navigation-menu,sheet,tabs}.tsx';
+@import '@bishy/ui/tokens.css';
+@source '../../../../packages/ui/src/components/{accordion,button,field,input,label,navigation-menu,radio-group,select,sheet,tabs,textarea}.tsx';
 @plugin "@iconify/tailwind4";
 @plugin "@tailwindcss/typography";
 
-:focus-visible {
-    top: 1rem;
+@theme inline {
+    --font-sans:
+        var(--font-maven-pro), var(--font-maven-pro-ext), ui-sans-serif,
+        system-ui, sans-serif;
+    --color-solution-green: #48bc51;
+    --color-solution-orange: #ff9a72;
+    --color-solution-pink: #fd72c2;
+    --color-solution-purple: #b572ff;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background font-sans text-foreground antialiased;
+    }
 }
 
 :focus-visible {
-    outline: 2px solid var(--color-brand-600);
+    outline: 2px solid var(--color-ring);
     outline-offset: 2px;
 }
 
