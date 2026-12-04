@@ -58,7 +58,6 @@ export function headerPolicy(): string {
 export function headerRules(options: HeaderOptions): HeaderRule[] {
     return [
         { headers: securityHeaders(options), source: '/*' },
-        { headers: immutableCacheHeaders(), source: '/_next/static/*' },
         { headers: immutableCacheHeaders(), source: '/media/*' },
         { headers: contractHeaders(), source: CONTRACT_PATH },
     ]

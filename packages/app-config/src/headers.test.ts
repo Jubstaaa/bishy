@@ -21,10 +21,17 @@ describe('security headers', () => {
     it('renders one block per source with indented header lines', () => {
         const text = renderHeaders(headerRules(API_ORIGIN))
         expect(text).toMatch(/^\/\*\n {2}Content-Security-Policy: /)
-        expect(text).toContain(
-            '\n\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n'
-        )
         expect(text.endsWith('\n')).toBe(true)
+    })
+
+    // A chunk an open tab asks for after a deploy no longer exists. Without a Worker the
+    // assets fallback answers it with index.html and a 200, so a long-lived Cache-Control
+    // on /assets/* would pin that HTML under the chunk's URL for a year. Assets keep the
+    // platform default: revalidated with their ETag, a 304 when unchanged.
+    it('leaves the hashed assets on the revalidating platform default', () => {
+        expect(renderHeaders(headerRules(API_ORIGIN))).not.toContain(
+            'immutable'
+        )
     })
 
     it('keeps every app out of search engines', () => {

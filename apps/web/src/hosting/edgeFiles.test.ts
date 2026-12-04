@@ -48,10 +48,16 @@ describe('_headers', () => {
         expect(all.join('\n')).toContain("frame-ancestors 'none'")
     })
 
-    it('caches hashed assets and media for a year', () => {
-        const immutable = ['Cache-Control: public, max-age=31536000, immutable']
-        expect(rules.get('/_next/static/*')).toEqual(immutable)
-        expect(rules.get('/media/*')).toEqual(immutable)
+    it('caches the hashed hero videos for a year', () => {
+        expect(rules.get('/media/*')).toEqual([
+            'Cache-Control: public, max-age=31536000, immutable',
+        ])
+    })
+
+    // An open tab asks for a chunk the next deploy removed; the 404 must not be cached
+    // for a year under that URL. Chunks keep the platform default: revalidated by ETag.
+    it('leaves the chunks on the revalidating platform default', () => {
+        expect(rules.get('/_next/static/*')).toBeUndefined()
     })
 
     it('keeps the contract out of caches and search results', () => {
