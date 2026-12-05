@@ -50,7 +50,7 @@ export default function MobileMenuSheet({
                                                     ? 'page'
                                                     : undefined
                                             }
-                                            className="block rounded-lg px-2 py-2 text-lg font-medium hover:bg-accent aria-[current=page]:text-primary"
+                                            className="block rounded-lg px-2 py-2 text-lg font-medium hover:bg-accent aria-[current=page]:text-glow"
                                             href={link.href}>
                                             {link.label}
                                         </Link>

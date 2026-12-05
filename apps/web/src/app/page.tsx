@@ -3,9 +3,9 @@ import type { ReactElement } from 'react'
 
 import { JsonLd } from '@/components/seo/json-ld'
 import { getEnv } from '@/env'
-import { Landing } from '@/features/landing/landing'
-import { loadCashbacks } from '@/features/landing/loaders'
+import { Home } from '@/features/home/home'
 import { mobileApplicationJsonLd } from '@/lib/jsonld'
+import { loadCashbacks } from '@/lib/loaders'
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = pageMetadata({ path: '/' })
@@ -15,7 +15,7 @@ export default async function HomePage(): Promise<ReactElement> {
     const cashbacks = await loadCashbacks(env.API_URL)
     return (
         <>
-            <Landing data={{ cashbacks }} />
+            <Home data={{ cashbacks }} />
             <JsonLd data={mobileApplicationJsonLd()} />
         </>
     )

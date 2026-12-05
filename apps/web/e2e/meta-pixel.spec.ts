@@ -1,6 +1,6 @@
 import { expect, type Page, type Request, test } from '@playwright/test'
 
-const accessToken = process.env.E2E_ACCESS_TOKEN ?? ''
+import { authorize } from './authorize'
 
 const isPixelEvent = (request: Request, event: string) => {
     const url = new URL(request.url())
@@ -12,15 +12,7 @@ const isPixelEvent = (request: Request, event: string) => {
 }
 
 async function openSite(page: Page, baseURL: string) {
-    const siteOrigin = new URL(baseURL).origin
-    await page.route('**/*', route => {
-        const request = route.request()
-        if (!accessToken || new URL(request.url()).origin !== siteOrigin)
-            return route.continue()
-        return route.continue({
-            headers: { ...request.headers(), authorization: accessToken },
-        })
-    })
+    await authorize(page, baseURL)
     await page.route(/facebook\.com\/tr/, route => route.abort())
     await page.goto('/')
 }

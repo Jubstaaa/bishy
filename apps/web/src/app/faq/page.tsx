@@ -6,8 +6,8 @@ import { getTranslator } from '@bishy/i18n'
 import { JsonLd } from '@/components/seo/json-ld'
 import { getEnv } from '@/env'
 import { Faqs } from '@/features/faq/faqs'
-import { loadFaqs } from '@/features/landing/loaders'
 import { breadcrumbJsonLd, faqPageJsonLd } from '@/lib/jsonld'
+import { loadFaqs } from '@/lib/loaders'
 import { pageMetadata } from '@/lib/metadata'
 
 const t = getTranslator()

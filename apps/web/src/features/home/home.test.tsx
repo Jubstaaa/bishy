@@ -4,7 +4,7 @@ import { axe } from 'vitest-axe'
 
 import { SiteFooter } from '@/components/layout/site-footer'
 import { SiteHeader } from '@/components/layout/site-header'
-import { Landing, type LandingData } from '@/features/landing/landing'
+import { Home, type HomeData } from '@/features/home/home'
 
 const currency = {
     code: 'TRY',
@@ -17,7 +17,7 @@ const currency = {
 }
 const meta = { createDate: '2026-01-01T00:00:00Z', status: 1 as const }
 
-const full: LandingData = {
+const full: HomeData = {
     cashbacks: [
         {
             ...meta,
@@ -39,14 +39,14 @@ const full: LandingData = {
     ],
 }
 
-const empty: LandingData = { cashbacks: [] }
+const empty: HomeData = { cashbacks: [] }
 
-function page(data: LandingData) {
+function page(data: HomeData) {
     return render(
         <>
             <SiteHeader />
             <main id="main">
-                <Landing data={data} />
+                <Home data={data} />
             </main>
             <SiteFooter />
         </>
@@ -55,7 +55,7 @@ function page(data: LandingData) {
 
 afterEach(cleanup)
 
-describe('Landing', () => {
+describe('Home', () => {
     it('has one h1 and a heading per section, in order', () => {
         const { container } = page(full)
         expect(container.querySelectorAll('h1')).toHaveLength(1)

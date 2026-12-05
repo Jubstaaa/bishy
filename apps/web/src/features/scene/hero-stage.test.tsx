@@ -1,0 +1,96 @@
+import { fireEvent, render, waitFor } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+
+import { HeroStage } from '@/features/scene/hero-stage'
+
+vi.mock('@/features/scene/card-scene', () => ({
+    default: () => <canvas data-testid="scene" />,
+}))
+
+function mediaQueries(matching: readonly string[]) {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+        addEventListener: vi.fn(),
+        matches: matching.includes(query),
+        media: query,
+        removeEventListener: vi.fn(),
+    }))
+}
+
+function stage() {
+    return render(
+        <HeroStage fallback={<span aria-label="Bishy Kart" role="img" />}>
+            <h1>Benim Param</h1>
+        </HeroStage>
+    )
+}
+
+function webGl2(available: boolean) {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(
+        (kind: string) =>
+            available && kind === 'webgl2'
+                ? ({} as WebGL2RenderingContext)
+                : null
+    )
+}
+
+afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.restoreAllMocks()
+    vi.useRealTimers()
+})
+
+describe('HeroStage', () => {
+    it('keeps only the card image when the visitor prefers reduced motion', async () => {
+        vi.useFakeTimers()
+        webGl2(true)
+        mediaQueries([
+            '(min-width: 1024px)',
+            '(prefers-reduced-motion: reduce)',
+        ])
+        const { container, getByRole } = stage()
+        await vi.runAllTimersAsync()
+        expect(container.querySelector('canvas')).toBeNull()
+        expect(getByRole('img', { name: 'Bishy Kart' })).toBeTruthy()
+    })
+
+    it('keeps only the card image on a narrow screen', async () => {
+        vi.useFakeTimers()
+        webGl2(true)
+        mediaQueries([])
+        const { container } = stage()
+        await vi.runAllTimersAsync()
+        expect(container.querySelector('canvas')).toBeNull()
+    })
+
+    it('keeps only the card image without WebGL 2', async () => {
+        vi.useFakeTimers()
+        webGl2(false)
+        mediaQueries(['(min-width: 1024px)'])
+        const { container } = stage()
+        await vi.runAllTimersAsync()
+        expect(container.querySelector('canvas')).toBeNull()
+    })
+
+    it('adds the 3D scene, hidden from assistive technology, on the first pointer move on a capable wide screen', async () => {
+        webGl2(true)
+        mediaQueries(['(min-width: 1024px)'])
+        const { findByTestId } = stage()
+        fireEvent.pointerMove(window)
+        const scene = await findByTestId('scene')
+        expect(scene.closest('[aria-hidden="true"]')).not.toBeNull()
+    })
+
+    it('adds the 3D scene after five seconds without interaction', async () => {
+        vi.useFakeTimers()
+        webGl2(true)
+        mediaQueries(['(min-width: 1024px)'])
+        const { container } = stage()
+        await vi.advanceTimersByTimeAsync(4900)
+        expect(container.querySelector('canvas')).toBeNull()
+        await vi.advanceTimersByTimeAsync(200)
+        vi.useRealTimers()
+        await waitFor(() => {
+            expect(container.querySelector('canvas')).not.toBeNull()
+        })
+    })
+})

@@ -10,8 +10,8 @@ import { Campaigns } from '@/features/cashback/campaigns'
 import { CashbackHero } from '@/features/cashback/cashback-hero'
 import { InfoBand } from '@/features/cashback/info-band'
 import { Faqs } from '@/features/faq/faqs'
-import { loadCashbacks } from '@/features/landing/loaders'
 import { breadcrumbJsonLd, faqPageJsonLd } from '@/lib/jsonld'
+import { loadCashbacks } from '@/lib/loaders'
 import { pageMetadata } from '@/lib/metadata'
 
 const t = getTranslator()
@@ -86,7 +86,7 @@ export default async function CashbackPage(): Promise<ReactElement> {
                     </h2>
                     <div
                         className={`${SURFACE_CARD} mx-auto max-w-3xl p-8 lg:p-10`}>
-                        <ul className="flex list-disc flex-col gap-4 pl-5 marker:text-primary">
+                        <ul className="flex list-disc flex-col gap-4 pl-5 marker:text-glow">
                             {TERMS.map(key => (
                                 <li className="text-muted-foreground" key={key}>
                                     {t(`cashback.terms.items.${key}`)}

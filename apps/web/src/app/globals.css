@@ -5,10 +5,32 @@
 @plugin "@iconify/tailwind4";
 @plugin "@tailwindcss/typography";
 
+:root {
+    color-scheme: dark;
+    --background: oklch(0.145 0.035 260);
+    --foreground: oklch(0.96 0.008 250);
+    --card: oklch(0.19 0.04 258);
+    --card-foreground: oklch(0.96 0.008 250);
+    --popover: oklch(0.19 0.04 258);
+    --popover-foreground: oklch(0.96 0.008 250);
+    --secondary: oklch(0.24 0.045 258);
+    --secondary-foreground: oklch(0.96 0.008 250);
+    --muted: oklch(0.22 0.04 258);
+    --muted-foreground: oklch(0.76 0.03 255);
+    --accent: oklch(0.27 0.06 255);
+    --accent-foreground: oklch(0.88 0.08 240);
+    --border: oklch(1 0 0 / 11%);
+    --input: oklch(1 0 0 / 16%);
+    --ring: oklch(0.72 0.15 245);
+    --glow: oklch(0.8 0.12 236);
+}
+
 @theme inline {
     --font-sans:
         var(--font-maven-pro), var(--font-maven-pro-ext), ui-sans-serif,
         system-ui, sans-serif;
+    --color-glow: var(--glow);
+    --color-night: oklch(0.12 0.03 262);
     --color-solution-green: #48bc51;
     --color-solution-orange: #ff9a72;
     --color-solution-pink: #fd72c2;
@@ -33,6 +55,11 @@
     --animate-marquee: marquee 80s linear infinite;
     --animate-float: float 7s ease-in-out infinite;
     --animate-float-slow: float 9s ease-in-out -3s infinite;
+    --animate-aurora: aurora 18s ease-in-out infinite alternate;
+    --animate-grid-flow: grid-flow 6s linear infinite;
+    --animate-scan: scan 4s ease-in-out infinite;
+    --animate-spin-slow: spin 24s linear infinite;
+    --animate-shine: shine 6s linear infinite;
 
     @keyframes float {
         0%,
@@ -47,6 +74,42 @@
     @keyframes marquee {
         to {
             transform: translateX(-50%);
+        }
+    }
+
+    @keyframes aurora {
+        0% {
+            transform: translate3d(-6%, -4%, 0) rotate(0deg) scale(1);
+        }
+        100% {
+            transform: translate3d(6%, 5%, 0) rotate(14deg) scale(1.15);
+        }
+    }
+
+    @keyframes grid-flow {
+        to {
+            background-position: 0 64px;
+        }
+    }
+
+    @keyframes scan {
+        0%,
+        100% {
+            transform: translateY(-120%);
+            opacity: 0;
+        }
+        15%,
+        85% {
+            opacity: 1;
+        }
+        50% {
+            transform: translateY(120%);
+        }
+    }
+
+    @keyframes shine {
+        to {
+            background-position: 200% center;
         }
     }
 }

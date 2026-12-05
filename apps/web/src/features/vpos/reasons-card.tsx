@@ -21,7 +21,7 @@ export function ReasonsCard({
                     <li className="flex gap-3" key={item.title}>
                         <span
                             aria-hidden
-                            className="mt-0.5 icon-[lucide--circle-check] size-5 shrink-0 text-primary"
+                            className="mt-0.5 icon-[lucide--circle-check] size-5 shrink-0 text-glow"
                         />
                         <p className="flex flex-col gap-1">
                             <span className="font-semibold">{item.title}</span>
