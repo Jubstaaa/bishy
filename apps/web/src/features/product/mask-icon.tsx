@@ -16,7 +16,7 @@ export function MaskIcon({
     return (
         <span
             aria-hidden
-            className={`${size} shrink-0 bg-white mask-contain mask-center mask-no-repeat ${MASKS[name]}`}
+            className={`${size} shrink-0 bg-current mask-contain mask-center mask-no-repeat ${MASKS[name]}`}
         />
     )
 }

@@ -4,11 +4,12 @@ import type { ReactElement } from 'react'
 import { getTranslator } from '@bishy/i18n'
 import Image from 'next/image'
 
-import { DarkPanel } from '@/components/layout/dark-panel'
-import { HERO_TITLE } from '@/components/layout/surfaces'
+import { AuroraBackdrop } from '@/components/effects/aurora-backdrop'
 import { JsonLd } from '@/components/seo/json-ld'
 import { getEnv } from '@/env'
 import { CardTypes } from '@/features/cards/card-types'
+import { HeroCopy } from '@/features/product/product-hero'
+import { HeroStage } from '@/features/scene/hero-stage'
 import { breadcrumbJsonLd } from '@/lib/jsonld'
 import { loadCardTypes } from '@/lib/loaders'
 import { pageMetadata } from '@/lib/metadata'
@@ -25,37 +26,31 @@ export default async function BishyCardPage(): Promise<ReactElement> {
     const env = getEnv()
     const cardTypes = await loadCardTypes(env.API_URL)
     return (
-        <>
-            <DarkPanel className="-mt-8 lg:-mt-16" labelledBy="card-title">
-                <div className="container mx-auto grid items-center gap-12 px-6 py-16 md:px-12 lg:grid-cols-[1.3fr_1fr] lg:py-24">
-                    <div className="flex flex-col items-center gap-7 text-center lg:items-start lg:text-left">
-                        <h1
-                            className={`${HERO_TITLE} whitespace-pre-line`}
-                            id="card-title">
-                            {t('card.title')}
-                        </h1>
-                        <p className="max-w-xl text-base text-white/70 md:text-lg">
-                            {t('card.description')}
-                        </p>
-                    </div>
-                    <div className="relative mx-auto w-56 md:w-64">
-                        <div
-                            aria-hidden="true"
-                            className="absolute inset-0 rounded-full bg-brand/50 blur-3xl"
-                        />
+        <div className="flex flex-col gap-24 pb-8 md:gap-32">
+            <section
+                aria-labelledby="card-title"
+                className="relative isolate -mt-30 overflow-hidden pt-30 lg:-mt-40 lg:pt-40">
+                <AuroraBackdrop floor />
+                <HeroStage
+                    fallback={
                         <Image
                             alt=""
-                            className="relative h-auto w-full -rotate-6 animate-float-slow drop-shadow-[0_30px_60px_rgba(0,140,255,0.35)] motion-reduce:animate-none"
-                            fetchPriority="high"
+                            className="absolute inset-0 m-auto h-[78%] w-auto -rotate-6 animate-float-slow drop-shadow-[0_40px_80px_rgba(0,140,255,0.35)] motion-reduce:animate-none"
                             height={971}
                             priority
-                            sizes="(min-width: 768px) 16rem, 14rem"
+                            sizes="(min-width: 1024px) 30rem, 70vw"
                             src="/images/card.webp"
                             width={700}
                         />
-                    </div>
-                </div>
-            </DarkPanel>
+                    }>
+                    <HeroCopy
+                        action={null}
+                        description={t('card.description')}
+                        title={t('card.title')}
+                        titleId="card-title"
+                    />
+                </HeroStage>
+            </section>
             <CardTypes cardTypes={cardTypes} />
             <JsonLd
                 data={breadcrumbJsonLd(env, [
@@ -63,6 +58,6 @@ export default async function BishyCardPage(): Promise<ReactElement> {
                     { name: t('nav.card'), path: '/bishy-card' },
                 ])}
             />
-        </>
+        </div>
     )
 }

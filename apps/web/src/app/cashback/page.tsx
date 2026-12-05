@@ -3,13 +3,17 @@ import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 
-import { SECTION_TITLE, SURFACE_CARD } from '@/components/layout/surfaces'
+import { StoreButtons } from '@/components/layout/store-buttons'
+import { GRADIENT_TEXT } from '@/components/layout/surfaces'
 import { JsonLd } from '@/components/seo/json-ld'
 import { getEnv } from '@/env'
 import { Campaigns } from '@/features/cashback/campaigns'
-import { CashbackHero } from '@/features/cashback/cashback-hero'
-import { InfoBand } from '@/features/cashback/info-band'
+import { CashbackTerms } from '@/features/cashback/cashback-terms'
 import { Faqs } from '@/features/faq/faqs'
+import { HeroVisual } from '@/features/product/hero-visual'
+import { IconFeatureGrid } from '@/features/product/icon-feature-grid'
+import { ProductHero } from '@/features/product/product-hero'
+import { StepRail } from '@/features/product/step-rail'
 import { breadcrumbJsonLd, faqPageJsonLd } from '@/lib/jsonld'
 import { loadCashbacks } from '@/lib/loaders'
 import { pageMetadata } from '@/lib/metadata'
@@ -17,19 +21,15 @@ import { pageMetadata } from '@/lib/metadata'
 const t = getTranslator()
 
 const STEPS = [
-    { emoji: '📱', key: 'download' },
-    { emoji: '💳', key: 'card' },
-    { emoji: '🛍️', key: 'shop' },
-    { emoji: '💰', key: 'earn' },
+    { icon: 'icon-[lucide--smartphone]', key: 'download' },
+    { icon: 'icon-[mynaui--credit-card]', key: 'card' },
+    { icon: 'icon-[lucide--shopping-bag]', key: 'shop' },
+    { icon: 'icon-[ph--money-wavy]', key: 'earn' },
 ] as const
-const FEATURES = ['noMinimum', 'instant', 'noCap'] as const
-const TERMS = [
-    'minimum',
-    'brands',
-    'virtualCard',
-    'refund',
-    'end',
-    'cancel',
+const FEATURES = [
+    { icon: 'icon-[lucide--badge-percent]', key: 'noMinimum' },
+    { icon: 'icon-[lucide--zap]', key: 'instant' },
+    { icon: 'icon-[lucide--infinity]', key: 'noCap' },
 ] as const
 const FAQS = ['what', 'benefit', 'time'] as const
 
@@ -50,51 +50,51 @@ export default async function CashbackPage(): Promise<ReactElement> {
     const faqJsonLd = faqPageJsonLd(faqs)
     return (
         <>
-            <CashbackHero />
-            <div className="flex flex-col gap-20 md:gap-28">
-                <InfoBand
-                    columns="lg:grid-cols-4"
+            <ProductHero
+                action={<StoreButtons />}
+                description={t('cashback.hero.description')}
+                title={t.rich('cashback.hero.title', {
+                    span: chunks => (
+                        <span className={GRADIENT_TEXT}>{chunks}</span>
+                    ),
+                })}
+                titleId="cashback-title"
+                visual={
+                    <HeroVisual
+                        image={{
+                            alt: t('cashback.hero.imageAlt'),
+                            height: 1186,
+                            src: '/images/cashback.webp',
+                            width: 1000,
+                        }}
+                    />
+                }
+            />
+            <div className="flex flex-col gap-24 pb-8 md:gap-32">
+                <StepRail
                     heading={t('cashback.steps.title')}
                     id="steps"
-                    items={STEPS.map(({ emoji, key }) => ({
+                    steps={STEPS.map(({ icon, key }) => ({
                         description: t(
                             `cashback.steps.items.${key}.description`
                         ),
-                        emoji,
+                        icon: <span aria-hidden className={`${icon} size-7`} />,
                         title: t(`cashback.steps.items.${key}.title`),
                     }))}
                 />
                 <Campaigns cashbacks={cashbacks} />
-                <InfoBand
-                    columns="lg:grid-cols-3"
+                <IconFeatureGrid
                     heading={t('cashback.features.title')}
                     id="features"
-                    items={FEATURES.map(key => ({
+                    items={FEATURES.map(({ icon, key }) => ({
                         description: t(
                             `cashback.features.items.${key}.description`
                         ),
+                        icon,
                         title: t(`cashback.features.items.${key}.title`),
                     }))}
                 />
-                <section
-                    aria-labelledby="terms"
-                    className="container mx-auto px-4 md:px-8">
-                    <h2
-                        className={`${SECTION_TITLE} mb-10 text-center`}
-                        id="terms">
-                        {t('cashback.terms.title')}
-                    </h2>
-                    <div
-                        className={`${SURFACE_CARD} mx-auto max-w-3xl p-8 lg:p-10`}>
-                        <ul className="flex list-disc flex-col gap-4 pl-5 marker:text-glow">
-                            {TERMS.map(key => (
-                                <li className="text-muted-foreground" key={key}>
-                                    {t(`cashback.terms.items.${key}`)}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </section>
+                <CashbackTerms />
                 <Faqs faqs={faqs} />
             </div>
             {faqJsonLd ? <JsonLd data={faqJsonLd} /> : null}
