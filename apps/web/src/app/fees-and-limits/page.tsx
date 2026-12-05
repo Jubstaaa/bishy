@@ -7,8 +7,8 @@ import { PageHeader } from '@/components/layout/page-header'
 import { JsonLd } from '@/components/seo/json-ld'
 import { getEnv } from '@/env'
 import { FeesAndLimits } from '@/features/fees-and-limits/fees-and-limits'
-import { loadLimits } from '@/features/landing/loaders'
 import { breadcrumbJsonLd } from '@/lib/jsonld'
+import { loadLimits } from '@/lib/loaders'
 import { pageMetadata } from '@/lib/metadata'
 
 const t = getTranslator()

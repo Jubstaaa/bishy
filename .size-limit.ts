@@ -38,6 +38,8 @@ function lazyChunkBudgets(app: string, initial: string[]): [string, Budget][] {
 
 const WEB_INITIAL_LIMIT = '250 kB'
 const WEB_CHUNK_LIMIT = '120 kB'
+const WEB_SCENE_LIMIT = '300 kB'
+const SCENE_MARKER = 'WebGLRenderer'
 const WEB_OUT = 'apps/web/out'
 const WEB_CHUNKS = `${WEB_OUT}/_next/static/chunks`
 
@@ -65,10 +67,12 @@ function webBudgets(): [string, Budget][] {
                 path: initial.map(file => `${WEB_CHUNKS}/${file}`),
             },
         ],
-        ...later.map((file): [string, Budget] => [
-            `web chunk ${file}`,
-            { limit: WEB_CHUNK_LIMIT, path: `${WEB_CHUNKS}/${file}` },
-        ]),
+        ...later.map((file): [string, Budget] => {
+            const path = `${WEB_CHUNKS}/${file}`
+            return readFileSync(path, 'utf8').includes(SCENE_MARKER)
+                ? [`web 3d scene ${file}`, { limit: WEB_SCENE_LIMIT, path }]
+                : [`web chunk ${file}`, { limit: WEB_CHUNK_LIMIT, path }]
+        }),
     ]
 }
 

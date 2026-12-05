@@ -3,7 +3,8 @@ import type { ReactElement } from 'react'
 import { getTranslator } from '@bishy/i18n'
 import Link from 'next/link'
 
-import { DarkPanel } from '@/components/layout/dark-panel'
+import { AuroraBackdrop } from '@/components/effects/aurora-backdrop'
+import { SECTION_TITLE } from '@/components/layout/surfaces'
 
 interface Solution {
     color: string
@@ -22,7 +23,7 @@ interface Solution {
 }
 
 const SOLUTIONS: readonly Solution[] = [
-    { color: 'text-brand', icon: 'icon-[ph--wallet-duotone]', key: 'wallet' },
+    { color: 'text-glow', icon: 'icon-[ph--wallet-duotone]', key: 'wallet' },
     {
         color: 'text-solution-green',
         icon: 'icon-[ph--money-duotone]',
@@ -53,7 +54,7 @@ const SOLUTIONS: readonly Solution[] = [
         key: 'physicalPos',
     },
     {
-        color: 'text-brand',
+        color: 'text-glow',
         href: '/bishy-card',
         icon: 'icon-[ph--cardholder-fill]',
         key: 'virtualCard',
@@ -70,59 +71,64 @@ const SOLUTIONS: readonly Solution[] = [
     },
 ]
 
-const CARD =
-    'group relative flex h-full flex-col gap-3 rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.07]'
+const TILE =
+    'group relative flex h-full flex-col gap-4 overflow-hidden rounded-3xl border border-white/10 bg-night/60 p-6 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-glow/40 hover:bg-night/80'
 
-export function PaymentSolutions(): ReactElement {
+export function Solutions(): ReactElement {
     const t = getTranslator()
     return (
-        <DarkPanel labelledBy="solutions">
-            <div className="container mx-auto flex flex-col items-center gap-12 px-2 py-14 md:px-12 lg:py-24">
-                <h2
-                    className="max-w-2xl text-center text-4xl font-semibold tracking-tight text-balance lg:text-6xl"
-                    id="solutions">
+        <section
+            aria-labelledby="solutions"
+            className="relative isolate overflow-hidden py-24 lg:py-32">
+            <AuroraBackdrop />
+            <div className="container mx-auto flex flex-col items-center gap-14 px-4 md:px-8">
+                <h2 className={`${SECTION_TITLE} text-center`} id="solutions">
                     {t('home.solutions.title')}
                 </h2>
-                <ul className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <ul className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {SOLUTIONS.map(({ color, href, icon, key }) => {
                         const body = (
                             <>
-                                <span className="flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
+                                <span
+                                    aria-hidden
+                                    className="pointer-events-none absolute -top-16 -right-16 size-40 rounded-full bg-glow/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+                                />
+                                <span className="relative flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 shadow-[inset_0_0_20px_-6px] shadow-current">
                                     <span
                                         aria-hidden
-                                        className={`${icon} ${color} size-6`}
+                                        className={`${icon} size-6 ${color}`}
                                     />
                                 </span>
-                                <h3 className="text-xl font-semibold">
+                                <h3 className="relative flex items-center gap-2 text-lg font-semibold">
                                     {t(`home.solutions.items.${key}.title`)}
+                                    {href ? (
+                                        <span
+                                            aria-hidden
+                                            className="icon-[lucide--arrow-up-right] size-4 text-glow transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                        />
+                                    ) : null}
                                 </h3>
-                                <p className="text-sm leading-relaxed text-white/65">
+                                <p className="relative text-sm leading-relaxed text-muted-foreground">
                                     {t(
                                         `home.solutions.items.${key}.description`
                                     )}
                                 </p>
-                                {href ? (
-                                    <span
-                                        aria-hidden
-                                        className="icon-[lucide--arrow-up-right] absolute top-6 right-6 size-5 text-white/40 transition-colors group-hover:text-white"
-                                    />
-                                ) : null}
                             </>
                         )
                         return (
                             <li key={key}>
                                 {href ? (
-                                    <Link className={CARD} href={href}>
+                                    <Link className={TILE} href={href}>
                                         {body}
                                     </Link>
                                 ) : (
-                                    <div className={CARD}>{body}</div>
+                                    <div className={TILE}>{body}</div>
                                 )}
                             </li>
                         )
                     })}
                 </ul>
             </div>
-        </DarkPanel>
+        </section>
     )
 }
