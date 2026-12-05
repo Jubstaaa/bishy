@@ -23,7 +23,7 @@ export function StepCards({
             className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${COLUMNS[columns]}`}>
             {steps.map(step => (
                 <li className={`${SURFACE_CARD} gap-6 p-7`} key={step.title}>
-                    <span className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+                    <span className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-glow transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
                         <span aria-hidden className={`${step.icon} size-7`} />
                     </span>
                     <div className="flex flex-col gap-3">
@@ -54,7 +54,7 @@ function Title({ text }: { text: string }): ReactElement {
                         )}
                     </Fragment>
                 ) : (
-                    <span className="text-primary" key={index}>
+                    <span className="text-glow" key={index}>
                         {word}
                         {index < words.length - 1 ? ' ' : ''}
                     </span>

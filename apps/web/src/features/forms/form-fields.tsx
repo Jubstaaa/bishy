@@ -31,7 +31,7 @@ export function FormStatus({
     return outcome === 'idle' ? null : (
         <p
             aria-live="polite"
-            className={`rounded-xl px-4 py-3 text-sm ${outcome === 'sent' ? 'bg-emerald-50 text-emerald-800' : 'bg-destructive/10 text-destructive'} ${className ?? ''}`}
+            className={`rounded-xl px-4 py-3 text-sm ${outcome === 'sent' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-destructive/10 text-destructive'} ${className ?? ''}`}
             role="status">
             {messages[outcome]}
         </p>
@@ -57,7 +57,7 @@ export function RequiredField({
             data-invalid={error === undefined ? undefined : true}>
             <FieldLabel htmlFor={id}>
                 {label}
-                <span aria-hidden className="text-primary">
+                <span aria-hidden className="text-glow">
                     *
                 </span>
             </FieldLabel>
