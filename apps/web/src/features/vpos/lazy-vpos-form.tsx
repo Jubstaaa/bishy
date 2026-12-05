@@ -23,7 +23,7 @@ export function LazyVposForm({
     return (
         <section
             aria-labelledby="form-title"
-            className="mx-auto w-full max-w-3xl scroll-mt-24 rounded-[2rem] border bg-card p-6 shadow-sm md:p-12"
+            className="relative mx-auto w-full max-w-3xl scroll-mt-28 rounded-[2rem] border border-white/10 bg-white/[0.035] p-6 shadow-[0_40px_120px_-40px] shadow-brand/50 backdrop-blur-xl md:p-12"
             id="form">
             <h2
                 className="mb-8 text-3xl font-semibold tracking-tight lg:text-4xl"

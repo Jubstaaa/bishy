@@ -5,7 +5,7 @@ import Image from 'next/image'
 
 import type { CardType } from '@/lib/api-types'
 
-import { SURFACE_CARD } from '@/components/layout/surfaces'
+import { SpotlightCard } from '@/components/effects/spotlight-card'
 
 export function CardTypes({
     cardTypes,
@@ -27,13 +27,18 @@ export function CardTypes({
             ) : (
                 <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {visible.map(cardType => (
-                        <li
-                            className={`${SURFACE_CARD} items-center gap-6 p-8 text-center lg:p-10`}
+                        <SpotlightCard
+                            as="li"
+                            className="items-center gap-6 p-8 text-center lg:p-10"
                             key={cardType.id}>
-                            <div className="flex h-56 items-center justify-center rounded-3xl bg-muted/60 px-10 py-6">
+                            <div className="relative flex h-56 items-center justify-center px-10 py-6">
+                                <div
+                                    aria-hidden="true"
+                                    className="absolute inset-8 rounded-full bg-brand/30 blur-3xl transition-opacity duration-500 group-hover:opacity-100 lg:opacity-60"
+                                />
                                 <Image
                                     alt={cardType.name}
-                                    className="h-full w-auto rounded-xl object-contain shadow-lg transition-transform duration-500 group-hover:scale-[1.03]"
+                                    className="relative h-full w-auto -rotate-3 rounded-xl object-contain shadow-[0_30px_60px_-20px] shadow-brand/60 transition-transform duration-700 group-hover:rotate-0 group-hover:scale-[1.05]"
                                     height={320}
                                     sizes="(min-width: 1024px) 14rem, 50vw"
                                     src={cardType.imageUrl.large ?? ''}
@@ -46,7 +51,7 @@ export function CardTypes({
                             <p className="leading-relaxed text-muted-foreground">
                                 {cardType.description}
                             </p>
-                        </li>
+                        </SpotlightCard>
                     ))}
                 </ul>
             )}
