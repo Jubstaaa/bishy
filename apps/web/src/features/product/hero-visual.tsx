@@ -11,7 +11,7 @@ export interface HeroImage {
 
 export function HeroVisual({ image }: { image: HeroImage }): ReactElement {
     return (
-        <div className="relative mx-auto grid aspect-square w-full max-w-md place-items-center lg:max-w-lg">
+        <div className="relative mx-auto hidden aspect-square w-full max-w-md place-items-center sm:grid lg:max-w-lg">
             <div
                 aria-hidden="true"
                 className="absolute inset-[14%] rounded-full bg-brand/35 blur-[90px]"
@@ -30,7 +30,7 @@ export function HeroVisual({ image }: { image: HeroImage }): ReactElement {
                 fetchPriority="high"
                 height={image.height}
                 priority
-                sizes="(min-width: 1024px) 32rem, 85vw"
+                sizes="(min-width: 1024px) 32rem, 28rem"
                 src={image.src}
                 width={image.width}
             />
