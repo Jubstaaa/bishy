@@ -17,6 +17,8 @@
                 "http://localhost:3000/iletisim",
                 "http://localhost:3000/cashback",
                 "http://localhost:3000/vpos",
+                "http://localhost:3000/pay-with-link",
+                "http://localhost:3000/bishy-card",
                 "http://localhost:3000/faq",
                 "http://localhost:3000/kvkk"
             ]
