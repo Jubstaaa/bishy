@@ -14,7 +14,7 @@ permissions:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@cdab42599d456e573bb647730845118f3fdc415f # v3.3.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@c1e9773e588c3ab0488d8118cfce3474cd0d54d2 # v4.0.0
         with:
             node-version-file: .node-version
             scripts: |
@@ -49,7 +49,7 @@ jobs:
     lighthouse:
         needs: web-changed
         if: needs.web-changed.outputs.web == 'true'
-        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@cdab42599d456e573bb647730845118f3fdc415f # v3.3.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@c1e9773e588c3ab0488d8118cfce3474cd0d54d2 # v4.0.0
         with:
             node-version-file: .node-version
             app-directory: apps/web
@@ -60,12 +60,12 @@ jobs:
                 SITE_URL=http://localhost:3000
 
     check:
+        if: always()
         needs: [gate, web-changed, lighthouse]
-        if: ${{ !cancelled() }}
         runs-on: ubuntu-latest
         timeout-minutes: 2
         steps:
-            - env:
-                  GATE_RESULT: ${{ needs.gate.result }}
-                  LIGHTHOUSE_RESULT: ${{ needs.lighthouse.result }}
-              run: test "$GATE_RESULT" = success && { test "$LIGHTHOUSE_RESULT" = success || test "$LIGHTHOUSE_RESULT" = skipped; }
+            - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
+              with:
+                  allowed-skips: lighthouse
+                  jobs: ${{ toJSON(needs) }}
