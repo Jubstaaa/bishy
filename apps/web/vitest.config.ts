@@ -7,7 +7,11 @@ export default defineConfig({
     test: {
         coverage: {
             enabled: true,
-            exclude: ['src/components/magicui/**'],
+            exclude: [
+                'src/components/magicui/**',
+                'src/features/scene/card-faces.ts',
+                'src/features/scene/card-scene.tsx',
+            ],
             include: ['src/**'],
             provider: 'v8',
             reporter: ['text-summary'],

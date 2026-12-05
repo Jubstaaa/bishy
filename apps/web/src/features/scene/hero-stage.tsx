@@ -32,6 +32,7 @@ export function HeroStage({
                 <div
                     aria-hidden="true"
                     className={`pointer-events-none absolute inset-0 transition-opacity duration-1000 ${shown ? 'opacity-100' : 'opacity-0'}`}
+                    data-scene={shown ? 'ready' : 'loading'}
                     ref={ref}>
                     <CardScene
                         active={inView}
