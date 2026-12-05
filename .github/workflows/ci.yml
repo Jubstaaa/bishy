@@ -14,7 +14,7 @@ permissions:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@6ba5c5aa84dbf38ae31a0cac532994b27a683b31 # perf/turbo-cache-and-lighthouse
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@65712c43c9a9d3ec744a5af03d261e82db54156f
         with:
             node-version-file: .node-version
             scripts: |
@@ -49,7 +49,7 @@ jobs:
     lighthouse:
         needs: web-changed
         if: needs.web-changed.outputs.web == 'true'
-        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@6ba5c5aa84dbf38ae31a0cac532994b27a683b31 # perf/turbo-cache-and-lighthouse
+        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@65712c43c9a9d3ec744a5af03d261e82db54156f
         with:
             node-version-file: .node-version
             app-directory: apps/web
