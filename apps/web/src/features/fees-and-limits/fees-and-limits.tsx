@@ -14,8 +14,8 @@ import { formatAmount } from '@/lib/format'
 
 const CARD = 'rounded-2xl border bg-card p-6 shadow-sm'
 const TRIGGER = 'h-full rounded-full px-5 text-sm data-[state=active]:shadow-sm'
-const FREE = 'text-emerald-700'
-const PAID = 'text-primary'
+const FREE = 'text-emerald-400'
+const PAID = 'text-glow'
 
 export function FeesAndLimits({ data }: { data: Limits }): ReactElement {
     const t = getTranslator()

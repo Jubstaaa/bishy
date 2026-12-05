@@ -5,10 +5,12 @@ import Image from 'next/image'
 
 import type { Cashback } from '@/lib/api-types'
 
-const COPIES_OF_LIST = 5
-const SLIDE_SECONDS = 1
+import { SECTION_TITLE } from '@/components/layout/surfaces'
 
-export function CashbackStrip({
+const COPIES_OF_LIST = 5
+const SLIDE_SECONDS = 1.4
+
+export function BrandMarquee({
     cashbacks,
 }: {
     cashbacks: readonly Cashback[]
@@ -25,36 +27,32 @@ export function CashbackStrip({
               ]
             : []
     )
-    if (logos.length === 0) {
-        return null
-    }
+    if (logos.length === 0) return null
     const duration = `${String(logos.length * COPIES_OF_LIST * SLIDE_SECONDS)}s`
     return (
         <section
             aria-labelledby="cashback-strip"
-            className="flex flex-col gap-10">
+            className="flex flex-col gap-12">
             <h2
-                className="mx-auto max-w-3xl px-4 text-center text-4xl font-semibold tracking-tight text-balance text-foreground lg:text-5xl"
+                className={`${SECTION_TITLE} mx-auto max-w-3xl px-6 text-center`}
                 id="cashback-strip">
                 {t.rich('home.cashbackStrip', {
-                    span: chunks => (
-                        <span className="text-primary">{chunks}</span>
-                    ),
+                    span: chunks => <span className="text-glow">{chunks}</span>,
                 })}
             </h2>
-            <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+            <div className="relative overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
                 <div
-                    className="animate-marquee flex w-max motion-reduce:animate-none"
+                    className="flex w-max animate-marquee motion-reduce:animate-none"
                     style={{ animationDuration: duration }}>
                     {[false, true].map(hidden => (
                         <ul
                             aria-hidden={hidden || undefined}
-                            className="flex shrink-0 gap-6 pe-6"
+                            className="flex shrink-0 gap-5 pe-5"
                             key={String(hidden)}>
                             {Array.from({ length: COPIES_OF_LIST }, (_, copy) =>
                                 logos.map(logo => (
                                     <li
-                                        className="flex size-32 flex-none shrink-0 items-center justify-center rounded-3xl border bg-card p-4 shadow-sm transition-transform hover:-translate-y-1"
+                                        className="flex size-28 flex-none items-center justify-center rounded-3xl border border-white/10 bg-white p-4 shadow-[0_0_40px_-12px] shadow-brand/60 transition-transform duration-300 hover:-translate-y-1 hover:scale-105"
                                         key={`${String(copy)}-${logo.id}`}>
                                         <Image
                                             alt={
@@ -64,7 +62,7 @@ export function CashbackStrip({
                                             }
                                             className="h-auto w-full"
                                             height={300}
-                                            sizes="128px"
+                                            sizes="112px"
                                             src={logo.src}
                                             width={300}
                                         />

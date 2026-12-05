@@ -9,8 +9,8 @@ import { HERO_TITLE } from '@/components/layout/surfaces'
 import { JsonLd } from '@/components/seo/json-ld'
 import { getEnv } from '@/env'
 import { CardTypes } from '@/features/cards/card-types'
-import { loadCardTypes } from '@/features/landing/loaders'
 import { breadcrumbJsonLd } from '@/lib/jsonld'
+import { loadCardTypes } from '@/lib/loaders'
 import { pageMetadata } from '@/lib/metadata'
 
 const t = getTranslator()

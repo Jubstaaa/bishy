@@ -150,12 +150,6 @@
         "size": 1174
     },
     {
-        "contentType": "image/png",
-        "key": "images/secure_star.png",
-        "sha256": "c089578ab1c9fb6b6b533537ea71135b54a199a20b0281a1db0421992d91060b",
-        "size": 212201
-    },
-    {
         "contentType": "image/webp",
         "key": "images/vpos_hero.webp",
         "sha256": "09450fe086ec3793f3c73ffaa2ec506b3602df8f3b69b205f63c92839bd3003b",

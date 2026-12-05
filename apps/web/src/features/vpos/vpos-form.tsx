@@ -93,7 +93,7 @@ export function VposForm({ apiUrl }: { apiUrl: string }): ReactElement {
                 {STEPS.map((name, index) => (
                     <li
                         aria-current={index === step ? 'step' : undefined}
-                        className={`rounded-full border px-4 py-1.5 text-sm ${index === step ? 'border-primary bg-primary font-semibold text-primary-foreground' : index < step ? 'border-primary/30 bg-primary/10 text-primary' : 'text-muted-foreground'}`}
+                        className={`rounded-full border px-4 py-1.5 text-sm ${index === step ? 'border-primary bg-primary font-semibold text-primary-foreground' : index < step ? 'border-primary/30 bg-primary/10 text-glow' : 'text-muted-foreground'}`}
                         key={name}>
                         {index + 1}. {t(`vpos.form.steps.${name}.title`)}
                     </li>
@@ -260,7 +260,7 @@ function ProviderChoice({
                     data-invalid={fieldState.invalid ? true : undefined}>
                     <FieldLegend className="mb-0" variant="label">
                         {t('vpos.form.fields.isUsingVpos')}
-                        <span aria-hidden className="text-primary">
+                        <span aria-hidden className="text-glow">
                             *
                         </span>
                     </FieldLegend>

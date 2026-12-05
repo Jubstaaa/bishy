@@ -46,7 +46,7 @@ export default function ArbitrationBoardPage(): ReactElement {
                         <a
                             className={`${SURFACE_CARD} flex-row items-center gap-4 p-5 font-semibold`}
                             href={document.href}>
-                            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-glow">
                                 <span
                                     aria-hidden
                                     className="icon-[mdi--file-document] size-6"
@@ -55,7 +55,7 @@ export default function ArbitrationBoardPage(): ReactElement {
                             {t(`hakem.${document.key}`)}
                             <span
                                 aria-hidden
-                                className="ml-auto icon-[lucide--download] size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
+                                className="ml-auto icon-[lucide--download] size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-glow"
                             />
                         </a>
                     </li>

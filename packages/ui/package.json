@@ -11,7 +11,8 @@
         "./components/*": "./src/components/*.tsx",
         "./tokens.css": "./src/styles/tokens.css",
         "./hooks/*": "./src/hooks/*.ts",
-        "./brand": "./src/brand/index.ts"
+        "./brand": "./src/brand/index.ts",
+        "./brand/assets/*": "./src/brand/assets/*"
     },
     "scripts": {
         "lint": "eslint --max-warnings 0 .",
