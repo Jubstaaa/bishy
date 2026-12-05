@@ -3,6 +3,7 @@ import type { ReactElement } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 
+import { AuroraSection } from '@/components/effects/aurora-section'
 import { JsonLd } from '@/components/seo/json-ld'
 import { getEnv } from '@/env'
 import { Faqs } from '@/features/faq/faqs'
@@ -23,7 +24,7 @@ export default async function FaqPage(): Promise<ReactElement> {
     const faqs = await loadFaqs(env.API_URL)
     const faqJsonLd = faqPageJsonLd(faqs)
     return (
-        <>
+        <AuroraSection as="div">
             {faqs.length === 0 ? (
                 <p
                     className="py-12 text-center text-muted-foreground"
@@ -43,6 +44,6 @@ export default async function FaqPage(): Promise<ReactElement> {
                     { name: t('nav.faq'), path: '/faq' },
                 ])}
             />
-        </>
+        </AuroraSection>
     )
 }

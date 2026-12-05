@@ -4,7 +4,7 @@ import type { ReactElement } from 'react'
 import { getTranslator } from '@bishy/i18n'
 import Image from 'next/image'
 
-import { AuroraBackdrop } from '@/components/effects/aurora-backdrop'
+import { AuroraSection } from '@/components/effects/aurora-section'
 import { JsonLd } from '@/components/seo/json-ld'
 import { getEnv } from '@/env'
 import { CardTypes } from '@/features/cards/card-types'
@@ -27,10 +27,7 @@ export default async function BishyCardPage(): Promise<ReactElement> {
     const cardTypes = await loadCardTypes(env.API_URL)
     return (
         <div className="flex flex-col gap-24 pb-8 md:gap-32">
-            <section
-                aria-labelledby="card-title"
-                className="relative isolate -mt-30 overflow-hidden pt-30 lg:-mt-40 lg:pt-40">
-                <AuroraBackdrop floor />
+            <AuroraSection floor labelledBy="card-title">
                 <HeroStage
                     fallback={
                         <Image
@@ -50,7 +47,7 @@ export default async function BishyCardPage(): Promise<ReactElement> {
                         titleId="card-title"
                     />
                 </HeroStage>
-            </section>
+            </AuroraSection>
             <CardTypes cardTypes={cardTypes} />
             <JsonLd
                 data={breadcrumbJsonLd(env, [

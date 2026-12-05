@@ -5,6 +5,8 @@ import type { ReactElement } from 'react'
 import dynamic from 'next/dynamic'
 import { useInView } from 'react-intersection-observer'
 
+import { GLASS_PANEL } from '@/components/layout/surfaces'
+
 const VposForm = dynamic(
     () => import('@/features/vpos/vpos-form').then(module => module.VposForm),
     { ssr: false }
@@ -23,7 +25,7 @@ export function LazyVposForm({
     return (
         <section
             aria-labelledby="form-title"
-            className="relative mx-auto w-full max-w-3xl scroll-mt-28 rounded-[2rem] border border-white/10 bg-white/[0.035] p-6 shadow-[0_40px_120px_-40px] shadow-brand/50 backdrop-blur-xl md:p-12"
+            className={`${GLASS_PANEL} relative mx-auto w-full max-w-3xl scroll-mt-28 p-6 md:p-12`}
             id="form">
             <h2
                 className="mb-8 text-3xl font-semibold tracking-tight lg:text-4xl"

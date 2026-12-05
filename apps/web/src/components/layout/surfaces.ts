@@ -12,3 +12,6 @@ export const HERO_TITLE =
 
 export const SECTION_TITLE =
     'text-[clamp(2rem,1.4rem+2vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-balance'
+
+export const GLASS_PANEL =
+    'rounded-[2rem] border border-white/10 bg-white/[0.035] shadow-[0_40px_120px_-40px] shadow-brand/40 backdrop-blur-xl'
