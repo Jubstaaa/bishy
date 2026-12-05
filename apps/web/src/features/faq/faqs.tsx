@@ -28,7 +28,7 @@ export function Faqs({ faqs }: { faqs: readonly Entry[] }): ReactElement {
                     type="single">
                     {faqs.map(faq => (
                         <AccordionItem
-                            className="rounded-2xl border bg-card px-6 whitespace-pre-line shadow-sm transition-shadow last:border-b data-[state=open]:shadow-md"
+                            className="rounded-2xl border border-white/10 bg-white/[0.035] px-6 whitespace-pre-line backdrop-blur-xl transition-colors last:border-b hover:border-glow/30 data-[state=open]:border-glow/40"
                             key={faq.id}
                             value={faq.id}>
                             <AccordionTrigger className="py-5 text-base font-semibold hover:no-underline">

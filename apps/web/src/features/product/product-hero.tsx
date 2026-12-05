@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from 'react'
 
-import { AuroraBackdrop } from '@/components/effects/aurora-backdrop'
+import { AuroraSection } from '@/components/effects/aurora-section'
 import { HERO_TITLE } from '@/components/layout/surfaces'
 
 export function HeroCopy({
@@ -41,10 +41,7 @@ export function ProductHero({
     visual: ReactNode
 }): ReactElement {
     return (
-        <section
-            aria-labelledby={titleId}
-            className="relative isolate -mt-30 overflow-hidden pt-30 lg:-mt-40 lg:pt-40">
-            <AuroraBackdrop floor />
+        <AuroraSection floor labelledBy={titleId}>
             <div className="container mx-auto grid min-h-[calc(100svh-8rem)] items-center gap-12 px-6 pb-20 md:px-12 lg:grid-cols-[1.1fr_1fr] lg:pb-28">
                 <HeroCopy
                     action={action}
@@ -54,6 +51,6 @@ export function ProductHero({
                 />
                 {visual}
             </div>
-        </section>
+        </AuroraSection>
     )
 }

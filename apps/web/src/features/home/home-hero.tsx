@@ -5,7 +5,7 @@ import { Button } from '@bishy/ui/components/button'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { AuroraBackdrop } from '@/components/effects/aurora-backdrop'
+import { AuroraSection } from '@/components/effects/aurora-section'
 import { StoreButtons } from '@/components/layout/store-buttons'
 import {
     GLOW_BUTTON,
@@ -25,10 +25,7 @@ const CTA = [
 export function HomeHero(): ReactElement {
     const t = getTranslator()
     return (
-        <section
-            aria-labelledby="hero-title"
-            className="relative isolate -mt-30 overflow-hidden pt-30 lg:-mt-40 lg:pt-40">
-            <AuroraBackdrop floor />
+        <AuroraSection floor labelledBy="hero-title">
             <HeroStage
                 fallback={
                     <Image
@@ -93,6 +90,6 @@ export function HomeHero(): ReactElement {
                     </div>
                 </div>
             </HeroStage>
-        </section>
+        </AuroraSection>
     )
 }

@@ -3,6 +3,8 @@ import type { ComponentType, ReactElement, ReactNode } from 'react'
 
 import { getTranslator } from '@bishy/i18n'
 
+import { AuroraSection } from '@/components/effects/aurora-section'
+import { GLASS_PANEL } from '@/components/layout/surfaces'
 import { JsonLd } from '@/components/seo/json-ld'
 import { getEnv } from '@/env'
 import { breadcrumbJsonLd, type Crumb } from '@/lib/jsonld'
@@ -25,21 +27,23 @@ export function DocumentPage({
 }: Props): ReactElement {
     const t = getTranslator()
     return (
-        <div className="container mx-auto px-4 md:px-8">
-            <article
-                aria-label={title}
-                className="mx-auto flex max-w-4xl flex-col gap-6 rounded-[2rem] border bg-card p-6 text-start shadow-sm md:p-12">
-                {notice}
-                <div className={DOCUMENT_PROSE}>
-                    <Content components={components} />
-                </div>
-                <JsonLd
-                    data={breadcrumbJsonLd(getEnv(), [
-                        { name: t('nav.home'), path: '/' },
-                        ...crumbs,
-                    ])}
-                />
-            </article>
-        </div>
+        <AuroraSection as="div">
+            <div className="container mx-auto px-4 md:px-8">
+                <article
+                    aria-label={title}
+                    className={`${GLASS_PANEL} mx-auto flex max-w-4xl flex-col gap-6 p-6 text-start md:p-12`}>
+                    {notice}
+                    <div className={DOCUMENT_PROSE}>
+                        <Content components={components} />
+                    </div>
+                    <JsonLd
+                        data={breadcrumbJsonLd(getEnv(), [
+                            { name: t('nav.home'), path: '/' },
+                            ...crumbs,
+                        ])}
+                    />
+                </article>
+            </div>
+        </AuroraSection>
     )
 }

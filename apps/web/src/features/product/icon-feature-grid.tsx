@@ -28,7 +28,7 @@ export function IconFeatureGrid({
                 {heading}
             </h2>
             <ul
-                className={`grid grid-cols-1 gap-5 ${COLUMNS[items.length === 3 ? 3 : 4]}`}>
+                className={`grid grid-cols-1 gap-5 ${COLUMNS[items.length % 3 === 0 ? 3 : 4]}`}>
                 {items.map(item => (
                     <li className="flex" key={item.title}>
                         <ShowcaseCard
