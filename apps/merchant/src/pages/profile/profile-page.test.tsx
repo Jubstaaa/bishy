@@ -90,26 +90,21 @@ describe('profile', () => {
         expect(screen.getByText(/henüz desteklenmiyor/u)).toBeTruthy()
     })
 
-    it('uploads a new profile picture as base64', async () => {
-        let body: unknown
-        app.server.use(
-            http.put(`${API_URL}/Common/Users/Profile`, async ({ request }) => {
-                body = await request.json()
-                return HttpResponse.json({})
-            })
-        )
+    it('opens the crop dialog for a chosen profile picture', async () => {
         await openProfile()
-        const submit = screen.getByRole('button', { name: 'Fotoğrafı kaydet' })
-        expect(submit.hasAttribute('disabled')).toBe(true)
+        await userEvent.click(
+            screen.getByRole('button', { name: 'Profil fotoğrafını düzenle' })
+        )
+        await userEvent.click(
+            await screen.findByRole('menuitem', { name: 'Fotoğraf yükle' })
+        )
         await userEvent.upload(
             screen.getByLabelText<HTMLInputElement>('Profil fotoğrafı'),
             new File(['abc'], 'me.png', { type: 'image/png' })
         )
-        await userEvent.click(submit)
 
         expect(
-            await screen.findByText('Profil fotoğrafın güncellendi.')
+            await screen.findByRole('dialog', { name: 'Fotoğrafı kırp' })
         ).toBeTruthy()
-        expect(body).toEqual({ image: 'YWJj' })
     })
 })

@@ -43,12 +43,6 @@ export const merchant = {
         title: 'Bildirimler',
     },
     profile: {
-        avatar: {
-            current: 'Profil fotoğrafı',
-            error: 'Fotoğraf yüklenemedi.',
-            submit: 'Fotoğrafı kaydet',
-            success: 'Profil fotoğrafın güncellendi.',
-        },
         communication: {
             description:
                 'Bu tercihler şu an yalnızca görüntülenebilir; marka hesapları için değiştirme henüz desteklenmiyor.',

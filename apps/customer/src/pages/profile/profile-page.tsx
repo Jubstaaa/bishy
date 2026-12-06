@@ -38,6 +38,7 @@ export function ProfilePage() {
                 <>
                     <ProfileAvatarForm
                         imageUrl={profile.imageUrl}
+                        name={`${profile.name} ${profile.surname}`}
                         profileQueryKey={profileQuery().queryKey}
                     />
                     <DescriptionList

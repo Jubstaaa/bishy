@@ -1,11 +1,18 @@
-import { brandUserGetUserProfileOptions } from '@bishy/api'
-import { DescriptionList, PageHeader, PasswordForm } from '@bishy/dashboard'
+import {
+    brandUserGetUserProfileOptions,
+    brandUserGetUserProfileQueryKey,
+} from '@bishy/api'
+import {
+    DescriptionList,
+    PageHeader,
+    PasswordForm,
+    ProfileAvatarForm,
+} from '@bishy/dashboard'
 import { Skeleton } from '@bishy/ui/components/skeleton'
 import { useQuery } from '@tanstack/react-query'
 
 import { t } from '@/copy'
 
-import { AvatarForm } from './avatar-form'
 import { CommunicationSettings } from './communication-settings'
 
 export function ProfilePage() {
@@ -54,7 +61,11 @@ export function ProfilePage() {
                             },
                         ]}
                     />
-                    <AvatarForm imageUrl={profile.imageUrl} />
+                    <ProfileAvatarForm
+                        imageUrl={profile.imageUrl}
+                        name={`${profile.name} ${profile.surname}`}
+                        profileQueryKey={brandUserGetUserProfileQueryKey()}
+                    />
                 </>
             ) : isError ? null : (
                 <Skeleton aria-busy="true" className="h-40 w-full rounded-xl" />

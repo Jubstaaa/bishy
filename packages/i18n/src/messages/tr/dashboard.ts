@@ -162,14 +162,22 @@ export const dashboard = {
     },
     profile: {
         avatar: {
+            cancel: 'Vazgeç',
+            change: 'Fotoğrafı değiştir',
+            cropDescription: 'Fotoğrafının görünecek kısmını seç.',
+            cropTitle: 'Fotoğrafı kırp',
+            edit: 'Profil fotoğrafını düzenle',
             error: 'Profil fotoğrafı güncellenemedi.',
+            hint: 'Değiştirmek veya kaldırmak için fotoğrafa tıkla. PNG, JPG veya WebP.',
             remove: 'Fotoğrafı kaldır',
             removed: 'Profil fotoğrafın kaldırıldı.',
             removeDescription: 'Profil fotoğrafın kalıcı olarak kaldırılır.',
             removeTitle: 'Profil fotoğrafı kaldırılsın mı?',
-            save: 'Fotoğrafı kaydet',
+            save: 'Kaydet',
             saved: 'Profil fotoğrafın güncellendi.',
             title: 'Profil fotoğrafı',
+            upload: 'Fotoğraf yükle',
+            zoom: 'Yakınlaştır',
         },
     },
     reauth: {

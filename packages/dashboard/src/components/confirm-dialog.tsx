@@ -20,20 +20,26 @@ export function ConfirmDialog({
     description = t('dashboard.confirm.deleteDescription'),
     extra,
     onConfirm,
+    onOpenChange,
+    open,
     title = t('dashboard.confirm.deleteTitle'),
     variant = 'destructive',
 }: {
-    children: ReactElement
+    children?: ReactElement
     confirmLabel?: string
     description?: string
     extra?: ReactNode
     onConfirm: () => void
+    onOpenChange?: (open: boolean) => void
+    open?: boolean
     title?: string
     variant?: 'default' | 'destructive'
 }) {
     return (
-        <AlertDialog>
-            <AlertDialogTrigger asChild>{children}</AlertDialogTrigger>
+        <AlertDialog onOpenChange={onOpenChange} open={open}>
+            {children ? (
+                <AlertDialogTrigger asChild>{children}</AlertDialogTrigger>
+            ) : null}
             <AlertDialogContent>
                 <AlertDialogHeader>
                     <AlertDialogTitle>{title}</AlertDialogTitle>
