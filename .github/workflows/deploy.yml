@@ -35,7 +35,7 @@ jobs:
             - run: bun --env-file=.env.production run build
               working-directory: apps/web
             - id: upload
-              uses: Jubstaaa/deploy-actions/cloudflare@c1e9773e588c3ab0488d8118cfce3474cd0d54d2 # v4.0.0
+              uses: Jubstaaa/deploy-actions/cloudflare@1dcf2e36708c4df814748ddbdec76d06e2617975 # v4.3.1
               with:
                   api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
                   account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
