@@ -7,6 +7,7 @@ import {
     FieldType,
     FortuneWheelType,
     NotificationType,
+    ProductType,
     StoryType,
     TransactionType,
     UserNoteType,
@@ -135,4 +136,9 @@ export const STORY_TYPES = enumOptions(StoryType, {
     FORTUNE_WHEEL: t('backoffice.stories.types.fortuneWheel'),
     NONE: t('backoffice.stories.types.none'),
     WEB: t('backoffice.stories.types.web'),
+})
+
+export const PRODUCT_TYPES = enumOptions(ProductType, {
+    GIFT_CARD: t('backoffice.products.types.giftCard'),
+    PHYSICAL: t('backoffice.products.types.physical'),
 })

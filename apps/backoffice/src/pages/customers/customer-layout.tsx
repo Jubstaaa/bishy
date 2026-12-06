@@ -18,6 +18,7 @@ const TABS = [
     ['wheel', 'wheel', 'customerWheelSpins'],
     ['feedbacks', 'feedbacks', 'feedbacks'],
     ['notes', 'notes', 'userNotes'],
+    ['purchases', 'purchaseHistories', 'customerPurchaseHistories'],
     ['sms', 'sms', 'customerSms'],
     ['notifications', 'notifications', 'customerNotifications'],
     ['logins', 'authorizationAttempts', 'customerAuthorizationAttempts'],

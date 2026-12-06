@@ -100,6 +100,32 @@ export const backofficeAppContent = {
         show: { title: 'Çark dilimi detayı' },
         title: 'Bishy Çark puanları',
     },
+    products: {
+        columns: {
+            amount: 'Puan',
+            code: 'Kod',
+            createDate: 'Oluşturulma',
+            darkImage: 'Koyu tema görseli',
+            description: 'Açıklama',
+            lightImage: 'Açık tema görseli',
+            name: 'Ad',
+            status: 'Durum',
+            type: 'Tür',
+        },
+        create: { title: 'Ürün ekle' },
+        edit: { title: 'Ürünü düzenle' },
+        filters: {
+            amount: 'Puan',
+            code: 'Kod',
+            description: 'Açıklama',
+            name: 'Ad',
+            status: 'Durum',
+            type: 'Tür',
+        },
+        show: { title: 'Ürün detayı' },
+        title: 'Ürünler',
+        types: { giftCard: 'Hediye kartı', physical: 'Fiziksel' },
+    },
     splashes: {
         columns: {
             createDate: 'Oluşturulma',

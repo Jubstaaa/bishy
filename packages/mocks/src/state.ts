@@ -35,6 +35,7 @@ import type {
 import type { EmployeeRow } from './access-fixtures'
 import type { TransactionRow } from './ledger-fixtures'
 import type { BankBinRow } from './master-fixtures'
+import type { ProductRow, PurchaseHistoryRow } from './product-fixtures'
 import type { ChangelogStoryRow } from './story-fixtures'
 
 export interface MockApiState {
@@ -70,6 +71,8 @@ export interface MockApiState {
     organizations: EmployeeGetOrganizationByIdViewModel[]
     passwordRequired: boolean
     permissions: string[]
+    products: ProductRow[]
+    purchaseHistories: PurchaseHistoryRow[]
     referenceCodes: EmployeeGetReferenceCodesViewModel[]
     refreshable: boolean
     refreshCalls: (string | undefined)[]

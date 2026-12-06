@@ -8,6 +8,7 @@ import {
     FolderOpen,
     ImageIcon,
     Sparkles,
+    Store,
     Target,
 } from 'lucide-react'
 
@@ -36,6 +37,17 @@ export const appContentMenu: ResourceProps[] = [
         },
         name: 'stories',
         show: '/stories/show/:id',
+    },
+    {
+        create: '/products/create',
+        edit: '/products/edit/:id',
+        list: '/products',
+        meta: {
+            icon: <Store size={ICON_SIZE} />,
+            label: t('backoffice.products.title'),
+        },
+        name: 'products',
+        show: '/products/show/:id',
     },
     {
         create: '/story-categories/create',
