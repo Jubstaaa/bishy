@@ -183,9 +183,9 @@ export const CampaignUsageAmountType = { /**
      * Individual
      */
     INDIVIDUAL: 0, /**
-     * Genaral
+     * General
      */
-    GENARAL: 1 } as const;
+    GENERAL: 1 } as const;
 
 export type CampaignUsageAmountType = typeof CampaignUsageAmountType[keyof typeof CampaignUsageAmountType];
 
@@ -3169,7 +3169,7 @@ export type EmployeeUpdateCorporateModel = {
     roleId: string;
     name: string;
     displayName: string;
-    password: string;
+    password?: null | string;
     status: EntityStatus;
 };
 

@@ -1414,7 +1414,7 @@ export const zEmployeeUpdateCorporateModel = z.object({
     roleId: z.uuid(),
     name: z.string(),
     displayName: z.string(),
-    password: z.string(),
+    password: z.string().nullish(),
     status: zEntityStatus
 });
 

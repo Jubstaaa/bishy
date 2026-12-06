@@ -9,6 +9,6 @@ export const DISCOUNT_TYPES = enumOptions(DiscountType, {
 })
 
 export const USAGE_AMOUNT_TYPES = enumOptions(CampaignUsageAmountType, {
-    GENARAL: t('backoffice.cashbacks.usageAmountTypes.general'),
+    GENERAL: t('backoffice.cashbacks.usageAmountTypes.general'),
     INDIVIDUAL: t('backoffice.cashbacks.usageAmountTypes.individual'),
 })
