@@ -1,13 +1,11 @@
+import { webUpdateNotice } from '@plugin-web-update-notification/vite'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import {
-    defineConfig,
-    loadEnv,
-    type Plugin,
-    type UserConfigFnObject,
-} from 'vite'
+import { defineConfig, loadEnv, type UserConfigFnObject } from 'vite'
 
 import { securityHeaders } from './headers.ts'
+
+const UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000
 
 const chunkGroups = [
     ['vendor-react', /node_modules[\\/](react|react-dom|scheduler)[\\/]/],
@@ -30,7 +28,6 @@ export function dashboardViteConfig({
     return defineConfig(({ mode }) => {
         const { VITE_API_URL: apiUrl = '' } = loadEnv(mode, root)
         const build = process.env.GITHUB_SHA ?? new Date().toISOString()
-        process.env.VITE_BUILD_ID = build
         return {
             build: {
                 rolldownOptions: {
@@ -49,24 +46,16 @@ export function dashboardViteConfig({
                 react(),
                 tailwindcss(),
                 securityHeaders(apiUrl),
-                buildVersion(build),
+                webUpdateNotice({
+                    checkInterval: UPDATE_CHECK_INTERVAL_MS,
+                    customVersion: build,
+                    hiddenDefaultNotification: true,
+                    logVersion: false,
+                    versionType: 'custom',
+                }),
             ],
             resolve: { tsconfigPaths: true },
             server: { port },
         }
     })
-}
-
-function buildVersion(build: string): Plugin {
-    return {
-        apply: 'build',
-        generateBundle() {
-            this.emitFile({
-                fileName: 'version.json',
-                source: JSON.stringify({ build }),
-                type: 'asset',
-            })
-        },
-        name: 'bishy-build-version',
-    }
 }
