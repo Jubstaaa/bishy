@@ -93,8 +93,8 @@ export const dashboard = {
         passwordShow: 'Şifreyi göster',
         phone: { invalid: 'Geçerli bir telefon numarası gir.' },
         tckn: { invalid: 'Geçerli bir T.C. kimlik numarası gir.' },
-        uploadBrowse: 'Yüklemek için tıklayın',
-        uploadDrop: 'veya sürükleyip bırakın',
+        uploadBrowse: 'Dosya seçin',
+        uploadDrop: 'Dosyayı buraya sürükleyip bırakın',
         wizard: { label: 'Adımlar', step: '{current}. adım, toplam {total}' },
     },
     legal: {
