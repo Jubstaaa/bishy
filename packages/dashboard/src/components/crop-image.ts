@@ -1,13 +1,13 @@
 import type { Area } from 'react-easy-crop'
 
-const MAX_SIDE = 512
 const QUALITY = 0.8
 
-export async function cropImage(source: string, area: Area): Promise<string> {
-    const image = new Image()
-    image.src = source
-    await image.decode()
-    const scale = Math.min(1, MAX_SIDE / Math.max(area.width, area.height))
+export function cropImage(
+    image: HTMLImageElement,
+    area: Area,
+    maxSide: number
+): string {
+    const scale = Math.min(1, maxSide / Math.max(area.width, area.height))
     const canvas = document.createElement('canvas')
     canvas.width = Math.round(area.width * scale)
     canvas.height = Math.round(area.height * scale)

@@ -21,6 +21,8 @@ import { t } from '@/copy'
 type Values = z.infer<typeof zEmployeeCreateCardTypeModel> &
     z.infer<typeof zEmployeeUpdateCardTypeModel>
 
+const CARD_IMAGE_ASPECT = 10 / 16
+
 const SCHEMAS = {
     create: zEmployeeCreateCardTypeModel,
     edit: zEmployeeUpdateCardTypeModel,
@@ -80,7 +82,7 @@ export function CardTypeForm({ mode }: { mode: FormMode }) {
                         name: 'description',
                     },
                     {
-                        image: true,
+                        imageAspect: CARD_IMAGE_ASPECT,
                         label: t('backoffice.cardTypes.columns.image'),
                         name: 'image',
                     },

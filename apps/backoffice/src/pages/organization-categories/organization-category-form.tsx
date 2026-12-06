@@ -55,6 +55,7 @@ export function OrganizationCategoryForm({ mode }: { mode: FormMode }) {
                 </>
             )}
             <ImageFormField
+                aspect={1}
                 control={control}
                 label={t(
                     'backoffice.organizationCategories.columns.lightImageUrl'
@@ -62,6 +63,7 @@ export function OrganizationCategoryForm({ mode }: { mode: FormMode }) {
                 name="lightImage"
             />
             <ImageFormField
+                aspect={1}
                 control={control}
                 label={t(
                     'backoffice.organizationCategories.columns.darkImageUrl'

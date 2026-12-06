@@ -21,6 +21,8 @@ import { t } from '@/copy'
 type Values = z.infer<typeof zEmployeeCreateSplashModel> &
     z.infer<typeof zEmployeeUpdateSplashModel>
 
+const SPLASH_ASPECT = 9 / 21
+
 const SCHEMAS = {
     create: zEmployeeCreateSplashModel,
     edit: zEmployeeUpdateSplashModel,
@@ -47,6 +49,7 @@ export function SplashForm({ mode }: { mode: FormMode }) {
                 name="name"
             />
             <ImageFormField
+                aspect={SPLASH_ASPECT}
                 control={control}
                 label={t('backoffice.splashes.columns.image')}
                 name="image"

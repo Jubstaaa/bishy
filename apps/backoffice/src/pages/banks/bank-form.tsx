@@ -62,11 +62,13 @@ export function BankForm({ mode }: { mode: FormMode }) {
                 name="code"
             />
             <ImageFormField
+                aspect={1}
                 control={control}
                 label={t('backoffice.banks.columns.lightImageUrl')}
                 name="lightImage"
             />
             <ImageFormField
+                aspect={1}
                 control={control}
                 label={t('backoffice.banks.columns.darkImageUrl')}
                 name="darkImage"

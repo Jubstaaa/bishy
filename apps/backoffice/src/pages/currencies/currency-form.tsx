@@ -76,6 +76,7 @@ export function CurrencyForm({ mode }: { mode: FormMode }) {
                 name="pattern"
             />
             <ImageFormField
+                aspect={1}
                 control={control}
                 label={t('backoffice.currencies.columns.accountImage')}
                 name="accountImage"

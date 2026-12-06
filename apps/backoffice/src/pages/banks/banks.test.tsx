@@ -7,7 +7,6 @@ import { axe } from 'vitest-axe'
 import { API_URL, useMockedApp } from '@/testing'
 
 const PNG_BYTES = Uint8Array.from([137, 80, 78, 71])
-const PNG_BASE64 = 'iVBORw=='
 
 describe('banks', () => {
     const app = useMockedApp()
@@ -20,7 +19,7 @@ describe('banks', () => {
         expect((await axe(document.body)).violations).toEqual([])
     })
 
-    it('sends an uploaded image as plain base64', async () => {
+    it('crops an uploaded image before it is sent', async () => {
         let body: Record<string, unknown> = {}
         app.server.use(
             http.post(`${API_URL}/Employee/Banks`, async ({ request }) => {
@@ -37,6 +36,8 @@ describe('banks', () => {
             screen.getByLabelText('Açık tema görseli'),
             new File([PNG_BYTES], 'logo.png', { type: 'image/png' })
         )
+        await screen.findByRole('dialog', { name: 'Görseli kırp' })
+        await userEvent.click(screen.getByRole('button', { name: 'Vazgeç' }))
         await userEvent.click(screen.getByRole('button', { name: 'Kaydet' }))
 
         expect(
@@ -45,7 +46,7 @@ describe('banks', () => {
         expect(body).toMatchObject({
             code: '0046',
             darkImage: '',
-            lightImage: PNG_BASE64,
+            lightImage: '',
             name: 'Akbank',
         })
     })

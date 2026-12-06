@@ -1,5 +1,6 @@
 import { Button } from '@bishy/ui/components/button'
-import { useEffect } from 'react'
+import { FileUpload, FileUploadTrigger } from '@bishy/ui/components/file-upload'
+import { useEffect, useState } from 'react'
 import {
     type Control,
     type FieldPath,
@@ -9,19 +10,25 @@ import {
 import { z } from 'zod'
 
 import { FileDropZone } from '../components/file-drop-zone'
+import { ImageCropDialog } from '../components/image-crop-dialog'
 import { imageUrlOf } from '../components/image-url'
 import { t } from '../copy'
 import { uploadLabels } from '../kit-labels'
 
+const ACCEPTED_IMAGES = 'image/png,image/jpeg,image/webp'
 const DATA_URL_PREFIX = /^data:[^,]*,/u
+const MAX_SIDE = 1600
+const NO_FILES: File[] = []
 
 const textSchema = z.string()
 
 export function ImageFormField<T extends FieldValues>({
+    aspect,
     control,
     label,
     name,
 }: {
+    aspect: number
     control: Control<T>
     label: string
     name: FieldPath<T>
@@ -31,6 +38,7 @@ export function ImageFormField<T extends FieldValues>({
     const { field: current } = useController({ control, name: currentName })
     const currentUrl = imageUrlOf(current.value)
     const { onChange, value: fieldValue } = field
+    const [file, setFile] = useState<File>()
     useEffect(() => {
         if (currentUrl && fieldValue === undefined) onChange(currentUrl)
     }, [currentUrl, fieldValue, onChange])
@@ -38,48 +46,69 @@ export function ImageFormField<T extends FieldValues>({
     const preview = value.startsWith('http')
         ? value
         : value
-          ? `data:image/*;base64,${value}`
+          ? `data:image/webp;base64,${value}`
           : undefined
     return (
         <div className="flex flex-col gap-1.5">
             <span className="text-sm font-medium text-foreground">{label}</span>
             {preview ? (
-                <img
-                    alt=""
-                    className="size-24 rounded-md bg-muted object-contain"
-                    height={96}
-                    src={preview}
-                    width={96}
+                <div className="flex items-end gap-3">
+                    <img
+                        alt=""
+                        className="max-h-40 w-auto rounded-md border bg-muted object-contain"
+                        src={preview}
+                        style={{ aspectRatio: aspect }}
+                    />
+                    <div className="flex flex-col gap-2">
+                        <FileUpload
+                            accept={ACCEPTED_IMAGES}
+                            label={label}
+                            onAccept={([picked]) => {
+                                setFile(picked)
+                            }}
+                            value={NO_FILES}>
+                            <FileUploadTrigger asChild>
+                                <Button size="sm" variant="outline">
+                                    {t('dashboard.image.change')}
+                                </Button>
+                            </FileUploadTrigger>
+                        </FileUpload>
+                        <Button
+                            onClick={() => {
+                                onChange('')
+                            }}
+                            size="sm"
+                            type="button"
+                            variant="ghost">
+                            {t('dashboard.image.remove')}
+                        </Button>
+                    </div>
+                </div>
+            ) : (
+                <FileDropZone
+                    {...uploadLabels}
+                    accept={ACCEPTED_IMAGES}
+                    hint={t('dashboard.image.hint')}
+                    inputLabel={label}
+                    onFile={setFile}
                 />
-            ) : null}
-            <FileDropZone
-                {...uploadLabels}
-                accept="image/*"
-                hint={t('dashboard.image.hint')}
-                inputLabel={label}
-                onFile={file => {
-                    const reader = new FileReader()
-                    reader.addEventListener('load', () => {
-                        onChange(
-                            textSchema
-                                .catch('')
-                                .parse(reader.result)
-                                .replace(DATA_URL_PREFIX, '')
-                        )
-                    })
-                    reader.readAsDataURL(file)
+            )}
+            <ImageCropDialog
+                aspect={aspect}
+                file={file}
+                isPending={false}
+                key={
+                    file ? `${file.name}-${String(file.lastModified)}` : 'none'
+                }
+                maxSide={MAX_SIDE}
+                onClose={() => {
+                    setFile(undefined)
+                }}
+                onCrop={dataUrl => {
+                    onChange(dataUrl.replace(DATA_URL_PREFIX, ''))
+                    setFile(undefined)
                 }}
             />
-            {value ? (
-                <Button
-                    onClick={() => {
-                        onChange('')
-                    }}
-                    type="button"
-                    variant="ghost">
-                    {t('dashboard.image.remove')}
-                </Button>
-            ) : null}
         </div>
     )
 }

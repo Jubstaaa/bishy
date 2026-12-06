@@ -18,7 +18,7 @@ describe('card types, organizations and their categories', () => {
         expect((await axe(document.body)).violations).toEqual([])
     })
 
-    it('uploads an image for the Turkish text of a new card type', async () => {
+    it('crops an image for the Turkish text of a new card type', async () => {
         let body: Record<string, unknown> = {}
         app.server.use(
             http.post(`${API_URL}/Employee/CardTypes`, async ({ request }) => {
@@ -39,6 +39,8 @@ describe('card types, organizations and their categories', () => {
             screen.getByLabelText('Görsel'),
             new File([PNG_BYTES], 'card.png', { type: 'image/png' })
         )
+        await screen.findByRole('dialog', { name: 'Görseli kırp' })
+        await userEvent.click(screen.getByRole('button', { name: 'Vazgeç' }))
         await userEvent.click(
             screen.getByRole('switch', { name: 'Sanal kart' })
         )
@@ -52,7 +54,6 @@ describe('card types, organizations and their categories', () => {
             localizations: [
                 {
                     description: 'Sanal kart',
-                    image: 'iVBORw==',
                     languageCode: 'tr',
                     name: 'Bishy Sanal',
                 },

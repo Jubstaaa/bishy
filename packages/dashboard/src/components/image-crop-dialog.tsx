@@ -9,7 +9,7 @@ import {
     DialogTitle,
 } from '@bishy/ui/components/dialog'
 import { Slider } from '@bishy/ui/components/slider'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Cropper, { type Area } from 'react-easy-crop'
 
 import { t } from '../copy'
@@ -20,21 +20,28 @@ const CENTER = { x: 0, y: 0 }
 const MIN_ZOOM = 1
 const MAX_ZOOM = 3
 
-export function AvatarCropDialog({
+export function ImageCropDialog({
+    aspect,
     file,
     isPending,
+    maxSide,
     onClose,
     onCrop,
+    round = false,
 }: {
+    aspect: number
     file: File | undefined
     isPending: boolean
+    maxSide: number
     onClose: () => void
     onCrop: (dataUrl: string) => void
+    round?: boolean
 }) {
     const source = useObjectUrl(file)
     const [crop, setCrop] = useState(CENTER)
     const [zoom, setZoom] = useState(MIN_ZOOM)
     const [area, setArea] = useState<Area>()
+    const image = useRef<HTMLImageElement | null>(null)
     return (
         <Dialog
             onOpenChange={open => {
@@ -43,19 +50,17 @@ export function AvatarCropDialog({
             open={file !== undefined}>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>
-                        {t('dashboard.profile.avatar.cropTitle')}
-                    </DialogTitle>
+                    <DialogTitle>{t('dashboard.image.crop.title')}</DialogTitle>
                     <DialogDescription>
-                        {t('dashboard.profile.avatar.cropDescription')}
+                        {t('dashboard.image.crop.description')}
                     </DialogDescription>
                 </DialogHeader>
                 <div className="relative h-72 overflow-hidden rounded-md bg-muted">
                     {source ? (
                         <Cropper
-                            aspect={1}
+                            aspect={aspect}
                             crop={crop}
-                            cropShape="round"
+                            cropShape={round ? 'round' : 'rect'}
                             image={source}
                             maxZoom={MAX_ZOOM}
                             minZoom={MIN_ZOOM}
@@ -64,13 +69,16 @@ export function AvatarCropDialog({
                                 setArea(pixels)
                             }}
                             onZoomChange={setZoom}
+                            setImageRef={ref => {
+                                image.current = ref.current
+                            }}
                             showGrid={false}
                             zoom={zoom}
                         />
                     ) : null}
                 </div>
                 <Slider
-                    aria-label={t('dashboard.profile.avatar.zoom')}
+                    aria-label={t('dashboard.image.crop.zoom')}
                     max={MAX_ZOOM}
                     min={MIN_ZOOM}
                     onValueChange={([value]) => {
@@ -82,18 +90,18 @@ export function AvatarCropDialog({
                 <DialogFooter>
                     <DialogClose asChild>
                         <Button type="button" variant="outline">
-                            {t('dashboard.profile.avatar.cancel')}
+                            {t('dashboard.image.crop.cancel')}
                         </Button>
                     </DialogClose>
                     <PendingButton
-                        disabled={!source || !area}
+                        disabled={!area}
                         isPending={isPending}
                         onClick={() => {
-                            if (source && area)
-                                void cropImage(source, area).then(onCrop)
+                            if (image.current && area)
+                                onCrop(cropImage(image.current, area, maxSide))
                         }}
                         type="button">
-                        {t('dashboard.profile.avatar.save')}
+                        {t('dashboard.image.crop.save')}
                     </PendingButton>
                 </DialogFooter>
             </DialogContent>
