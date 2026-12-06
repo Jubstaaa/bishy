@@ -2,7 +2,6 @@ import {
     commonUserDeleteUserProfileImageMutation,
     commonUserUpdateUserMutation,
 } from '@bishy/api'
-import { Button } from '@bishy/ui/components/button'
 import {
     Card,
     CardContent,
@@ -14,27 +13,29 @@ import {
     useMutation,
     useQueryClient,
 } from '@tanstack/react-query'
-import { useForm, useWatch } from 'react-hook-form'
+import { useState } from 'react'
 
 import { t } from '../copy'
-import { ImageFormField } from '../form/image-form-field'
 import { notify } from '../notify'
+import { AvatarCropDialog } from './avatar-crop-dialog'
+import { AvatarMenu } from './avatar-menu'
 import { ConfirmDialog } from './confirm-dialog'
-import { PendingButton } from './pending-button'
+import { imageUrlOf } from './image-url'
 
-interface Values {
-    image: string | undefined
-    imageUrl: unknown
-}
+const DATA_URL_PREFIX = /^data:[^,]*,/u
 
 export function ProfileAvatarForm({
     imageUrl,
+    name,
     profileQueryKey,
 }: {
     imageUrl: unknown
+    name: string
     profileQueryKey: QueryKey
 }) {
     const queryClient = useQueryClient()
+    const [file, setFile] = useState<File>()
+    const [confirming, setConfirming] = useState(false)
     const upload = useMutation({
         ...commonUserUpdateUserMutation(),
         meta: { silent: true },
@@ -43,19 +44,11 @@ export function ProfileAvatarForm({
         ...commonUserDeleteUserProfileImageMutation(),
         meta: { silent: true },
     })
-    const { control, formState, handleSubmit, reset } = useForm<Values>({
-        defaultValues: { image: undefined, imageUrl },
-    })
-    const image = useWatch({ control, name: 'image' })
-    const hasNewImage = Boolean(image) && !image?.startsWith('http')
-    const refresh = async () => {
-        await queryClient.invalidateQueries({ queryKey: profileQueryKey })
-        reset({ image: undefined, imageUrl })
-    }
+    const current = imageUrlOf(imageUrl)
     const run = async (action: () => Promise<unknown>, success: string) => {
         try {
             await action()
-            await refresh()
+            await queryClient.invalidateQueries({ queryKey: profileQueryKey })
             notify({ message: success, type: 'success' })
         } catch {
             notify({
@@ -64,12 +57,6 @@ export function ProfileAvatarForm({
             })
         }
     }
-    const submit = handleSubmit(values =>
-        run(
-            () => upload.mutateAsync({ body: { image: values.image } }),
-            t('dashboard.profile.avatar.saved')
-        )
-    )
     return (
         <Card>
             <CardHeader>
@@ -77,42 +64,57 @@ export function ProfileAvatarForm({
                     <h2>{t('dashboard.profile.avatar.title')}</h2>
                 </CardTitle>
             </CardHeader>
-            <CardContent>
-                <form
-                    className="flex max-w-sm flex-col gap-4"
-                    onSubmit={event => {
-                        void submit(event)
-                    }}>
-                    <ImageFormField
-                        control={control}
-                        label={t('dashboard.profile.avatar.title')}
-                        name="image"
-                    />
-                    <div className="flex gap-2">
-                        <PendingButton
-                            disabled={!hasNewImage}
-                            isPending={formState.isSubmitting}
-                            type="submit">
-                            {t('dashboard.profile.avatar.save')}
-                        </PendingButton>
-                        <ConfirmDialog
-                            confirmLabel={t('dashboard.profile.avatar.remove')}
-                            description={t(
-                                'dashboard.profile.avatar.removeDescription'
-                            )}
-                            onConfirm={() => {
-                                void run(
-                                    () => remove.mutateAsync({}),
-                                    t('dashboard.profile.avatar.removed')
-                                )
-                            }}
-                            title={t('dashboard.profile.avatar.removeTitle')}>
-                            <Button type="button" variant="outline">
-                                {t('dashboard.profile.avatar.remove')}
-                            </Button>
-                        </ConfirmDialog>
-                    </div>
-                </form>
+            <CardContent className="flex items-center gap-4">
+                <AvatarMenu
+                    imageUrl={current}
+                    name={name}
+                    onPick={setFile}
+                    onRemove={() => {
+                        setConfirming(true)
+                    }}
+                />
+                <p className="text-sm text-muted-foreground">
+                    {t('dashboard.profile.avatar.hint')}
+                </p>
+                <ConfirmDialog
+                    confirmLabel={t('dashboard.profile.avatar.remove')}
+                    description={t(
+                        'dashboard.profile.avatar.removeDescription'
+                    )}
+                    onConfirm={() => {
+                        void run(
+                            () => remove.mutateAsync({}),
+                            t('dashboard.profile.avatar.removed')
+                        )
+                    }}
+                    onOpenChange={setConfirming}
+                    open={confirming}
+                    title={t('dashboard.profile.avatar.removeTitle')}
+                />
+                <AvatarCropDialog
+                    file={file}
+                    isPending={upload.isPending}
+                    key={file ? `${file.name}-${file.lastModified}` : 'none'}
+                    onClose={() => {
+                        setFile(undefined)
+                    }}
+                    onCrop={dataUrl => {
+                        void run(
+                            () =>
+                                upload.mutateAsync({
+                                    body: {
+                                        image: dataUrl.replace(
+                                            DATA_URL_PREFIX,
+                                            ''
+                                        ),
+                                    },
+                                }),
+                            t('dashboard.profile.avatar.saved')
+                        ).then(() => {
+                            setFile(undefined)
+                        })
+                    }}
+                />
             </CardContent>
         </Card>
     )

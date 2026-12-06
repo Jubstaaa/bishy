@@ -1,4 +1,4 @@
-import { WRONG_PASSWORD } from '@bishy/mocks'
+import { employeeProfile, WRONG_PASSWORD } from '@bishy/mocks'
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
@@ -84,6 +84,13 @@ describe('profile', () => {
     it('removes the profile picture only after a confirmation', async () => {
         let removed = false
         app.server.use(
+            http.get(`${API_URL}/Employee/Users/Profile`, () =>
+                HttpResponse.json({
+                    ...employeeProfile,
+                    imageUrl: { large: 'https://cdn.bishy.example/me.png' },
+                    permissions: app.mock.state.permissions,
+                })
+            ),
             http.delete(`${API_URL}/Common/Users/Picture`, () => {
                 removed = true
                 return HttpResponse.json({})
@@ -92,7 +99,10 @@ describe('profile', () => {
         await openProfile()
 
         await userEvent.click(
-            screen.getByRole('button', { name: 'Fotoğrafı kaldır' })
+            screen.getByRole('button', { name: 'Profil fotoğrafını düzenle' })
+        )
+        await userEvent.click(
+            await screen.findByRole('menuitem', { name: 'Fotoğrafı kaldır' })
         )
         expect(removed).toBe(false)
         await userEvent.click(

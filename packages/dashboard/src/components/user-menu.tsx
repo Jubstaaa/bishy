@@ -14,6 +14,7 @@ import { LogOut, User } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { t } from '../copy'
+import { initials } from './initials'
 
 export interface UserIdentity {
     avatar?: string
@@ -67,13 +68,4 @@ export function UserMenu({
             </DropdownMenuContent>
         </DropdownMenu>
     )
-}
-
-function initials(name: string): string {
-    return name
-        .split(' ')
-        .map(part => part.charAt(0))
-        .slice(0, 2)
-        .join('')
-        .toLocaleUpperCase('tr')
 }
