@@ -5,6 +5,7 @@ import {
 import {
     type FormMode,
     FormPage,
+    keptPasswordSchema,
     SelectFormField,
     STATUS_OPTIONS,
     TextFormField,
@@ -22,7 +23,9 @@ const SCHEMAS = {
     create: zEmployeeCreateCorporateModel.extend({
         password: z.string().min(1),
     }),
-    edit: zEmployeeUpdateCorporateModel.extend({ password: z.string().min(1) }),
+    edit: zEmployeeUpdateCorporateModel.extend({
+        password: keptPasswordSchema,
+    }),
 }
 
 export function CorporateForm({ mode }: { mode: FormMode }) {

@@ -29,7 +29,6 @@ const CASES = [
         field: 'roleId',
         nested: 'role',
         page: 'corporates',
-        password: 'dummy-value-1',
         state: 'corporates',
     },
     {
@@ -53,9 +52,7 @@ describe('edit forms', () => {
 
     it.each(CASES)(
         'sends the $field of the loaded $nested when $page is saved unchanged',
-        async ({ api, field, nested, page, ...rest }) => {
-            const { state } = rest
-            const password = 'password' in rest ? rest.password : undefined
+        async ({ api, field, nested, page, state }) => {
             const [row] = app.mock.state[state] as unknown as (Record<
                 string,
                 unknown
@@ -77,11 +74,8 @@ describe('edit forms', () => {
             )
             app.mock.state.signedIn = true
             app.open(`/${page}/edit/${row.id}`)
-            await screen.findByRole('button', { name: 'Kaydet' })
-            if (password)
-                await userEvent.type(screen.getByLabelText('Şifre'), password)
             await userEvent.click(
-                screen.getByRole('button', { name: 'Kaydet' })
+                await screen.findByRole('button', { name: 'Kaydet' })
             )
 
             await expect
