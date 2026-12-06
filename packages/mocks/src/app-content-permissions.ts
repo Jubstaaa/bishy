@@ -6,6 +6,7 @@ export const APP_CONTENT_PERMISSIONS = [
         'ChangelogStory',
         'Currency',
         'FortuneWheel',
+        'Product',
         'Splash',
         'Story',
         'StoryCategory',
@@ -14,4 +15,5 @@ export const APP_CONTENT_PERMISSIONS = [
         `Display${name}Detail`,
     ]),
     'DisplayUserFortuneWheel',
+    'PurchaseHistory',
 ]

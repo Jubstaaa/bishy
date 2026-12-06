@@ -25,6 +25,10 @@ const CustomerNoteCreate = lazyPage(
     () => import('@/pages/customer-tabs/customer-note-create'),
     'CustomerNoteCreate'
 )
+const CustomerPurchaseHistories = lazyPage(
+    () => import('@/pages/customer-tabs/customer-purchase-histories'),
+    'CustomerPurchaseHistories'
+)
 const CustomerNotes = lazyPage(
     () => import('@/pages/customer-tabs/customer-notes'),
     'CustomerNotes'
@@ -103,6 +107,10 @@ export const customerRoutes = (
                 <Route element={<CustomerFeedbacks />} path="feedbacks" />
                 <Route element={<CustomerNotes />} path="notes" />
                 <Route element={<CustomerNoteCreate />} path="notes/create" />
+                <Route
+                    element={<CustomerPurchaseHistories />}
+                    path="purchases"
+                />
                 <Route element={<CustomerSms />} path="sms" />
                 <Route element={<SmsCreate />} path="sms/create" />
                 <Route

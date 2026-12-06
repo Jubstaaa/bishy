@@ -59,6 +59,7 @@ describe('customer detail', () => {
         ['logins', 'iPhone 15'],
         ['accounts', 'TR330006100519786457841000'],
         ['feedbacks', 'Zeynep Kaya'],
+        ['purchases', 'Hediye kartı 500 TL'],
     ])('lists the %s tab of the customer', async (tab, text) => {
         app.mock.state.signedIn = true
         const queries: URLSearchParams[] = []

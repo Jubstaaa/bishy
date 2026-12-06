@@ -88,6 +88,7 @@ export const backofficeCustomers = {
             notes: 'Notlar',
             notifications: 'Bildirimler',
             permissions: 'Yetkiler',
+            purchaseHistories: 'Satın almalar',
             referenceCodes: 'Referans kodları',
             sms: 'SMS',
             wheel: 'Çark hareketleri',
@@ -122,6 +123,11 @@ export const backofficeCustomers = {
             title: 'Not ekle',
             type: 'Önem',
             types: { important: 'Önemli', normal: 'Normal' },
+        },
+        purchaseHistories: {
+            name: 'Ürün',
+            purchaseAmount: 'Puan',
+            purchaseDate: 'Satın alma tarihi',
         },
         wheel: {
             amount: 'Tutar',

@@ -7,6 +7,7 @@ import {
     employeeCustomerGetUnCompletedCustomersDownload,
     employeeNotificationCreateNotification,
     employeeNotificationGetNotifications,
+    employeeProductGetProductPurchaseHistories,
     employeeSmsCreateSms,
     employeeSmsGetSms,
     employeeUserFortuneWheelGetUserFortuneWheels,
@@ -81,6 +82,13 @@ export const customerTabsResources = defineResources({
             create: 'CreateNotification',
             list: 'DisplayNotification',
         },
+    },
+    customerPurchaseHistories: {
+        list: {
+            call: employeeProductGetProductPurchaseHistories,
+            filters: { customerId: 'CustomerId' },
+        },
+        permissions: { list: 'PurchaseHistory' },
     },
     customerSms: {
         create: employeeSmsCreateSms,
