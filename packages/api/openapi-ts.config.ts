@@ -1,4 +1,4 @@
-import { defineConfig } from '@hey-api/openapi-ts'
+import { defineConfig, type UserConfig } from '@hey-api/openapi-ts'
 
 const SPEC_URL = 'https://api.bishy.com.tr/openapi/v1.json'
 
@@ -14,31 +14,56 @@ const basic = Buffer.from(
     `${OPENAPI_BASIC_USER}:${OPENAPI_BASIC_PASSWORD}`
 ).toString('base64')
 
-export default defineConfig({
-    input: {
-        fetch: {
-            headers: {
-                Accept: 'application/json',
-                Authorization: `Basic ${basic}`,
-            },
+const SHELL_OPERATIONS = [
+    'GET /Brand/Users/Profile',
+    'GET /Common/Notifications',
+    'GET /Common/Notifications/UnreadCount',
+    'GET /Customer/Users/Profile',
+    'GET /Employee/CallRequests/New/Count',
+    'GET /Employee/Feedbacks/Unresolved/Count',
+    'GET /Employee/Users/Profile',
+    'POST /Auth/ForgotPassword',
+    'POST /Auth/ForgotPassword/Verify',
+    'POST /Auth/Login',
+    'POST /Auth/Login/Verify',
+    'POST /Auth/ResendVerifyCode',
+    'PUT /Auth/ResetPassword',
+    'PUT /Common/Notifications/UpdateAsRead',
+]
+
+const input = {
+    fetch: {
+        headers: {
+            Accept: 'application/json',
+            Authorization: `Basic ${basic}`,
         },
-        path: SPEC_URL,
     },
-    output: { path: './src/generated' },
-    plugins: [
-        { enums: 'javascript', name: '@hey-api/typescript' },
-        { baseUrl: false, name: '@hey-api/client-fetch' },
-        {
-            name: '@hey-api/sdk',
-            operations: { strategy: 'flat' },
-            validator: true,
-        },
-        { compatibilityVersion: 4, name: 'zod' },
-        {
-            infiniteQueryOptions: true,
-            mutationOptions: true,
-            name: '@tanstack/react-query',
-            queryOptions: true,
-        },
-    ],
-})
+    path: SPEC_URL,
+}
+
+const plugins = [
+    { enums: 'javascript', name: '@hey-api/typescript' },
+    { baseUrl: false, name: '@hey-api/client-fetch' },
+    {
+        name: '@hey-api/sdk',
+        operations: { strategy: 'flat' },
+        validator: true,
+    },
+    { compatibilityVersion: 4, name: 'zod' },
+    {
+        infiniteQueryOptions: true,
+        mutationOptions: true,
+        name: '@tanstack/react-query',
+        queryOptions: true,
+    },
+] satisfies UserConfig['plugins']
+
+export default defineConfig([
+    { input, output: { path: './src/generated' }, plugins },
+    {
+        input,
+        output: { path: './src/generated-shell' },
+        parser: { filters: { operations: { include: SHELL_OPERATIONS } } },
+        plugins,
+    },
+])
