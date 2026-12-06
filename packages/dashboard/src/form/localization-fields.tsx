@@ -19,7 +19,7 @@ const rowSchema = z.object({
 })
 
 export interface LocalizedField {
-    image?: boolean
+    imageAspect?: number
     label: string
     multiline?: boolean
     name: string
@@ -71,19 +71,20 @@ export function LocalizationFields<T extends FieldValues>({
                         {fields.map(field => {
                             const fieldName =
                                 `${name}.${String(index)}.${field.name}` as FieldPath<T>
-                            return field.image === true ? (
-                                <ImageFormField
-                                    control={control}
-                                    key={field.name}
-                                    label={field.label}
-                                    name={fieldName}
-                                />
-                            ) : (
+                            return field.imageAspect === undefined ? (
                                 <TextFormField
                                     control={control}
                                     key={field.name}
                                     label={field.label}
                                     multiline={field.multiline === true}
+                                    name={fieldName}
+                                />
+                            ) : (
+                                <ImageFormField
+                                    aspect={field.imageAspect}
+                                    control={control}
+                                    key={field.name}
+                                    label={field.label}
                                     name={fieldName}
                                 />
                             )

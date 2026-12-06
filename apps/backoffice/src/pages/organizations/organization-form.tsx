@@ -75,6 +75,7 @@ export function OrganizationForm({ mode }: { mode: FormMode }) {
                 name="definitionKey"
             />
             <ImageFormField
+                aspect={1}
                 control={control}
                 label={t('backoffice.organizations.columns.imageUrl')}
                 name="image"

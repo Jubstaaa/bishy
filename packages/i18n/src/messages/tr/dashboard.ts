@@ -64,7 +64,19 @@ export const dashboard = {
         stay: 'Oturumu sürdür',
         title: 'Oturumun kapanmak üzere',
     },
-    image: { hint: 'PNG, JPG veya WebP', none: '-', remove: 'Görseli kaldır' },
+    image: {
+        change: 'Görseli değiştir',
+        crop: {
+            cancel: 'Vazgeç',
+            description: 'Görselin kullanılacak kısmını seç.',
+            save: 'Kaydet',
+            title: 'Görseli kırp',
+            zoom: 'Yakınlaştır',
+        },
+        hint: 'PNG, JPG veya WebP',
+        none: '-',
+        remove: 'Görseli kaldır',
+    },
     kit: {
         agreements: 'Devam edebilmek için bütün anlaşmaları kabul etmelisin.',
         amount: {
@@ -162,10 +174,7 @@ export const dashboard = {
     },
     profile: {
         avatar: {
-            cancel: 'Vazgeç',
             change: 'Fotoğrafı değiştir',
-            cropDescription: 'Fotoğrafının görünecek kısmını seç.',
-            cropTitle: 'Fotoğrafı kırp',
             edit: 'Profil fotoğrafını düzenle',
             error: 'Profil fotoğrafı güncellenemedi.',
             hint: 'Değiştirmek veya kaldırmak için fotoğrafa tıkla. PNG, JPG veya WebP.',
@@ -173,11 +182,9 @@ export const dashboard = {
             removed: 'Profil fotoğrafın kaldırıldı.',
             removeDescription: 'Profil fotoğrafın kalıcı olarak kaldırılır.',
             removeTitle: 'Profil fotoğrafı kaldırılsın mı?',
-            save: 'Kaydet',
             saved: 'Profil fotoğrafın güncellendi.',
             title: 'Profil fotoğrafı',
             upload: 'Fotoğraf yükle',
-            zoom: 'Yakınlaştır',
         },
     },
     reauth: {

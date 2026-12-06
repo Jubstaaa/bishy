@@ -17,11 +17,12 @@ import { useState } from 'react'
 
 import { t } from '../copy'
 import { notify } from '../notify'
-import { AvatarCropDialog } from './avatar-crop-dialog'
 import { AvatarMenu } from './avatar-menu'
 import { ConfirmDialog } from './confirm-dialog'
+import { ImageCropDialog } from './image-crop-dialog'
 import { imageUrlOf } from './image-url'
 
+const AVATAR_MAX_SIDE = 512
 const DATA_URL_PREFIX = /^data:[^,]*,/u
 
 export function ProfileAvatarForm({
@@ -91,10 +92,12 @@ export function ProfileAvatarForm({
                     open={confirming}
                     title={t('dashboard.profile.avatar.removeTitle')}
                 />
-                <AvatarCropDialog
+                <ImageCropDialog
+                    aspect={1}
                     file={file}
                     isPending={upload.isPending}
                     key={file ? `${file.name}-${file.lastModified}` : 'none'}
+                    maxSide={AVATAR_MAX_SIDE}
                     onClose={() => {
                         setFile(undefined)
                     }}
@@ -114,6 +117,7 @@ export function ProfileAvatarForm({
                             setFile(undefined)
                         })
                     }}
+                    round
                 />
             </CardContent>
         </Card>

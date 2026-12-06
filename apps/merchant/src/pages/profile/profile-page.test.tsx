@@ -104,7 +104,7 @@ describe('profile', () => {
         )
 
         expect(
-            await screen.findByRole('dialog', { name: 'Fotoğrafı kırp' })
+            await screen.findByRole('dialog', { name: 'Görseli kırp' })
         ).toBeTruthy()
     })
 })
