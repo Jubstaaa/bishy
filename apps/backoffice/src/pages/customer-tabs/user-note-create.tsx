@@ -1,5 +1,6 @@
 import type { z } from 'zod'
 
+import { UserNoteType } from '@bishy/api'
 import { zEmployeeCreateUserNoteModel } from '@bishy/api/schemas'
 import { FormPage, SelectFormField, TextFormField } from '@bishy/dashboard'
 
@@ -17,7 +18,7 @@ export function UserNoteCreate({
     userId: string
 }) {
     const { control, isPending, onSubmit } = useCustomerCreateForm<Values>({
-        defaultValues: { content: '', type: 0, userId },
+        defaultValues: { content: '', type: UserNoteType.NORMAL, userId },
         resource: 'userNotes',
         schema: zEmployeeCreateUserNoteModel,
         tab: listPath,

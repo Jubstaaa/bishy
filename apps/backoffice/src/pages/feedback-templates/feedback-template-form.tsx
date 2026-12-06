@@ -1,5 +1,6 @@
 import type { z } from 'zod'
 
+import { EntityPlatformType, FeedbackTemplateType, UserType } from '@bishy/api'
 import {
     zEmployeeCreateFeedbackTemplateModel,
     zEmployeeUpdateFeedbackTemplateModel,
@@ -34,10 +35,10 @@ export function FeedbackTemplateForm({ mode }: { mode: FormMode }) {
         {
             createDefaults: {
                 localizations: DEFAULT_LOCALIZATIONS as never,
-                platformType: 0,
+                platformType: EntityPlatformType.ALL,
                 sequence: 0,
-                type: 0,
-                userType: 0,
+                type: FeedbackTemplateType.IN_APP,
+                userType: UserType.CUSTOMER,
             },
             mode,
             resource: 'feedbackTemplates',

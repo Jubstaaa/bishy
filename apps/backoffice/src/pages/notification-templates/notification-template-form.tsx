@@ -1,5 +1,6 @@
 import type { z } from 'zod'
 
+import { EntityPlatformType, NotificationType, UserType } from '@bishy/api'
 import {
     zEmployeeCreateNotificationTemplateModel,
     zEmployeeUpdateNotificationTemplateModel,
@@ -31,9 +32,9 @@ export function NotificationTemplateForm({ mode }: { mode: FormMode }) {
         {
             createDefaults: {
                 localizations: DEFAULT_LOCALIZATIONS as never,
-                platformType: 0,
-                type: 0,
-                userType: 0,
+                platformType: EntityPlatformType.ALL,
+                type: NotificationType.NONE,
+                userType: UserType.CUSTOMER,
             },
             mode,
             resource: 'notificationTemplates',

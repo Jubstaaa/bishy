@@ -1,3 +1,4 @@
+import { CallRequestStatus, FeedbackStatus } from '@bishy/api'
 import { http, type HttpHandler } from 'msw'
 
 import type { Guarded, Path } from './helpers'
@@ -15,15 +16,17 @@ export function supportHandlers(
         http.get(path('/Employee/Feedbacks/Unresolved/Count'), () =>
             guarded(
                 () =>
-                    state.feedbacks.filter(row => row.feedbackStatus === 0)
-                        .length
+                    state.feedbacks.filter(
+                        row => row.feedbackStatus === FeedbackStatus.IN_PROGRESS
+                    ).length
             )
         ),
         http.get(path('/Employee/CallRequests/New/Count'), () =>
             guarded(
                 () =>
                     state.callRequests.filter(
-                        row => row.callRequestStatus === 0
+                        row =>
+                            row.callRequestStatus === CallRequestStatus.PENDING
                     ).length
             )
         ),

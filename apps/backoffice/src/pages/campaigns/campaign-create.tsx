@@ -4,6 +4,12 @@ import type { Resolver } from 'react-hook-form'
 import type { z } from 'zod'
 
 import {
+    CommunicationChannel,
+    EntityPlatformType,
+    NotificationType,
+    UserType,
+} from '@bishy/api'
+import {
     DataTable,
     FormPage,
     PageHeader,
@@ -29,9 +35,14 @@ import { CampaignSmsFields } from './campaign-sms-fields'
 type Values = z.infer<typeof campaignSchema>
 
 const DEFAULTS: Partial<Values> = {
-    channel: 0,
-    notification: { parameters: [], platformType: 0, type: 0, userType: 0 },
-    sms: { parameters: [], userType: 0 },
+    channel: CommunicationChannel.SMS,
+    notification: {
+        parameters: [],
+        platformType: EntityPlatformType.ALL,
+        type: NotificationType.NONE,
+        userType: UserType.CUSTOMER,
+    },
+    sms: { parameters: [], userType: UserType.CUSTOMER },
 }
 
 export function CampaignCreate() {

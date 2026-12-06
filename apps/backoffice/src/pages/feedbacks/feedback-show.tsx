@@ -1,5 +1,6 @@
 import type { EmployeeGetFeedbackByIdViewModel } from '@bishy/api'
 
+import { FeedbackStatus } from '@bishy/api'
 import { formatDateTime, RecordActions, ShowPage } from '@bishy/dashboard'
 
 import { t } from '@/copy'
@@ -15,12 +16,15 @@ export function FeedbackShow() {
                     <RecordActions
                         basePath="/feedbacks"
                         deletable
-                        editable={feedback.feedbackStatus === 0}
+                        editable={
+                            feedback.feedbackStatus ===
+                            FeedbackStatus.IN_PROGRESS
+                        }
                         editLabel={t('backoffice.feedbacks.show.reply')}
                         id={feedback.id}
                         resource="feedbacks"
                     />
-                    {feedback.feedbackStatus === 0 ? (
+                    {feedback.feedbackStatus === FeedbackStatus.IN_PROGRESS ? (
                         <FeedbackReplyActions feedback={feedback} />
                     ) : null}
                 </>

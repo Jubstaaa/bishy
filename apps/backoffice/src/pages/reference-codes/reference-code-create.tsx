@@ -1,3 +1,4 @@
+import { UserType } from '@bishy/api'
 import { zEmployeeCreateReferenceCodeModel } from '@bishy/api/schemas'
 import { FormPage, SelectFormField, TextFormField } from '@bishy/dashboard'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -20,7 +21,7 @@ export function ReferenceCodeCreate() {
         handleSubmit,
         refineCore: { formLoading, onFinish },
     } = useForm<BaseRecord, HttpError, Values>({
-        defaultValues: { userType: 0 },
+        defaultValues: { userType: UserType.CUSTOMER },
         refineCoreProps: { redirect: 'list', resource: 'referenceCodes' },
         resolver: zodResolver(schema),
     })

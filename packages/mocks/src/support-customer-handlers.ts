@@ -1,3 +1,4 @@
+import { FeedbackStatus } from '@bishy/api'
 import { http, type HttpHandler, HttpResponse } from 'msw'
 
 import type { MockApiState } from './state'
@@ -24,7 +25,7 @@ export function supportCustomerHandlers(
             guarded(
                 () =>
                     state.customerFeedbacks.filter(
-                        row => row.feedbackStatus === 0
+                        row => row.feedbackStatus === FeedbackStatus.IN_PROGRESS
                     ).length
             )
         ),

@@ -2,6 +2,7 @@ import type { BaseRecord, HttpError } from '@refinedev/core'
 import type { FieldValues, Resolver } from 'react-hook-form'
 import type { ZodType } from 'zod'
 
+import { EntityStatus } from '@bishy/api'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from '@refinedev/react-hook-form'
 
@@ -25,7 +26,12 @@ export function useResourceForm<TValues extends FieldValues>({
         },
         resolver: zodResolver(schemas[mode]) as unknown as Resolver<TValues>,
         ...(mode === 'create'
-            ? { defaultValues: { status: 0, ...createDefaults } as never }
+            ? {
+                  defaultValues: {
+                      status: EntityStatus.ACTIVE,
+                      ...createDefaults,
+                  } as never,
+              }
             : {}),
     })
     return {

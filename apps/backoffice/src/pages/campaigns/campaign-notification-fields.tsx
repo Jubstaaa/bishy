@@ -5,6 +5,9 @@ import type { z } from 'zod'
 import {
     employeeNotificationTemplateConfigGetNotificationTemplateConfigsOptions,
     employeeNotificationTemplateGetNotificationTemplatesWithParametersOptions,
+    EntityPlatformType,
+    NotificationType,
+    UserType,
 } from '@bishy/api'
 import {
     ModeTabs,
@@ -58,9 +61,9 @@ export function CampaignNotificationFields({
                 setMode(next)
                 setValue('notification', {
                     parameters: [],
-                    platformType: 0,
-                    type: 0,
-                    userType: 0,
+                    platformType: EntityPlatformType.ALL,
+                    type: NotificationType.NONE,
+                    userType: UserType.CUSTOMER,
                 })
             }}
             options={MESSAGE_MODES}

@@ -21,6 +21,7 @@ export { DataTable } from './components/data-table'
 export { DescriptionList } from './components/description-list'
 export { DownloadButton } from './components/download-button'
 export { EmptyState } from './components/empty-state'
+export { enumOptions } from './components/enum-options'
 export { FileDropZone } from './components/file-drop-zone'
 export {
     dateRangeColumns,

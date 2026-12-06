@@ -1,3 +1,4 @@
+import { CurrencyType, TransactionType } from '@bishy/api'
 export const TYPE_KEYS = [
     'none',
     'cancel',
@@ -16,12 +17,20 @@ export const TYPE_KEYS = [
 type TypeKey = (typeof TYPE_KEYS)[number]
 
 const EXCLUDED_BY_CURRENCY: Record<number, readonly TypeKey[]> = {
-    0: ['buy', 'sell', 'transfer'],
-    1: ['withdraw', 'deposit', 'cashback', 'transfer', 'fee', 'buy', 'sell'],
-    2: ['transfer', 'cashback', 'payment'],
+    [CurrencyType.FIAT]: ['buy', 'sell', 'transfer'],
+    [CurrencyType.POINT]: [
+        'withdraw',
+        'deposit',
+        'cashback',
+        'transfer',
+        'fee',
+        'buy',
+        'sell',
+    ],
+    [CurrencyType.PRECIOUS_METAL]: ['transfer', 'cashback', 'payment'],
 }
 
-const TRANSFER_TYPE = 6
+const TRANSFER_TYPE = TransactionType.TRANSFER
 
 export const TRANSFER_DIRECTIONS = {
     incomingTransfer: { sign: '+', type: TRANSFER_TYPE },
@@ -43,7 +52,7 @@ export function typeOptionsFor(
     const options = TYPE_KEYS.flatMap((key, value) =>
         excluded.includes(key) ? [] : [{ key, value }]
     )
-    return currencyType === 0
+    return currencyType === CurrencyType.FIAT
         ? [
               ...options,
               { key: 'incomingTransfer', value: 'incomingTransfer' },

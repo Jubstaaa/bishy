@@ -2,6 +2,7 @@ import {
     customerTransferRequestCompleteTransferRequestMutation,
     customerTransferRequestCreateTransferRequestMutation,
     customerTransferRequestUpdateTransferRequestAmountMutation,
+    EntityStatus,
 } from '@bishy/api'
 import { useMutation } from '@tanstack/react-query'
 
@@ -55,7 +56,7 @@ export function NewRequestPage() {
                         amount,
                         createDate: new Date().toISOString(),
                         description,
-                        status: 0,
+                        status: EntityStatus.ACTIVE,
                     },
                     query: { token },
                 })

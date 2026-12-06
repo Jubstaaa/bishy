@@ -1,3 +1,4 @@
+import { CampaignUsageAmountType, DiscountType } from '@bishy/api'
 import {
     zEmployeeCreateCashbackModel,
     zEmployeeUpdateCashbackModel,
@@ -63,8 +64,8 @@ export function CashbackForm({ mode }: { mode: FormMode }) {
     const { control, isLoading, isPending, onSubmit } =
         useResourceForm<CashbackValues>({
             createDefaults: {
-                campaignUsageAmountType: 0,
-                discountType: 0,
+                campaignUsageAmountType: CampaignUsageAmountType.INDIVIDUAL,
+                discountType: DiscountType.PERCENTAGE,
                 localizations: DEFAULT_LOCALIZATIONS as never,
                 sequence: 0,
             },

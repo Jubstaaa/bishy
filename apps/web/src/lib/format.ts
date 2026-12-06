@@ -1,3 +1,5 @@
+import { DiscountType } from '@bishy/api'
+
 import type { Cashback } from '@/lib/api-types'
 
 const AMOUNT = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 })
@@ -9,7 +11,7 @@ export function formatAmount(amount: number, symbol: string): string {
 export function formatDiscount(
     cashback: Pick<Cashback, 'currency' | 'discount' | 'discountType'>
 ): string {
-    return cashback.discountType === 0
+    return cashback.discountType === DiscountType.PERCENTAGE
         ? `%${AMOUNT.format(cashback.discount)}`
         : formatAmount(cashback.discount, cashback.currency.symbol)
 }
