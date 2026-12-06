@@ -1,7 +1,7 @@
 import {
     employeeCallRequestGetNewCallRequestCountOptions,
     employeeFeedbackGetUnresolvedFeedbackCountOptions,
-} from '@bishy/api'
+} from '@bishy/api/shell'
 import { CountBadge } from '@bishy/dashboard'
 import { useQuery } from '@tanstack/react-query'
 

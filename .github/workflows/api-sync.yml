@@ -56,12 +56,14 @@ jobs:
               uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
               with:
                   token: ${{ steps.app.outputs.token }}
-                  add-paths: packages/api/src/generated
+                  add-paths: |
+                      packages/api/src/generated
+                      packages/api/src/generated-shell
                   branch: chore/api-sync
                   delete-branch: true
                   commit-message: 'chore(api): sync the generated client with the backend spec'
                   title: 'chore(api): sync the generated client with the backend spec'
                   body: |
-                      Regenerated `packages/api/src/generated` from the backend spec endpoint with `bun run api:sync`.
+                      Regenerated `packages/api/src/generated` and `packages/api/src/generated-shell` from the backend spec endpoint with `bun run api:sync`.
 
                       Review the diff for renamed or removed operations before merging.

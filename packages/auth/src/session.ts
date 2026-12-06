@@ -3,8 +3,8 @@ import {
     type AuthLoginModel,
     authLoginVerify,
     type AuthLoginVerifyModel,
-    client,
-} from '@bishy/api'
+    shellClient,
+} from '@bishy/api/shell'
 import { z } from 'zod'
 
 import { configureCookieClient } from './cookie-client'
@@ -78,12 +78,12 @@ export function createCookieSession({
         'User-Type': USER_TYPES[userType],
     })
 
-    const postLogout = () => client.post({ url: `${COOKIE_PATH}/Logout` })
+    const postLogout = () => shellClient.post({ url: `${COOKIE_PATH}/Logout` })
 
     const expiry = createTokenExpiry(userType)
 
     const refresh = async (password?: string): Promise<void> => {
-        const { data } = await client.post({
+        const { data } = await shellClient.post({
             body: password === undefined ? {} : { password },
             headers: headers(),
             url: `${COOKIE_PATH}/RefreshToken`,

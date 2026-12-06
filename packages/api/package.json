@@ -5,13 +5,15 @@
     "sideEffects": [
         "*.css",
         "src/index.ts",
-        "src/jitless.ts"
+        "src/jitless.ts",
+        "src/shell.ts"
     ],
     "type": "module",
     "exports": {
         ".": "./src/index.ts",
         "./query": "./src/generated/@tanstack/react-query.gen.ts",
-        "./schemas": "./src/generated/zod.gen.ts"
+        "./schemas": "./src/generated/zod.gen.ts",
+        "./shell": "./src/shell.ts"
     },
     "scripts": {
         "generate": "openapi-ts",

@@ -5,7 +5,7 @@ import {
     commonNotificationGetUnreadNotificationCountOptions,
     commonNotificationGetUnreadNotificationCountQueryKey,
     commonNotificationUpdateNotificationsAsReadMutation,
-} from '@bishy/api'
+} from '@bishy/api/shell'
 import { Button } from '@bishy/ui/components/button'
 import {
     DropdownMenu,

@@ -2,6 +2,7 @@
 assets.committed.json
 bun.lock
 packages/api/src/generated
+packages/api/src/generated-shell
 packages/content/src/**/*.mdx
 packages/content/content.manifest.json
 packages/content/content.source-text.json

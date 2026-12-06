@@ -16,7 +16,7 @@
             ]
         },
         "packages/*": {
-            "ignore": ["src/generated/**"],
+            "ignore": ["src/generated/**", "src/generated-shell/**"],
             "includeEntryExports": true,
             "ignoreDependencies": [
                 "eslint-plugin-react-hooks",
