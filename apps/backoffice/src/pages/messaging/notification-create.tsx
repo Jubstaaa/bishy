@@ -3,6 +3,9 @@ import type { z } from 'zod'
 import {
     employeeNotificationTemplateConfigGetNotificationTemplateConfigsOptions,
     employeeNotificationTemplateGetNotificationTemplatesWithParametersOptions,
+    EntityPlatformType,
+    NotificationType,
+    UserType,
 } from '@bishy/api'
 import { FormPage, ModeTabs, TemplateFields } from '@bishy/dashboard'
 import { useQuery } from '@tanstack/react-query'
@@ -29,10 +32,10 @@ export function NotificationCreate() {
         useCustomerCreateForm<Values>({
             defaultValues: {
                 parameters: [],
-                platformType: 0,
-                type: 0,
+                platformType: EntityPlatformType.ALL,
+                type: NotificationType.NONE,
                 userId,
-                userType: 0,
+                userType: UserType.CUSTOMER,
             },
             resource: 'customerNotifications',
             schema: notificationSchema,

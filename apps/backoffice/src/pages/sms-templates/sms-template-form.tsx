@@ -1,5 +1,6 @@
 import type { z } from 'zod'
 
+import { UserType } from '@bishy/api'
 import {
     zEmployeeCreateSmsTemplateModel,
     zEmployeeUpdateSmsTemplateModel,
@@ -29,7 +30,7 @@ export function SmsTemplateForm({ mode }: { mode: FormMode }) {
         {
             createDefaults: {
                 localizations: DEFAULT_LOCALIZATIONS as never,
-                userType: 0,
+                userType: UserType.CUSTOMER,
             },
             mode,
             resource: 'smsTemplates',

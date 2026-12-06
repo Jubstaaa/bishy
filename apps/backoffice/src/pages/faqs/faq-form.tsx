@@ -1,5 +1,6 @@
 import type { z } from 'zod'
 
+import { EntityPlatformType, UserType } from '@bishy/api'
 import {
     zEmployeeCreateFaqModel,
     zEmployeeUpdateFaqModel,
@@ -30,9 +31,9 @@ export function FaqForm({ mode }: { mode: FormMode }) {
         {
             createDefaults: {
                 localizations: DEFAULT_LOCALIZATIONS as never,
-                platformType: 0,
+                platformType: EntityPlatformType.ALL,
                 sequence: 0,
-                userType: 0,
+                userType: UserType.CUSTOMER,
             },
             mode,
             resource: 'faqs',

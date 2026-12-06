@@ -2,7 +2,10 @@ import type { Control } from 'react-hook-form'
 import type { UseFormSetValue } from 'react-hook-form'
 import type { z } from 'zod'
 
-import { employeeSmsTemplateGetSmsTemplatesWithParametersOptions } from '@bishy/api'
+import {
+    employeeSmsTemplateGetSmsTemplatesWithParametersOptions,
+    UserType,
+} from '@bishy/api'
 import { ModeTabs, TemplateFields, TextFormField } from '@bishy/dashboard'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
@@ -38,7 +41,7 @@ export function CampaignSmsFields({
             label={t('backoffice.campaigns.create.tabs')}
             onChange={next => {
                 setMode(next)
-                setValue('sms', { parameters: [], userType: 0 })
+                setValue('sms', { parameters: [], userType: UserType.CUSTOMER })
             }}
             options={MESSAGE_MODES}
             value={mode}>

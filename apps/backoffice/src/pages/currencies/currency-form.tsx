@@ -1,3 +1,4 @@
+import { CurrencyType } from '@bishy/api'
 import {
     zEmployeeCreateCurrencyModel,
     zEmployeeUpdateCurrencyModel,
@@ -44,7 +45,7 @@ export function CurrencyForm({ mode }: { mode: FormMode }) {
                 canCreateAccount: true,
                 isSymbolOnRight: false,
                 localizations: DEFAULT_LOCALIZATIONS as never,
-                type: 0,
+                type: CurrencyType.FIAT,
             },
             mode,
             resource: 'currencies',

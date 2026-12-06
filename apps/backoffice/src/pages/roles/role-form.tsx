@@ -1,5 +1,6 @@
 import type { z } from 'zod'
 
+import { UserType } from '@bishy/api'
 import {
     zEmployeeCreateRoleModel,
     zEmployeeUpdateRoleModel,
@@ -35,7 +36,7 @@ export function RoleForm({ mode }: { mode: FormMode }) {
             createDefaults: {
                 localizations: DEFAULT_LOCALIZATIONS as never,
                 permissions: [],
-                userType: 1,
+                userType: UserType.EMPLOYEE,
             },
             mode,
             resource: 'roles',

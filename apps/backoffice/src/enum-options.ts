@@ -1,4 +1,17 @@
-import type { StatusTone } from '@bishy/dashboard'
+import {
+    CallRequestStatus,
+    CurrencyType,
+    EntityPlatformType,
+    FeedbackStatus,
+    FeedbackTemplateType,
+    FieldType,
+    FortuneWheelType,
+    NotificationType,
+    TransactionType,
+    UserNoteType,
+    UserType,
+} from '@bishy/api'
+import { enumOptions, type StatusTone } from '@bishy/dashboard'
 
 import { t } from '@/copy'
 
@@ -12,12 +25,12 @@ export const FEEDBACK_STATUSES: ToneOption[] = [
     {
         label: t('backoffice.feedbacks.status.inProgress'),
         tone: 'warning',
-        value: 0,
+        value: FeedbackStatus.IN_PROGRESS,
     },
     {
         label: t('backoffice.feedbacks.status.resolved'),
         tone: 'success',
-        value: 1,
+        value: FeedbackStatus.RESOLVED,
     },
 ]
 
@@ -25,93 +38,93 @@ export const CALL_REQUEST_STATUSES: ToneOption[] = [
     {
         label: t('backoffice.callRequests.status.pending'),
         tone: 'warning',
-        value: 0,
+        value: CallRequestStatus.PENDING,
     },
     {
         label: t('backoffice.callRequests.status.unanswered'),
         tone: 'danger',
-        value: 1,
+        value: CallRequestStatus.UN_ANSWERED,
     },
     {
         label: t('backoffice.callRequests.status.busy'),
         tone: 'neutral',
-        value: 2,
+        value: CallRequestStatus.BUSY,
     },
     {
         label: t('backoffice.callRequests.status.called'),
         tone: 'success',
-        value: 3,
+        value: CallRequestStatus.CALLED,
     },
 ]
 
-export const USER_TYPES = [
-    { label: t('backoffice.userTypes.customer'), value: 0 },
-    { label: t('backoffice.userTypes.employee'), value: 1 },
-    { label: t('backoffice.userTypes.brand'), value: 2 },
-    { label: t('backoffice.userTypes.corporate'), value: 3 },
-]
+export const USER_TYPES = enumOptions(UserType, {
+    BRAND: t('backoffice.userTypes.brand'),
+    CORPORATE: t('backoffice.userTypes.corporate'),
+    CUSTOMER: t('backoffice.userTypes.customer'),
+    EMPLOYEE: t('backoffice.userTypes.employee'),
+})
 
-export const PLATFORM_TYPES = [
-    { label: t('backoffice.platformTypes.all'), value: 0 },
-    { label: t('backoffice.platformTypes.app'), value: 1 },
-    { label: t('backoffice.platformTypes.web'), value: 2 },
-]
+export const PLATFORM_TYPES = enumOptions(EntityPlatformType, {
+    ALL: t('backoffice.platformTypes.all'),
+    APP: t('backoffice.platformTypes.app'),
+    WEB: t('backoffice.platformTypes.web'),
+})
 
-export const FEEDBACK_TEMPLATE_TYPES = [
-    { label: t('backoffice.feedbackTemplates.types.inApp'), value: 0 },
-    { label: t('backoffice.feedbackTemplates.types.login'), value: 1 },
-]
+export const FEEDBACK_TEMPLATE_TYPES = enumOptions(FeedbackTemplateType, {
+    IN_APP: t('backoffice.feedbackTemplates.types.inApp'),
+    LOGIN: t('backoffice.feedbackTemplates.types.login'),
+})
 
-export const FIELD_TYPES = [
-    { label: t('backoffice.fieldTypes.date'), value: 0 },
-    { label: t('backoffice.fieldTypes.time'), value: 1 },
-    { label: t('backoffice.fieldTypes.dateTime'), value: 2 },
-    { label: t('backoffice.fieldTypes.name'), value: 3 },
-    { label: t('backoffice.fieldTypes.amount'), value: 4 },
-    { label: t('backoffice.fieldTypes.percentage'), value: 5 },
-]
+export const FIELD_TYPES = enumOptions(FieldType, {
+    AMOUNT: t('backoffice.fieldTypes.amount'),
+    DATE: t('backoffice.fieldTypes.date'),
+    DATE_TIME: t('backoffice.fieldTypes.dateTime'),
+    NAME: t('backoffice.fieldTypes.name'),
+    PERCENTAGE: t('backoffice.fieldTypes.percentage'),
+    TIME: t('backoffice.fieldTypes.time'),
+})
 
-export const NOTIFICATION_TYPES = [
-    { label: t('backoffice.notificationTypes.none'), value: 0 },
-    { label: t('backoffice.notificationTypes.transaction'), value: 1 },
-    { label: t('backoffice.notificationTypes.announcement'), value: 2 },
-    { label: t('backoffice.notificationTypes.celebration'), value: 3 },
-    { label: t('backoffice.notificationTypes.newReference'), value: 4 },
-    { label: t('backoffice.notificationTypes.feedback'), value: 5 },
-    { label: t('backoffice.notificationTypes.callRequest'), value: 6 },
-    { label: t('backoffice.notificationTypes.transferRequest'), value: 7 },
-    { label: t('backoffice.notificationTypes.fortuneWheelSpin'), value: 8 },
-]
+export const NOTIFICATION_TYPES = enumOptions(NotificationType, {
+    ANNOUNCEMENT: t('backoffice.notificationTypes.announcement'),
+    CALL_REQUEST: t('backoffice.notificationTypes.callRequest'),
+    CELEBRATION: t('backoffice.notificationTypes.celebration'),
+    FEEDBACK: t('backoffice.notificationTypes.feedback'),
+    FORTUNE_WHEEL_SPIN: t('backoffice.notificationTypes.fortuneWheelSpin'),
+    NEW_REFERENCE: t('backoffice.notificationTypes.newReference'),
+    NONE: t('backoffice.notificationTypes.none'),
+    TRANSACTION: t('backoffice.notificationTypes.transaction'),
+    TRANSFER_REQUEST: t('backoffice.notificationTypes.transferRequest'),
+})
 
-export const TRANSACTION_TYPES = [
-    { label: t('backoffice.transactionTypes.none'), value: 0 },
-    { label: t('backoffice.transactionTypes.cancel'), value: 1 },
-    { label: t('backoffice.transactionTypes.withdraw'), value: 2 },
-    { label: t('backoffice.transactionTypes.payment'), value: 3 },
-    { label: t('backoffice.transactionTypes.deposit'), value: 4 },
-    { label: t('backoffice.transactionTypes.cashback'), value: 5 },
-    { label: t('backoffice.transactionTypes.transfer'), value: 6 },
-    { label: t('backoffice.transactionTypes.refund'), value: 7 },
-    { label: t('backoffice.transactionTypes.reward'), value: 8 },
-    { label: t('backoffice.transactionTypes.fee'), value: 9 },
-    { label: t('backoffice.transactionTypes.buy'), value: 10 },
-    { label: t('backoffice.transactionTypes.sell'), value: 11 },
-]
+export const TRANSACTION_TYPES = enumOptions(TransactionType, {
+    BUY: t('backoffice.transactionTypes.buy'),
+    CANCEL: t('backoffice.transactionTypes.cancel'),
+    CASHBACK: t('backoffice.transactionTypes.cashback'),
+    DEPOSIT: t('backoffice.transactionTypes.deposit'),
+    FEE: t('backoffice.transactionTypes.fee'),
+    NONE: t('backoffice.transactionTypes.none'),
+    PAYMENT: t('backoffice.transactionTypes.payment'),
+    REFUND: t('backoffice.transactionTypes.refund'),
+    REWARD: t('backoffice.transactionTypes.reward'),
+    SELL: t('backoffice.transactionTypes.sell'),
+    TRANSFER: t('backoffice.transactionTypes.transfer'),
+    WITHDRAW: t('backoffice.transactionTypes.withdraw'),
+})
 
-export const FORTUNE_WHEEL_TYPES = [
-    { label: t('backoffice.customerTabs.wheel.types.pass'), value: 0 },
-    { label: t('backoffice.customerTabs.wheel.types.reward'), value: 1 },
-    { label: t('backoffice.customerTabs.wheel.types.newSpinAdded'), value: 2 },
-]
+export const FORTUNE_WHEEL_TYPES = enumOptions(FortuneWheelType, {
+    PASS: t('backoffice.customerTabs.wheel.types.pass'),
+    REWARD: t('backoffice.customerTabs.wheel.types.reward'),
+    TRY_AGAIN: t('backoffice.customerTabs.wheel.types.newSpinAdded'),
+})
 
-export const USER_NOTE_TYPES = [
-    { label: t('backoffice.customerTabs.notes.types.normal'), value: 0 },
-    { label: t('backoffice.customerTabs.notes.types.important'), value: 1 },
-]
+export const USER_NOTE_TYPES = enumOptions(UserNoteType, {
+    IMPORTANT: t('backoffice.customerTabs.notes.types.important'),
+    NORMAL: t('backoffice.customerTabs.notes.types.normal'),
+})
 
-export const CURRENCY_TYPES = [
-    { label: t('backoffice.currencies.types.fiat'), value: 0 },
-    { label: t('backoffice.currencies.types.point'), value: 1 },
-    { label: t('backoffice.currencies.types.preciousMetal'), value: 2 },
-    { label: t('backoffice.currencies.types.crypto'), value: 3 },
-]
+export const CURRENCY_TYPES = enumOptions(CurrencyType, {
+    CRYPTO: t('backoffice.currencies.types.crypto'),
+    FIAT: t('backoffice.currencies.types.fiat'),
+    POINT: t('backoffice.currencies.types.point'),
+    PRECIOUS_METAL: t('backoffice.currencies.types.preciousMetal'),
+})

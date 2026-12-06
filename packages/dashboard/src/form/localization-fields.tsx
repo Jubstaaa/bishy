@@ -1,3 +1,4 @@
+import { EntityStatus } from '@bishy/api'
 import { Button } from '@bishy/ui/components/button'
 import {
     type ArrayPath,
@@ -115,7 +116,10 @@ export function LocalizationFields<T extends FieldValues>({
                         className="self-start"
                         key={code}
                         onClick={() => {
-                            append({ languageCode: code, status: 0 } as never)
+                            append({
+                                languageCode: code,
+                                status: EntityStatus.ACTIVE,
+                            } as never)
                         }}
                         type="button"
                         variant="outline">

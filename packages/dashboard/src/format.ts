@@ -1,3 +1,4 @@
+import { DiscountType } from '@bishy/api'
 const LOCALE = 'tr-TR'
 const MISSING = '-'
 
@@ -35,7 +36,7 @@ export interface CurrencyDisplay {
 export interface Discount {
     currency: CurrencyDisplay
     discount: number
-    discountType: number
+    discountType: DiscountType
 }
 
 export function formatAmount(
@@ -54,7 +55,7 @@ export function formatDiscount({
     discount,
     discountType,
 }: Discount): string {
-    return discountType === 0
+    return discountType === DiscountType.PERCENTAGE
         ? `%${formatNumber(discount)}`
         : formatAmount(discount, currency)
 }

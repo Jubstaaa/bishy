@@ -1,6 +1,9 @@
 import type { z } from 'zod'
 
-import { employeeSmsTemplateGetSmsTemplatesWithParametersOptions } from '@bishy/api'
+import {
+    employeeSmsTemplateGetSmsTemplatesWithParametersOptions,
+    UserType,
+} from '@bishy/api'
 import {
     FormPage,
     ModeTabs,
@@ -28,7 +31,11 @@ export function SmsCreate() {
     const [mode, setMode] = useState<Mode>('template')
     const { control, isPending, onSubmit, setValue } =
         useCustomerCreateForm<Values>({
-            defaultValues: { parameters: [], userId, userType: 0 },
+            defaultValues: {
+                parameters: [],
+                userId,
+                userType: UserType.CUSTOMER,
+            },
             resource: 'customerSms',
             schema: smsSchema,
             tab: `/customers/show/${id}/sms`,

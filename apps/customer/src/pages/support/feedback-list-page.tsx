@@ -1,4 +1,8 @@
-import { customerFeedbackGetFeedbacksOptions } from '@bishy/api'
+import {
+    customerFeedbackGetFeedbacksOptions,
+    FeedbackStatus,
+    FeedbackTemplateType,
+} from '@bishy/api'
 import {
     formatDateTime,
     PageHeader,
@@ -16,7 +20,11 @@ import { PageTitle } from '@/shell/page-title'
 export function FeedbackListPage() {
     const { data, isError, isPending, refetch } = useQuery(
         customerFeedbackGetFeedbacksOptions({
-            query: { pageIndex: 1, pageSize: 50, type: 0 },
+            query: {
+                pageIndex: 1,
+                pageSize: 50,
+                type: FeedbackTemplateType.IN_APP,
+            },
         })
     )
     return (
@@ -61,7 +69,8 @@ export function FeedbackListPage() {
                                 </span>
                                 <StatusBadge
                                     tone={
-                                        item.feedbackStatus === 0
+                                        item.feedbackStatus ===
+                                        FeedbackStatus.IN_PROGRESS
                                             ? 'neutral'
                                             : 'success'
                                     }>

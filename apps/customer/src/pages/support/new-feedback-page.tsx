@@ -1,6 +1,7 @@
 import {
     customerFeedbackCreateFeedbackMutation,
     customerFeedbackTemplateGetFeedbackTemplatesOptions,
+    FeedbackTemplateType,
 } from '@bishy/api'
 import {
     notify,
@@ -25,7 +26,7 @@ export function NewFeedbackPage() {
     const [missing, setMissing] = useState(false)
     const { data, isError, isPending, refetch } = useQuery(
         customerFeedbackTemplateGetFeedbackTemplatesOptions({
-            query: { type: 0 },
+            query: { type: FeedbackTemplateType.IN_APP },
         })
     )
     const create = useMutation({
