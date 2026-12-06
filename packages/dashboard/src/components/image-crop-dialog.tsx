@@ -9,12 +9,13 @@ import {
     DialogTitle,
 } from '@bishy/ui/components/dialog'
 import { Slider } from '@bishy/ui/components/slider'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import Cropper, { type Area } from 'react-easy-crop'
 
 import { t } from '../copy'
 import { cropImage } from './crop-image'
 import { PendingButton } from './pending-button'
+import { useObjectUrl } from './use-object-url'
 
 const CENTER = { x: 0, y: 0 }
 const MIN_ZOOM = 1
@@ -107,18 +108,4 @@ export function ImageCropDialog({
             </DialogContent>
         </Dialog>
     )
-}
-
-function useObjectUrl(file: File | undefined): string | undefined {
-    const url = useMemo(
-        () => (file ? URL.createObjectURL(file) : undefined),
-        [file]
-    )
-    useEffect(
-        () => () => {
-            if (url) URL.revokeObjectURL(url)
-        },
-        [url]
-    )
-    return url
 }

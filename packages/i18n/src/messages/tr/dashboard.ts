@@ -136,6 +136,11 @@ export const dashboard = {
         username: 'E-posta',
         verify: 'Giriş yap',
     },
+    media: {
+        image: 'Görsel',
+        kind: '{label} türü',
+        video: 'Video',
+    },
     newVersion: {
         message: 'Yeni sürüm hazır',
         reload: 'Yenile',
@@ -257,5 +262,11 @@ export const dashboard = {
         retry: 'Tekrar dene',
         rowsPerPage: 'Sayfa başına kayıt',
         summary: '{total} kayıttan {from}-{to}',
+    },
+    video: {
+        change: 'Videoyu değiştir',
+        hint: 'MP4, en fazla 20 MB',
+        remove: 'Videoyu kaldır',
+        tooLarge: 'Video 20 MB’tan büyük olamaz.',
     },
 } as const

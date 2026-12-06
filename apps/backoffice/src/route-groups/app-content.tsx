@@ -13,6 +13,42 @@ const CashbackShow = lazyPage(
     () => import('@/pages/cashbacks/cashback-show'),
     'CashbackShow'
 )
+const ChangelogStoryForm = lazyPage(
+    () => import('@/pages/changelog-stories/changelog-story-form'),
+    'ChangelogStoryForm'
+)
+const ChangelogStoryList = lazyPage(
+    () => import('@/pages/changelog-stories/changelog-story-list'),
+    'ChangelogStoryList'
+)
+const ChangelogStoryShow = lazyPage(
+    () => import('@/pages/changelog-stories/changelog-story-show'),
+    'ChangelogStoryShow'
+)
+const StoryForm = lazyPage(
+    () => import('@/pages/stories/story-form'),
+    'StoryForm'
+)
+const StoryList = lazyPage(
+    () => import('@/pages/stories/story-list'),
+    'StoryList'
+)
+const StoryShow = lazyPage(
+    () => import('@/pages/stories/story-show'),
+    'StoryShow'
+)
+const StoryCategoryForm = lazyPage(
+    () => import('@/pages/story-categories/story-category-form'),
+    'StoryCategoryForm'
+)
+const StoryCategoryList = lazyPage(
+    () => import('@/pages/story-categories/story-category-list'),
+    'StoryCategoryList'
+)
+const StoryCategoryShow = lazyPage(
+    () => import('@/pages/story-categories/story-category-show'),
+    'StoryCategoryShow'
+)
 const CurrencyForm = lazyPage(
     () => import('@/pages/currencies/currency-form'),
     'CurrencyForm'
@@ -61,6 +97,36 @@ export const appContentRoutes = (
             <Route element={<CashbackForm mode="create" />} path="create" />
             <Route element={<CashbackShow />} path="show/:id" />
             <Route element={<CashbackForm mode="edit" />} path="edit/:id" />
+        </Route>
+        <Route path="/changelog-stories">
+            <Route element={<ChangelogStoryList />} index />
+            <Route
+                element={<ChangelogStoryForm mode="create" />}
+                path="create"
+            />
+            <Route element={<ChangelogStoryShow />} path="show/:id" />
+            <Route
+                element={<ChangelogStoryForm mode="edit" />}
+                path="edit/:id"
+            />
+        </Route>
+        <Route path="/stories">
+            <Route element={<StoryList />} index />
+            <Route element={<StoryForm mode="create" />} path="create" />
+            <Route element={<StoryShow />} path="show/:id" />
+            <Route element={<StoryForm mode="edit" />} path="edit/:id" />
+        </Route>
+        <Route path="/story-categories">
+            <Route element={<StoryCategoryList />} index />
+            <Route
+                element={<StoryCategoryForm mode="create" />}
+                path="create"
+            />
+            <Route element={<StoryCategoryShow />} path="show/:id" />
+            <Route
+                element={<StoryCategoryForm mode="edit" />}
+                path="edit/:id"
+            />
         </Route>
         <Route path="/splashes">
             <Route element={<SplashList />} index />

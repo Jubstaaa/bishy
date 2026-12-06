@@ -1,6 +1,15 @@
 import type { ResourceProps } from '@refinedev/core'
 
-import { BadgePercent, ChartPie, Coins, ImageIcon, Target } from 'lucide-react'
+import {
+    BadgePercent,
+    ChartPie,
+    CirclePlay,
+    Coins,
+    FolderOpen,
+    ImageIcon,
+    Sparkles,
+    Target,
+} from 'lucide-react'
 
 import { t } from '@/copy'
 import { ICON_SIZE } from '@/menu-groups/icon-size'
@@ -16,6 +25,39 @@ export const appContentMenu: ResourceProps[] = [
         },
         name: 'cashbacks',
         show: '/cashbacks/show/:id',
+    },
+    {
+        create: '/stories/create',
+        edit: '/stories/edit/:id',
+        list: '/stories',
+        meta: {
+            icon: <CirclePlay size={ICON_SIZE} />,
+            label: t('backoffice.stories.title'),
+        },
+        name: 'stories',
+        show: '/stories/show/:id',
+    },
+    {
+        create: '/story-categories/create',
+        edit: '/story-categories/edit/:id',
+        list: '/story-categories',
+        meta: {
+            icon: <FolderOpen size={ICON_SIZE} />,
+            label: t('backoffice.storyCategories.title'),
+        },
+        name: 'storyCategories',
+        show: '/story-categories/show/:id',
+    },
+    {
+        create: '/changelog-stories/create',
+        edit: '/changelog-stories/edit/:id',
+        list: '/changelog-stories',
+        meta: {
+            icon: <Sparkles size={ICON_SIZE} />,
+            label: t('backoffice.changelogStories.title'),
+        },
+        name: 'changelogStories',
+        show: '/changelog-stories/show/:id',
     },
     {
         create: '/splashes/create',
