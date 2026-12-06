@@ -64,6 +64,12 @@ import {
 import { bankHandlers, partyHandlers } from './master-handlers'
 import { metalHandlers } from './metal-handlers'
 import { reportHandlers } from './report-handlers'
+import {
+    changelogStoryRows,
+    storyCategoryRows,
+    storyRows,
+} from './story-fixtures'
+import { storyHandlers } from './story-handlers'
 import { customerFeedbacks } from './support-customer-fixtures'
 import {
     callRequests,
@@ -99,6 +105,7 @@ export function createMockApi(baseUrl: string): MockApi {
         callRequests: structuredClone(callRequests),
         cardTypes: structuredClone(cardTypes),
         cashbacks: structuredClone(cashbackRows),
+        changelogStories: structuredClone(changelogStoryRows),
         communication: { email: true, sms: false },
         contacts: structuredClone(contacts),
         contractedBankAccounts: structuredClone(contractedBankAccounts),
@@ -132,6 +139,8 @@ export function createMockApi(baseUrl: string): MockApi {
         signedIn: false,
         smsTemplates: structuredClone(smsTemplates),
         splashes: structuredClone(splashes),
+        stories: structuredClone(storyRows),
+        storyCategories: structuredClone(storyCategoryRows),
         templateParameters: structuredClone(templateParameters),
         transactions: structuredClone(transactions),
         vposApplies: structuredClone(vposApplies),
@@ -166,6 +175,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...partyHandlers(path, guarded, state),
             ...reportHandlers(path, guarded),
             ...appContentHandlers(path, guarded, state),
+            ...storyHandlers(path, guarded, state),
             ...campaignHandlers(path, guarded),
         ],
         reset: () => {

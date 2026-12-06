@@ -14,22 +14,28 @@ export function FileDropZone({
     dropLabel,
     hint,
     inputLabel,
+    maxSize,
     onFile,
+    onReject,
 }: {
     accept: string
     browseLabel: string
     dropLabel: string
     hint: string
     inputLabel: string
+    maxSize?: number
     onFile: (file: File) => void
+    onReject?: (file: File, message: string) => void
 }) {
     return (
         <FileUpload
             accept={accept}
             label={inputLabel}
+            maxSize={maxSize}
             onAccept={([file]) => {
                 if (file) onFile(file)
             }}
+            onFileReject={onReject}
             value={NO_FILES}>
             <FileUploadDropzone aria-label={inputLabel}>
                 <div className="flex flex-col items-center gap-1 text-center">

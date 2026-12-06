@@ -10,22 +10,14 @@ import {
 import { z } from 'zod'
 
 import { t } from '../copy'
-import { CarriedFormField, TextFormField } from './fields'
-import { ImageFormField } from './image-form-field'
+import { CarriedFormField } from './fields'
+import { type LocalizedField, LocalizedInput } from './localized-input'
 
 const rowSchema = z.object({
     fieldKey: z.string(),
     id: z.string().optional(),
     languageCode: z.string(),
 })
-
-export interface LocalizedField {
-    imageAspect?: number
-    imageUrlField?: string
-    label: string
-    multiline?: boolean
-    name: string
-}
 
 const LANGUAGES = [
     { code: 'tr', label: t('dashboard.localization.tr'), required: true },
@@ -70,30 +62,14 @@ export function LocalizationFields<T extends FieldValues>({
                                 }
                             />
                         ))}
-                        {fields.map(field => {
-                            const fieldName =
-                                `${name}.${String(index)}.${field.name}` as FieldPath<T>
-                            return field.imageAspect === undefined ? (
-                                <TextFormField
-                                    control={control}
-                                    key={field.name}
-                                    label={field.label}
-                                    multiline={field.multiline === true}
-                                    name={fieldName}
-                                />
-                            ) : (
-                                <ImageFormField
-                                    aspect={field.imageAspect}
-                                    control={control}
-                                    currentName={
-                                        `${name}.${String(index)}.${field.imageUrlField ?? `${field.name}Url`}` as FieldPath<T>
-                                    }
-                                    key={field.name}
-                                    label={field.label}
-                                    name={fieldName}
-                                />
-                            )
-                        })}
+                        {fields.map(field => (
+                            <LocalizedInput
+                                control={control}
+                                field={field}
+                                key={field.name}
+                                prefix={`${name}.${String(index)}`}
+                            />
+                        ))}
                         {removable ? (
                             <Button
                                 className="self-start"

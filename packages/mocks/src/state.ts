@@ -26,6 +26,8 @@ import type {
     EmployeeGetRoleByIdViewModel,
     EmployeeGetSmsTemplateByIdViewModel,
     EmployeeGetSplashByIdViewModel,
+    EmployeeGetStoryByIdViewModel,
+    EmployeeGetStoryCategoryByIdViewModel,
     EmployeeGetTemplateParameterByIdViewModel,
     EmployeeGetVposApplyByIdViewModel,
 } from '@bishy/api'
@@ -33,6 +35,7 @@ import type {
 import type { EmployeeRow } from './access-fixtures'
 import type { TransactionRow } from './ledger-fixtures'
 import type { BankBinRow } from './master-fixtures'
+import type { ChangelogStoryRow } from './story-fixtures'
 
 export interface MockApiState {
     accessExpired: boolean
@@ -43,6 +46,7 @@ export interface MockApiState {
     callRequests: EmployeeGetCallRequestByIdViewModel[]
     cardTypes: EmployeeGetCardTypeByIdViewModel[]
     cashbacks: EmployeeGetCashbackByIdViewModel[]
+    changelogStories: ChangelogStoryRow[]
     communication: { email: boolean; sms: boolean }
     contacts: EmployeeGetContactByIdViewModel[]
     contractedBankAccounts: EmployeeGetContractedBankAccountByIdViewModel[]
@@ -74,6 +78,8 @@ export interface MockApiState {
     signedIn: boolean
     smsTemplates: EmployeeGetSmsTemplateByIdViewModel[]
     splashes: EmployeeGetSplashByIdViewModel[]
+    stories: EmployeeGetStoryByIdViewModel[]
+    storyCategories: EmployeeGetStoryCategoryByIdViewModel[]
     templateParameters: EmployeeGetTemplateParameterByIdViewModel[]
     transactions: TransactionRow[]
     vposApplies: EmployeeGetVposApplyByIdViewModel[]
