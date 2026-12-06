@@ -26,7 +26,7 @@ export default defineConfig({
     },
     output: { path: './src/generated' },
     plugins: [
-        '@hey-api/typescript',
+        { enums: 'javascript', name: '@hey-api/typescript' },
         { baseUrl: false, name: '@hey-api/client-fetch' },
         {
             name: '@hey-api/sdk',
