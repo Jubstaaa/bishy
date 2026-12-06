@@ -1,4 +1,6 @@
 import type {
+    EmployeeGetCashbackByIdLocalizationsViewModel,
+    EmployeeGetCashbackByIdViewModel,
     EmployeeGetCurrencyByIdViewModel,
     EmployeeGetFortuneWheelsViewModel,
     EmployeeGetSplashByIdViewModel,
@@ -92,3 +94,34 @@ export const currencyRows: EmployeeGetCurrencyByIdViewModel[] = [
         type: TRY_CURRENCY.type,
     },
 ]
+
+export const sampleCashbackLocalization: EmployeeGetCashbackByIdLocalizationsViewModel =
+    {
+        ...stamp,
+        darkImageUrl: image('kahve-cashback-dark'),
+        description: 'Kahve Dünyası alışverişlerinde %10 cashback.',
+        id: 'cb100000-0000-4000-8000-000000000001',
+        languageCode: 'tr',
+        lightImageUrl: image('kahve-cashback-light'),
+        termsOfUse: 'Kişi başı ayda bir kez geçerlidir.',
+        title: 'Kahve Dünyası %10',
+    }
+
+export const sampleCashback: EmployeeGetCashbackByIdViewModel = {
+    ...stamp,
+    campaignUsageAmountType: 0,
+    currency: TRY_CURRENCY,
+    discount: 10,
+    discountType: 0,
+    endDate: '2026-12-31T20:59:00Z',
+    id: 'cb000000-0000-4000-8000-000000000001',
+    localizations: [sampleCashbackLocalization],
+    maxDiscountAmount: 50,
+    maxUsageAmount: 1,
+    organizationId: 'c2000000-0000-4000-8000-000000000001',
+    profit: 2,
+    sequence: 1,
+    startDate: '2026-04-01T00:00:00Z',
+}
+
+export const cashbackRows: EmployeeGetCashbackByIdViewModel[] = [sampleCashback]

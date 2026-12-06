@@ -8,6 +8,7 @@ import type {
     EmployeeGetBrandByIdViewModel,
     EmployeeGetCallRequestByIdViewModel,
     EmployeeGetCardTypeByIdViewModel,
+    EmployeeGetCashbackByIdViewModel,
     EmployeeGetContactByIdViewModel,
     EmployeeGetContractedBankAccountByIdViewModel,
     EmployeeGetCorporateByIdViewModel,
@@ -41,6 +42,7 @@ export interface MockApiState {
     callRequested: boolean
     callRequests: EmployeeGetCallRequestByIdViewModel[]
     cardTypes: EmployeeGetCardTypeByIdViewModel[]
+    cashbacks: EmployeeGetCashbackByIdViewModel[]
     communication: { email: boolean; sms: boolean }
     contacts: EmployeeGetContactByIdViewModel[]
     contractedBankAccounts: EmployeeGetContractedBankAccountByIdViewModel[]

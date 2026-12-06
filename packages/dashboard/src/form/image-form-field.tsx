@@ -25,17 +25,21 @@ const textSchema = z.string()
 export function ImageFormField<T extends FieldValues>({
     aspect,
     control,
+    currentName,
     label,
     name,
 }: {
     aspect: number
     control: Control<T>
+    currentName?: FieldPath<T>
     label: string
     name: FieldPath<T>
 }) {
     const { field } = useController({ control, name })
-    const currentName = `${name}Url` as FieldPath<T>
-    const { field: current } = useController({ control, name: currentName })
+    const { field: current } = useController({
+        control,
+        name: currentName ?? (`${name}Url` as FieldPath<T>),
+    })
     const currentUrl = imageUrlOf(current.value)
     const { onChange, value: fieldValue } = field
     const [file, setFile] = useState<File>()

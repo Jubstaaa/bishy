@@ -36,7 +36,7 @@ describe('card types, organizations and their categories', () => {
         await userEvent.type(screen.getByLabelText('Ad'), 'Bishy Sanal')
         await userEvent.type(screen.getByLabelText('Açıklama'), 'Sanal kart')
         await userEvent.upload(
-            screen.getByLabelText('Görsel'),
+            screen.getByLabelText('Görsel', { selector: 'input' }),
             new File([PNG_BYTES], 'card.png', { type: 'image/png' })
         )
         await screen.findByRole('dialog', { name: 'Görseli kırp' })

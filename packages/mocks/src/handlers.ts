@@ -6,7 +6,12 @@ import type { MockApiState } from './state'
 
 import { employees, roles } from './access-fixtures'
 import { accessHandlers } from './access-handlers'
-import { currencyRows, fortuneWheels, splashes } from './app-content-fixtures'
+import {
+    cashbackRows,
+    currencyRows,
+    fortuneWheels,
+    splashes,
+} from './app-content-fixtures'
 import { appContentHandlers } from './app-content-handlers'
 import { notifications } from './brand-fixtures'
 import { brandHandlers } from './brand-handlers'
@@ -93,6 +98,7 @@ export function createMockApi(baseUrl: string): MockApi {
         callRequested: false,
         callRequests: structuredClone(callRequests),
         cardTypes: structuredClone(cardTypes),
+        cashbacks: structuredClone(cashbackRows),
         communication: { email: true, sms: false },
         contacts: structuredClone(contacts),
         contractedBankAccounts: structuredClone(contractedBankAccounts),

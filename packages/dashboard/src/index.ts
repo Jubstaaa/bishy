@@ -80,6 +80,7 @@ export { type FormMode, useResourceForm } from './form/use-resource-form'
 export {
     formatAmount,
     formatDateTime,
+    formatDiscount,
     formatMoney,
     formatNumber,
 } from './format'

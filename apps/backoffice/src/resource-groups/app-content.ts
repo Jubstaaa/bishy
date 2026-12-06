@@ -1,4 +1,9 @@
 import {
+    employeeCashbackCreateCashback,
+    employeeCashbackDeleteCashback,
+    employeeCashbackGetCashbackById,
+    employeeCashbackGetCashbacks,
+    employeeCashbackUpdateCashback,
     employeeCurrencyCreateCurrency,
     employeeCurrencyDeleteCurrency,
     employeeCurrencyGetCurrencies,
@@ -21,6 +26,29 @@ import { defineResources } from '@bishy/dashboard'
 import { CREATED_FIRST } from '@/resource-groups/created-first'
 
 export const appContentResources = defineResources({
+    cashbacks: {
+        create: employeeCashbackCreateCashback,
+        list: {
+            call: employeeCashbackGetCashbacks,
+            filters: {
+                from: 'StartBeginDate',
+                status: 'Status',
+                title: 'TitleQuery',
+                to: 'EndBeginDate',
+            },
+            sorts: CREATED_FIRST,
+        },
+        one: employeeCashbackGetCashbackById,
+        permissions: {
+            create: 'CreateCashback',
+            delete: 'DeleteCashback',
+            edit: 'UpdateCashback',
+            list: 'DisplayCashback',
+            show: 'DisplayCashbackDetail',
+        },
+        remove: employeeCashbackDeleteCashback,
+        update: employeeCashbackUpdateCashback,
+    },
     currencies: {
         create: employeeCurrencyCreateCurrency,
         list: {

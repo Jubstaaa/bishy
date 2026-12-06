@@ -32,6 +32,12 @@ export interface CurrencyDisplay {
     symbol: string
 }
 
+export interface Discount {
+    currency: CurrencyDisplay
+    discount: number
+    discountType: number
+}
+
 export function formatAmount(
     value: number,
     { isSymbolOnRight, symbol }: CurrencyDisplay
@@ -41,4 +47,14 @@ export function formatAmount(
     return isSymbolOnRight
         ? `${sign}${digits} ${symbol}`
         : `${sign}${symbol}${digits}`
+}
+
+export function formatDiscount({
+    currency,
+    discount,
+    discountType,
+}: Discount): string {
+    return discountType === 0
+        ? `%${formatNumber(discount)}`
+        : formatAmount(discount, currency)
 }

@@ -52,7 +52,7 @@ describe('ImageFormField', () => {
         const onValue = vi.fn()
         render(<Form onValue={onValue} />)
         await userEvent.upload(
-            screen.getByLabelText('Logo'),
+            screen.getByLabelText('Logo', { selector: 'input' }),
             new File(['abc'], 'logo.png', { type: 'image/png' })
         )
         await screen.findByRole('dialog', { name: 'Görseli kırp' })
@@ -69,7 +69,7 @@ describe('ImageFormField', () => {
         const onValue = vi.fn()
         render(<Form onValue={onValue} />)
         await userEvent.upload(
-            screen.getByLabelText('Logo'),
+            screen.getByLabelText('Logo', { selector: 'input' }),
             new File(['abc'], 'logo.png', { type: 'image/png' })
         )
         await userEvent.click(
