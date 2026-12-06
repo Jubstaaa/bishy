@@ -50,7 +50,7 @@ const config: IConfiguration = {
                 '[.]next',
                 '[.]turbo',
                 '/out/',
-                '/generated/',
+                '/generated(-shell)?/',
                 '[.]wasm[?]url$',
             ],
         },

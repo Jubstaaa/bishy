@@ -3,7 +3,7 @@ import {
     authForgotPasswordVerify,
     authResendVerifyCode,
     authResetPassword,
-} from '@bishy/api'
+} from '@bishy/api/shell'
 
 import { getDeviceId } from './device-id'
 

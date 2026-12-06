@@ -1,4 +1,4 @@
-import { employeeUserGetUserProfileOptions } from '@bishy/api'
+import { employeeUserGetUserProfileOptions } from '@bishy/api/shell'
 import {
     createDashboardServices,
     type DashboardServices,

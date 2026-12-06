@@ -1,4 +1,4 @@
-import { client } from '@bishy/api'
+import { clients } from '@bishy/api/shell'
 
 import { isExpired, type TokenExpiry } from './token-expiry'
 
@@ -16,37 +16,46 @@ export function installRefreshInterceptors({
         { clone: Request; expireDate: string | undefined }
     >()
 
-    const requestInterceptor = client.interceptors.request.use(
-        async request => {
-            const clone = request.clone()
-            const expireDate = expiry.get()
-            if (
-                expireDate !== undefined &&
-                isExpired(expireDate) &&
-                !isAuthRequest(request)
-            )
-                await recover(expireDate)
-            sent.set(request, { clone, expireDate: expiry.get() })
-            return request
-        }
-    )
-    const responseInterceptor = client.interceptors.response.use(
-        async (response, request, options) => {
-            const attempt = sent.get(request)
-            if (response.status !== 401 || !attempt || isAuthRequest(request))
-                return response
-            try {
-                await recover(attempt.expireDate)
-            } catch {
-                return response
+    const disposers = clients.map(client => {
+        const requestInterceptor = client.interceptors.request.use(
+            async request => {
+                const clone = request.clone()
+                const expireDate = expiry.get()
+                if (
+                    expireDate !== undefined &&
+                    isExpired(expireDate) &&
+                    !isAuthRequest(request)
+                )
+                    await recover(expireDate)
+                sent.set(request, { clone, expireDate: expiry.get() })
+                return request
             }
-            return (options.fetch ?? globalThis.fetch)(attempt.clone)
-        }
-    )
+        )
+        const responseInterceptor = client.interceptors.response.use(
+            async (response, request, options) => {
+                const attempt = sent.get(request)
+                if (
+                    response.status !== 401 ||
+                    !attempt ||
+                    isAuthRequest(request)
+                )
+                    return response
+                try {
+                    await recover(attempt.expireDate)
+                } catch {
+                    return response
+                }
+                return (options.fetch ?? globalThis.fetch)(attempt.clone)
+            }
+        )
 
+        return () => {
+            client.interceptors.request.eject(requestInterceptor)
+            client.interceptors.response.eject(responseInterceptor)
+        }
+    })
     return () => {
-        client.interceptors.request.eject(requestInterceptor)
-        client.interceptors.response.eject(responseInterceptor)
+        for (const dispose of disposers) dispose()
     }
 }
 

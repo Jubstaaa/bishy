@@ -1,4 +1,4 @@
-import { customerUserGetUserProfileOptions } from '@bishy/api'
+import { customerUserGetUserProfileOptions } from '@bishy/api/shell'
 
 const PROFILE_STALE_MS = 60_000
 

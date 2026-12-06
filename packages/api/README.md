@@ -13,7 +13,11 @@ const { data: faqs } = await customerFaqGetFaqsForCustomer({
 })
 ```
 
-The generated code lives in `src/generated` and is committed, so typecheck, tests and knip need no generation step. It is excluded from ESLint, Prettier, knip, jscpd and dependency-cruiser. Plugins: TypeScript types, fetch client, flat SDK functions, Zod 4 schemas, TanStack Query options.
+The generated code lives in `src/generated` and `src/generated-shell` and is committed, so typecheck, tests and knip need no generation step. It is excluded from ESLint, Prettier, knip, jscpd and dependency-cruiser. Plugins: TypeScript types, fetch client, flat SDK functions, Zod 4 schemas, TanStack Query options.
+
+### Shell SDK
+
+A generated file is one module, so the bundler cannot split it: when the app shell imports one function of `src/generated`, every function and Zod schema any page uses lands in the first load. The second job in `openapi-ts.config.ts` therefore generates `src/generated-shell` with only the operations the shell calls on start (sign-in, forgot password, profile, notifications, menu counts), filtered by `parser.filters.operations.include`. Code that runs before the first lazy route imports from `@bishy/api/shell`; pages import from `@bishy/api`. Each job has its own client instance, and `clients` from `@bishy/api/shell` lists both, so `@bishy/auth` configures them together. To call another operation on start, add it to `SHELL_OPERATIONS` and run the sync.
 
 ### TanStack Query
 

@@ -1,4 +1,4 @@
-import { commonNotificationGetUnreadNotificationCountOptions } from '@bishy/api'
+import { commonNotificationGetUnreadNotificationCountOptions } from '@bishy/api/shell'
 import { useQuery } from '@tanstack/react-query'
 import { Bell } from 'lucide-react'
 import { Link } from 'react-router'
