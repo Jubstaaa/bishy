@@ -11,7 +11,7 @@ import {
     Preview,
     Row,
     Section,
-} from '@react-email/components'
+} from 'react-email'
 
 import type { Lang } from '../schema'
 

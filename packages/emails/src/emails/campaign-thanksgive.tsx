@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 
-import { Img } from '@react-email/components'
+import { Img } from 'react-email'
 import { z } from 'zod'
 
 import { imageUrl } from '../brand'

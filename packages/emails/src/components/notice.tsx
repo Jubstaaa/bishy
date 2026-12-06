@@ -1,13 +1,6 @@
 import type { ReactElement, ReactNode } from 'react'
 
-import {
-    Button,
-    Column,
-    Img,
-    Row,
-    Section,
-    Text,
-} from '@react-email/components'
+import { Button, Column, Img, Row, Section, Text } from 'react-email'
 
 import type { Copy, Lang } from '../schema'
 

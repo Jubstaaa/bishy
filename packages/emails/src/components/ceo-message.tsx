@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from 'react'
 
-import { Img, Section, Text } from '@react-email/components'
+import { Img, Section, Text } from 'react-email'
 
 import type { Lang } from '../schema'
 

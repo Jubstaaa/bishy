@@ -1,5 +1,5 @@
-import { render } from '@react-email/components'
 import { type ComponentType, createElement } from 'react'
+import { render } from 'react-email'
 import { z } from 'zod'
 
 export interface Contract {
