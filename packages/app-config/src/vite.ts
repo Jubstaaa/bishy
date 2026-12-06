@@ -1,4 +1,3 @@
-import optimizeLocales from '@react-aria/optimize-locales-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import {
@@ -49,10 +48,6 @@ export function dashboardViteConfig({
             plugins: [
                 react(),
                 tailwindcss(),
-                {
-                    ...optimizeLocales.vite({ locales: ['tr-TR'] }),
-                    enforce: 'pre',
-                },
                 securityHeaders(apiUrl),
                 buildVersion(build),
             ],
