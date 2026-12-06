@@ -4,7 +4,22 @@ export type ClientOptions = {
     baseUrl: 'http://api.bishy.com.tr/' | (string & {});
 };
 
-export type AccountType = 0 | 1 | 2;
+export const AccountType = {
+    /**
+     * Individual
+     */
+    INDIVIDUAL: 0,
+    /**
+     * Brand
+     */
+    BRAND: 1,
+    /**
+     * Corporate
+     */
+    CORPORATE: 2
+} as const;
+
+export type AccountType = typeof AccountType[keyof typeof AccountType];
 
 export type AuthForgotPasswordModel = {
     username: string;
@@ -83,7 +98,34 @@ export type BasicCurrencyViewModel = {
     type: CurrencyType;
 };
 
-export type BlockStatus = 0 | 1 | 2 | 3 | 4 | 5;
+export const BlockStatus = {
+    /**
+     * None
+     */
+    NONE: 0,
+    /**
+     * MultipleWrongPassword
+     */
+    MULTIPLE_WRONG_PASSWORD: 1,
+    /**
+     * SuspiciousActivity
+     */
+    SUSPICIOUS_ACTIVITY: 2,
+    /**
+     * FraudulentActivity
+     */
+    FRAUDULENT_ACTIVITY: 3,
+    /**
+     * AdminManualBlock
+     */
+    ADMIN_MANUAL_BLOCK: 4,
+    /**
+     * InactiveAccount
+     */
+    INACTIVE_ACCOUNT: 5
+} as const;
+
+export type BlockStatus = typeof BlockStatus[keyof typeof BlockStatus];
 
 export type BrandGetBrandUserByTokenEmployeeViewModel = {
     id: string;
@@ -116,9 +158,36 @@ export type BrandPaymentFileHandlingModel = {
     uploadProcessDate: string;
 };
 
-export type CallRequestStatus = 0 | 1 | 2 | 3;
+export const CallRequestStatus = {
+    /**
+     * Pending
+     */
+    PENDING: 0,
+    /**
+     * UnAnswered
+     */
+    UN_ANSWERED: 1,
+    /**
+     * Busy
+     */
+    BUSY: 2,
+    /**
+     * Called
+     */
+    CALLED: 3
+} as const;
 
-export type CampaignUsageAmountType = 0 | 1;
+export type CallRequestStatus = typeof CallRequestStatus[keyof typeof CallRequestStatus];
+
+export const CampaignUsageAmountType = { /**
+     * Individual
+     */
+    INDIVIDUAL: 0, /**
+     * Genaral
+     */
+    GENARAL: 1 } as const;
+
+export type CampaignUsageAmountType = typeof CampaignUsageAmountType[keyof typeof CampaignUsageAmountType];
 
 export type CommonCreateContactModel = {
     fullName: string;
@@ -237,13 +306,51 @@ export type CommunicationCampaignFilter = {
     transactionEndDate?: null | string;
 };
 
-export type CommunicationChannel = 0 | 1 | 2 | 3;
+export const CommunicationChannel = {
+    /**
+     * Sms
+     */
+    SMS: 0,
+    /**
+     * Notification
+     */
+    NOTIFICATION: 1,
+    /**
+     * Whatsapp
+     */
+    WHATSAPP: 2,
+    /**
+     * Email
+     */
+    EMAIL: 3
+} as const;
+
+export type CommunicationChannel = typeof CommunicationChannel[keyof typeof CommunicationChannel];
 
 export type CookieRefreshModel = {
     password?: null | string;
 };
 
-export type CurrencyType = 0 | 1 | 2 | 3;
+export const CurrencyType = {
+    /**
+     * Fiat
+     */
+    FIAT: 0,
+    /**
+     * Point
+     */
+    POINT: 1,
+    /**
+     * PreciousMetal
+     */
+    PRECIOUS_METAL: 2,
+    /**
+     * Crypto
+     */
+    CRYPTO: 3
+} as const;
+
+export type CurrencyType = typeof CurrencyType[keyof typeof CurrencyType];
 
 export type CustomerAddressVerificationModel = {
     identityNumber: string;
@@ -1023,9 +1130,60 @@ export type CustomerUpdateTransferRequestAmountViewModel = {
     status: EntityStatus;
 };
 
-export type DeliveryStatus = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+export const DeliveryStatus = {
+    /**
+     * None
+     */
+    NONE: 0,
+    /**
+     * Created
+     */
+    CREATED: 1,
+    /**
+     * Processing
+     */
+    PROCESSING: 2,
+    /**
+     * Dispatched
+     */
+    DISPATCHED: 3,
+    /**
+     * InTransit
+     */
+    IN_TRANSIT: 4,
+    /**
+     * OutForDelivery
+     */
+    OUT_FOR_DELIVERY: 5,
+    /**
+     * Delivered
+     */
+    DELIVERED: 6,
+    /**
+     * FailedDelivery
+     */
+    FAILED_DELIVERY: 7,
+    /**
+     * Returned
+     */
+    RETURNED: 8,
+    /**
+     * Cancelled
+     */
+    CANCELLED: 9
+} as const;
 
-export type DiscountType = 0 | 1;
+export type DeliveryStatus = typeof DeliveryStatus[keyof typeof DeliveryStatus];
+
+export const DiscountType = { /**
+     * Percentage
+     */
+    PERCENTAGE: 0, /**
+     * Amount
+     */
+    AMOUNT: 1 } as const;
+
+export type DiscountType = typeof DiscountType[keyof typeof DiscountType];
 
 export type EmployeeCreateBankBinModel = {
     bankId: string;
@@ -1437,7 +1595,34 @@ export type EmployeeCreateUserNoteModel = {
     type: UserNoteType;
 };
 
-export type EmployeeCustomerEventType = 0 | 1 | 2 | 3 | 4 | 5;
+export const EmployeeCustomerEventType = {
+    /**
+     * None
+     */
+    NONE: 0,
+    /**
+     * Transaction
+     */
+    TRANSACTION: 1,
+    /**
+     * TransferRequest
+     */
+    TRANSFER_REQUEST: 2,
+    /**
+     * NewReference
+     */
+    NEW_REFERENCE: 3,
+    /**
+     * FortuneWheel
+     */
+    FORTUNE_WHEEL: 4,
+    /**
+     * BuyProduct
+     */
+    BUY_PRODUCT: 5
+} as const;
+
+export type EmployeeCustomerEventType = typeof EmployeeCustomerEventType[keyof typeof EmployeeCustomerEventType];
 
 export type EmployeeGetAccountByIdViewModel = {
     id: string;
@@ -3239,25 +3424,151 @@ export type EmployeeUpdateTemplateParameterModel = {
     localizations: Array<EmployeeUpdateTemplateParameterLocalizationModel>;
 };
 
-export type EntityPlatformType = 0 | 1 | 2;
+export const EntityPlatformType = {
+    /**
+     * All
+     */
+    ALL: 0,
+    /**
+     * App
+     */
+    APP: 1,
+    /**
+     * Web
+     */
+    WEB: 2
+} as const;
 
-export type EntityStatus = 0 | 1 | 2;
+export type EntityPlatformType = typeof EntityPlatformType[keyof typeof EntityPlatformType];
+
+export const EntityStatus = {
+    /**
+     * Active
+     */
+    ACTIVE: 0,
+    /**
+     * Passive
+     */
+    PASSIVE: 1,
+    /**
+     * Deleted
+     */
+    DELETED: 2
+} as const;
+
+export type EntityStatus = typeof EntityStatus[keyof typeof EntityStatus];
 
 export type ErrorResponse = {
     error: string;
 };
 
-export type FeedbackStatus = 0 | 1;
+export const FeedbackStatus = { /**
+     * InProgress
+     */
+    IN_PROGRESS: 0, /**
+     * Resolved
+     */
+    RESOLVED: 1 } as const;
 
-export type FeedbackTemplateType = 0 | 1;
+export type FeedbackStatus = typeof FeedbackStatus[keyof typeof FeedbackStatus];
 
-export type FieldType = 0 | 1 | 2 | 3 | 4 | 5;
+export const FeedbackTemplateType = { /**
+     * InApp
+     */
+    IN_APP: 0, /**
+     * Login
+     */
+    LOGIN: 1 } as const;
 
-export type FileType = 0 | 1 | 2 | 3 | 4;
+export type FeedbackTemplateType = typeof FeedbackTemplateType[keyof typeof FeedbackTemplateType];
 
-export type FortuneWheelType = 0 | 1 | 2;
+export const FieldType = {
+    /**
+     * Date
+     */
+    DATE: 0,
+    /**
+     * Time
+     */
+    TIME: 1,
+    /**
+     * DateTime
+     */
+    DATE_TIME: 2,
+    /**
+     * Name
+     */
+    NAME: 3,
+    /**
+     * Amount
+     */
+    AMOUNT: 4,
+    /**
+     * Percentage
+     */
+    PERCENTAGE: 5
+} as const;
 
-export type Gender = 0 | 1 | 2;
+export type FieldType = typeof FieldType[keyof typeof FieldType];
+
+export const FileType = {
+    /**
+     * Image
+     */
+    IMAGE: 0,
+    /**
+     * Video
+     */
+    VIDEO: 1,
+    /**
+     * Excel
+     */
+    EXCEL: 2,
+    /**
+     * Pdf
+     */
+    PDF: 3,
+    /**
+     * Csv
+     */
+    CSV: 4
+} as const;
+
+export type FileType = typeof FileType[keyof typeof FileType];
+
+export const FortuneWheelType = {
+    /**
+     * Pass
+     */
+    PASS: 0,
+    /**
+     * Reward
+     */
+    REWARD: 1,
+    /**
+     * TryAgain
+     */
+    TRY_AGAIN: 2
+} as const;
+
+export type FortuneWheelType = typeof FortuneWheelType[keyof typeof FortuneWheelType];
+
+export const Gender = {
+    /**
+     * None
+     */
+    NONE: 0,
+    /**
+     * Male
+     */
+    MALE: 1,
+    /**
+     * Female
+     */
+    FEMALE: 2
+} as const;
+
+export type Gender = typeof Gender[keyof typeof Gender];
 
 export type IFormFile = Blob | File;
 
@@ -3268,9 +3579,71 @@ export type ImageSchema = {
     large?: null | string;
 };
 
-export type LogType = 0 | 1 | 2 | 3 | 4;
+export const LogType = {
+    /**
+     * Info
+     */
+    INFO: 0,
+    /**
+     * Warning
+     */
+    WARNING: 1,
+    /**
+     * Error
+     */
+    ERROR: 2,
+    /**
+     * Fatal
+     */
+    FATAL: 3,
+    /**
+     * Unknown
+     */
+    UNKNOWN: 4
+} as const;
 
-export type NotificationType = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+export type LogType = typeof LogType[keyof typeof LogType];
+
+export const NotificationType = {
+    /**
+     * None
+     */
+    NONE: 0,
+    /**
+     * Transaction
+     */
+    TRANSACTION: 1,
+    /**
+     * Announcement
+     */
+    ANNOUNCEMENT: 2,
+    /**
+     * Celebration
+     */
+    CELEBRATION: 3,
+    /**
+     * NewReference
+     */
+    NEW_REFERENCE: 4,
+    /**
+     * Feedback
+     */
+    FEEDBACK: 5,
+    /**
+     * CallRequest
+     */
+    CALL_REQUEST: 6,
+    /**
+     * TransferRequest
+     */
+    TRANSFER_REQUEST: 7,
+    /**
+     * FortuneWheelSpin
+     */
+    FORTUNE_WHEEL_SPIN: 8
+} as const;
+
+export type NotificationType = typeof NotificationType[keyof typeof NotificationType];
 
 export type Object = unknown;
 
@@ -3282,9 +3655,36 @@ export type ProblemDetails = {
     instance?: null | string;
 };
 
-export type ProductType = 0 | 1;
+export const ProductType = { /**
+     * Physical
+     */
+    PHYSICAL: 0, /**
+     * GiftCard
+     */
+    GIFT_CARD: 1 } as const;
 
-export type StoryType = 0 | 1 | 2 | 3;
+export type ProductType = typeof ProductType[keyof typeof ProductType];
+
+export const StoryType = {
+    /**
+     * None
+     */
+    NONE: 0,
+    /**
+     * Web
+     */
+    WEB: 1,
+    /**
+     * Cashback
+     */
+    CASHBACK: 2,
+    /**
+     * FortuneWheel
+     */
+    FORTUNE_WHEEL: 3
+} as const;
+
+export type StoryType = typeof StoryType[keyof typeof StoryType];
 
 export type Stream = Blob | File;
 
@@ -3298,11 +3698,120 @@ export type Token = {
     unauthorizedAttempts?: null | Array<UnauthorizedAttempt>;
 };
 
-export type TokenType = 0 | 1 | 2 | 3 | 4 | 5;
+export const TokenType = {
+    /**
+     * Access
+     */
+    ACCESS: 0,
+    /**
+     * LoginVerify
+     */
+    LOGIN_VERIFY: 1,
+    /**
+     * RegisterVerify
+     */
+    REGISTER_VERIFY: 2,
+    /**
+     * CreateProfile
+     */
+    CREATE_PROFILE: 3,
+    /**
+     * ForgotPasswordVerify
+     */
+    FORGOT_PASSWORD_VERIFY: 4,
+    /**
+     * ResetPassword
+     */
+    RESET_PASSWORD: 5
+} as const;
 
-export type TransactionChannelType = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+export type TokenType = typeof TokenType[keyof typeof TokenType];
 
-export type TransactionType = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
+export const TransactionChannelType = {
+    /**
+     * None
+     */
+    NONE: 0,
+    /**
+     * WireTransfer
+     */
+    WIRE_TRANSFER: 1,
+    /**
+     * VirtualPos
+     */
+    VIRTUAL_POS: 2,
+    /**
+     * Atm
+     */
+    ATM: 3,
+    /**
+     * Internal
+     */
+    INTERNAL: 4,
+    /**
+     * Card
+     */
+    CARD: 5,
+    /**
+     * System
+     */
+    SYSTEM: 6
+} as const;
+
+export type TransactionChannelType = typeof TransactionChannelType[keyof typeof TransactionChannelType];
+
+export const TransactionType = {
+    /**
+     * None
+     */
+    NONE: 0,
+    /**
+     * Cancel
+     */
+    CANCEL: 1,
+    /**
+     * Withdraw
+     */
+    WITHDRAW: 2,
+    /**
+     * Payment
+     */
+    PAYMENT: 3,
+    /**
+     * Deposit
+     */
+    DEPOSIT: 4,
+    /**
+     * Cashback
+     */
+    CASHBACK: 5,
+    /**
+     * Transfer
+     */
+    TRANSFER: 6,
+    /**
+     * Refund
+     */
+    REFUND: 7,
+    /**
+     * Reward
+     */
+    REWARD: 8,
+    /**
+     * Fee
+     */
+    FEE: 9,
+    /**
+     * Buy
+     */
+    BUY: 10,
+    /**
+     * Sell
+     */
+    SELL: 11
+} as const;
+
+export type TransactionType = typeof TransactionType[keyof typeof TransactionType];
 
 export type UnauthorizedAttempt = {
     date: string;
@@ -3315,9 +3824,36 @@ export type UserChangePasswordModel = {
     newPasswordVerify: string;
 };
 
-export type UserNoteType = 0 | 1;
+export const UserNoteType = { /**
+     * Normal
+     */
+    NORMAL: 0, /**
+     * Important
+     */
+    IMPORTANT: 1 } as const;
 
-export type UserType = 0 | 1 | 2 | 3;
+export type UserNoteType = typeof UserNoteType[keyof typeof UserNoteType];
+
+export const UserType = {
+    /**
+     * Customer
+     */
+    CUSTOMER: 0,
+    /**
+     * Employee
+     */
+    EMPLOYEE: 1,
+    /**
+     * Brand
+     */
+    BRAND: 2,
+    /**
+     * Corporate
+     */
+    CORPORATE: 3
+} as const;
+
+export type UserType = typeof UserType[keyof typeof UserType];
 
 export type UserUpdateUserModel = {
     image?: null | string;
