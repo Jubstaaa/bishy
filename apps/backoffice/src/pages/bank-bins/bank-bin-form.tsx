@@ -29,6 +29,7 @@ export function BankBinForm({ mode }: { mode: FormMode }) {
         {
             createDefaults: { panLength: 16 },
             mode,
+            nestedIds: { bankId: 'bank' },
             resource: 'bankBins',
             schemas: SCHEMAS,
         }

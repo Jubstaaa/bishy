@@ -5,6 +5,7 @@ import {
 import {
     type FormMode,
     FormPage,
+    keptPasswordSchema,
     SelectFormField,
     STATUS_OPTIONS,
     TextFormField,
@@ -21,10 +22,7 @@ type Values = z.infer<typeof zEmployeeCreateBrandModel> &
 const SCHEMAS = {
     create: zEmployeeCreateBrandModel.extend({ password: z.string().min(1) }),
     edit: zEmployeeUpdateBrandModel.extend({
-        password: z
-            .string()
-            .optional()
-            .transform(value => value || undefined),
+        password: keptPasswordSchema,
     }),
 }
 
@@ -33,6 +31,7 @@ export function BrandForm({ mode }: { mode: FormMode }) {
         {
             createDefaults: {},
             mode,
+            nestedIds: { roleId: 'role' },
             resource: 'brands',
             schemas: SCHEMAS,
         }

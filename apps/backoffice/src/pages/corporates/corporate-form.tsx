@@ -30,6 +30,7 @@ export function CorporateForm({ mode }: { mode: FormMode }) {
         {
             createDefaults: {},
             mode,
+            nestedIds: { roleId: 'role' },
             resource: 'corporates',
             schemas: SCHEMAS,
         }

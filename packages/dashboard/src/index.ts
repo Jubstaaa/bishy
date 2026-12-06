@@ -75,6 +75,7 @@ export {
 } from './form/list-form-fields'
 export { LocalizationFields } from './form/localization-fields'
 export { PasswordForm } from './form/password-form'
+export { keptPasswordSchema } from './form/secret-schemas'
 export { SwitchItem } from './form/switch-item'
 export { TemplateFields } from './form/template-fields'
 export { type FormMode, useResourceForm } from './form/use-resource-form'
