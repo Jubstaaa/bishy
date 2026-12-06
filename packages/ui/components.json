@@ -17,5 +17,8 @@
         "utils": "@bishy/ui/lib/utils",
         "lib": "@bishy/ui/lib",
         "hooks": "@bishy/ui/hooks"
+    },
+    "registries": {
+        "@diceui": "https://diceui.com/r/{style}/{name}.json"
     }
 }

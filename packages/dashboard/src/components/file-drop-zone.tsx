@@ -1,6 +1,12 @@
 import { Button } from '@bishy/ui/components/button'
-import { CloudUpload } from 'lucide-react'
-import { useDropzone } from 'react-dropzone'
+import {
+    FileUpload,
+    FileUploadDropzone,
+    FileUploadTrigger,
+} from '@bishy/ui/components/file-upload'
+import { Upload } from 'lucide-react'
+
+const NO_FILES: File[] = []
 
 export function FileDropZone({
     accept,
@@ -17,39 +23,31 @@ export function FileDropZone({
     inputLabel: string
     onFile: (file: File) => void
 }) {
-    const { getInputProps, getRootProps, isDragActive, open } = useDropzone({
-        accept: { [accept]: [] },
-        multiple: false,
-        noClick: true,
-        noKeyboard: true,
-        onDropAccepted: ([file]) => {
-            if (file) onFile(file)
-        },
-    })
     return (
-        <div
-            {...getRootProps({
-                className: `flex flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-5 text-center transition-colors ${isDragActive ? 'border-primary bg-primary/5' : 'bg-background'}`,
-            })}>
-            <span className="flex size-10 items-center justify-center rounded-lg border bg-muted text-muted-foreground">
-                <CloudUpload aria-hidden className="size-5" />
-            </span>
-            <input {...getInputProps()} aria-label={inputLabel} />
-            <div className="flex flex-col gap-1">
-                <p className="flex items-center justify-center gap-1 text-sm">
-                    <Button
-                        className="h-auto p-0"
-                        onClick={open}
-                        type="button"
-                        variant="link">
+        <FileUpload
+            accept={accept}
+            label={inputLabel}
+            onAccept={([file]) => {
+                if (file) onFile(file)
+            }}
+            value={NO_FILES}>
+            <FileUploadDropzone>
+                <div className="flex flex-col items-center gap-1 text-center">
+                    <div className="flex items-center justify-center rounded-full border p-2.5">
+                        <Upload
+                            aria-hidden
+                            className="size-6 text-muted-foreground"
+                        />
+                    </div>
+                    <p className="text-sm font-medium">{dropLabel}</p>
+                    <p className="text-xs text-muted-foreground">{hint}</p>
+                </div>
+                <FileUploadTrigger asChild>
+                    <Button className="mt-2 w-fit" size="sm" variant="outline">
                         {browseLabel}
                     </Button>
-                    <span className="text-muted-foreground max-md:hidden">
-                        {dropLabel}
-                    </span>
-                </p>
-                <p className="text-xs text-muted-foreground">{hint}</p>
-            </div>
-        </div>
+                </FileUploadTrigger>
+            </FileUploadDropzone>
+        </FileUpload>
     )
 }
