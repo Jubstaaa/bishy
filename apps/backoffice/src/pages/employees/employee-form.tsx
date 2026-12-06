@@ -5,6 +5,7 @@ import {
 import {
     type FormMode,
     FormPage,
+    keptPasswordSchema,
     SelectFormField,
     STATUS_OPTIONS,
     TextFormField,
@@ -23,10 +24,7 @@ const SCHEMAS = {
         password: z.string().min(1),
     }),
     edit: zEmployeeUpdateEmployeeModel.extend({
-        password: z
-            .string()
-            .optional()
-            .transform(value => value || undefined),
+        password: keptPasswordSchema,
     }),
 }
 
@@ -37,6 +35,7 @@ export function EmployeeForm({ mode }: { mode: FormMode }) {
         {
             createDefaults: {},
             mode,
+            nestedIds: { roleId: 'role' },
             resource: 'employees',
             schemas: SCHEMAS,
         }

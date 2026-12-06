@@ -30,6 +30,7 @@ export function OrganizationForm({ mode }: { mode: FormMode }) {
         {
             createDefaults: {},
             mode,
+            nestedIds: { organizationCategoryId: 'organizationCategory' },
             resource: 'organizations',
             schemas: SCHEMAS,
         }
