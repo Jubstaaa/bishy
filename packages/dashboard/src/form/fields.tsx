@@ -243,8 +243,8 @@ function PasswordInput(props: ComponentProps<typeof InputGroupInput>) {
     )
 }
 
-function toNumber(text: string): number | undefined {
-    return text === '' ? undefined : Number(text)
+function toNumber(text: string): null | number {
+    return text === '' ? null : Number(text)
 }
 
 function toText(value: unknown): string {

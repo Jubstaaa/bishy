@@ -1,6 +1,7 @@
 import {
     CallRequestStatus,
     CurrencyType,
+    DeliveryStatus,
     EntityPlatformType,
     FeedbackStatus,
     FeedbackTemplateType,
@@ -141,4 +142,21 @@ export const STORY_TYPES = enumOptions(StoryType, {
 export const PRODUCT_TYPES = enumOptions(ProductType, {
     GIFT_CARD: t('backoffice.products.types.giftCard'),
     PHYSICAL: t('backoffice.products.types.physical'),
+})
+
+export const DELIVERY_STATUSES = enumOptions(DeliveryStatus, {
+    CANCELLED: t('backoffice.productStocks.deliveryStatuses.cancelled'),
+    CREATED: t('backoffice.productStocks.deliveryStatuses.created'),
+    DELIVERED: t('backoffice.productStocks.deliveryStatuses.delivered'),
+    DISPATCHED: t('backoffice.productStocks.deliveryStatuses.dispatched'),
+    FAILED_DELIVERY: t(
+        'backoffice.productStocks.deliveryStatuses.failedDelivery'
+    ),
+    IN_TRANSIT: t('backoffice.productStocks.deliveryStatuses.inTransit'),
+    NONE: t('backoffice.productStocks.deliveryStatuses.none'),
+    OUT_FOR_DELIVERY: t(
+        'backoffice.productStocks.deliveryStatuses.outForDelivery'
+    ),
+    PROCESSING: t('backoffice.productStocks.deliveryStatuses.processing'),
+    RETURNED: t('backoffice.productStocks.deliveryStatuses.returned'),
 })

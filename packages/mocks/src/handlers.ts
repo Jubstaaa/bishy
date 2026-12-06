@@ -63,8 +63,13 @@ import {
 } from './master-fixtures'
 import { bankHandlers, partyHandlers } from './master-handlers'
 import { metalHandlers } from './metal-handlers'
-import { productRows, purchaseHistoryRows } from './product-fixtures'
+import {
+    productRows,
+    productStockRows,
+    purchaseHistoryRows,
+} from './product-fixtures'
 import { productHandlers } from './product-handlers'
+import { productStockHandlers } from './product-stock-handlers'
 import { reportHandlers } from './report-handlers'
 import {
     changelogStoryRows,
@@ -134,6 +139,7 @@ export function createMockApi(baseUrl: string): MockApi {
         passwordRequired: false,
         permissions: [...employeeProfile.permissions],
         products: structuredClone(productRows),
+        productStocks: structuredClone(productStockRows),
         purchaseHistories: structuredClone(purchaseHistoryRows),
         referenceCodes: [...referenceCodes],
         refreshable: true,
@@ -181,6 +187,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...appContentHandlers(path, guarded, state),
             ...storyHandlers(path, guarded, state),
             ...productHandlers(path, guarded, state),
+            ...productStockHandlers(path, guarded, state),
             ...campaignHandlers(path, guarded),
         ],
         reset: () => {
