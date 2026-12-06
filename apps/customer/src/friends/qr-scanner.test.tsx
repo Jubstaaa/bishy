@@ -56,7 +56,9 @@ describe('QrScanner', () => {
         expect((await screen.findByRole('alert')).textContent).toContain(
             'Kamera izni verilmedi'
         )
-        expect(screen.getByLabelText('QR fotoğrafı yükle')).toBeTruthy()
+        expect(
+            screen.getByLabelText('QR fotoğrafı yükle', { selector: 'input' })
+        ).toBeTruthy()
     })
 
     it('reads a code from an uploaded image', async () => {
@@ -64,7 +66,7 @@ describe('QrScanner', () => {
         const onDetect = vi.fn()
         render(<QrScanner onDetect={onDetect} />)
         await userEvent.upload(
-            screen.getByLabelText('QR fotoğrafı yükle'),
+            screen.getByLabelText('QR fotoğrafı yükle', { selector: 'input' }),
             new File(['x'], 'qr.png', { type: 'image/png' })
         )
 
@@ -77,7 +79,7 @@ describe('QrScanner', () => {
         detector.detect.mockResolvedValue([])
         render(<QrScanner onDetect={vi.fn()} />)
         await userEvent.upload(
-            screen.getByLabelText('QR fotoğrafı yükle'),
+            screen.getByLabelText('QR fotoğrafı yükle', { selector: 'input' }),
             new File(['x'], 'qr.png', { type: 'image/png' })
         )
 

@@ -4,6 +4,7 @@ import { customerCashbackGetCashbacksOptions } from '@bishy/api'
 import {
     formatAmount,
     formatDateTime,
+    formatDiscount,
     PageHeader,
     StateMessage,
 } from '@bishy/dashboard'
@@ -13,7 +14,6 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
 
 import { t } from '@/copy'
-import { discountLabel } from '@/pages/cashback/discount-label'
 import { PageTitle } from '@/shell/page-title'
 
 const PAGE_SIZE = 50
@@ -77,7 +77,7 @@ function Campaign({
                         </Link>
                     </h2>
                     <p className="shrink-0 font-semibold text-emerald-600 tabular-nums">
-                        {discountLabel(campaign)}
+                        {formatDiscount(campaign)}
                     </p>
                 </div>
                 <p>{campaign.description}</p>

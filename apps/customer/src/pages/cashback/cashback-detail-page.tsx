@@ -3,6 +3,7 @@ import {
     DescriptionList,
     formatAmount,
     formatDateTime,
+    formatDiscount,
     imageUrlOf,
     LinkButton,
     PageHeader,
@@ -13,7 +14,6 @@ import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'react-router'
 
 import { t } from '@/copy'
-import { discountLabel } from '@/pages/cashback/discount-label'
 import { PageTitle } from '@/shell/page-title'
 
 const PAGE_SIZE = 50
@@ -70,7 +70,7 @@ export function CashbackDetailPage() {
                 />
             ) : null}
             <p className="text-2xl font-semibold text-emerald-600 tabular-nums">
-                {discountLabel(campaign)}
+                {formatDiscount(campaign)}
             </p>
             <DescriptionList
                 items={[

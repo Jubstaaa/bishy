@@ -1,10 +1,18 @@
-import type { EmployeeCreateCurrencyModel } from '@bishy/api'
+import type {
+    EmployeeCreateCashbackModel,
+    EmployeeCreateCurrencyModel,
+} from '@bishy/api'
 import type { HttpHandler } from 'msw'
 
 import type { Guarded, Path } from './helpers'
 import type { MockApiState } from './state'
 
-import { sampleSplash, sampleWheel } from './app-content-fixtures'
+import {
+    sampleCashback,
+    sampleCashbackLocalization,
+    sampleSplash,
+    sampleWheel,
+} from './app-content-fixtures'
 import {
     collectionHandlers,
     contains,
@@ -27,6 +35,7 @@ export function appContentHandlers(
 ): HttpHandler[] {
     const common = { guarded, path }
     return [
+        ...cashbackHandlers(common, state),
         ...collectionHandlers(
             {
                 ...common,
@@ -91,4 +100,46 @@ export function appContentHandlers(
             ALL_OPERATIONS
         ),
     ]
+}
+
+function cashbackHandlers(
+    common: { guarded: Guarded; path: Path },
+    state: MockApiState
+): HttpHandler[] {
+    return collectionHandlers(
+        {
+            ...common,
+            build: (body: EmployeeCreateCashbackModel, id) => ({
+                ...sampleCashback,
+                ...body,
+                ...fresh(id),
+                localizations: body.localizations.map(item => ({
+                    ...item,
+                    ...fresh(crypto.randomUUID()),
+                    darkImageUrl: sampleCashbackLocalization.darkImageUrl,
+                    lightImageUrl: sampleCashbackLocalization.lightImageUrl,
+                })),
+            }),
+            commit: rows => (state.cashbacks = rows),
+            matches: (row, query) =>
+                contains(
+                    withDefaultLanguage(row.localizations).title,
+                    query.get('TitleQuery')
+                ) && matchesNumber(row.status, query.get('Status')),
+            route: '/Employee/Cashbacks',
+            rows: () => state.cashbacks,
+            toListItem: row => {
+                const own = withDefaultLanguage(row.localizations)
+                return {
+                    ...row,
+                    darkImageUrl: own.darkImageUrl,
+                    description: own.description,
+                    lightImageUrl: own.lightImageUrl,
+                    termsOfUse: own.termsOfUse,
+                    title: own.title,
+                }
+            },
+        },
+        ALL_OPERATIONS
+    )
 }

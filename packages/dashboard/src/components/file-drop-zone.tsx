@@ -31,7 +31,7 @@ export function FileDropZone({
                 if (file) onFile(file)
             }}
             value={NO_FILES}>
-            <FileUploadDropzone>
+            <FileUploadDropzone aria-label={inputLabel}>
                 <div className="flex flex-col items-center gap-1 text-center">
                     <div className="flex items-center justify-center rounded-full border p-2.5">
                         <Upload

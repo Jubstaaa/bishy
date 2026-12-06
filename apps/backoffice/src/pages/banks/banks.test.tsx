@@ -33,7 +33,7 @@ describe('banks', () => {
         await userEvent.type(await screen.findByLabelText('Ad'), 'Akbank')
         await userEvent.type(screen.getByLabelText('Kod'), '0046')
         await userEvent.upload(
-            screen.getByLabelText('Açık tema görseli'),
+            screen.getByLabelText('Açık tema görseli', { selector: 'input' }),
             new File([PNG_BYTES], 'logo.png', { type: 'image/png' })
         )
         await screen.findByRole('dialog', { name: 'Görseli kırp' })

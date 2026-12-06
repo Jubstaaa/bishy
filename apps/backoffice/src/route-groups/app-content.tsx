@@ -1,6 +1,18 @@
 import { lazyPage } from '@bishy/dashboard'
 import { Route } from 'react-router'
 
+const CashbackForm = lazyPage(
+    () => import('@/pages/cashbacks/cashback-form'),
+    'CashbackForm'
+)
+const CashbackList = lazyPage(
+    () => import('@/pages/cashbacks/cashback-list'),
+    'CashbackList'
+)
+const CashbackShow = lazyPage(
+    () => import('@/pages/cashbacks/cashback-show'),
+    'CashbackShow'
+)
 const CurrencyForm = lazyPage(
     () => import('@/pages/currencies/currency-form'),
     'CurrencyForm'
@@ -44,6 +56,12 @@ const UserFortuneWheelList = lazyPage(
 
 export const appContentRoutes = (
     <>
+        <Route path="/cashbacks">
+            <Route element={<CashbackList />} index />
+            <Route element={<CashbackForm mode="create" />} path="create" />
+            <Route element={<CashbackShow />} path="show/:id" />
+            <Route element={<CashbackForm mode="edit" />} path="edit/:id" />
+        </Route>
         <Route path="/splashes">
             <Route element={<SplashList />} index />
             <Route element={<SplashForm mode="create" />} path="create" />
