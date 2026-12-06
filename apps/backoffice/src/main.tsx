@@ -6,9 +6,4 @@ import { createServices } from '@/services'
 
 import './index.css'
 
-mountDashboard({
-    announceNewVersions: true,
-    App,
-    createServices,
-    env: import.meta.env,
-})
+mountDashboard({ App, createServices, env: import.meta.env })

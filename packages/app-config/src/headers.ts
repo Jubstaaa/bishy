@@ -72,7 +72,7 @@ export function headerRules(apiOrigin: string): HeaderRule[] {
         },
         {
             headers: [{ key: 'Cache-Control', value: 'no-store' }],
-            source: '/version.json',
+            source: '/pluginWebUpdateNotice/web_version_by_plugin.json',
         },
     ]
 }
