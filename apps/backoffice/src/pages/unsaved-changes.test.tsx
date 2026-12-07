@@ -42,4 +42,23 @@ describe('unsaved changes', () => {
         await expect.poll(() => window.location.pathname).toBe('/products')
         await expect.poll(() => screen.queryByRole('alertdialog')).toBeNull()
     })
+
+    it('lets a sign out reach the login page without asking', async () => {
+        app.mock.state.signedIn = true
+        app.open('/products/create')
+        await userEvent.type(await screen.findByLabelText('Kod'), 'GIFT-100')
+        await userEvent.click(
+            screen.getByRole('button', { name: 'Kullanıcı menüsü' })
+        )
+        await userEvent.click(
+            await screen.findByRole('menuitem', { name: 'Çıkış yap' })
+        )
+
+        expect(
+            await screen.findByRole('heading', {
+                name: 'Yönetim paneline giriş',
+            })
+        ).toBeTruthy()
+        expect(screen.queryByRole('alertdialog')).toBeNull()
+    })
 })

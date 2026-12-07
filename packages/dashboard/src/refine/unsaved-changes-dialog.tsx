@@ -4,13 +4,16 @@ import { useBeforeUnload, useBlocker, useLocation } from 'react-router'
 
 import { ConfirmDialog } from '../components/confirm-dialog'
 import { t } from '../copy'
+import { LOGIN_PATH } from '../session/paths'
 
 export function UnsavedChangesDialog() {
     const { setWarnWhen, warnWhen } = useWarnAboutChange()
     const { pathname } = useLocation()
     const blocker = useBlocker(
         ({ currentLocation, nextLocation }) =>
-            warnWhen && currentLocation.pathname !== nextLocation.pathname
+            warnWhen &&
+            nextLocation.pathname !== LOGIN_PATH &&
+            currentLocation.pathname !== nextLocation.pathname
     )
     useEffect(
         () => () => {
