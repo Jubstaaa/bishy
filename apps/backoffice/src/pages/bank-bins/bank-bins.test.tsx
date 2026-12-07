@@ -17,6 +17,32 @@ describe('bank BINs', () => {
         expect((await axe(document.body)).violations).toEqual([])
     })
 
+    it('sends the PAN length filter to the API', async () => {
+        const queries: URLSearchParams[] = []
+        app.server.use(
+            http.get(`${API_URL}/Employee/BankBins`, ({ request }) => {
+                queries.push(new URL(request.url).searchParams)
+                return HttpResponse.json({
+                    hasNextPage: false,
+                    itemCount: 0,
+                    items: [],
+                    maxPageCount: 1,
+                    pageIndex: 1,
+                })
+            })
+        )
+        app.mock.state.signedIn = true
+        app.open('/bank-bins')
+        await screen.findByText('Kayıt bulunamadı')
+
+        await userEvent.type(
+            screen.getByLabelText('Kart numarası uzunluğu'),
+            '16{Enter}'
+        )
+
+        await expect.poll(() => queries.at(-1)?.get('PanLength')).toBe('16')
+    })
+
     it('creates a BIN for the chosen bank', async () => {
         let body: unknown
         app.server.use(

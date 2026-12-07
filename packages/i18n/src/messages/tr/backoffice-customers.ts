@@ -104,7 +104,12 @@ export const backofficeCustomers = {
             isSuccess: 'Başarılı',
             operatingSystem: 'İşletim sistemi',
         },
-        bankAccounts: { bankName: 'Banka', iban: 'IBAN', name: 'Hesap adı' },
+        bankAccounts: {
+            bankName: 'Banka',
+            iban: 'IBAN',
+            name: 'Hesap adı',
+            status: 'Durum',
+        },
         cards: {
             isVirtual: 'Sanal',
             name: 'Kart adı',

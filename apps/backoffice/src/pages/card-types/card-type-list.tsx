@@ -10,7 +10,7 @@ import {
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { t } from '@/copy'
-import { yesNo } from '@/enum-options'
+import { YES_NO, yesNo } from '@/enum-options'
 
 type Row = EmployeeGetCardTypesViewModel
 
@@ -41,6 +41,13 @@ const columns = [
         cell: info => yesNo(info.getValue()),
         enableSorting: false,
         header: t('backoffice.cardTypes.columns.isVirtual'),
+        meta: {
+            filter: {
+                kind: 'select',
+                label: t('backoffice.cardTypes.filters.isVirtual'),
+                options: YES_NO,
+            },
+        },
     }),
     column.accessor('imageUrl', {
         cell: info => <ImageThumb image={info.getValue()} />,

@@ -3,6 +3,7 @@ import type { EmployeeGetUserFortuneWheelsViewModel } from '@bishy/api'
 import {
     dateRangeColumns,
     formatDateTime,
+    numberRangeColumns,
     ResourceListPage,
 } from '@bishy/dashboard'
 import { createColumnHelper } from '@tanstack/react-table'
@@ -60,6 +61,11 @@ const columns = [
     ...dateRangeColumns<Row>({
         from: t('dashboard.table.dateFrom'),
         to: t('dashboard.table.dateTo'),
+    }),
+    ...numberRangeColumns<Row>({
+        from: t('dashboard.table.amountMin'),
+        ids: { from: 'amountMin', to: 'amountMax' },
+        to: t('dashboard.table.amountMax'),
     }),
 ]
 

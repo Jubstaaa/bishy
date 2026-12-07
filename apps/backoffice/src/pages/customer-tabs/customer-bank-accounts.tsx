@@ -4,6 +4,8 @@ import {
     dateRangeColumns,
     formatDateTime,
     ResourceListPage,
+    StatusChip,
+    statusFilter,
 } from '@bishy/dashboard'
 import { createColumnHelper } from '@tanstack/react-table'
 
@@ -30,6 +32,16 @@ const columns = [
         header: t('backoffice.customerTabs.bankAccounts.name'),
     }),
     textColumn('iban'),
+    column.accessor('status', {
+        cell: info => <StatusChip status={info.getValue()} />,
+        enableSorting: false,
+        header: t('backoffice.customerTabs.bankAccounts.status'),
+        meta: {
+            filter: statusFilter(
+                t('backoffice.customerTabs.bankAccounts.status')
+            ),
+        },
+    }),
     column.accessor('createDate', {
         cell: info => formatDateTime(info.getValue()),
         header: t('backoffice.customers.columns.createDate'),

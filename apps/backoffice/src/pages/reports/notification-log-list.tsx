@@ -2,6 +2,7 @@ import type { EmployeeGetNotificationsForEmployeeViewModel } from '@bishy/api'
 
 import {
     dateRangeColumns,
+    filterOnlyColumn,
     formatDateTime,
     type ListScope,
     ResourceListPage,
@@ -9,7 +10,7 @@ import {
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { t } from '@/copy'
-import { NOTIFICATION_TYPES, yesNo } from '@/enum-options'
+import { NOTIFICATION_TYPES, USER_TYPES, YES_NO, yesNo } from '@/enum-options'
 import { resources } from '@/resources'
 
 type Notification = EmployeeGetNotificationsForEmployeeViewModel
@@ -36,6 +37,16 @@ const columns = [
                 label: t('backoffice.communicationLogs.filters.content'),
             },
         },
+    }),
+    filterOnlyColumn<Notification>('isRead', {
+        kind: 'select',
+        label: t('backoffice.communicationLogs.filters.isRead'),
+        options: YES_NO,
+    }),
+    filterOnlyColumn<Notification>('userType', {
+        kind: 'select',
+        label: t('backoffice.communicationLogs.filters.userType'),
+        options: USER_TYPES,
     }),
     column.accessor('date', {
         cell: info => formatDateTime(info.getValue()),

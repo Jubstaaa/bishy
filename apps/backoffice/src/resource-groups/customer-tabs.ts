@@ -45,6 +45,7 @@ export const customerTabsResources = defineResources({
                 customerId: 'CustomerId',
                 from: 'StartDate',
                 iban: 'IbanQuery',
+                status: 'Status',
                 to: 'EndDate',
             },
             sorts: CREATED_FIRST,
@@ -72,6 +73,7 @@ export const customerTabsResources = defineResources({
             filters: {
                 content: 'ContentQuery',
                 from: 'StartDate',
+                isRead: 'IsRead',
                 title: 'TitleQuery',
                 to: 'EndDate',
                 userId: 'UserId',
@@ -108,6 +110,8 @@ export const customerTabsResources = defineResources({
         list: {
             call: employeeUserFortuneWheelGetUserFortuneWheels,
             filters: {
+                amountMax: 'EndAmount',
+                amountMin: 'StartAmount',
                 from: 'StartDate',
                 to: 'EndDate',
                 type: 'FortuneWheelType',
@@ -148,6 +152,7 @@ export const customerTabsResources = defineResources({
             call: employeeUserNoteGetUserNotes,
             filters: {
                 content: 'ContentQuery',
+                createdBy: 'CreatedBy',
                 type: 'Type',
                 userId: 'UserId',
             },

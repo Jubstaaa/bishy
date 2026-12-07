@@ -2,12 +2,14 @@ import type { EmployeeGetNotificationsForEmployeeViewModel } from '@bishy/api'
 
 import {
     dateRangeColumns,
+    filterOnlyColumn,
     formatDateTime,
     ResourceListPage,
 } from '@bishy/dashboard'
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { t } from '@/copy'
+import { YES_NO } from '@/enum-options'
 import { useCustomer } from '@/pages/customers/use-customer'
 
 type Notification = EmployeeGetNotificationsForEmployeeViewModel
@@ -26,6 +28,11 @@ function textColumn(key: 'content' | 'title') {
 const columns = [
     textColumn('title'),
     textColumn('content'),
+    filterOnlyColumn<Notification>('isRead', {
+        kind: 'select',
+        label: t('backoffice.communicationLogs.filters.isRead'),
+        options: YES_NO,
+    }),
     column.accessor('date', {
         cell: info => formatDateTime(info.getValue()),
         header: t('backoffice.messaging.notification.columns.createDate'),

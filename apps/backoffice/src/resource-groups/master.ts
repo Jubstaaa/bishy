@@ -34,7 +34,12 @@ export const masterResources = defineResources({
         create: employeeBankBinCreateBankBin,
         list: {
             call: employeeBankBinGetBankBins,
-            filters: { bin: 'BinQuery', status: 'Status' },
+            filters: {
+                bankId: 'BankId',
+                bin: 'BinQuery',
+                panLength: 'PanLength',
+                status: 'Status',
+            },
             sorts: CREATED_FIRST,
         },
         one: employeeBankBinGetBankBinById,
@@ -95,6 +100,7 @@ export const masterResources = defineResources({
             call: employeeContractedBankAccountGetContractedBankAccounts,
             filters: {
                 accountHolder: 'AccountHolderQuery',
+                bankName: 'BankNameQuery',
                 iban: 'IbanQuery',
                 status: 'Status',
             },

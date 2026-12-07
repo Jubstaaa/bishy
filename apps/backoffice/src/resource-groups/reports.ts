@@ -11,6 +11,10 @@ import {
 import { defineResources } from '@bishy/dashboard'
 
 import { CREATED_FIRST } from '@/resource-groups/created-first'
+import {
+    NOTIFICATION_FILTERS,
+    SMS_FILTERS,
+} from '@/resource-groups/message-filters'
 
 export const reportsResources = defineResources({
     customerEventReports: {
@@ -67,12 +71,7 @@ export const reportsResources = defineResources({
                 call: employeeNotificationGetNotificationsDownload,
                 fileName: 'Notifications.xlsx',
             },
-            filters: {
-                content: 'ContentQuery',
-                from: 'StartDate',
-                title: 'TitleQuery',
-                to: 'EndDate',
-            },
+            filters: NOTIFICATION_FILTERS,
             sorts: { date: 'Date' },
         },
         permissions: { list: 'DisplayNotification' },
@@ -81,13 +80,7 @@ export const reportsResources = defineResources({
         list: {
             call: employeeSmsGetSms,
             download: { call: employeeSmsGetSmsDownload, fileName: 'Sms.xlsx' },
-            filters: {
-                content: 'ContentQuery',
-                from: 'StartDate',
-                fullName: 'FullNameQuery',
-                phone: 'PhoneQuery',
-                to: 'EndDate',
-            },
+            filters: SMS_FILTERS,
             sorts: CREATED_FIRST,
         },
         permissions: { list: 'DisplaySms' },

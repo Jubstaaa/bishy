@@ -4,6 +4,7 @@ import {
     dateRangeColumns,
     formatDateTime,
     formatNumber,
+    numberRangeColumns,
     ResourceListPage,
 } from '@bishy/dashboard'
 import { createColumnHelper } from '@tanstack/react-table'
@@ -52,6 +53,11 @@ const columns = [
     ...dateRangeColumns<Spin>({
         from: t('dashboard.table.dateFrom'),
         to: t('dashboard.table.dateTo'),
+    }),
+    ...numberRangeColumns<Spin>({
+        from: t('dashboard.table.amountMin'),
+        ids: { from: 'amountMin', to: 'amountMax' },
+        to: t('dashboard.table.amountMax'),
     }),
 ]
 

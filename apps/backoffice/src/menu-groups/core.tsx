@@ -32,6 +32,7 @@ export const coreMenu: ResourceProps[] = [
     {
         list: '/accounts',
         meta: {
+            hide: true,
             icon: <CreditCard size={ICON_SIZE} />,
             label: t('backoffice.resources.accounts'),
         },
@@ -43,6 +44,7 @@ export const coreMenu: ResourceProps[] = [
         edit: '/reference-codes/edit/:id',
         list: '/reference-codes',
         meta: {
+            hide: true,
             icon: <Gift size={ICON_SIZE} />,
             label: t('backoffice.resources.referenceCodes'),
         },

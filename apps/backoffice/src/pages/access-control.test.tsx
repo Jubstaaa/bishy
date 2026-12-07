@@ -8,7 +8,7 @@ describe('access control', () => {
 
     it('hides the resources the employee may not list and blocks their routes', async () => {
         app.mock.state.signedIn = true
-        app.mock.state.permissions = ['DisplayAccount']
+        app.mock.state.permissions = ['DisplayBank']
         app.open('/customers')
 
         expect(await screen.findByText('Yetkin yok')).toBeTruthy()
@@ -16,10 +16,13 @@ describe('access control', () => {
             name: 'Ana gezinme',
         })
         expect(
-            await within(navigation).findByRole('link', { name: 'Hesaplar' })
+            await within(navigation).findByRole('link', { name: 'Bankalar' })
         ).toBeTruthy()
         expect(
             within(navigation).queryByRole('link', { name: 'Müşteriler' })
+        ).toBeNull()
+        expect(
+            within(navigation).queryByRole('link', { name: 'Hesaplar' })
         ).toBeNull()
         expect(screen.queryByText('musteri0@bishy.example')).toBeNull()
     })

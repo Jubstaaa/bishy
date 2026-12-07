@@ -16,11 +16,11 @@ describe('mobile menu', () => {
 
         const drawer = await screen.findByRole('dialog')
         await userEvent.click(
-            await within(drawer).findByRole('link', { name: 'Hesaplar' })
+            await within(drawer).findByRole('link', { name: 'Bankalar' })
         )
 
         expect(
-            await screen.findByRole('heading', { name: 'Hesaplar' })
+            await screen.findByRole('heading', { name: 'Bankalar' })
         ).toBeTruthy()
         expect(screen.queryByRole('dialog')).toBeNull()
     })
