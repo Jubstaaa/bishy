@@ -277,6 +277,12 @@ export const dashboard = {
         rowsPerPage: 'Sayfa başına kayıt',
         summary: '{total} kayıttan {from}-{to}',
     },
+    unsaved: {
+        description:
+            'Sayfadan ayrılırsan kaydetmediğin değişiklikler kaybolur.',
+        leave: 'Ayrıl',
+        title: 'Kaydedilmemiş değişiklikler var',
+    },
     video: {
         change: 'Videoyu değiştir',
         hint: 'MP4, en fazla 20 MB',

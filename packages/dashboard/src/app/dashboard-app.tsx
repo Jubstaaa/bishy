@@ -8,10 +8,15 @@ import routerProvider, {
     CatchAllNavigate,
     DocumentTitleHandler,
     NavigateToResource,
-    UnsavedChangesNotifier,
 } from '@refinedev/react-router'
-import { type ReactNode, useMemo } from 'react'
-import { BrowserRouter, Outlet, Route, Routes } from 'react-router'
+import { type ReactNode, useMemo, useState } from 'react'
+import {
+    createBrowserRouter,
+    createRoutesFromElements,
+    Outlet,
+    Route,
+    RouterProvider,
+} from 'react-router'
 
 import type { DashboardServices } from './services'
 
@@ -22,6 +27,7 @@ import { NotFoundPage } from '../pages/not-found-page'
 import { createI18nProvider } from '../refine/i18n-provider'
 import { createNotificationProvider } from '../refine/notification-provider'
 import { RefineLayout } from '../refine/refine-shell'
+import { UnsavedChangesDialog } from '../refine/unsaved-changes-dialog'
 import { IdleLogout } from '../session/idle-logout'
 import { LOGIN_PATH } from '../session/paths'
 import { ReauthDialog } from '../session/reauth-dialog'
@@ -41,17 +47,58 @@ export interface DashboardAppProps {
     services: DashboardServices
 }
 
-export function DashboardApp({
-    appName,
-    homeLabel,
-    loginDescription,
-    loginTitle,
-    notificationsPath,
-    profilePath,
-    resources,
-    routes,
-    services,
-}: DashboardAppProps) {
+export function DashboardApp(props: DashboardAppProps) {
+    const [router] = useState(() =>
+        createBrowserRouter(
+            createRoutesFromElements(
+                <Route element={<DashboardRoot {...props} />}>
+                    <Route
+                        element={
+                            <Authenticated
+                                fallback={<CatchAllNavigate to={LOGIN_PATH} />}
+                                key="protected">
+                                <IdleLogout services={props.services} />
+                                <RefineLayout
+                                    appName={props.appName}
+                                    notificationsPath={props.notificationsPath}
+                                    profilePath={props.profilePath}>
+                                    <CanAccess fallback={<ForbiddenPage />}>
+                                        <RouteBoundary>
+                                            <Outlet />
+                                        </RouteBoundary>
+                                    </CanAccess>
+                                </RefineLayout>
+                            </Authenticated>
+                        }>
+                        {props.routes}
+                        <Route
+                            element={
+                                <NotFoundPage homeLabel={props.homeLabel} />
+                            }
+                            path="*"
+                        />
+                    </Route>
+                    <Route
+                        element={
+                            <Authenticated fallback={<Outlet />} key="public">
+                                <NavigateToResource />
+                            </Authenticated>
+                        }>
+                        {guestRoutes({
+                            appName: props.appName,
+                            loginDescription: props.loginDescription,
+                            loginTitle: props.loginTitle,
+                            services: props.services,
+                        })}
+                    </Route>
+                </Route>
+            )
+        )
+    )
+    return <RouterProvider router={router} />
+}
+
+function DashboardRoot({ appName, resources, services }: DashboardAppProps) {
     const i18nProvider = useMemo(
         () =>
             createI18nProvider(
@@ -69,70 +116,26 @@ export function DashboardApp({
             ? `${i18nProvider.translate(`${resource.name}.${resource.name}`)} | ${appName}`
             : appName
     return (
-        <BrowserRouter>
-            <DashboardProviders>
-                <Refine
-                    accessControlProvider={services.accessControlProvider}
-                    authProvider={services.authProvider}
-                    dataProvider={services.dataProvider}
-                    i18nProvider={i18nProvider}
-                    notificationProvider={notificationProvider}
-                    options={{
-                        disableTelemetry: true,
-                        reactQuery: { clientConfig: services.queryClient },
-                        syncWithLocation: true,
-                        warnWhenUnsavedChanges: true,
-                    }}
-                    resources={resources}
-                    routerProvider={routerProvider}>
-                    <Routes>
-                        <Route
-                            element={
-                                <Authenticated
-                                    fallback={
-                                        <CatchAllNavigate to={LOGIN_PATH} />
-                                    }
-                                    key="protected">
-                                    <IdleLogout services={services} />
-                                    <RefineLayout
-                                        appName={appName}
-                                        notificationsPath={notificationsPath}
-                                        profilePath={profilePath}>
-                                        <CanAccess fallback={<ForbiddenPage />}>
-                                            <RouteBoundary>
-                                                <Outlet />
-                                            </RouteBoundary>
-                                        </CanAccess>
-                                    </RefineLayout>
-                                </Authenticated>
-                            }>
-                            {routes}
-                            <Route
-                                element={<NotFoundPage homeLabel={homeLabel} />}
-                                path="*"
-                            />
-                        </Route>
-                        <Route
-                            element={
-                                <Authenticated
-                                    fallback={<Outlet />}
-                                    key="public">
-                                    <NavigateToResource />
-                                </Authenticated>
-                            }>
-                            {guestRoutes({
-                                appName,
-                                loginDescription,
-                                loginTitle,
-                                services,
-                            })}
-                        </Route>
-                    </Routes>
-                    <ReauthDialog secret="password" services={services} />
-                    <UnsavedChangesNotifier />
-                    <DocumentTitleHandler handler={documentTitle} />
-                </Refine>
-            </DashboardProviders>
-        </BrowserRouter>
+        <DashboardProviders>
+            <Refine
+                accessControlProvider={services.accessControlProvider}
+                authProvider={services.authProvider}
+                dataProvider={services.dataProvider}
+                i18nProvider={i18nProvider}
+                notificationProvider={notificationProvider}
+                options={{
+                    disableTelemetry: true,
+                    reactQuery: { clientConfig: services.queryClient },
+                    syncWithLocation: true,
+                    warnWhenUnsavedChanges: true,
+                }}
+                resources={resources}
+                routerProvider={routerProvider}>
+                <Outlet />
+                <ReauthDialog secret="password" services={services} />
+                <UnsavedChangesDialog />
+                <DocumentTitleHandler handler={documentTitle} />
+            </Refine>
+        </DashboardProviders>
     )
 }
