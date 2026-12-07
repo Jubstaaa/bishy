@@ -6,6 +6,7 @@ export const backofficeSupport = {
             createDate: 'Talep tarihi',
             name: 'Ad soyad',
             phone: 'Telefon',
+            updateDate: 'Güncelleme tarihi',
         },
         edit: {
             callCount: 'Arama sayısı',
@@ -52,6 +53,7 @@ export const backofficeSupport = {
             phone: 'Telefon',
             response: 'Yanıt',
             title: 'Başlık',
+            updateDate: 'Güncelleme tarihi',
         },
         edit: {
             confirmDescription:

@@ -62,6 +62,11 @@ const columns = [
         cell: info => formatDateTime(info.getValue()),
         header: t('backoffice.callRequests.columns.createDate'),
     }),
+    column.accessor('updateDate', {
+        cell: info => formatDateTime(info.getValue()),
+        enableSorting: false,
+        header: t('backoffice.callRequests.columns.updateDate'),
+    }),
     ...dateRangeColumns<CallRequest>({
         from: t('dashboard.table.dateFrom'),
         to: t('dashboard.table.dateTo'),
