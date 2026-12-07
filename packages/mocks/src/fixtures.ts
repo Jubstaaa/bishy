@@ -35,6 +35,9 @@ export const employeeProfile: EmployeeGetEmployeeUserByTokenViewModel = {
     permissions: [
         ...APP_CONTENT_PERMISSIONS,
         'DisplayDashboardReports',
+        'DisplayLog',
+        'DisplayLogDetail',
+        'DisplayNotificationRequest',
         'DisplayCustomer',
         'DisplayCustomerDetail',
         'UpdateCustomer',

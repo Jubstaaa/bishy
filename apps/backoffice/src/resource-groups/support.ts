@@ -8,6 +8,7 @@ import {
     employeeFeedbackGetFeedbackById,
     employeeFeedbackGetFeedbacks,
     employeeFeedbackUpdateFeedback,
+    employeeNotificationGetNotificationRequests,
     employeeVposApplyGetVposApplies,
     employeeVposApplyGetVposApplyById,
 } from '@bishy/api'
@@ -76,6 +77,19 @@ export const supportResources = defineResources({
         },
         remove: employeeFeedbackDeleteFeedback,
         update: employeeFeedbackUpdateFeedback,
+    },
+    notificationRequests: {
+        list: {
+            call: employeeNotificationGetNotificationRequests,
+            filters: {
+                customer: 'FullNameQuery',
+                from: 'StartDate',
+                status: 'Status',
+                to: 'EndDate',
+            },
+            sorts: CREATED_FIRST,
+        },
+        permissions: { list: 'DisplayNotificationRequest' },
     },
     vposApplies: {
         list: {

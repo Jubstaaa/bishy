@@ -1,6 +1,6 @@
 import type { ResourceProps } from '@refinedev/core'
 
-import { ShieldCheck, UserPen } from 'lucide-react'
+import { ScrollText, ShieldCheck, UserPen } from 'lucide-react'
 
 import { t } from '@/copy'
 import { ICON_SIZE } from '@/menu-groups/icon-size'
@@ -27,5 +27,14 @@ export const accessMenu: ResourceProps[] = [
         },
         name: 'roles',
         show: '/roles/show/:id',
+    },
+    {
+        list: '/logs',
+        meta: {
+            icon: <ScrollText size={ICON_SIZE} />,
+            label: t('backoffice.resources.logs'),
+        },
+        name: 'logs',
+        show: '/logs/show/:id',
     },
 ]

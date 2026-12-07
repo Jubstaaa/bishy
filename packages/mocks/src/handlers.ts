@@ -54,6 +54,7 @@ import {
 import { instrumentHandlers } from './instrument-handlers'
 import { transactions } from './ledger-fixtures'
 import { ledgerHandlers } from './ledger-handlers'
+import { logHandlers } from './log-handlers'
 import {
     bankBins,
     banks,
@@ -183,6 +184,7 @@ export function createMockApi(baseUrl: string): MockApi {
             ...templateHandlers(path, guarded, state),
             ...bankHandlers(path, guarded, state),
             ...partyHandlers(path, guarded, state),
+            ...logHandlers(path, guarded),
             ...reportHandlers(path, guarded),
             ...appContentHandlers(path, guarded, state),
             ...storyHandlers(path, guarded, state),
