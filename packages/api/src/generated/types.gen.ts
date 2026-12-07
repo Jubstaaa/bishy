@@ -12577,6 +12577,51 @@ export type EmployeeReportGetDashboardInfoResponses = {
 
 export type EmployeeReportGetDashboardInfoResponse = EmployeeReportGetDashboardInfoResponses[keyof EmployeeReportGetDashboardInfoResponses];
 
+export type EmployeeReportGetDashboardInfoDownloadData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/Employee/Reports/Dashboard/Download';
+};
+
+export type EmployeeReportGetDashboardInfoDownloadErrors = {
+    /**
+     * Bad Request
+     */
+    400: ProblemDetails;
+    /**
+     * Missing, invalid or expired token.
+     */
+    401: unknown;
+    /**
+     * The caller is not allowed to use this endpoint.
+     */
+    403: unknown;
+    /**
+     * Validation failed.
+     */
+    422: ErrorResponse;
+    /**
+     * Unexpected server error.
+     */
+    500: ErrorResponse;
+    /**
+     * Any other error status, with the same body.
+     */
+    default: ErrorResponse;
+};
+
+export type EmployeeReportGetDashboardInfoDownloadError = EmployeeReportGetDashboardInfoDownloadErrors[keyof EmployeeReportGetDashboardInfoDownloadErrors];
+
+export type EmployeeReportGetDashboardInfoDownloadResponses = {
+    /**
+     * Any other error status, with the same body.
+     */
+    default: ErrorResponse;
+};
+
+export type EmployeeReportGetDashboardInfoDownloadResponse = EmployeeReportGetDashboardInfoDownloadResponses[keyof EmployeeReportGetDashboardInfoDownloadResponses];
+
 export type EmployeeRoleGetRolesData = {
     body?: never;
     path?: never;

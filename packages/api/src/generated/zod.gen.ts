@@ -5652,6 +5652,11 @@ export const zEmployeeReportGetCustomerEventsDownloadQuery = z.object({
  */
 export const zEmployeeReportGetDashboardInfoResponse = zEmployeeGetDashboardInfoViewModel;
 
+/**
+ * Any other error status, with the same body.
+ */
+export const zEmployeeReportGetDashboardInfoDownloadResponse = zErrorResponse;
+
 export const zEmployeeRoleGetRolesQuery = z.object({
     NameQuery: z.string().optional(),
     UserType: z.union([
