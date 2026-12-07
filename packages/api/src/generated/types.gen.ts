@@ -2597,6 +2597,7 @@ export type EmployeeGetProductStockByIdViewModel = {
     deliveryStatus: DeliveryStatus;
     productCode: string;
     value?: null | string;
+    status: EntityStatus;
 };
 
 export type EmployeeGetProductStocksViewModel = {
@@ -3327,7 +3328,7 @@ export type EmployeeUpdateProductModel = {
 
 export type EmployeeUpdateProductStockModel = {
     productId: string;
-    value: string;
+    value?: null | string;
     status: EntityStatus;
 };
 
