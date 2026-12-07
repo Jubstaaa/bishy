@@ -85,10 +85,3 @@ export function tileItems(info: Info, tiles: Tile[]): KpiItem[] {
         value: money ? formatMoney(info[key]) : formatNumber(info[key]),
     }))
 }
-
-export function tileRows(info: Info, tiles: Tile[]) {
-    return tiles.map(({ key }) => ({
-        label: t(`backoffice.dashboard.tiles.${key}`),
-        value: info[key],
-    }))
-}

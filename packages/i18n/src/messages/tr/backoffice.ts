@@ -71,11 +71,7 @@ export const backoffice = {
             },
         },
         description: 'Cüzdan ve kullanıcı hareketlerinin günlük özeti.',
-        export: {
-            fileName: 'Dashboard.xlsx',
-            metric: 'Gösterge',
-            value: 'Değer',
-        },
+        export: { fileName: 'Dashboard.xlsx' },
         tabs: { daily: '24 saatlik raporlar', general: 'Genel raporlar' },
         tiles: {
             dailyCancelAmount: 'İptal tutarı',

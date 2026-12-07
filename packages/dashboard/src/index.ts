@@ -49,7 +49,6 @@ export {
 export { RouteBoundary } from './components/route-boundary'
 export { SectionTabs } from './components/section-tabs'
 export { ShowPage } from './components/show-page'
-export { SpreadsheetButton } from './components/spreadsheet-button'
 export { StateMessage } from './components/state-message'
 export { StatusAlert } from './components/status-alert'
 export { StatusBadge, type StatusTone } from './components/status-badge'
