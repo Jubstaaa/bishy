@@ -49,7 +49,18 @@ const plugins = [
         operations: { strategy: 'flat' },
         validator: true,
     },
-    { compatibilityVersion: 4, name: 'zod' },
+    {
+        $resolvers: {
+            string(ctx) {
+                if (ctx.schema.format === 'uuid') {
+                    ctx.nodes.format = () =>
+                        ctx.$(ctx.plugin.imports.z).attr('guid').call()
+                }
+            },
+        },
+        compatibilityVersion: 4,
+        name: 'zod',
+    },
     {
         infiniteQueryOptions: true,
         mutationOptions: true,
