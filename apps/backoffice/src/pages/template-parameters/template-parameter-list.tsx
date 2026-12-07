@@ -9,7 +9,7 @@ import {
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { t } from '@/copy'
-import { FIELD_TYPES } from '@/enum-options'
+import { FIELD_TYPES, YES_NO, yesNo } from '@/enum-options'
 import { OptionLabel } from '@/option-label'
 
 type Row = EmployeeGetTemplateParametersViewModel
@@ -45,14 +45,16 @@ const columns = [
         header: t('backoffice.templateParameters.columns.fieldType'),
     }),
     column.accessor('isAutomated', {
-        cell: info =>
-            t(
-                info.getValue()
-                    ? 'backoffice.common.yes'
-                    : 'backoffice.common.no'
-            ),
+        cell: info => yesNo(info.getValue()),
         enableSorting: false,
         header: t('backoffice.templateParameters.columns.isAutomated'),
+        meta: {
+            filter: {
+                kind: 'select',
+                label: t('backoffice.templateParameters.filters.isAutomated'),
+                options: YES_NO,
+            },
+        },
     }),
     column.accessor('status', {
         cell: info => <StatusChip status={info.getValue()} />,

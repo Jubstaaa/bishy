@@ -17,7 +17,7 @@ export const backofficeTemplates = {
         },
         create: { title: 'Bildirim şablon ayarı ekle' },
         edit: { title: 'Bildirim şablon ayarını düzenle' },
-        filters: {},
+        filters: { status: 'Durum', title: 'Başlık' },
         show: { title: 'Bildirim şablon ayarı detayı' },
         title: 'Bildirim şablon ayarları',
     },
@@ -68,6 +68,7 @@ export const backofficeTemplates = {
         create: { title: 'Şablon parametresi ekle' },
         edit: { title: 'Şablon parametresini düzenle' },
         filters: {
+            isAutomated: 'Otomatik',
             name: 'Ad',
             status: 'Durum',
             tag: 'Etiket',

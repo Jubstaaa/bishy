@@ -9,6 +9,7 @@ import {
 } from '@bishy/dashboard'
 
 import { t } from '@/copy'
+import { yesNo } from '@/enum-options'
 import { AccountTransactions } from '@/pages/accounts/account-transactions'
 
 export function AccountShow() {
@@ -40,11 +41,7 @@ export function AccountShow() {
                 },
                 {
                     label: t('backoffice.accounts.columns.isDefault'),
-                    value: t(
-                        account.isDefault
-                            ? 'backoffice.common.yes'
-                            : 'backoffice.common.no'
-                    ),
+                    value: yesNo(account.isDefault),
                 },
                 {
                     label: t('backoffice.accounts.columns.status'),

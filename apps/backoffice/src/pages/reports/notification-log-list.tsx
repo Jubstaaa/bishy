@@ -9,7 +9,7 @@ import {
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { t } from '@/copy'
-import { NOTIFICATION_TYPES } from '@/enum-options'
+import { NOTIFICATION_TYPES, yesNo } from '@/enum-options'
 import { resources } from '@/resources'
 
 type Notification = EmployeeGetNotificationsForEmployeeViewModel
@@ -110,10 +110,4 @@ export function NotificationLogList({
             title={t('backoffice.communicationLogs.notifications.title')}
         />
     )
-}
-
-function yesNo(value: boolean) {
-    return value
-        ? t('backoffice.communicationLogs.columns.yes')
-        : t('backoffice.communicationLogs.columns.no')
 }

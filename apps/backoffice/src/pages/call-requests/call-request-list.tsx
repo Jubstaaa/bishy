@@ -66,6 +66,11 @@ const columns = [
         from: t('dashboard.table.dateFrom'),
         to: t('dashboard.table.dateTo'),
     }),
+    ...dateRangeColumns<CallRequest>({
+        from: t('dashboard.table.updatedFrom'),
+        ids: { from: 'updatedFrom', to: 'updatedTo' },
+        to: t('dashboard.table.updatedTo'),
+    }),
 ]
 
 export function CallRequestList() {

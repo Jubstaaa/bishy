@@ -24,7 +24,7 @@ export const templatesResources = defineResources({
         create: employeeNotificationTemplateConfigCreateNotificationTemplateConfig,
         list: {
             call: employeeNotificationTemplateConfigGetNotificationTemplateConfigs,
-            filters: {},
+            filters: { status: 'Status', title: 'TitleQuery' },
             sorts: CREATED_FIRST,
         },
         one: employeeNotificationTemplateConfigGetNotificationTemplateConfigById,
@@ -66,7 +66,12 @@ export const templatesResources = defineResources({
         create: employeeTemplateParameterCreateTemplateParameter,
         list: {
             call: employeeTemplateParameterGetTemplateParameters,
-            filters: { name: 'NameQuery', status: 'Status', tag: 'TagQuery' },
+            filters: {
+                isAutomated: 'IsAutomated',
+                name: 'NameQuery',
+                status: 'Status',
+                tag: 'TagQuery',
+            },
             sorts: CREATED_FIRST,
         },
         one: employeeTemplateParameterGetTemplateParameterById,

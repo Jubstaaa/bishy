@@ -1,6 +1,7 @@
 import { DescriptionList, formatDateTime, StatusChip } from '@bishy/dashboard'
 
 import { t } from '@/copy'
+import { yesNo } from '@/enum-options'
 import { KycDetails } from '@/pages/customers/kyc-details'
 import { useCustomer } from '@/pages/customers/use-customer'
 
@@ -43,11 +44,7 @@ export function CustomerGeneral() {
                     },
                     {
                         label: t('backoffice.customers.show.isBlocked'),
-                        value: t(
-                            customer.isBlocked
-                                ? 'backoffice.common.yes'
-                                : 'backoffice.common.no'
-                        ),
+                        value: yesNo(customer.isBlocked),
                     },
                     {
                         label: t('backoffice.customers.columns.status'),

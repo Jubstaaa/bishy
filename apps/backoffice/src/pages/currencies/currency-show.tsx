@@ -11,11 +11,8 @@ import {
 } from '@bishy/dashboard'
 
 import { t } from '@/copy'
-import { CURRENCY_TYPES } from '@/enum-options'
+import { CURRENCY_TYPES, yesNo } from '@/enum-options'
 import { OptionLabel } from '@/option-label'
-
-const yesNo = (value: boolean) =>
-    t(value ? 'backoffice.common.yes' : 'backoffice.common.no')
 
 export function CurrencyShow() {
     return (

@@ -8,12 +8,24 @@ import {
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { t } from '@/copy'
-import { LOG_TYPES, USER_TYPES } from '@/enum-options'
+import {
+    LOG_PLATFORMS,
+    LOG_TYPES,
+    TOKEN_TYPES,
+    USER_TYPES,
+} from '@/enum-options'
 import { OptionLabel } from '@/option-label'
 
 type Log = EmployeeGetLogsViewModel
 
-type TextColumn = 'ipAddress' | 'method' | 'path' | 'requestId'
+type TextColumn =
+    | 'deviceName'
+    | 'ipAddress'
+    | 'method'
+    | 'operatingSystem'
+    | 'path'
+    | 'requestId'
+    | 'userAgent'
 
 const column = createColumnHelper<Log>()
 
@@ -87,7 +99,41 @@ const columns = [
             },
         },
     }),
+    column.accessor('tokenType', {
+        cell: info => (
+            <OptionLabel options={TOKEN_TYPES} value={info.getValue() ?? ''} />
+        ),
+        enableSorting: false,
+        header: t('backoffice.logs.columns.tokenType'),
+        meta: {
+            filter: {
+                kind: 'select',
+                label: t('backoffice.logs.filters.tokenType'),
+                options: TOKEN_TYPES,
+            },
+        },
+    }),
+    column.accessor('platformType', {
+        cell: info => (
+            <OptionLabel
+                options={LOG_PLATFORMS}
+                value={info.getValue() ?? ''}
+            />
+        ),
+        enableSorting: false,
+        header: t('backoffice.logs.columns.platformType'),
+        meta: {
+            filter: {
+                kind: 'select',
+                label: t('backoffice.logs.filters.platformType'),
+                options: LOG_PLATFORMS,
+            },
+        },
+    }),
     textColumn('ipAddress'),
+    textColumn('deviceName'),
+    textColumn('operatingSystem'),
+    textColumn('userAgent'),
     textColumn('requestId'),
     column.accessor('elapsedMilliseconds', {
         cell: info => String(info.getValue()),

@@ -8,6 +8,7 @@ import {
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { t } from '@/copy'
+import { YES_NO, yesNo } from '@/enum-options'
 import { useCustomer } from '@/pages/customers/use-customer'
 
 type Attempt = EmployeeGetCustomerAuthorizationAttemptsViewModel
@@ -35,22 +36,14 @@ const columns = [
     textColumn('appInformation'),
     textColumn('ipAddress'),
     column.accessor('isSuccess', {
-        cell: info =>
-            t(
-                info.getValue()
-                    ? 'backoffice.common.yes'
-                    : 'backoffice.common.no'
-            ),
+        cell: info => yesNo(info.getValue()),
         enableSorting: false,
         header: successLabel,
         meta: {
             filter: {
                 kind: 'select',
                 label: successLabel,
-                options: [
-                    { label: t('backoffice.common.yes'), value: 'true' },
-                    { label: t('backoffice.common.no'), value: 'false' },
-                ],
+                options: YES_NO,
             },
         },
     }),

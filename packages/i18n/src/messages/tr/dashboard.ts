@@ -276,6 +276,8 @@ export const dashboard = {
         retry: 'Tekrar dene',
         rowsPerPage: 'Sayfa başına kayıt',
         summary: '{total} kayıttan {from}-{to}',
+        updatedFrom: 'Güncelleme başlangıcı',
+        updatedTo: 'Güncelleme bitişi',
     },
     unsaved: {
         description:

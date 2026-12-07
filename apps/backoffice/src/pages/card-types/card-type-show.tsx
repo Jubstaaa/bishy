@@ -9,6 +9,7 @@ import {
 } from '@bishy/dashboard'
 
 import { t } from '@/copy'
+import { yesNo } from '@/enum-options'
 
 export function CardTypeShow() {
     return (
@@ -29,11 +30,7 @@ export function CardTypeShow() {
                 },
                 {
                     label: t('backoffice.cardTypes.columns.isVirtual'),
-                    value: t(
-                        record.isVirtual
-                            ? 'backoffice.common.yes'
-                            : 'backoffice.common.no'
-                    ),
+                    value: yesNo(record.isVirtual),
                 },
                 {
                     label: t('backoffice.cardTypes.columns.status'),
