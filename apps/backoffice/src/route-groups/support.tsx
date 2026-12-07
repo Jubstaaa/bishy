@@ -1,6 +1,10 @@
 import { lazyPage } from '@bishy/dashboard'
 import { Route } from 'react-router'
 
+const NotificationRequestList = lazyPage(
+    () => import('@/pages/notification-requests/notification-request-list'),
+    'NotificationRequestList'
+)
 const CallRequestEdit = lazyPage(
     () => import('@/pages/call-requests/call-request-edit'),
     'CallRequestEdit'
@@ -57,6 +61,9 @@ export const supportRoutes = (
         <Route path="/contacts">
             <Route element={<ContactList />} index />
             <Route element={<ContactShow />} path="show/:id" />
+        </Route>
+        <Route path="/notification-requests">
+            <Route element={<NotificationRequestList />} index />
         </Route>
         <Route path="/vpos-applies">
             <Route element={<VposApplyList />} index />

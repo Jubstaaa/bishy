@@ -1,6 +1,12 @@
 import type { ResourceProps } from '@refinedev/core'
 
-import { Mail, MessageSquare, PhoneCall, ShoppingBasket } from 'lucide-react'
+import {
+    BellRing,
+    Mail,
+    MessageSquare,
+    PhoneCall,
+    ShoppingBasket,
+} from 'lucide-react'
 
 import { t } from '@/copy'
 import { NewCallRequestBadge, UnresolvedFeedbackBadge } from '@/menu-badges'
@@ -37,6 +43,14 @@ export const supportMenu: ResourceProps[] = [
         },
         name: 'contacts',
         show: '/contacts/show/:id',
+    },
+    {
+        list: '/notification-requests',
+        meta: {
+            icon: <BellRing size={ICON_SIZE} />,
+            label: t('backoffice.resources.notificationRequests'),
+        },
+        name: 'notificationRequests',
     },
     {
         list: '/vpos-applies',

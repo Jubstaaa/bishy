@@ -1,3 +1,5 @@
+import type { EmployeeGetLogsViewModel } from '@bishy/api'
+
 import {
     CallRequestStatus,
     CurrencyType,
@@ -7,9 +9,11 @@ import {
     FeedbackTemplateType,
     FieldType,
     FortuneWheelType,
+    LogType,
     NotificationType,
     ProductType,
     StoryType,
+    TokenType,
     TransactionType,
     UserNoteType,
     UserType,
@@ -160,3 +164,30 @@ export const DELIVERY_STATUSES = enumOptions(DeliveryStatus, {
     PROCESSING: t('backoffice.productStocks.deliveryStatuses.processing'),
     RETURNED: t('backoffice.productStocks.deliveryStatuses.returned'),
 })
+
+export const LOG_TYPES = enumOptions(LogType, {
+    ERROR: t('backoffice.logs.logTypes.error'),
+    FATAL: t('backoffice.logs.logTypes.fatal'),
+    INFO: t('backoffice.logs.logTypes.info'),
+    UNKNOWN: t('backoffice.logs.logTypes.unknown'),
+    WARNING: t('backoffice.logs.logTypes.warning'),
+})
+
+export const TOKEN_TYPES = enumOptions(TokenType, {
+    ACCESS: t('backoffice.logs.tokenTypes.access'),
+    CREATE_PROFILE: t('backoffice.logs.tokenTypes.createProfile'),
+    FORGOT_PASSWORD_VERIFY: t(
+        'backoffice.logs.tokenTypes.forgotPasswordVerify'
+    ),
+    LOGIN_VERIFY: t('backoffice.logs.tokenTypes.loginVerify'),
+    REGISTER_VERIFY: t('backoffice.logs.tokenTypes.registerVerify'),
+    RESET_PASSWORD: t('backoffice.logs.tokenTypes.resetPassword'),
+})
+
+export const LOG_PLATFORMS: {
+    label: string
+    value: NonNullable<EmployeeGetLogsViewModel['platformType']>
+}[] = [
+    { label: t('backoffice.logs.platforms.app'), value: 0 },
+    { label: t('backoffice.logs.platforms.web'), value: 1 },
+]

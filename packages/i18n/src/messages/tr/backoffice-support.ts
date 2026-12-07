@@ -73,6 +73,17 @@ export const backofficeSupport = {
         status: { inProgress: 'Bekliyor', resolved: 'Yanıtlandı' },
         title: 'Geri bildirimler',
     },
+    notificationRequests: {
+        columns: {
+            createDate: 'Talep tarihi',
+            customer: 'Müşteri',
+            image: 'Görsel',
+            requestedProduct: 'Talep edilen ürün',
+            status: 'Durum',
+        },
+        filters: { customer: 'Müşteri', status: 'Durum' },
+        title: 'Bildirim talepleri',
+    },
     vposApplies: {
         columns: {
             address: 'Adres',
