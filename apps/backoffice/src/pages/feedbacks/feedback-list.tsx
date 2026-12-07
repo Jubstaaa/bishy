@@ -57,6 +57,11 @@ const columns = [
         cell: info => formatDateTime(info.getValue()),
         header: t('backoffice.feedbacks.columns.date'),
     }),
+    column.accessor('updateDate', {
+        cell: info => formatDateTime(info.getValue()),
+        enableSorting: false,
+        header: t('backoffice.feedbacks.columns.updateDate'),
+    }),
     ...dateRangeColumns<Feedback>({
         from: t('dashboard.table.dateFrom'),
         to: t('dashboard.table.dateTo'),
