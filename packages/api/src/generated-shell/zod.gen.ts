@@ -52,7 +52,7 @@ export const zImageSchema = z.object({
 });
 
 export const zBrandGetBrandUserByTokenEmployeeViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     surname: z.string(),
@@ -64,7 +64,7 @@ export const zBrandGetBrandUserByTokenEmployeeViewModel = z.object({
 });
 
 export const zBrandGetBrandUserByTokenViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     surname: z.string(),
     imageUrl: zImageSchema,
@@ -79,7 +79,7 @@ export const zBrandGetBrandUserByTokenViewModel = z.object({
 });
 
 export const zCustomerGetCustomerUserByTokenViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     surname: z.string(),
     imageUrl: zImageSchema,
@@ -95,14 +95,14 @@ export const zCustomerGetCustomerUserByTokenViewModel = z.object({
     isAddressVerified: z.boolean(),
     canRequestCard: z.boolean(),
     blockStatus: zBlockStatus,
-    permissions: z.array(z.uuid()),
+    permissions: z.array(z.guid()),
     createDate: z.iso.datetime(),
     updateDate: z.iso.datetime().nullish(),
     status: zEntityStatus
 });
 
 export const zEmployeeGetEmployeeUserByTokenViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     surname: z.string(),
     imageUrl: zImageSchema,
@@ -128,8 +128,8 @@ export const zNotificationType = z.union([
 ]);
 
 export const zCommonGetNotificationsViewModel = z.object({
-    id: z.uuid(),
-    entityId: z.uuid().nullish(),
+    id: z.guid(),
+    entityId: z.guid().nullish(),
     title: z.string(),
     content: z.string(),
     imageUrl: zImageSchema.nullish(),
@@ -279,7 +279,7 @@ export const zCommonNotificationGetNotificationsResponse = z.object({
  */
 export const zCommonNotificationGetUnreadNotificationCountResponse = z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' });
 
-export const zCommonNotificationUpdateNotificationsAsReadBody = z.array(z.uuid());
+export const zCommonNotificationUpdateNotificationsAsReadBody = z.array(z.guid());
 
 /**
  * OK
