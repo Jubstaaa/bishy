@@ -1,6 +1,7 @@
 import type { EmployeeGetReferenceCodesViewModel } from '@bishy/api'
 
 import {
+    dateRangeColumns,
     formatDateTime,
     formatMoney,
     type ListScope,
@@ -48,6 +49,16 @@ const columns = [
     column.accessor('createDate', {
         cell: info => formatDateTime(info.getValue()),
         header: t('backoffice.referenceCodes.columns.createDate'),
+    }),
+    ...dateRangeColumns<ReferenceCode>({
+        from: t('dashboard.table.beginFrom'),
+        ids: { from: 'beginFrom', to: 'beginTo' },
+        to: t('dashboard.table.beginTo'),
+    }),
+    ...dateRangeColumns<ReferenceCode>({
+        from: t('dashboard.table.finishFrom'),
+        ids: { from: 'finishFrom', to: 'finishTo' },
+        to: t('dashboard.table.finishTo'),
     }),
 ]
 

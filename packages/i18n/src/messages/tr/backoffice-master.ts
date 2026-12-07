@@ -11,7 +11,9 @@ export const backofficeMaster = {
         create: { title: 'BIN ekle' },
         edit: { title: "BIN'i düzenle" },
         filters: {
+            bank: 'Banka',
             bin: 'BIN',
+            panLength: 'Kart numarası uzunluğu',
             status: 'Durum',
         },
         show: { title: 'BIN detayı' },
@@ -74,6 +76,7 @@ export const backofficeMaster = {
         edit: { title: 'Anlaşmalı banka hesabını düzenle' },
         filters: {
             accountHolder: 'Hesap sahibi',
+            bankName: 'Banka',
             iban: 'IBAN',
             status: 'Durum',
         },

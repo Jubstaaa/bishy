@@ -56,6 +56,8 @@ export const appContentResources = defineResources({
         list: {
             call: employeeCashbackGetCashbacks,
             filters: {
+                finishFrom: 'StartFinishDate',
+                finishTo: 'EndFinishDate',
                 from: 'StartBeginDate',
                 status: 'Status',
                 title: 'TitleQuery',
@@ -191,6 +193,8 @@ export const appContentResources = defineResources({
         list: {
             call: employeeSplashGetSplashes,
             filters: {
+                finishFrom: 'StartFinishDate',
+                finishTo: 'EndFinishDate',
                 from: 'StartBeginDate',
                 name: 'NameQuery',
                 status: 'Status',
@@ -255,6 +259,8 @@ export const appContentResources = defineResources({
         list: {
             call: employeeUserFortuneWheelGetUserFortuneWheels,
             filters: {
+                amountMax: 'EndAmount',
+                amountMin: 'StartAmount',
                 from: 'StartDate',
                 fullName: 'FullNameQuery',
                 to: 'EndDate',

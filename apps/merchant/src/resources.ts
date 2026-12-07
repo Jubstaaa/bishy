@@ -11,8 +11,10 @@ export const resources = defineResources({
             call: commonNotificationGetNotifications,
             filters: {
                 content: 'ContentQuery',
+                from: 'StartDate',
                 status: 'Status',
                 title: 'TitleQuery',
+                to: 'EndDate',
             },
             sorts: { createDate: 'CreateDate' },
         },

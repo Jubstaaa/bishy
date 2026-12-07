@@ -2,6 +2,7 @@ import type { EmployeeGetSmsViewModel } from '@bishy/api'
 
 import {
     dateRangeColumns,
+    filterOnlyColumn,
     formatDateTime,
     type ListScope,
     ResourceListPage,
@@ -10,6 +11,7 @@ import {
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { t } from '@/copy'
+import { USER_TYPES } from '@/enum-options'
 import { resources } from '@/resources'
 
 type Sms = EmployeeGetSmsViewModel
@@ -37,6 +39,15 @@ const columns = [
                 label: t('backoffice.communicationLogs.filters.phone'),
             },
         },
+    }),
+    filterOnlyColumn<Sms>('email', {
+        kind: 'text',
+        label: t('backoffice.communicationLogs.filters.email'),
+    }),
+    filterOnlyColumn<Sms>('userType', {
+        kind: 'select',
+        label: t('backoffice.communicationLogs.filters.userType'),
+        options: USER_TYPES,
     }),
     column.accessor('content', {
         enableSorting: false,

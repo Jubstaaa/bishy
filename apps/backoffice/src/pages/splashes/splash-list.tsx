@@ -53,8 +53,13 @@ const columns = [
         header: t('backoffice.splashes.columns.createDate'),
     }),
     ...dateRangeColumns<Row>({
-        from: t('dashboard.table.dateFrom'),
-        to: t('dashboard.table.dateTo'),
+        from: t('dashboard.table.beginFrom'),
+        to: t('dashboard.table.beginTo'),
+    }),
+    ...dateRangeColumns<Row>({
+        from: t('dashboard.table.finishFrom'),
+        ids: { from: 'finishFrom', to: 'finishTo' },
+        to: t('dashboard.table.finishTo'),
     }),
 ]
 

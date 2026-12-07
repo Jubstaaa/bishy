@@ -13,9 +13,12 @@ export const backofficeReports = {
         },
         filters: {
             content: 'İçerik',
+            email: 'E-posta',
             fullName: 'Ad soyad',
+            isRead: 'Okundu',
             phone: 'Telefon',
             title: 'Başlık',
+            userType: 'Kullanıcı tipi',
         },
         notifications: {
             show: 'Bildirim ayrıntısı',

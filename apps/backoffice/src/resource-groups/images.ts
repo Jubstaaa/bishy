@@ -25,6 +25,7 @@ export const imagesResources = defineResources({
         list: {
             call: employeeCardTypeGetCardTypes,
             filters: {
+                isVirtual: 'IsVirtual',
                 name: 'NameQuery',
                 productCode: 'ProductCodeQuery',
                 status: 'Status',

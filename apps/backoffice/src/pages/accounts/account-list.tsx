@@ -4,6 +4,7 @@ import {
     formatDateTime,
     formatMoney,
     type ListScope,
+    numberRangeColumns,
     ResourceListPage,
     StatusChip,
     statusFilter,
@@ -47,6 +48,21 @@ const columns = [
     column.accessor('createDate', {
         cell: info => formatDateTime(info.getValue()),
         header: t('backoffice.accounts.columns.createDate'),
+    }),
+    ...numberRangeColumns<Account>({
+        from: t('backoffice.accounts.filters.balanceMin'),
+        ids: { from: 'balanceMin', to: 'balanceMax' },
+        to: t('backoffice.accounts.filters.balanceMax'),
+    }),
+    ...numberRangeColumns<Account>({
+        from: t('backoffice.accounts.filters.creditMin'),
+        ids: { from: 'creditMin', to: 'creditMax' },
+        to: t('backoffice.accounts.filters.creditMax'),
+    }),
+    ...numberRangeColumns<Account>({
+        from: t('backoffice.accounts.filters.debitMin'),
+        ids: { from: 'debitMin', to: 'debitMax' },
+        to: t('backoffice.accounts.filters.debitMax'),
     }),
 ]
 

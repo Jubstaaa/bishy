@@ -19,6 +19,12 @@ const columns = [
     column.accessor('bankName', {
         enableSorting: false,
         header: t('backoffice.contractedBankAccounts.columns.bankName'),
+        meta: {
+            filter: {
+                kind: 'text',
+                label: t('backoffice.contractedBankAccounts.filters.bankName'),
+            },
+        },
     }),
     column.accessor('accountHolder', {
         enableSorting: false,

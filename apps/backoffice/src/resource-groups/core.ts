@@ -18,7 +18,17 @@ export const coreResources = defineResources({
     accounts: {
         list: {
             call: employeeAccountGetAccounts,
-            filters: { iban: 'IbanQuery', status: 'Status', userId: 'UserId' },
+            filters: {
+                balanceMax: 'MaxBalance',
+                balanceMin: 'MinBalance',
+                creditMax: 'MaxCreditBalance',
+                creditMin: 'MinCreditBalance',
+                debitMax: 'MaxDebitBalance',
+                debitMin: 'MinDebitBalance',
+                iban: 'IbanQuery',
+                status: 'Status',
+                userId: 'UserId',
+            },
             sorts: CREATED_FIRST,
         },
         one: employeeAccountGetAccountById,
@@ -57,7 +67,11 @@ export const coreResources = defineResources({
         list: {
             call: employeeReferenceCodeGetReferenceCodes,
             filters: {
+                beginFrom: 'StartBeginDate',
+                beginTo: 'EndBeginDate',
                 code: 'CodeQuery',
+                finishFrom: 'StartFinishDate',
+                finishTo: 'EndFinishDate',
                 status: 'Status',
                 userId: 'UserId',
             },

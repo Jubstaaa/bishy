@@ -13,6 +13,7 @@ export const backofficeImages = {
         create: { title: 'Kart tipi ekle' },
         edit: { title: 'Kart tipini düzenle' },
         filters: {
+            isVirtual: 'Sanal',
             name: 'Ad',
             productCode: 'Ürün kodu',
             status: 'Durum',

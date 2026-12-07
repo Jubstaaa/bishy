@@ -3,6 +3,7 @@ import type { CommonGetNotificationsViewModel } from '@bishy/api'
 import {
     ConfirmDialog,
     DataTable,
+    dateRangeColumns,
     formatDateTime,
     PageHeader,
     PendingButton,
@@ -58,6 +59,10 @@ const columns = [
     column.accessor('createDate', {
         cell: info => formatDateTime(info.getValue()),
         header: t('merchant.notifications.columns.createDate'),
+    }),
+    ...dateRangeColumns<Notification>({
+        from: t('dashboard.table.dateFrom'),
+        to: t('dashboard.table.dateTo'),
     }),
     column.display({
         cell: ({ row }) => <RowActions notification={row.original} />,
