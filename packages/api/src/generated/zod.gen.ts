@@ -123,7 +123,7 @@ export const zCommunicationCampaignFilter = z.object({
     endCreateDate: z.iso.datetime().nullish(),
     minAccountBalance: z.number().nullish(),
     maxAccountBalance: z.number().nullish(),
-    currencyId: z.uuid().nullish(),
+    currencyId: z.guid().nullish(),
     isFirstDepositCompleted: z.boolean().nullish(),
     transactionType: z.union([
         z.literal(0),
@@ -162,7 +162,7 @@ export const zCurrencyType = z.union([
 ]);
 
 export const zBasicCurrencyViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     title: z.string(),
     code: z.string(),
     symbol: z.string(),
@@ -177,7 +177,7 @@ export const zCustomerAddressVerificationModel = z.object({
 });
 
 export const zCustomerBuyProductModel = z.object({
-    productId: z.uuid()
+    productId: z.guid()
 });
 
 export const zCustomerCardActivationModel = z.object({
@@ -232,19 +232,19 @@ export const zCustomerCreateBankCardForCustomerModel = z.object({
 });
 
 export const zCustomerCreateBlockForCustomerModel = z.object({
-    blockedCustomerId: z.uuid(),
-    blockActionIds: z.array(z.uuid())
+    blockedCustomerId: z.guid(),
+    blockActionIds: z.array(z.guid())
 });
 
 export const zCustomerCreateCardForCustomerModel = z.object({
-    accountId: z.uuid(),
-    cardTypeId: z.uuid(),
-    districtId: z.uuid().nullish(),
+    accountId: z.guid(),
+    cardTypeId: z.guid(),
+    districtId: z.guid().nullish(),
     address: z.string().nullish()
 });
 
 export const zCustomerCreateFeedbackForCustomerModel = z.object({
-    feedbackTemplateId: z.uuid()
+    feedbackTemplateId: z.guid()
 });
 
 export const zCustomerCreateFriendForCustomerModel = z.object({
@@ -319,12 +319,12 @@ export const zCustomerGetAccountSummaryForCustomerViewModel = z.object({
 });
 
 export const zCustomerGetBlockedActionsForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string()
 });
 
 export const zCustomerGetFeedbackTemplatesForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     title: z.string(),
     message: z.string()
 });
@@ -460,21 +460,21 @@ export const zEmployeeCreateBankModel = z.object({
 });
 
 export const zEmployeeCreateBrandModel = z.object({
-    userId: z.uuid(),
-    roleId: z.uuid(),
-    employeeId: z.uuid(),
+    userId: z.guid(),
+    roleId: z.guid(),
+    employeeId: z.guid(),
     password: z.string(),
     title: z.string()
 });
 
 export const zEmployeeCreateCommunicationCampaignFilterModel = z.object({
-    cashbackId: z.uuid().nullish(),
-    cardTypeId: z.uuid().nullish(),
+    cashbackId: z.guid().nullish(),
+    cardTypeId: z.guid().nullish(),
     startCreateDate: z.iso.datetime().nullish(),
     endCreateDate: z.iso.datetime().nullish(),
     minAccountBalance: z.number().nullish(),
     maxAccountBalance: z.number().nullish(),
-    currencyId: z.uuid().nullish(),
+    currencyId: z.guid().nullish(),
     isFirstDepositCompleted: z.boolean().nullish(),
     isEmailVerified: z.boolean().nullish(),
     transactionType: z.union([
@@ -517,8 +517,8 @@ export const zEmployeeCreateCommunicationCampaignParameterModel = z.object({
 });
 
 export const zEmployeeCreateCommunicationCampaignNotificationModel = z.object({
-    templateId: z.uuid().nullish(),
-    templateConfigId: z.uuid().nullish(),
+    templateId: z.guid().nullish(),
+    templateConfigId: z.guid().nullish(),
     title: z.string().nullish(),
     content: z.string().nullish(),
     platformType: z.union([
@@ -547,7 +547,7 @@ export const zEmployeeCreateCommunicationCampaignNotificationModel = z.object({
 });
 
 export const zEmployeeCreateCommunicationCampaignSmsModel = z.object({
-    templateId: z.uuid().nullish(),
+    templateId: z.guid().nullish(),
     content: z.string().nullish(),
     userType: z.union([
         z.literal(0),
@@ -574,8 +574,8 @@ export const zEmployeeCreateContractedBankAccountModel = z.object({
 });
 
 export const zEmployeeCreateCorporateModel = z.object({
-    userId: z.uuid(),
-    roleId: z.uuid(),
+    userId: z.guid(),
+    roleId: z.guid(),
     veParaUserId: z.string(),
     name: z.string(),
     displayName: z.string(),
@@ -604,8 +604,8 @@ export const zEmployeeCreateCurrencyModel = z.object({
 });
 
 export const zEmployeeCreateEmployeeModel = z.object({
-    userId: z.uuid(),
-    roleId: z.uuid(),
+    userId: z.guid(),
+    roleId: z.guid(),
     password: z.string()
 });
 
@@ -634,9 +634,9 @@ export const zEmployeeCreateNotificationParameterModel = z.object({
 });
 
 export const zEmployeeCreateNotificationModel = z.object({
-    userId: z.uuid(),
-    templateId: z.uuid().nullish(),
-    templateConfigId: z.uuid().nullish(),
+    userId: z.guid(),
+    templateId: z.guid().nullish(),
+    templateConfigId: z.guid().nullish(),
     title: z.string().nullish(),
     content: z.string().nullish(),
     platformType: z.union([
@@ -665,7 +665,7 @@ export const zEmployeeCreateNotificationModel = z.object({
 });
 
 export const zEmployeeCreateProductStockModel = z.object({
-    productId: z.uuid(),
+    productId: z.guid(),
     amount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' })
 });
 
@@ -681,8 +681,8 @@ export const zEmployeeCreateSmsParameterModel = z.object({
 });
 
 export const zEmployeeCreateSmsModel = z.object({
-    userId: z.uuid(),
-    templateId: z.uuid().nullish(),
+    userId: z.guid(),
+    templateId: z.guid().nullish(),
     content: z.string().nullish(),
     userType: z.union([
         z.literal(0),
@@ -767,7 +767,7 @@ export const zEmployeeGetDashboardInfoViewModel = z.object({
 });
 
 export const zEmployeeGetPermissionsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     key: z.string(),
     name: z.string(),
     status: z.boolean()
@@ -810,7 +810,7 @@ export const zEmployeeUpdateCustomerModel = z.object({
     phone: z.string(),
     email: z.string(),
     isBlocked: z.boolean(),
-    permissions: z.array(z.uuid())
+    permissions: z.array(z.guid())
 });
 
 export const zEmployeeUpdateFeedbackModel = z.object({
@@ -830,7 +830,7 @@ export const zEntityStatus = z.union([
 ]);
 
 export const zCommonGetCitiesByCountryViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     createDate: z.iso.datetime(),
     updateDate: z.iso.datetime().nullish(),
@@ -838,7 +838,7 @@ export const zCommonGetCitiesByCountryViewModel = z.object({
 });
 
 export const zCommonGetCountriesViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     createDate: z.iso.datetime(),
     updateDate: z.iso.datetime().nullish(),
@@ -846,7 +846,7 @@ export const zCommonGetCountriesViewModel = z.object({
 });
 
 export const zCommonGetDistrictsByCityViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     createDate: z.iso.datetime(),
     updateDate: z.iso.datetime().nullish(),
@@ -854,7 +854,7 @@ export const zCommonGetDistrictsByCityViewModel = z.object({
 });
 
 export const zCommonGetNeighbourhoodsByDistrictViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     createDate: z.iso.datetime(),
     updateDate: z.iso.datetime().nullish(),
@@ -862,7 +862,7 @@ export const zCommonGetNeighbourhoodsByDistrictViewModel = z.object({
 });
 
 export const zCustomerGetFaqsForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
     question: z.string(),
     answer: z.string(),
@@ -880,7 +880,7 @@ export const zCustomerUpdateTransferRequestAmountModel = z.object({
 });
 
 export const zEmployeeCreateBankBinModel = z.object({
-    bankId: z.uuid(),
+    bankId: z.guid(),
     bin: z.string(),
     panLength: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
     status: zEntityStatus
@@ -913,8 +913,8 @@ export const zEmployeeCreateCashbackLocalizationModel = z.object({
 });
 
 export const zEmployeeCreateCashbackModel = z.object({
-    currencyId: z.uuid(),
-    organizationId: z.uuid(),
+    currencyId: z.guid(),
+    organizationId: z.guid(),
     veParaCashbackId: z.string().nullish(),
     discount: z.number(),
     profit: z.number(),
@@ -964,7 +964,7 @@ export const zEmployeeCreateOrganizationCategoryModel = z.object({
 });
 
 export const zEmployeeCreateOrganizationModel = z.object({
-    organizationCategoryId: z.uuid(),
+    organizationCategoryId: z.guid(),
     image: z.string(),
     name: z.string(),
     definitionKey: z.string().nullish(),
@@ -995,8 +995,8 @@ export const zEmployeeCreateStoryCategoryModel = z.object({
 });
 
 export const zEmployeeGetAccountByIdViewModel = z.object({
-    id: z.uuid(),
-    currencyId: z.uuid(),
+    id: z.guid(),
+    currencyId: z.guid(),
     iban: z.string().nullish(),
     balance: z.number(),
     creditBalance: z.number(),
@@ -1008,7 +1008,7 @@ export const zEmployeeGetAccountByIdViewModel = z.object({
 });
 
 export const zEmployeeGetAccountsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     iban: z.string().nullish(),
     balance: z.number(),
     creditBalance: z.number(),
@@ -1021,9 +1021,9 @@ export const zEmployeeGetAccountsViewModel = z.object({
 });
 
 export const zEmployeeGetCallRequestByIdViewModel = z.object({
-    id: z.uuid(),
-    userId: z.uuid(),
-    customerId: z.uuid(),
+    id: z.guid(),
+    userId: z.guid(),
+    customerId: z.guid(),
     name: z.string(),
     phone: z.string(),
     surname: z.string(),
@@ -1035,8 +1035,8 @@ export const zEmployeeGetCallRequestByIdViewModel = z.object({
 });
 
 export const zEmployeeGetCallRequestsViewModel = z.object({
-    id: z.uuid(),
-    userId: z.uuid(),
+    id: z.guid(),
+    userId: z.guid(),
     phone: z.string(),
     name: z.string(),
     surname: z.string(),
@@ -1048,7 +1048,7 @@ export const zEmployeeGetCallRequestsViewModel = z.object({
 });
 
 export const zEmployeeGetCommunicationCampaignByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     title: z.string(),
     description: z.string().nullish(),
     channel: zCommunicationChannel,
@@ -1059,7 +1059,7 @@ export const zEmployeeGetCommunicationCampaignByIdViewModel = z.object({
 });
 
 export const zEmployeeGetCommunicationCampaignsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     title: z.string(),
     description: z.string().nullish(),
     channel: zCommunicationChannel,
@@ -1069,7 +1069,7 @@ export const zEmployeeGetCommunicationCampaignsViewModel = z.object({
 });
 
 export const zEmployeeGetContactByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     fullName: z.string(),
     email: z.string(),
     phone: z.string(),
@@ -1081,7 +1081,7 @@ export const zEmployeeGetContactByIdViewModel = z.object({
 });
 
 export const zEmployeeGetContactsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     fullName: z.string(),
     email: z.string(),
     phone: z.string(),
@@ -1093,7 +1093,7 @@ export const zEmployeeGetContactsViewModel = z.object({
 });
 
 export const zEmployeeGetCurrenciesViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     title: z.string(),
     code: z.string(),
     symbol: z.string(),
@@ -1105,7 +1105,7 @@ export const zEmployeeGetCurrenciesViewModel = z.object({
 });
 
 export const zEmployeeGetCurrencyByIdLocalizationsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     title: z.string(),
     accountTitle: z.string(),
     symbol: z.string(),
@@ -1130,7 +1130,7 @@ export const zEmployeeGetCustomerAuthorizationAttemptsViewModel = z.object({
 });
 
 export const zEmployeeGetFaqByIdLocalizationsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     question: z.string(),
     answer: z.string(),
     languageCode: z.string(),
@@ -1140,7 +1140,7 @@ export const zEmployeeGetFaqByIdLocalizationsViewModel = z.object({
 });
 
 export const zEmployeeGetFeedbackTemplateByIdLocalizationsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     title: z.string(),
     message: z.string(),
     response: z.string(),
@@ -1151,7 +1151,7 @@ export const zEmployeeGetFeedbackTemplateByIdLocalizationsViewModel = z.object({
 });
 
 export const zEmployeeGetNotificationTemplateConfigByIdLocalizationsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     title: z.string(),
     languageCode: z.string(),
     createDate: z.iso.datetime(),
@@ -1160,7 +1160,7 @@ export const zEmployeeGetNotificationTemplateConfigByIdLocalizationsViewModel = 
 });
 
 export const zEmployeeGetNotificationTemplateConfigByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     sound: z.string(),
     androidChannelId: z.string(),
     localizations: z.array(zEmployeeGetNotificationTemplateConfigByIdLocalizationsViewModel),
@@ -1170,7 +1170,7 @@ export const zEmployeeGetNotificationTemplateConfigByIdViewModel = z.object({
 });
 
 export const zEmployeeGetNotificationTemplateConfigsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     sound: z.string(),
     androidChannelId: z.string(),
     title: z.string(),
@@ -1180,7 +1180,7 @@ export const zEmployeeGetNotificationTemplateConfigsViewModel = z.object({
 });
 
 export const zEmployeeGetOrganizationCategoryByIdLocalizationsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     title: z.string(),
     languageCode: z.string(),
     createDate: z.iso.datetime(),
@@ -1189,8 +1189,8 @@ export const zEmployeeGetOrganizationCategoryByIdLocalizationsViewModel = z.obje
 });
 
 export const zEmployeeGetProductStockByIdViewModel = z.object({
-    id: z.uuid(),
-    productId: z.uuid(),
+    id: z.guid(),
+    productId: z.guid(),
     customerFullName: z.string().nullish(),
     customerAccountCode: z.string().nullish(),
     customerPhone: z.string().nullish(),
@@ -1203,9 +1203,9 @@ export const zEmployeeGetProductStockByIdViewModel = z.object({
 });
 
 export const zEmployeeGetReferenceCodeByIdViewModel = z.object({
-    id: z.uuid(),
-    userId: z.uuid(),
-    currencyId: z.uuid().nullish(),
+    id: z.guid(),
+    userId: z.guid(),
+    currencyId: z.guid().nullish(),
     code: z.string(),
     isDefault: z.boolean(),
     startDate: z.iso.datetime().nullish(),
@@ -1218,9 +1218,9 @@ export const zEmployeeGetReferenceCodeByIdViewModel = z.object({
 });
 
 export const zEmployeeGetReferenceCodesViewModel = z.object({
-    id: z.uuid(),
-    userId: z.uuid(),
-    currencyId: z.uuid().nullish(),
+    id: z.guid(),
+    userId: z.guid(),
+    currencyId: z.guid().nullish(),
     code: z.string(),
     isDefault: z.boolean(),
     startDate: z.iso.datetime().nullish(),
@@ -1233,7 +1233,7 @@ export const zEmployeeGetReferenceCodesViewModel = z.object({
 });
 
 export const zEmployeeGetRoleByIdLocalizationsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     description: z.string(),
     languageCode: z.string(),
@@ -1243,7 +1243,7 @@ export const zEmployeeGetRoleByIdLocalizationsViewModel = z.object({
 });
 
 export const zEmployeeGetSmsTemplateByIdLocalizationsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     content: z.string(),
     languageCode: z.string(),
     createDate: z.iso.datetime(),
@@ -1252,7 +1252,7 @@ export const zEmployeeGetSmsTemplateByIdLocalizationsViewModel = z.object({
 });
 
 export const zEmployeeGetSmsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     surname: z.string(),
     phone: z.string(),
@@ -1264,7 +1264,7 @@ export const zEmployeeGetSmsViewModel = z.object({
 });
 
 export const zEmployeeGetTemplateParameterByIdLocalizationsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     languageCode: z.string(),
     createDate: z.iso.datetime(),
@@ -1273,7 +1273,7 @@ export const zEmployeeGetTemplateParameterByIdLocalizationsViewModel = z.object(
 });
 
 export const zEmployeeGetUnCompletedCustomersViewModel = z.object({
-    userId: z.uuid(),
+    userId: z.guid(),
     name: z.string(),
     surname: z.string(),
     email: z.string(),
@@ -1285,7 +1285,7 @@ export const zEmployeeGetUnCompletedCustomersViewModel = z.object({
 });
 
 export const zEmployeeGetUsersViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     email: z.string(),
     createDate: z.iso.datetime(),
     updateDate: z.iso.datetime().nullish(),
@@ -1293,7 +1293,7 @@ export const zEmployeeGetUsersViewModel = z.object({
 });
 
 export const zEmployeeGetVposAppliesViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     companyName: z.string(),
     taxNumber: z.string(),
     fullName: z.string(),
@@ -1316,7 +1316,7 @@ export const zEmployeeGetVposAppliesViewModel = z.object({
 });
 
 export const zEmployeeGetVposApplyByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     companyName: z.string(),
     taxNumber: z.string(),
     fullName: z.string(),
@@ -1345,7 +1345,7 @@ export const zEmployeeUpdateBankAccountModel = z.object({
 });
 
 export const zEmployeeUpdateBankBinModel = z.object({
-    bankId: z.uuid(),
+    bankId: z.guid(),
     bin: z.string(),
     panLength: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
     status: zEntityStatus
@@ -1360,7 +1360,7 @@ export const zEmployeeUpdateBankModel = z.object({
 });
 
 export const zEmployeeUpdateBrandModel = z.object({
-    roleId: z.uuid(),
+    roleId: z.guid(),
     title: z.string(),
     password: z.string().nullish(),
     status: zEntityStatus
@@ -1370,7 +1370,7 @@ export const zEmployeeUpdateCardTypeLocalizationModel = z.object({
     image: z.string().nullish(),
     name: z.string(),
     description: z.string(),
-    id: z.uuid().nullish(),
+    id: z.guid().nullish(),
     languageCode: z.string(),
     status: zEntityStatus
 });
@@ -1388,7 +1388,7 @@ export const zEmployeeUpdateCashbackLocalizationModel = z.object({
     title: z.string(),
     description: z.string(),
     termsOfUse: z.string(),
-    id: z.uuid().nullish(),
+    id: z.guid().nullish(),
     languageCode: z.string(),
     status: zEntityStatus
 });
@@ -1412,7 +1412,7 @@ export const zEmployeeUpdateContractedBankAccountModel = z.object({
 });
 
 export const zEmployeeUpdateCorporateModel = z.object({
-    roleId: z.uuid(),
+    roleId: z.guid(),
     name: z.string(),
     displayName: z.string(),
     password: z.string().nullish(),
@@ -1420,13 +1420,13 @@ export const zEmployeeUpdateCorporateModel = z.object({
 });
 
 export const zEmployeeUpdateEmployeeModel = z.object({
-    roleId: z.uuid(),
+    roleId: z.guid(),
     password: z.string().nullish(),
     status: zEntityStatus
 });
 
 export const zEmployeeUpdateFaqLocalizationModel = z.object({
-    id: z.uuid().nullish(),
+    id: z.guid().nullish(),
     question: z.string(),
     answer: z.string(),
     languageCode: z.string(),
@@ -1434,7 +1434,7 @@ export const zEmployeeUpdateFaqLocalizationModel = z.object({
 });
 
 export const zEmployeeUpdateFeedbackTemplateLocalizationModel = z.object({
-    id: z.uuid().nullish(),
+    id: z.guid().nullish(),
     title: z.string(),
     message: z.string(),
     response: z.string(),
@@ -1451,7 +1451,7 @@ export const zEmployeeUpdateFortuneWheelModel = z.object({
 
 export const zEmployeeUpdateNotificationTemplateConfigLocalizationModel = z.object({
     title: z.string(),
-    id: z.uuid().nullish(),
+    id: z.guid().nullish(),
     languageCode: z.string(),
     status: zEntityStatus
 });
@@ -1467,13 +1467,13 @@ export const zEmployeeUpdateNotificationTemplateLocalizationModel = z.object({
     image: z.string().nullish(),
     title: z.string(),
     content: z.string(),
-    id: z.uuid().nullish(),
+    id: z.guid().nullish(),
     languageCode: z.string(),
     status: zEntityStatus
 });
 
 export const zEmployeeUpdateOrganizationCategoryLocalizationModel = z.object({
-    id: z.uuid().nullish(),
+    id: z.guid().nullish(),
     title: z.string(),
     languageCode: z.string(),
     status: zEntityStatus
@@ -1487,7 +1487,7 @@ export const zEmployeeUpdateOrganizationCategoryModel = z.object({
 });
 
 export const zEmployeeUpdateOrganizationModel = z.object({
-    organizationCategoryId: z.uuid(),
+    organizationCategoryId: z.guid(),
     image: z.string(),
     name: z.string(),
     definitionKey: z.string().nullish(),
@@ -1495,7 +1495,7 @@ export const zEmployeeUpdateOrganizationModel = z.object({
 });
 
 export const zEmployeeUpdateProductLocalizationModel = z.object({
-    id: z.uuid().nullish(),
+    id: z.guid().nullish(),
     name: z.string(),
     description: z.string(),
     lightImage: z.string().nullish(),
@@ -1505,7 +1505,7 @@ export const zEmployeeUpdateProductLocalizationModel = z.object({
 });
 
 export const zEmployeeUpdateProductStockModel = z.object({
-    productId: z.uuid(),
+    productId: z.guid(),
     value: z.string().nullish(),
     status: zEntityStatus
 });
@@ -1517,7 +1517,7 @@ export const zEmployeeUpdateReferenceCodeModel = z.object({
 });
 
 export const zEmployeeUpdateRoleLocalizationModel = z.object({
-    id: z.uuid().nullish(),
+    id: z.guid().nullish(),
     name: z.string(),
     description: z.string(),
     languageCode: z.string(),
@@ -1527,11 +1527,11 @@ export const zEmployeeUpdateRoleLocalizationModel = z.object({
 export const zEmployeeUpdateRoleModel = z.object({
     status: zEntityStatus,
     localizations: z.array(zEmployeeUpdateRoleLocalizationModel),
-    permissions: z.array(z.uuid())
+    permissions: z.array(z.guid())
 });
 
 export const zEmployeeUpdateSmsTemplateLocalizationModel = z.object({
-    id: z.uuid().nullish(),
+    id: z.guid().nullish(),
     content: z.string(),
     languageCode: z.string(),
     status: zEntityStatus
@@ -1547,7 +1547,7 @@ export const zEmployeeUpdateSplashModel = z.object({
 });
 
 export const zEmployeeUpdateStoryCategoryLocalizationModel = z.object({
-    id: z.uuid().nullish(),
+    id: z.guid().nullish(),
     title: z.string(),
     lightImage: z.string().nullish(),
     darkImage: z.string().nullish(),
@@ -1562,7 +1562,7 @@ export const zEmployeeUpdateStoryCategoryModel = z.object({
 });
 
 export const zEmployeeUpdateTemplateParameterLocalizationModel = z.object({
-    id: z.uuid().nullish(),
+    id: z.guid().nullish(),
     name: z.string(),
     languageCode: z.string(),
     status: zEntityStatus
@@ -1589,7 +1589,7 @@ export const zErrorResponse = z.object({
 export const zFeedbackStatus = z.union([z.literal(0), z.literal(1)]);
 
 export const zCustomerGetFeedbacksForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     title: z.string(),
     message: z.string(),
     response: z.string().nullish(),
@@ -1598,7 +1598,7 @@ export const zCustomerGetFeedbacksForCustomerViewModel = z.object({
 });
 
 export const zEmployeeGetFeedbackByIdForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     title: z.string(),
     message: z.string(),
     response: z.string().nullish(),
@@ -1610,8 +1610,8 @@ export const zEmployeeGetFeedbackByIdForCustomerViewModel = z.object({
 });
 
 export const zEmployeeGetFeedbackByIdViewModel = z.object({
-    id: z.uuid(),
-    customerId: z.uuid(),
+    id: z.guid(),
+    customerId: z.guid(),
     phone: z.string(),
     title: z.string(),
     message: z.string(),
@@ -1619,7 +1619,7 @@ export const zEmployeeGetFeedbackByIdViewModel = z.object({
     customerName: z.string(),
     customerSurname: z.string(),
     customerAccountCode: z.string(),
-    feedbackResponseTemplateId: z.uuid().nullish(),
+    feedbackResponseTemplateId: z.guid().nullish(),
     response: z.string().nullish(),
     feedbackStatus: zFeedbackStatus,
     date: z.iso.datetime(),
@@ -1629,7 +1629,7 @@ export const zEmployeeGetFeedbackByIdViewModel = z.object({
 });
 
 export const zEmployeeGetFeedbacksViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     customerName: z.string(),
     customerSurname: z.string(),
     customerAccountCode: z.string(),
@@ -1650,7 +1650,7 @@ export const zFieldType = z.union([
 ]);
 
 export const zEmployeeGetNotificationTemplatesParametersViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     tag: z.string(),
     name: z.string(),
     fieldType: zFieldType,
@@ -1660,7 +1660,7 @@ export const zEmployeeGetNotificationTemplatesParametersViewModel = z.object({
 });
 
 export const zEmployeeGetSmsTemplatesParametersViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     tag: z.string(),
     name: z.string(),
     fieldType: zFieldType,
@@ -1670,7 +1670,7 @@ export const zEmployeeGetSmsTemplatesParametersViewModel = z.object({
 });
 
 export const zEmployeeGetTemplateParameterByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     tag: z.string(),
     databaseField: z.string().nullish(),
     fieldType: zFieldType,
@@ -1681,7 +1681,7 @@ export const zEmployeeGetTemplateParameterByIdViewModel = z.object({
 });
 
 export const zEmployeeGetTemplateParametersViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     tag: z.string(),
     isAutomated: z.boolean(),
     name: z.string(),
@@ -1725,7 +1725,7 @@ export const zEmployeeCreateStoryLocalizationModel = z.object({
 });
 
 export const zEmployeeUpdateChangelogStoryLocalizationModel = z.object({
-    id: z.uuid().nullish(),
+    id: z.guid().nullish(),
     file: z.string().nullish(),
     fileType: zFileType,
     languageCode: z.string(),
@@ -1743,7 +1743,7 @@ export const zEmployeeUpdateChangelogStoryModel = z.object({
 });
 
 export const zEmployeeUpdateStoryLocalizationModel = z.object({
-    id: z.uuid().nullish(),
+    id: z.guid().nullish(),
     description: z.string().nullish(),
     file: z.string().nullish(),
     fileType: zFileType,
@@ -1758,21 +1758,21 @@ export const zFortuneWheelType = z.union([
 ]);
 
 export const zCustomerGetFortuneWheelsForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
     type: zFortuneWheelType,
     amount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' })
 });
 
 export const zCustomerGetUserFortuneWheelForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     type: zFortuneWheelType,
     amount: z.number(),
     date: z.iso.datetime()
 });
 
 export const zEmployeeGetFortuneWheelByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
     type: zFortuneWheelType,
     probability: z.number(),
@@ -1780,7 +1780,7 @@ export const zEmployeeGetFortuneWheelByIdViewModel = z.object({
 });
 
 export const zEmployeeGetFortuneWheelsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
     type: zFortuneWheelType,
     probability: z.number(),
@@ -1797,7 +1797,7 @@ export const zGender = z.union([
 ]);
 
 export const zAuthRegisterUpdateInfoKycModel = z.object({
-    neighbourhoodId: z.uuid(),
+    neighbourhoodId: z.guid(),
     identityNumber: z.string(),
     serialNumber: z.string(),
     birthday: z.iso.datetime(),
@@ -1827,7 +1827,7 @@ export const zImageSchema = z.object({
 });
 
 export const zBrandGetBrandUserByTokenEmployeeViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     surname: z.string(),
@@ -1839,7 +1839,7 @@ export const zBrandGetBrandUserByTokenEmployeeViewModel = z.object({
 });
 
 export const zBrandGetBrandUserByTokenViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     surname: z.string(),
     imageUrl: zImageSchema,
@@ -1854,7 +1854,7 @@ export const zBrandGetBrandUserByTokenViewModel = z.object({
 });
 
 export const zCommonGetNotificationRequestsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     surname: z.string(),
@@ -1927,7 +1927,7 @@ export const zCustomerCreateTransferRequestViewModel = z.object({
 });
 
 export const zCustomerGetBankAccountByIdForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     bankName: z.string(),
@@ -1939,7 +1939,7 @@ export const zCustomerGetBankAccountByIdForCustomerViewModel = z.object({
 });
 
 export const zCustomerGetBankAccountsForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     bankName: z.string(),
@@ -1948,21 +1948,21 @@ export const zCustomerGetBankAccountsForCustomerViewModel = z.object({
 });
 
 export const zCustomerGetBankByCardNumberViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     name: z.string()
 });
 
 export const zCustomerGetBankByIbanViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     name: z.string()
 });
 
 export const zCustomerGetBankCardByIdForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     name: z.string(),
@@ -1973,7 +1973,7 @@ export const zCustomerGetBankCardByIdForCustomerViewModel = z.object({
 });
 
 export const zCustomerGetBankCardsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     name: z.string(),
@@ -1981,8 +1981,8 @@ export const zCustomerGetBankCardsViewModel = z.object({
 });
 
 export const zCustomerGetBlockByIdForCustomerViewModel = z.object({
-    id: z.uuid(),
-    blockActionId: z.uuid(),
+    id: z.guid(),
+    blockActionId: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     surname: z.string(),
@@ -1990,7 +1990,7 @@ export const zCustomerGetBlockByIdForCustomerViewModel = z.object({
 });
 
 export const zCustomerGetBlocksForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     surname: z.string(),
@@ -1998,7 +1998,7 @@ export const zCustomerGetBlocksForCustomerViewModel = z.object({
 });
 
 export const zCustomerGetCardByIdForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     holder: z.string(),
@@ -2018,7 +2018,7 @@ export const zCustomerGetCardByIdForCustomerViewModel = z.object({
 });
 
 export const zCustomerGetCardTypesForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     description: z.string(),
@@ -2029,7 +2029,7 @@ export const zCustomerGetCardTypesForCustomerViewModel = z.object({
 });
 
 export const zCustomerGetCashbacksForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     title: z.string(),
@@ -2049,7 +2049,7 @@ export const zCustomerGetCashbacksForCustomerViewModel = z.object({
 });
 
 export const zCustomerGetChangeLogStoriesForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
     imageUrl: zImageSchema,
     videoUrl: z.string().nullish()
@@ -2068,7 +2068,7 @@ export const zCustomerGetContractedBankAccountsForCustomerViewModel = z.object({
 });
 
 export const zCustomerGetCustomerUserByTokenViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     surname: z.string(),
     imageUrl: zImageSchema,
@@ -2084,21 +2084,21 @@ export const zCustomerGetCustomerUserByTokenViewModel = z.object({
     isAddressVerified: z.boolean(),
     canRequestCard: z.boolean(),
     blockStatus: zBlockStatus,
-    permissions: z.array(z.uuid()),
+    permissions: z.array(z.guid()),
     createDate: z.iso.datetime(),
     updateDate: z.iso.datetime().nullish(),
     status: zEntityStatus
 });
 
 export const zCustomerGetFriendsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     surname: z.string()
 });
 
 export const zCustomerGetIncomingTransferRequestsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     surname: z.string(),
@@ -2109,7 +2109,7 @@ export const zCustomerGetIncomingTransferRequestsViewModel = z.object({
 });
 
 export const zCustomerGetOrganizationCategoriesForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema.nullish(),
     darkImageUrl: zImageSchema.nullish(),
     title: z.string(),
@@ -2119,7 +2119,7 @@ export const zCustomerGetOrganizationCategoriesForCustomerViewModel = z.object({
 });
 
 export const zCustomerGetOrganizationsByCategoryIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     createDate: z.iso.datetime(),
@@ -2128,7 +2128,7 @@ export const zCustomerGetOrganizationsByCategoryIdViewModel = z.object({
 });
 
 export const zCustomerGetProductByIdLocalizationsForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     description: z.string(),
     lightImageUrl: zImageSchema,
@@ -2140,7 +2140,7 @@ export const zCustomerGetProductByIdLocalizationsForCustomerViewModel = z.object
 });
 
 export const zCustomerGetProductPurchaseHistoriesForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     name: z.string(),
@@ -2149,7 +2149,7 @@ export const zCustomerGetProductPurchaseHistoriesForCustomerViewModel = z.object
 });
 
 export const zCustomerGetTransferRequestByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     surname: z.string(),
@@ -2160,7 +2160,7 @@ export const zCustomerGetTransferRequestByIdViewModel = z.object({
 });
 
 export const zCustomerGetTransferRequestsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     surname: z.string(),
@@ -2238,7 +2238,7 @@ export const zCustomerUpdateTransferRequestAmountViewModel = z.object({
 });
 
 export const zEmployeeGetBankAccountByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     bankName: z.string(),
@@ -2250,7 +2250,7 @@ export const zEmployeeGetBankAccountByIdViewModel = z.object({
 });
 
 export const zEmployeeGetBankAccountsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     bankName: z.string(),
@@ -2262,10 +2262,10 @@ export const zEmployeeGetBankAccountsViewModel = z.object({
 });
 
 export const zEmployeeGetBankBinsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     bin: z.string(),
     panLength: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
-    bankId: z.uuid(),
+    bankId: z.guid(),
     lightBankImageUrl: zImageSchema,
     darkBankImageUrl: zImageSchema,
     bankName: z.string(),
@@ -2276,7 +2276,7 @@ export const zEmployeeGetBankBinsViewModel = z.object({
 });
 
 export const zEmployeeGetBankByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     name: z.string(),
@@ -2287,7 +2287,7 @@ export const zEmployeeGetBankByIdViewModel = z.object({
 });
 
 export const zEmployeeGetBanksViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     name: z.string(),
@@ -2298,7 +2298,7 @@ export const zEmployeeGetBanksViewModel = z.object({
 });
 
 export const zEmployeeGetBankBinByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     bin: z.string(),
     panLength: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
     bank: zEmployeeGetBanksViewModel,
@@ -2308,8 +2308,8 @@ export const zEmployeeGetBankBinByIdViewModel = z.object({
 });
 
 export const zEmployeeGetBrandsViewModel = z.object({
-    id: z.uuid(),
-    roleId: z.uuid(),
+    id: z.guid(),
+    roleId: z.guid(),
     imageUrl: zImageSchema,
     roleName: z.string(),
     name: z.string(),
@@ -2323,7 +2323,7 @@ export const zEmployeeGetBrandsViewModel = z.object({
 });
 
 export const zEmployeeGetByIdChangelogStoryLocalizationModel = z.object({
-    id: z.uuid().nullish(),
+    id: z.guid().nullish(),
     videoUrl: z.string().nullish(),
     imageUrl: zImageSchema,
     languageCode: z.string(),
@@ -2341,8 +2341,8 @@ export const zEmployeeGetByIdChangelogStoryViewModel = z.object({
 });
 
 export const zEmployeeGetCardsViewModel = z.object({
-    id: z.uuid(),
-    accountId: z.uuid(),
+    id: z.guid(),
+    accountId: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     number: z.string(),
@@ -2353,7 +2353,7 @@ export const zEmployeeGetCardsViewModel = z.object({
 });
 
 export const zEmployeeGetCardTypeByIdLocalizationsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     description: z.string(),
@@ -2364,7 +2364,7 @@ export const zEmployeeGetCardTypeByIdLocalizationsViewModel = z.object({
 });
 
 export const zEmployeeGetCardTypeByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     isVirtual: z.boolean(),
     productCode: z.string(),
     localizations: z.array(zEmployeeGetCardTypeByIdLocalizationsViewModel),
@@ -2374,7 +2374,7 @@ export const zEmployeeGetCardTypeByIdViewModel = z.object({
 });
 
 export const zEmployeeGetCardTypesViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     productCode: z.string(),
@@ -2385,7 +2385,7 @@ export const zEmployeeGetCardTypesViewModel = z.object({
 });
 
 export const zEmployeeGetCashbackByIdLocalizationsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     title: z.string(),
@@ -2398,8 +2398,8 @@ export const zEmployeeGetCashbackByIdLocalizationsViewModel = z.object({
 });
 
 export const zEmployeeGetCashbackByIdViewModel = z.object({
-    id: z.uuid(),
-    organizationId: z.uuid(),
+    id: z.guid(),
+    organizationId: z.guid(),
     veParaCashbackId: z.string().nullish(),
     currency: zBasicCurrencyViewModel,
     discount: z.number(),
@@ -2418,8 +2418,8 @@ export const zEmployeeGetCashbackByIdViewModel = z.object({
 });
 
 export const zEmployeeGetCashbacksViewModel = z.object({
-    id: z.uuid(),
-    organizationId: z.uuid(),
+    id: z.guid(),
+    organizationId: z.guid(),
     veParaCashbackId: z.string().nullish(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
@@ -2441,7 +2441,7 @@ export const zEmployeeGetCashbacksViewModel = z.object({
 });
 
 export const zEmployeeGetChangelogStoriesViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
     iosAppVersion: z.string().nullish(),
@@ -2453,7 +2453,7 @@ export const zEmployeeGetChangelogStoriesViewModel = z.object({
 });
 
 export const zEmployeeGetContractedBankAccountByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     bankName: z.string(),
@@ -2465,7 +2465,7 @@ export const zEmployeeGetContractedBankAccountByIdViewModel = z.object({
 });
 
 export const zEmployeeGetContractedBankAccountsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     bankName: z.string(),
@@ -2477,8 +2477,8 @@ export const zEmployeeGetContractedBankAccountsViewModel = z.object({
 });
 
 export const zEmployeeGetCorporatesViewModel = z.object({
-    id: z.uuid(),
-    roleId: z.uuid(),
+    id: z.guid(),
+    roleId: z.guid(),
     imageUrl: zImageSchema,
     roleName: z.string(),
     name: z.string(),
@@ -2492,7 +2492,7 @@ export const zEmployeeGetCorporatesViewModel = z.object({
 });
 
 export const zEmployeeGetCurrencyByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     code: z.string(),
     pattern: z.string(),
     type: zCurrencyType,
@@ -2509,8 +2509,8 @@ export const zEmployeeGetCurrencyByIdViewModel = z.object({
 });
 
 export const zEmployeeGetCustomerByIdViewModel = z.object({
-    id: z.uuid(),
-    userId: z.uuid(),
+    id: z.guid(),
+    userId: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     surname: z.string(),
@@ -2535,15 +2535,15 @@ export const zEmployeeGetCustomerByIdViewModel = z.object({
     estimatedMontlyTransactionVolume: z.string().nullish(),
     blockStatus: zBlockStatus,
     isBlocked: z.boolean(),
-    permissions: z.array(z.uuid()),
+    permissions: z.array(z.guid()),
     createDate: z.iso.datetime(),
     updateDate: z.iso.datetime().nullish(),
     status: zEntityStatus
 });
 
 export const zEmployeeGetCustomerReportsViewModel = z.object({
-    id: z.uuid(),
-    userId: z.uuid(),
+    id: z.guid(),
+    userId: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     surname: z.string(),
@@ -2560,8 +2560,8 @@ export const zEmployeeGetCustomerReportsViewModel = z.object({
 });
 
 export const zEmployeeGetCustomersViewModel = z.object({
-    id: z.uuid(),
-    userId: z.uuid(),
+    id: z.guid(),
+    userId: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     surname: z.string(),
@@ -2575,9 +2575,9 @@ export const zEmployeeGetCustomersViewModel = z.object({
 });
 
 export const zEmployeeGetEmployeesViewModel = z.object({
-    id: z.uuid(),
-    userId: z.uuid(),
-    roleId: z.uuid(),
+    id: z.guid(),
+    userId: z.guid(),
+    roleId: z.guid(),
     imageUrl: zImageSchema,
     roleName: z.string(),
     name: z.string(),
@@ -2590,7 +2590,7 @@ export const zEmployeeGetEmployeesViewModel = z.object({
 });
 
 export const zEmployeeGetEmployeeUserByTokenViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     surname: z.string(),
     imageUrl: zImageSchema,
@@ -2604,7 +2604,7 @@ export const zEmployeeGetEmployeeUserByTokenViewModel = z.object({
 });
 
 export const zEmployeeGetNotificationTemplateByIdLocalizationsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema.nullish(),
     title: z.string(),
     content: z.string(),
@@ -2615,7 +2615,7 @@ export const zEmployeeGetNotificationTemplateByIdLocalizationsViewModel = z.obje
 });
 
 export const zEmployeeGetOrganizationCategoriesViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema.nullish(),
     darkImageUrl: zImageSchema.nullish(),
     title: z.string(),
@@ -2625,7 +2625,7 @@ export const zEmployeeGetOrganizationCategoriesViewModel = z.object({
 });
 
 export const zEmployeeGetOrganizationByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     organizationCategory: zEmployeeGetOrganizationCategoriesViewModel.nullish(),
     imageUrl: zImageSchema,
     name: z.string(),
@@ -2636,7 +2636,7 @@ export const zEmployeeGetOrganizationByIdViewModel = z.object({
 });
 
 export const zEmployeeGetOrganizationCategoryByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema.nullish(),
     darkImageUrl: zImageSchema.nullish(),
     localizations: z.array(zEmployeeGetOrganizationCategoryByIdLocalizationsViewModel),
@@ -2646,7 +2646,7 @@ export const zEmployeeGetOrganizationCategoryByIdViewModel = z.object({
 });
 
 export const zEmployeeGetOrganizationsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     definitionKey: z.string().nullish(),
@@ -2656,7 +2656,7 @@ export const zEmployeeGetOrganizationsViewModel = z.object({
 });
 
 export const zEmployeeGetProductByIdLocalizationsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     description: z.string(),
     lightImageUrl: zImageSchema,
@@ -2668,7 +2668,7 @@ export const zEmployeeGetProductByIdLocalizationsViewModel = z.object({
 });
 
 export const zEmployeeGetProductPurchaseHistoriesViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     name: z.string(),
@@ -2677,9 +2677,9 @@ export const zEmployeeGetProductPurchaseHistoriesViewModel = z.object({
 });
 
 export const zEmployeeGetProductStocksViewModel = z.object({
-    id: z.uuid(),
-    productId: z.uuid(),
-    customerId: z.uuid().nullish(),
+    id: z.guid(),
+    productId: z.guid(),
+    customerId: z.guid().nullish(),
     customerFullName: z.string().nullish(),
     productName: z.string(),
     productLightImageUrl: zImageSchema,
@@ -2693,7 +2693,7 @@ export const zEmployeeGetProductStocksViewModel = z.object({
 });
 
 export const zEmployeeGetSplashByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     imageUrl: zImageSchema,
     startDate: z.iso.datetime(),
@@ -2705,7 +2705,7 @@ export const zEmployeeGetSplashByIdViewModel = z.object({
 });
 
 export const zEmployeeGetSplashesViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     name: z.string(),
     imageUrl: zImageSchema,
     startDate: z.iso.datetime(),
@@ -2717,7 +2717,7 @@ export const zEmployeeGetSplashesViewModel = z.object({
 });
 
 export const zEmployeeGetStoryByIdLocalizationsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     description: z.string().nullish(),
     videoUrl: z.string().nullish(),
     imageUrl: zImageSchema,
@@ -2728,7 +2728,7 @@ export const zEmployeeGetStoryByIdLocalizationsViewModel = z.object({
 });
 
 export const zEmployeeGetStoryCategoriesViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     title: z.string(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
@@ -2739,7 +2739,7 @@ export const zEmployeeGetStoryCategoriesViewModel = z.object({
 });
 
 export const zEmployeeGetStoryCategoryByIdLocalizationsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     title: z.string(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
@@ -2750,7 +2750,7 @@ export const zEmployeeGetStoryCategoryByIdLocalizationsViewModel = z.object({
 });
 
 export const zEmployeeGetStoryCategoryByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
     localizations: z.array(zEmployeeGetStoryCategoryByIdLocalizationsViewModel),
     createDate: z.iso.datetime(),
@@ -2759,7 +2759,7 @@ export const zEmployeeGetStoryCategoryByIdViewModel = z.object({
 });
 
 export const zEmployeeGetUnCompletedCustomerByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     surname: z.string(),
@@ -2797,8 +2797,8 @@ export const zLogType = z.union([
 ]);
 
 export const zEmployeeGetLogByIdViewModel = z.object({
-    id: z.uuid(),
-    userId: z.uuid().nullish(),
+    id: z.guid(),
+    userId: z.guid().nullish(),
     requestId: z.string(),
     ipAddress: z.string(),
     userAgent: z.string(),
@@ -2831,8 +2831,8 @@ export const zEmployeeGetLogByIdViewModel = z.object({
 });
 
 export const zEmployeeGetLogsViewModel = z.object({
-    id: z.uuid(),
-    userId: z.uuid().nullish(),
+    id: z.guid(),
+    userId: z.guid().nullish(),
     requestId: z.string(),
     ipAddress: z.string(),
     userAgent: z.string(),
@@ -2877,8 +2877,8 @@ export const zNotificationType = z.union([
 ]);
 
 export const zCommonGetNotificationsViewModel = z.object({
-    id: z.uuid(),
-    entityId: z.uuid().nullish(),
+    id: z.guid(),
+    entityId: z.guid().nullish(),
     title: z.string(),
     content: z.string(),
     imageUrl: zImageSchema.nullish(),
@@ -2891,8 +2891,8 @@ export const zCommonGetNotificationsViewModel = z.object({
 });
 
 export const zEmployeeGetNotificationsForEmployeeViewModel = z.object({
-    id: z.uuid(),
-    entityId: z.uuid().nullish(),
+    id: z.guid(),
+    entityId: z.guid().nullish(),
     name: z.string(),
     surname: z.string(),
     email: z.string(),
@@ -2930,7 +2930,7 @@ export const zProblemDetails = z.object({
 export const zProductType = z.union([z.literal(0), z.literal(1)]);
 
 export const zCustomerGetProductByIdForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     code: z.string(),
     amount: z.number(),
     type: zProductType,
@@ -2938,7 +2938,7 @@ export const zCustomerGetProductByIdForCustomerViewModel = z.object({
 });
 
 export const zCustomerGetProductsForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     code: z.string(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
@@ -2957,7 +2957,7 @@ export const zEmployeeCreateProductModel = z.object({
 });
 
 export const zEmployeeGetProductByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     code: z.string(),
     amount: z.number(),
     type: zProductType,
@@ -2966,7 +2966,7 @@ export const zEmployeeGetProductByIdViewModel = z.object({
 });
 
 export const zEmployeeGetProductsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     code: z.string(),
     amount: z.number(),
     type: zProductType,
@@ -2995,7 +2995,7 @@ export const zStoryType = z.union([
 ]);
 
 export const zCustomerGetStoriesForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     videoUrl: z.string().nullish(),
     description: z.string().nullish(),
@@ -3006,7 +3006,7 @@ export const zCustomerGetStoriesForCustomerViewModel = z.object({
 });
 
 export const zCustomerGetStoryCategoriesForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     title: z.string(),
@@ -3072,8 +3072,8 @@ export const zCustomerGetTransactionReceiptByIdForCustomerViewModel = z.object({
 
 export const zCustomerGetTransactionsForCustomerViewModel = z.object({
     id: z.string(),
-    senderId: z.uuid().nullish(),
-    receiverId: z.uuid().nullish(),
+    senderId: z.guid().nullish(),
+    receiverId: z.guid().nullish(),
     number: z.string().nullish(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
@@ -3090,7 +3090,7 @@ export const zCustomerGetTransactionsForCustomerViewModel = z.object({
 });
 
 export const zCustomerGetAccountsForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     gradientStops: z.array(z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' })),
     lightGradientColors: z.array(z.coerce.bigint().min(BigInt('-9223372036854775808'), { error: 'Invalid value: Expected int64 to be >= -9223372036854775808' }).max(BigInt('9223372036854775807'), { error: 'Invalid value: Expected int64 to be <= 9223372036854775807' })),
@@ -3110,7 +3110,7 @@ export const zCustomerGetAccountsForCustomerViewModel = z.object({
 });
 
 export const zEmployeeGetTransactionByIdForCustomerViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     lightImageUrl: zImageSchema,
     darkImageUrl: zImageSchema,
     number: z.string(),
@@ -3125,7 +3125,7 @@ export const zEmployeeGetTransactionByIdForCustomerViewModel = z.object({
 });
 
 export const zEmployeeGetTransactionByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     senderName: z.string(),
     receiverName: z.string(),
     description: z.string().nullish(),
@@ -3187,7 +3187,7 @@ export const zUserChangePasswordModel = z.object({
 export const zUserNoteType = z.union([z.literal(0), z.literal(1)]);
 
 export const zEmployeeCreateUserNoteModel = z.object({
-    userId: z.uuid(),
+    userId: z.guid(),
     content: z.string(),
     type: zUserNoteType
 });
@@ -3200,7 +3200,7 @@ export const zUserType = z.union([
 ]);
 
 export const zCommonUnsubscribeEmailModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     userType: zUserType,
     secretKey: z.string()
 });
@@ -3221,7 +3221,7 @@ export const zEmployeeCreateFeedbackTemplateModel = z.object({
 });
 
 export const zEmployeeCreateNotificationTemplateModel = z.object({
-    notificationTemplateConfigId: z.uuid(),
+    notificationTemplateConfigId: z.guid(),
     type: zNotificationType,
     userType: zUserType,
     platformType: zEntityPlatformType,
@@ -3230,8 +3230,8 @@ export const zEmployeeCreateNotificationTemplateModel = z.object({
 });
 
 export const zEmployeeCreateReferenceCodeModel = z.object({
-    userId: z.uuid(),
-    currencyId: z.uuid(),
+    userId: z.guid(),
+    currencyId: z.guid(),
     code: z.string(),
     startDate: z.iso.datetime().nullish(),
     endDate: z.iso.datetime().nullish(),
@@ -3244,7 +3244,7 @@ export const zEmployeeCreateRoleModel = z.object({
     key: z.string(),
     userType: zUserType,
     localizations: z.array(zEmployeeCreateRoleLocalizationModel),
-    permissions: z.array(z.uuid())
+    permissions: z.array(z.guid())
 });
 
 export const zEmployeeCreateSmsTemplateModel = z.object({
@@ -3253,7 +3253,7 @@ export const zEmployeeCreateSmsTemplateModel = z.object({
 });
 
 export const zEmployeeCreateStoryModel = z.object({
-    storyCategoryId: z.uuid(),
+    storyCategoryId: z.guid(),
     startDate: z.iso.datetime(),
     endDate: z.iso.datetime().nullish(),
     sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
@@ -3266,7 +3266,7 @@ export const zEmployeeCreateStoryModel = z.object({
 });
 
 export const zEmployeeGetFaqByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     userType: zUserType,
     platformType: zEntityPlatformType,
     sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
@@ -3277,7 +3277,7 @@ export const zEmployeeGetFaqByIdViewModel = z.object({
 });
 
 export const zEmployeeGetFaqsViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     userType: zUserType,
     platformType: zEntityPlatformType,
     sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
@@ -3289,7 +3289,7 @@ export const zEmployeeGetFaqsViewModel = z.object({
 });
 
 export const zEmployeeGetFeedbackTemplateByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
     userType: zUserType,
     platformType: zEntityPlatformType,
@@ -3301,7 +3301,7 @@ export const zEmployeeGetFeedbackTemplateByIdViewModel = z.object({
 });
 
 export const zEmployeeGetFeedbackTemplatesViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     userType: zUserType,
     platformType: zEntityPlatformType,
     type: zFeedbackTemplateType,
@@ -3315,7 +3315,7 @@ export const zEmployeeGetFeedbackTemplatesViewModel = z.object({
 });
 
 export const zEmployeeGetNotificationTemplateByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     notificationTemplateConfig: zEmployeeGetNotificationTemplateConfigsViewModel,
     type: zNotificationType,
     userType: zUserType,
@@ -3327,8 +3327,8 @@ export const zEmployeeGetNotificationTemplateByIdViewModel = z.object({
 });
 
 export const zEmployeeGetNotificationTemplatesViewModel = z.object({
-    id: z.uuid(),
-    notificationTemplateConfigId: z.uuid(),
+    id: z.guid(),
+    notificationTemplateConfigId: z.guid(),
     type: zNotificationType,
     userType: zUserType,
     platformType: zEntityPlatformType,
@@ -3341,8 +3341,8 @@ export const zEmployeeGetNotificationTemplatesViewModel = z.object({
 });
 
 export const zEmployeeGetNotificationTemplatesWithParametersViewModel = z.object({
-    id: z.uuid(),
-    notificationTemplateConfigId: z.uuid(),
+    id: z.guid(),
+    notificationTemplateConfigId: z.guid(),
     type: zNotificationType,
     userType: zUserType,
     platformType: zEntityPlatformType,
@@ -3356,10 +3356,10 @@ export const zEmployeeGetNotificationTemplatesWithParametersViewModel = z.object
 });
 
 export const zEmployeeGetRoleByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     key: z.string(),
     userType: zUserType,
-    permissions: z.array(z.uuid()),
+    permissions: z.array(z.guid()),
     localizations: z.array(zEmployeeGetRoleByIdLocalizationsViewModel),
     createDate: z.iso.datetime(),
     updateDate: z.iso.datetime().nullish(),
@@ -3367,7 +3367,7 @@ export const zEmployeeGetRoleByIdViewModel = z.object({
 });
 
 export const zEmployeeGetRolesViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     key: z.string(),
     name: z.string(),
     description: z.string(),
@@ -3378,7 +3378,7 @@ export const zEmployeeGetRolesViewModel = z.object({
 });
 
 export const zEmployeeGetBrandByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     roleName: z.string(),
     name: z.string(),
@@ -3394,7 +3394,7 @@ export const zEmployeeGetBrandByIdViewModel = z.object({
 });
 
 export const zEmployeeGetCorporateByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     displayName: z.string(),
@@ -3408,7 +3408,7 @@ export const zEmployeeGetCorporateByIdViewModel = z.object({
 });
 
 export const zEmployeeGetEmployeeByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     imageUrl: zImageSchema,
     name: z.string(),
     surname: z.string(),
@@ -3422,7 +3422,7 @@ export const zEmployeeGetEmployeeByIdViewModel = z.object({
 });
 
 export const zEmployeeGetSmsTemplateByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     userType: zUserType,
     localizations: z.array(zEmployeeGetSmsTemplateByIdLocalizationsViewModel),
     createDate: z.iso.datetime(),
@@ -3431,7 +3431,7 @@ export const zEmployeeGetSmsTemplateByIdViewModel = z.object({
 });
 
 export const zEmployeeGetSmsTemplatesViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     userType: zUserType,
     content: z.string(),
     createDate: z.iso.datetime(),
@@ -3440,7 +3440,7 @@ export const zEmployeeGetSmsTemplatesViewModel = z.object({
 });
 
 export const zEmployeeGetSmsTemplatesWithParametersViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     userType: zUserType,
     content: z.string(),
     parameters: z.array(zEmployeeGetSmsTemplatesParametersViewModel),
@@ -3450,8 +3450,8 @@ export const zEmployeeGetSmsTemplatesWithParametersViewModel = z.object({
 });
 
 export const zEmployeeGetStoriesViewModel = z.object({
-    id: z.uuid(),
-    storyCategoryId: z.uuid(),
+    id: z.guid(),
+    storyCategoryId: z.guid(),
     storyCategoryTitle: z.string(),
     description: z.string(),
     content: z.string(),
@@ -3469,7 +3469,7 @@ export const zEmployeeGetStoriesViewModel = z.object({
 });
 
 export const zEmployeeGetStoryByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     startDate: z.iso.datetime(),
     endDate: z.iso.datetime().nullish(),
     type: zStoryType,
@@ -3487,11 +3487,11 @@ export const zEmployeeGetStoryByIdViewModel = z.object({
 export const zEmployeeGetUserFortuneWheelsViewModel = z.object({
     id: z.string(),
     userType: zUserType,
-    userId: z.uuid(),
+    userId: z.guid(),
     name: z.string().nullish(),
     surname: z.string().nullish(),
     type: zFortuneWheelType,
-    fortuneWheelId: z.uuid(),
+    fortuneWheelId: z.guid(),
     amount: z.number(),
     expireDate: z.iso.datetime(),
     createDate: z.iso.datetime(),
@@ -3500,7 +3500,7 @@ export const zEmployeeGetUserFortuneWheelsViewModel = z.object({
 });
 
 export const zEmployeeGetUserNoteByIdViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     content: z.string(),
     type: zUserNoteType,
     userType: zUserType,
@@ -3511,7 +3511,7 @@ export const zEmployeeGetUserNoteByIdViewModel = z.object({
 });
 
 export const zEmployeeGetUserNotesViewModel = z.object({
-    id: z.uuid(),
+    id: z.guid(),
     content: z.string(),
     type: zUserNoteType,
     userType: zUserType,
@@ -3539,7 +3539,7 @@ export const zEmployeeUpdateFeedbackTemplateModel = z.object({
 });
 
 export const zEmployeeUpdateNotificationTemplateModel = z.object({
-    notificationTemplateConfigId: z.uuid(),
+    notificationTemplateConfigId: z.guid(),
     type: zNotificationType,
     userType: zUserType,
     platformType: zEntityPlatformType,
@@ -3554,7 +3554,7 @@ export const zEmployeeUpdateSmsTemplateModel = z.object({
 });
 
 export const zEmployeeUpdateStoryModel = z.object({
-    storyCategoryId: z.uuid(),
+    storyCategoryId: z.guid(),
     startDate: z.iso.datetime(),
     endDate: z.iso.datetime().nullish(),
     sequence: z.int().min(-32768, { error: 'Invalid value: Expected int16 to be >= -32768' }).max(32767, { error: 'Invalid value: Expected int16 to be <= 32767' }),
@@ -3716,7 +3716,7 @@ export const zAuthUserUnblockLineQuery = z.object({
 export const zCommonAddressGetCountriesResponse = z.array(zCommonGetCountriesViewModel);
 
 export const zCommonAddressGetCitiesByCountryQuery = z.object({
-    countryId: z.uuid().optional()
+    countryId: z.guid().optional()
 });
 
 /**
@@ -3725,7 +3725,7 @@ export const zCommonAddressGetCitiesByCountryQuery = z.object({
 export const zCommonAddressGetCitiesByCountryResponse = z.array(zCommonGetCitiesByCountryViewModel);
 
 export const zCommonAddressGetDistrictsByCityQuery = z.object({
-    cityId: z.uuid().optional()
+    cityId: z.guid().optional()
 });
 
 /**
@@ -3734,7 +3734,7 @@ export const zCommonAddressGetDistrictsByCityQuery = z.object({
 export const zCommonAddressGetDistrictsByCityResponse = z.array(zCommonGetDistrictsByCityViewModel);
 
 export const zCommonAddressGetNeighbourhoodsByDistrictQuery = z.object({
-    districtId: z.uuid().optional()
+    districtId: z.guid().optional()
 });
 
 /**
@@ -3757,7 +3757,7 @@ export const zCommonContactCreateContactBody = zCommonCreateContactModel;
 /**
  * OK
  */
-export const zCommonContactCreateContactResponse = z.uuid();
+export const zCommonContactCreateContactResponse = z.guid();
 
 export const zCommonUserUpdateNotificationIdQuery = z.object({
     notificationId: z.string().optional()
@@ -3772,7 +3772,7 @@ export const zCommonVposApplyCreateVposApplyBody = zCommonCreateVposApplyModel;
 /**
  * OK
  */
-export const zCommonVposApplyCreateVposApplyResponse = z.uuid();
+export const zCommonVposApplyCreateVposApplyResponse = z.guid();
 
 export const zCookieAuthRefreshTokenBody = zCookieRefreshModel.nullable();
 
@@ -3783,7 +3783,7 @@ export const zCookieAuthRefreshTokenHeaders = z.object({
 });
 
 export const zEmployeeAccountGetAccountsQuery = z.object({
-    UserId: z.uuid().optional(),
+    UserId: z.guid().optional(),
     Type: zAccountType.optional(),
     IbanQuery: z.string().optional(),
     FullNameQuery: z.string().optional(),
@@ -3818,11 +3818,11 @@ export const zEmployeeAccountGetAccountsResponse = z.object({
 });
 
 export const zEmployeeAccountDeleteAccountPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeAccountGetAccountByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -3831,7 +3831,7 @@ export const zEmployeeAccountGetAccountByIdPath = z.object({
 export const zEmployeeAccountGetAccountByIdResponse = zEmployeeGetAccountByIdViewModel;
 
 export const zEmployeeBankAccountGetBankAccountsQuery = z.object({
-    CustomerId: z.uuid().optional(),
+    CustomerId: z.guid().optional(),
     IbanQuery: z.string().optional(),
     BankNameQuery: z.string().optional(),
     Status: z.union([
@@ -3857,11 +3857,11 @@ export const zEmployeeBankAccountGetBankAccountsResponse = z.object({
 });
 
 export const zEmployeeBankAccountDeleteBankAccountPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeBankAccountGetBankAccountByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -3872,11 +3872,11 @@ export const zEmployeeBankAccountGetBankAccountByIdResponse = zEmployeeGetBankAc
 export const zEmployeeBankAccountUpdateBankAccountBody = zEmployeeUpdateBankAccountModel;
 
 export const zEmployeeBankAccountUpdateBankAccountPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeBankBinGetBankBinsQuery = z.object({
-    BankId: z.uuid().optional(),
+    BankId: z.guid().optional(),
     BinQuery: z.string().optional(),
     PanLength: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).nullish(),
     Status: z.union([
@@ -3906,14 +3906,14 @@ export const zEmployeeBankBinCreateBankBinBody = zEmployeeCreateBankBinModel;
 /**
  * OK
  */
-export const zEmployeeBankBinCreateBankBinResponse = z.uuid();
+export const zEmployeeBankBinCreateBankBinResponse = z.guid();
 
 export const zEmployeeBankBinDeleteBankBinPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeBankBinGetBankBinByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -3924,7 +3924,7 @@ export const zEmployeeBankBinGetBankBinByIdResponse = zEmployeeGetBankBinByIdVie
 export const zEmployeeBankBinUpdateBankBinBody = zEmployeeUpdateBankBinModel;
 
 export const zEmployeeBankBinUpdateBankBinPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeBankGetBanksQuery = z.object({
@@ -3957,14 +3957,14 @@ export const zEmployeeBankCreateBankBody = zEmployeeCreateBankModel;
 /**
  * OK
  */
-export const zEmployeeBankCreateBankResponse = z.uuid();
+export const zEmployeeBankCreateBankResponse = z.guid();
 
 export const zEmployeeBankDeleteBankPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeBankGetBankByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -3975,7 +3975,7 @@ export const zEmployeeBankGetBankByIdResponse = zEmployeeGetBankByIdViewModel;
 export const zEmployeeBankUpdateBankBody = zEmployeeUpdateBankModel;
 
 export const zEmployeeBankUpdateBankPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeBrandGetBrandsQuery = z.object({
@@ -4009,14 +4009,14 @@ export const zEmployeeBrandCreateBrandBody = zEmployeeCreateBrandModel;
 /**
  * OK
  */
-export const zEmployeeBrandCreateBrandResponse = z.uuid();
+export const zEmployeeBrandCreateBrandResponse = z.guid();
 
 export const zEmployeeBrandDeleteBrandPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeBrandGetBrandByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4027,15 +4027,15 @@ export const zEmployeeBrandGetBrandByIdResponse = zEmployeeGetBrandByIdViewModel
 export const zEmployeeBrandUpdateBrandBody = zEmployeeUpdateBrandModel;
 
 export const zEmployeeBrandUpdateBrandPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeCallStartCallQuery = z.object({
-    userId: z.uuid().optional()
+    userId: z.guid().optional()
 });
 
 export const zEmployeeCallRequestGetCallRequestByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4046,7 +4046,7 @@ export const zEmployeeCallRequestGetCallRequestByIdResponse = zEmployeeGetCallRe
 export const zEmployeeCallRequestCallRequestsBody = zEmployeeUpdateCallRequestModel;
 
 export const zEmployeeCallRequestCallRequestsPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeCallRequestGetCallRequestsQuery = z.object({
@@ -4085,9 +4085,9 @@ export const zEmployeeCallRequestGetCallRequestsResponse = z.object({
 export const zEmployeeCallRequestGetNewCallRequestCountResponse = z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' });
 
 export const zEmployeeCardGetCardsQuery = z.object({
-    UserId: z.uuid().optional(),
+    UserId: z.guid().optional(),
     AccountType: zAccountType.optional(),
-    AccountId: z.uuid().optional(),
+    AccountId: z.guid().optional(),
     NameQuery: z.string().optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
@@ -4139,14 +4139,14 @@ export const zEmployeeCardTypeCreateCardTypeBody = zEmployeeCreateCardTypeModel;
 /**
  * OK
  */
-export const zEmployeeCardTypeCreateCardTypeResponse = z.uuid();
+export const zEmployeeCardTypeCreateCardTypeResponse = z.guid();
 
 export const zEmployeeCardTypeDeleteCardTypePath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeCardTypeGetCardTypeByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4157,7 +4157,7 @@ export const zEmployeeCardTypeGetCardTypeByIdResponse = zEmployeeGetCardTypeById
 export const zEmployeeCardTypeUpdateCardTypeBody = zEmployeeUpdateCardTypeModel;
 
 export const zEmployeeCardTypeUpdateCardTypePath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeCashbackGetCashbacksQuery = z.object({
@@ -4193,14 +4193,14 @@ export const zEmployeeCashbackCreateCashbackBody = zEmployeeCreateCashbackModel;
 /**
  * OK
  */
-export const zEmployeeCashbackCreateCashbackResponse = z.uuid();
+export const zEmployeeCashbackCreateCashbackResponse = z.guid();
 
 export const zEmployeeCashbackDeleteCashbackPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeCashbackGetCashbackByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4211,7 +4211,7 @@ export const zEmployeeCashbackGetCashbackByIdResponse = zEmployeeGetCashbackById
 export const zEmployeeCashbackUpdateCashbackBody = zEmployeeUpdateCashbackModel;
 
 export const zEmployeeCashbackUpdateCashbackPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeChangelogStoryGetChangelogStoriesQuery = z.object({
@@ -4244,14 +4244,14 @@ export const zEmployeeChangelogStoryCreateChangelogStoryBody = zEmployeeCreateCh
 /**
  * OK
  */
-export const zEmployeeChangelogStoryCreateChangelogStoryResponse = z.uuid();
+export const zEmployeeChangelogStoryCreateChangelogStoryResponse = z.guid();
 
 export const zEmployeeChangelogStoryDeleteChangelogStoryPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeChangelogStoryGetChangelogStoryByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4262,7 +4262,7 @@ export const zEmployeeChangelogStoryGetChangelogStoryByIdResponse = zEmployeeGet
 export const zEmployeeChangelogStoryUpdateChangelogStoryBody = zEmployeeUpdateChangelogStoryModel;
 
 export const zEmployeeChangelogStoryUpdateChangelogStoryPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeCommunicationCampaignGetCommunicationCampaignsQuery = z.object({
@@ -4302,10 +4302,10 @@ export const zEmployeeCommunicationCampaignCreateCommunicationCampaignBody = zEm
 /**
  * OK
  */
-export const zEmployeeCommunicationCampaignCreateCommunicationCampaignResponse = z.uuid();
+export const zEmployeeCommunicationCampaignCreateCommunicationCampaignResponse = z.guid();
 
 export const zEmployeeCommunicationCampaignGetCommunicationCampaignByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4363,7 +4363,7 @@ export const zEmployeeContactGetContactsResponse = z.object({
 });
 
 export const zEmployeeContactGetContactByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4402,14 +4402,14 @@ export const zEmployeeContractedBankAccountCreateContractedBankAccountBody = zEm
 /**
  * OK
  */
-export const zEmployeeContractedBankAccountCreateContractedBankAccountResponse = z.uuid();
+export const zEmployeeContractedBankAccountCreateContractedBankAccountResponse = z.guid();
 
 export const zEmployeeContractedBankAccountDeleteContractedBankAccountPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeContractedBankAccountGetContractedBankAccountByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4420,7 +4420,7 @@ export const zEmployeeContractedBankAccountGetContractedBankAccountByIdResponse 
 export const zEmployeeContractedBankAccountUpdateContractedBankAccountBody = zEmployeeUpdateContractedBankAccountModel;
 
 export const zEmployeeContractedBankAccountUpdateContractedBankAccountPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeCorporateGetCorporatesQuery = z.object({
@@ -4455,14 +4455,14 @@ export const zEmployeeCorporateCreateCorporateBody = zEmployeeCreateCorporateMod
 /**
  * OK
  */
-export const zEmployeeCorporateCreateCorporateResponse = z.uuid();
+export const zEmployeeCorporateCreateCorporateResponse = z.guid();
 
 export const zEmployeeCorporateDeleteCorporatePath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeCorporateGetCorporateByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4473,7 +4473,7 @@ export const zEmployeeCorporateGetCorporateByIdResponse = zEmployeeGetCorporateB
 export const zEmployeeCorporateUpdateCorporateBody = zEmployeeUpdateCorporateModel;
 
 export const zEmployeeCorporateUpdateCorporatePath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeCurrencyGetCurrenciesQuery = z.object({
@@ -4505,11 +4505,11 @@ export const zEmployeeCurrencyGetCurrenciesResponse = z.object({
 export const zEmployeeCurrencyCreateCurrencyBody = zEmployeeCreateCurrencyModel;
 
 export const zEmployeeCurrencyDeleteCurrencyPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeCurrencyGetCurrencyByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4520,7 +4520,7 @@ export const zEmployeeCurrencyGetCurrencyByIdResponse = zEmployeeGetCurrencyById
 export const zEmployeeCurrencyUpdateCurrencyBody = zEmployeeUpdateCurrencyModel;
 
 export const zEmployeeCurrencyUpdateCurrencyPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeCustomerGetCustomersQuery = z.object({
@@ -4592,7 +4592,7 @@ export const zEmployeeCustomerGetUnCompletedCustomersDownloadQuery = z.object({
 export const zEmployeeCustomerGetUnCompletedCustomersDownloadResponse = zErrorResponse;
 
 export const zEmployeeCustomerGetCustomerByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4603,11 +4603,11 @@ export const zEmployeeCustomerGetCustomerByIdResponse = zEmployeeGetCustomerById
 export const zEmployeeCustomerUpdateCustomerBody = zEmployeeUpdateCustomerModel;
 
 export const zEmployeeCustomerUpdateCustomerPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeCustomerGetUnCompletedCustomerByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4621,7 +4621,7 @@ export const zEmployeeCustomerGetUnCompletedCustomerByIdResponse = zEmployeeGetU
 export const zEmployeeCustomerGetPermissionsResponse = z.array(zEmployeeGetPermissionGroupsViewModel);
 
 export const zEmployeeCustomerGetCustomerAuthorizationAttemptsQuery = z.object({
-    UserId: z.uuid().optional(),
+    UserId: z.guid().optional(),
     UserType: zUserType.optional(),
     AppInformationQuery: z.string().optional(),
     DeviceNameQuery: z.string().optional(),
@@ -4677,14 +4677,14 @@ export const zEmployeeEmployeeCreateEmployeeBody = zEmployeeCreateEmployeeModel;
 /**
  * OK
  */
-export const zEmployeeEmployeeCreateEmployeeResponse = z.uuid();
+export const zEmployeeEmployeeCreateEmployeeResponse = z.guid();
 
 export const zEmployeeEmployeeDeleteEmployeePath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeEmployeeGetEmployeeByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4695,7 +4695,7 @@ export const zEmployeeEmployeeGetEmployeeByIdResponse = zEmployeeGetEmployeeById
 export const zEmployeeEmployeeUpdateEmployeeBody = zEmployeeUpdateEmployeeModel;
 
 export const zEmployeeEmployeeUpdateEmployeePath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeFaqGetFaqsQuery = z.object({
@@ -4733,14 +4733,14 @@ export const zEmployeeFaqCreateFaqBody = zEmployeeCreateFaqModel;
 /**
  * OK
  */
-export const zEmployeeFaqCreateFaqResponse = z.uuid();
+export const zEmployeeFaqCreateFaqResponse = z.guid();
 
 export const zEmployeeFaqDeleteFaqPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeFaqGetFaqByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4751,11 +4751,11 @@ export const zEmployeeFaqGetFaqByIdResponse = zEmployeeGetFaqByIdViewModel;
 export const zEmployeeFaqUpdateFaqBody = zEmployeeUpdateFaqModel;
 
 export const zEmployeeFaqUpdateFaqPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeFeedbackGetFeedbacksQuery = z.object({
-    CustomerId: z.uuid().optional(),
+    CustomerId: z.guid().optional(),
     FullNameQuery: z.string().optional(),
     AccountCodeQuery: z.string().optional(),
     StartCreateDate: z.iso.datetime().optional(),
@@ -4781,11 +4781,11 @@ export const zEmployeeFeedbackGetFeedbacksResponse = z.object({
 });
 
 export const zEmployeeFeedbackDeleteFeedbackPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeFeedbackGetFeedbackByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4796,7 +4796,7 @@ export const zEmployeeFeedbackGetFeedbackByIdResponse = zEmployeeGetFeedbackById
 export const zEmployeeFeedbackUpdateFeedbackBody = zEmployeeUpdateFeedbackModel;
 
 export const zEmployeeFeedbackUpdateFeedbackPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4836,14 +4836,14 @@ export const zEmployeeFeedbackTemplateCreateFeedbackTemplateBody = zEmployeeCrea
 /**
  * OK
  */
-export const zEmployeeFeedbackTemplateCreateFeedbackTemplateResponse = z.uuid();
+export const zEmployeeFeedbackTemplateCreateFeedbackTemplateResponse = z.guid();
 
 export const zEmployeeFeedbackTemplateDeleteFeedbackTemplatePath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeFeedbackTemplateGetFeedbackTemplateByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4854,7 +4854,7 @@ export const zEmployeeFeedbackTemplateGetFeedbackTemplateByIdResponse = zEmploye
 export const zEmployeeFeedbackTemplateUpdateFeedbackTemplateBody = zEmployeeUpdateFeedbackTemplateModel;
 
 export const zEmployeeFeedbackTemplateUpdateFeedbackTemplatePath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeFortuneWheelGetFortuneWheelsQuery = z.object({
@@ -4888,14 +4888,14 @@ export const zEmployeeFortuneWheelCreateFortuneWheelBody = zEmployeeCreateFortun
 /**
  * OK
  */
-export const zEmployeeFortuneWheelCreateFortuneWheelResponse = z.uuid();
+export const zEmployeeFortuneWheelCreateFortuneWheelResponse = z.guid();
 
 export const zEmployeeFortuneWheelDeleteFortuneWheelPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeFortuneWheelGetFortuneWheelByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4906,7 +4906,7 @@ export const zEmployeeFortuneWheelGetFortuneWheelByIdResponse = zEmployeeGetFort
 export const zEmployeeFortuneWheelUpdateFortuneWheelBody = zEmployeeUpdateFortuneWheelModel;
 
 export const zEmployeeFortuneWheelUpdateFortuneWheelPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeLogGetLogsQuery = z.object({
@@ -4959,7 +4959,7 @@ export const zEmployeeLogGetLogsResponse = z.object({
 });
 
 export const zEmployeeLogGetLogByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -4996,14 +4996,14 @@ export const zEmployeeNotificationTemplateConfigCreateNotificationTemplateConfig
 /**
  * OK
  */
-export const zEmployeeNotificationTemplateConfigCreateNotificationTemplateConfigResponse = z.uuid();
+export const zEmployeeNotificationTemplateConfigCreateNotificationTemplateConfigResponse = z.guid();
 
 export const zEmployeeNotificationTemplateConfigDeleteNotificationTemplateConfigPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeNotificationTemplateConfigGetNotificationTemplateConfigByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -5014,7 +5014,7 @@ export const zEmployeeNotificationTemplateConfigGetNotificationTemplateConfigByI
 export const zEmployeeNotificationTemplateConfigUpdateNotificationTemplateConfigBody = zEmployeeUpdateNotificationTemplateConfigModel;
 
 export const zEmployeeNotificationTemplateConfigUpdateNotificationTemplateConfigPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeNotificationGetNotificationsQuery = z.object({
@@ -5024,12 +5024,12 @@ export const zEmployeeNotificationGetNotificationsQuery = z.object({
         z.literal(2),
         z.literal(3)
     ]).optional(),
-    UserId: z.uuid().optional(),
+    UserId: z.guid().optional(),
     TitleQuery: z.string().optional(),
     ContentQuery: z.string().optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
-    CommunicationCampaignId: z.uuid().optional(),
+    CommunicationCampaignId: z.guid().optional(),
     IsRead: z.boolean().optional(),
     SortBy: z.string().optional(),
     IsDescending: z.boolean().optional(),
@@ -5051,7 +5051,7 @@ export const zEmployeeNotificationGetNotificationsResponse = z.object({
 export const zEmployeeNotificationCreateNotificationBody = zEmployeeCreateNotificationModel;
 
 export const zEmployeeNotificationGetNotificationRequestsQuery = z.object({
-    UserId: z.uuid().optional(),
+    UserId: z.guid().optional(),
     FullNameQuery: z.string().optional(),
     KeyQuery: z.string().optional(),
     ValueQuery: z.string().optional(),
@@ -5086,8 +5086,8 @@ export const zEmployeeNotificationGetNotificationsDownloadQuery = z.object({
         z.literal(2),
         z.literal(3)
     ]).optional(),
-    UserId: z.uuid().optional(),
-    CommunicationCampaignId: z.uuid().optional(),
+    UserId: z.guid().optional(),
+    CommunicationCampaignId: z.guid().optional(),
     IsRead: z.boolean().optional(),
     SortBy: z.string().optional(),
     IsDescending: z.boolean().optional()
@@ -5149,7 +5149,7 @@ export const zEmployeeNotificationTemplateCreateNotificationTemplateBody = zEmpl
 /**
  * OK
  */
-export const zEmployeeNotificationTemplateCreateNotificationTemplateResponse = z.uuid();
+export const zEmployeeNotificationTemplateCreateNotificationTemplateResponse = z.guid();
 
 export const zEmployeeNotificationTemplateGetNotificationTemplatesWithParametersQuery = z.object({
     TitleQuery: z.string().optional(),
@@ -5193,11 +5193,11 @@ export const zEmployeeNotificationTemplateGetNotificationTemplatesWithParameters
 });
 
 export const zEmployeeNotificationTemplateDeleteNotificationTemplatePath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeNotificationTemplateGetNotificationTemplateByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -5208,7 +5208,7 @@ export const zEmployeeNotificationTemplateGetNotificationTemplateByIdResponse = 
 export const zEmployeeNotificationTemplateUpdateNotificationTemplateBody = zEmployeeUpdateNotificationTemplateModel;
 
 export const zEmployeeNotificationTemplateUpdateNotificationTemplatePath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeOrganizationCategoryGetOrganizationCategoriesQuery = z.object({
@@ -5240,14 +5240,14 @@ export const zEmployeeOrganizationCategoryCreateOrganizationCategoryBody = zEmpl
 /**
  * OK
  */
-export const zEmployeeOrganizationCategoryCreateOrganizationCategoryResponse = z.uuid();
+export const zEmployeeOrganizationCategoryCreateOrganizationCategoryResponse = z.guid();
 
 export const zEmployeeOrganizationCategoryDeleteOrganizationCategoryPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeOrganizationCategoryGetOrganizationCategoryByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -5258,7 +5258,7 @@ export const zEmployeeOrganizationCategoryGetOrganizationCategoryByIdResponse = 
 export const zEmployeeOrganizationCategoryUpdateOrganizationCategoryBody = zEmployeeUpdateOrganizationCategoryModel;
 
 export const zEmployeeOrganizationCategoryUpdateOrganizationCategoryPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeOrganizationGetOrganizationsQuery = z.object({
@@ -5290,14 +5290,14 @@ export const zEmployeeOrganizationCreateOrganizationBody = zEmployeeCreateOrgani
 /**
  * OK
  */
-export const zEmployeeOrganizationCreateOrganizationResponse = z.uuid();
+export const zEmployeeOrganizationCreateOrganizationResponse = z.guid();
 
 export const zEmployeeOrganizationDeleteOrganizationPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeOrganizationGetOrganizationByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -5308,7 +5308,7 @@ export const zEmployeeOrganizationGetOrganizationByIdResponse = zEmployeeGetOrga
 export const zEmployeeOrganizationUpdateOrganizationBody = zEmployeeUpdateOrganizationModel;
 
 export const zEmployeeOrganizationUpdateOrganizationPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeProductGetProductsQuery = z.object({
@@ -5342,14 +5342,14 @@ export const zEmployeeProductCreateProductBody = zEmployeeCreateProductModel;
 /**
  * OK
  */
-export const zEmployeeProductCreateProductResponse = z.uuid();
+export const zEmployeeProductCreateProductResponse = z.guid();
 
 export const zEmployeeProductDeleteProductPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeProductGetProductByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -5360,11 +5360,11 @@ export const zEmployeeProductGetProductByIdResponse = zEmployeeGetProductByIdVie
 export const zEmployeeProductUpdateProductBody = zEmployeeUpdateProductModel;
 
 export const zEmployeeProductUpdateProductPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeProductGetProductPurchaseHistoriesQuery = z.object({
-    CustomerId: z.uuid().optional(),
+    CustomerId: z.guid().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
@@ -5421,11 +5421,11 @@ export const zEmployeeProductStockGetProductStocksResponse = z.object({
 export const zEmployeeProductStockCreateProductStockBody = zEmployeeCreateProductStockModel;
 
 export const zEmployeeProductStockDeleteProductStockEmployeeProductStocksByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeProductStockGetProductStockByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -5436,7 +5436,7 @@ export const zEmployeeProductStockGetProductStockByIdResponse = zEmployeeGetProd
 export const zEmployeeProductStockUpdateProductStockBody = zEmployeeUpdateProductStockModel;
 
 export const zEmployeeProductStockUpdateProductStockPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeProductStockCreateProductStockByExcelBody = z.object({
@@ -5444,12 +5444,12 @@ export const zEmployeeProductStockCreateProductStockByExcelBody = z.object({
 });
 
 export const zEmployeeProductStockDeleteProductStockEmployeeProductStocksProductQuery = z.object({
-    ProductId: z.uuid().optional(),
+    ProductId: z.guid().optional(),
     CodeQuery: z.string().optional()
 });
 
 export const zEmployeeReferenceCodeGetReferenceCodesQuery = z.object({
-    UserId: z.uuid().optional(),
+    UserId: z.guid().optional(),
     UserType: zUserType.optional(),
     CodeQuery: z.string().optional(),
     StartBeginDate: z.iso.datetime().optional(),
@@ -5483,14 +5483,14 @@ export const zEmployeeReferenceCodeCreateReferenceCodeBody = zEmployeeCreateRefe
 /**
  * OK
  */
-export const zEmployeeReferenceCodeCreateReferenceCodeResponse = z.uuid();
+export const zEmployeeReferenceCodeCreateReferenceCodeResponse = z.guid();
 
 export const zEmployeeReferenceCodeDeleteReferenceCodePath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeReferenceCodeGetReferenceCodeByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -5501,17 +5501,17 @@ export const zEmployeeReferenceCodeGetReferenceCodeByIdResponse = zEmployeeGetRe
 export const zEmployeeReferenceCodeUpdateReferenceCodeBody = zEmployeeUpdateReferenceCodeModel;
 
 export const zEmployeeReferenceCodeUpdateReferenceCodePath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeReportGetCustomersQuery = z.object({
-    CashbackId: z.uuid().optional(),
-    CardTypeId: z.uuid().optional(),
+    CashbackId: z.guid().optional(),
+    CardTypeId: z.guid().optional(),
     StartCreateDate: z.iso.datetime().optional(),
     EndCreateDate: z.iso.datetime().optional(),
     MinAccountBalance: z.number().nullish(),
     MaxAccountBalance: z.number().nullish(),
-    CurrencyId: z.uuid().optional(),
+    CurrencyId: z.guid().optional(),
     IsFirstDepositCompleted: z.boolean().optional(),
     IsEmailVerified: z.boolean().optional(),
     TransactionType: z.union([
@@ -5567,13 +5567,13 @@ export const zEmployeeReportGetCustomersResponse = z.object({
 });
 
 export const zEmployeeReportGetCustomersDownloadQuery = z.object({
-    CashbackId: z.uuid().optional(),
-    CardTypeId: z.uuid().optional(),
+    CashbackId: z.guid().optional(),
+    CardTypeId: z.guid().optional(),
     StartCreateDate: z.iso.datetime().optional(),
     EndCreateDate: z.iso.datetime().optional(),
     MinAccountBalance: z.number().nullish(),
     MaxAccountBalance: z.number().nullish(),
-    CurrencyId: z.uuid().optional(),
+    CurrencyId: z.guid().optional(),
     IsFirstDepositCompleted: z.boolean().optional(),
     IsEmailVerified: z.boolean().optional(),
     TransactionType: z.union([
@@ -5692,14 +5692,14 @@ export const zEmployeeRoleCreateRoleBody = zEmployeeCreateRoleModel;
 /**
  * OK
  */
-export const zEmployeeRoleCreateRoleResponse = z.uuid();
+export const zEmployeeRoleCreateRoleResponse = z.guid();
 
 export const zEmployeeRoleDeleteRolePath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeRoleGetRoleByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -5710,7 +5710,7 @@ export const zEmployeeRoleGetRoleByIdResponse = zEmployeeGetRoleByIdViewModel;
 export const zEmployeeRoleUpdateRoleBody = zEmployeeUpdateRoleModel;
 
 export const zEmployeeRoleUpdateRolePath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeRoleGetPermissionsQuery = z.object({
@@ -5732,8 +5732,8 @@ export const zEmployeeSmsGetSmsQuery = z.object({
         z.literal(2),
         z.literal(3)
     ]).optional(),
-    UserId: z.uuid().optional(),
-    CommunicationCampaignId: z.uuid().optional(),
+    UserId: z.guid().optional(),
+    CommunicationCampaignId: z.guid().optional(),
     StartDate: z.iso.datetime().optional(),
     EndDate: z.iso.datetime().optional(),
     ContentQuery: z.string().optional(),
@@ -5763,8 +5763,8 @@ export const zEmployeeSmsGetSmsDownloadQuery = z.object({
         z.literal(2),
         z.literal(3)
     ]).optional(),
-    UserId: z.uuid().optional(),
-    CommunicationCampaignId: z.uuid().optional(),
+    UserId: z.guid().optional(),
+    CommunicationCampaignId: z.guid().optional(),
     SortBy: z.string().optional(),
     IsDescending: z.boolean().optional()
 });
@@ -5809,7 +5809,7 @@ export const zEmployeeSmsTemplateCreateSmsTemplateBody = zEmployeeCreateSmsTempl
 /**
  * OK
  */
-export const zEmployeeSmsTemplateCreateSmsTemplateResponse = z.uuid();
+export const zEmployeeSmsTemplateCreateSmsTemplateResponse = z.guid();
 
 export const zEmployeeSmsTemplateGetSmsTemplatesWithParametersQuery = z.object({
     SearchQuery: z.string().optional(),
@@ -5842,11 +5842,11 @@ export const zEmployeeSmsTemplateGetSmsTemplatesWithParametersResponse = z.objec
 });
 
 export const zEmployeeSmsTemplateDeleteSmsTemplatePath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeSmsTemplateGetSmsTemplateByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -5857,7 +5857,7 @@ export const zEmployeeSmsTemplateGetSmsTemplateByIdResponse = zEmployeeGetSmsTem
 export const zEmployeeSmsTemplateUpdateSmsTemplateBody = zEmployeeUpdateSmsTemplateModel;
 
 export const zEmployeeSmsTemplateUpdateSmsTemplatePath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeSplashGetSplashesQuery = z.object({
@@ -5893,14 +5893,14 @@ export const zEmployeeSplashCreateSplashBody = zEmployeeCreateSplashModel;
 /**
  * OK
  */
-export const zEmployeeSplashCreateSplashResponse = z.uuid();
+export const zEmployeeSplashCreateSplashResponse = z.guid();
 
 export const zEmployeeSplashDeleteSplashPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeSplashGetSplashByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -5911,7 +5911,7 @@ export const zEmployeeSplashGetSplashByIdResponse = zEmployeeGetSplashByIdViewMo
 export const zEmployeeSplashUpdateSplashBody = zEmployeeUpdateSplashModel;
 
 export const zEmployeeSplashUpdateSplashPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeStoryCategoryGetStoryCategoriesQuery = z.object({
@@ -5944,14 +5944,14 @@ export const zEmployeeStoryCategoryCreateStoryCategoryBody = zEmployeeCreateStor
 /**
  * OK
  */
-export const zEmployeeStoryCategoryCreateStoryCategoryResponse = z.uuid();
+export const zEmployeeStoryCategoryCreateStoryCategoryResponse = z.guid();
 
 export const zEmployeeStoryCategoryDeleteStoryCategoryPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeStoryCategoryGetStoryCategoryByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -5962,7 +5962,7 @@ export const zEmployeeStoryCategoryGetStoryCategoryByIdResponse = zEmployeeGetSt
 export const zEmployeeStoryCategoryUpdateStoryCategoryBody = zEmployeeUpdateStoryCategoryModel;
 
 export const zEmployeeStoryCategoryUpdateStoryCategoryPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeStoryGetStoriesQuery = z.object({
@@ -6001,14 +6001,14 @@ export const zEmployeeStoryCreateStoryBody = zEmployeeCreateStoryModel;
 /**
  * OK
  */
-export const zEmployeeStoryCreateStoryResponse = z.uuid();
+export const zEmployeeStoryCreateStoryResponse = z.guid();
 
 export const zEmployeeStoryDeleteStoryPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeStoryGetStoryByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -6019,7 +6019,7 @@ export const zEmployeeStoryGetStoryByIdResponse = zEmployeeGetStoryByIdViewModel
 export const zEmployeeStoryUpdateStoryBody = zEmployeeUpdateStoryModel;
 
 export const zEmployeeStoryUpdateStoryPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeTemplateParameterGetTemplateParametersQuery = z.object({
@@ -6053,14 +6053,14 @@ export const zEmployeeTemplateParameterCreateTemplateParameterBody = zEmployeeCr
 /**
  * OK
  */
-export const zEmployeeTemplateParameterCreateTemplateParameterResponse = z.uuid();
+export const zEmployeeTemplateParameterCreateTemplateParameterResponse = z.guid();
 
 export const zEmployeeTemplateParameterDeleteTemplateParameterPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeTemplateParameterGetTemplateParameterByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -6071,11 +6071,11 @@ export const zEmployeeTemplateParameterGetTemplateParameterByIdResponse = zEmplo
 export const zEmployeeTemplateParameterUpdateTemplateParameterBody = zEmployeeUpdateTemplateParameterModel;
 
 export const zEmployeeTemplateParameterUpdateTemplateParameterPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeTransactionGetTransactionsQuery = z.object({
-    AccountId: z.uuid().optional(),
+    AccountId: z.guid().optional(),
     SearchQuery: z.string().optional(),
     TransactionType: z.union([
         z.literal(0),
@@ -6112,7 +6112,7 @@ export const zEmployeeTransactionGetTransactionsResponse = z.object({
 });
 
 export const zEmployeeTransactionGetTransactionByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -6154,7 +6154,7 @@ export const zEmployeeUserGetUsersResponse = z.object({
 export const zEmployeeUserGetUserProfileResponse = zEmployeeGetEmployeeUserByTokenViewModel;
 
 export const zEmployeeUserFortuneWheelGetUserFortuneWheelsQuery = z.object({
-    UserId: z.uuid().optional(),
+    UserId: z.guid().optional(),
     FullNameQuery: z.string().optional(),
     StartAmount: z.number().nullish(),
     EndAmount: z.number().nullish(),
@@ -6183,20 +6183,20 @@ export const zEmployeeUserFortuneWheelGetUserFortuneWheelsResponse = z.object({
 });
 
 export const zEmployeeUserFortuneWheelCreateSpinTyrAgainPath = z.object({
-    userid: z.uuid()
+    userid: z.guid()
 });
 
 /**
  * OK
  */
-export const zEmployeeUserFortuneWheelCreateSpinTyrAgainResponse = z.uuid();
+export const zEmployeeUserFortuneWheelCreateSpinTyrAgainResponse = z.guid();
 
 export const zEmployeeUserNoteGetUserNotesQuery = z.object({
-    UserId: z.uuid().optional(),
+    UserId: z.guid().optional(),
     UserType: zUserType.optional(),
     Type: z.union([z.literal(0), z.literal(1)]).optional(),
     ContentQuery: z.string().optional(),
-    CreatedBy: z.uuid().optional(),
+    CreatedBy: z.guid().optional(),
     SortBy: z.string().optional(),
     IsDescending: z.boolean().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
@@ -6219,14 +6219,14 @@ export const zEmployeeUserNoteCreateUserNoteBody = zEmployeeCreateUserNoteModel;
 /**
  * OK
  */
-export const zEmployeeUserNoteCreateUserNoteResponse = z.uuid();
+export const zEmployeeUserNoteCreateUserNoteResponse = z.guid();
 
 export const zEmployeeUserNoteDeleteUserNotePath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zEmployeeUserNoteGetUserNoteByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -6257,7 +6257,7 @@ export const zEmployeeVposApplyGetVposAppliesResponse = z.object({
 });
 
 export const zEmployeeVposApplyGetVposApplyByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -6308,10 +6308,10 @@ export const zCommonNotificationGetUnreadNotificationCountResponse = z.int().min
 
 export const zCommonNotificationCreateNotificationRequestBody = zCommonCreateNotificationRequestModel;
 
-export const zCommonNotificationUpdateNotificationsAsReadBody = z.array(z.uuid());
+export const zCommonNotificationUpdateNotificationsAsReadBody = z.array(z.guid());
 
 export const zCommonNotificationDeleteNotificationPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zCustomerAccountGetAccountsQuery = z.object({
@@ -6337,7 +6337,7 @@ export const zCustomerAccountGetAccountsResponse = z.array(zCustomerGetAccountsF
 export const zCustomerAccountGetAccountDetailsResponse = z.array(zCustomerGetAccountDetailsForCustomerViewModel);
 
 export const zCustomerAccountCreateAccountPath = z.object({
-    currencyId: z.uuid()
+    currencyId: z.guid()
 });
 
 /**
@@ -6346,7 +6346,7 @@ export const zCustomerAccountCreateAccountPath = z.object({
 export const zCustomerAccountCreateAccountResponse = zCustomerGetAccountsForCustomerViewModel;
 
 export const zCustomerAccountDeleteAccountPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -6385,14 +6385,14 @@ export const zCustomerBankAccountCreateBankAccountBody = zCustomerCreateBankAcco
 /**
  * OK
  */
-export const zCustomerBankAccountCreateBankAccountResponse = z.uuid();
+export const zCustomerBankAccountCreateBankAccountResponse = z.guid();
 
 export const zCustomerBankAccountDeleteBankAccountPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zCustomerBankAccountGetBankAccountByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -6403,7 +6403,7 @@ export const zCustomerBankAccountGetBankAccountByIdResponse = zCustomerGetBankAc
 export const zCustomerBankAccountUpdateBankAccountBody = zCustomerUpdateBankAccountForCustomerModel;
 
 export const zCustomerBankAccountUpdateBankAccountPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zCustomerBankCardGetBankCardsQuery = z.object({
@@ -6428,14 +6428,14 @@ export const zCustomerBankCardCreateBankCardBody = zCustomerCreateBankCardForCus
 /**
  * OK
  */
-export const zCustomerBankCardCreateBankCardResponse = z.uuid();
+export const zCustomerBankCardCreateBankCardResponse = z.guid();
 
 export const zCustomerBankCardDeleteBankCardPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zCustomerBankCardGetBankCardByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -6446,7 +6446,7 @@ export const zCustomerBankCardGetBankCardByIdResponse = zCustomerGetBankCardById
 export const zCustomerBankCardUpdateBankCardBody = zCustomerUpdateBankCardForCustomerModel;
 
 export const zCustomerBankCardUpdateBankCardPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zCustomerBankGetBankByIbanPath = z.object({
@@ -6477,10 +6477,10 @@ export const zCustomerCardCreateCardBody = zCustomerCreateCardForCustomerModel;
 /**
  * OK
  */
-export const zCustomerCardCreateCardResponse = z.uuid();
+export const zCustomerCardCreateCardResponse = z.guid();
 
 export const zCustomerCardGetCardByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -6491,11 +6491,11 @@ export const zCustomerCardGetCardByIdResponse = zCustomerGetCardByIdForCustomerV
 export const zCustomerCardUpdateCardAuthSettingsBody = zCustomerUpdateCardAuthSettingsForCustomerModel;
 
 export const zCustomerCardUpdateCardAuthSettingsPath = z.object({
-    cardId: z.uuid()
+    cardId: z.guid()
 });
 
 export const zCustomerCardUpdateCardStatusPath = z.object({
-    cardId: z.uuid()
+    cardId: z.guid()
 });
 
 export const zCustomerCardUpdateCardStatusQuery = z.object({
@@ -6505,7 +6505,7 @@ export const zCustomerCardUpdateCardStatusQuery = z.object({
 export const zCustomerCardCardActivationBody = zCustomerCardActivationModel;
 
 export const zCustomerCardCardLostOrStolenReportPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zCustomerCardTypeGetCardTypesQuery = z.object({
@@ -6553,7 +6553,7 @@ export const zCustomerChangelogStoryGetChangelogStoriesHeaders = z.object({
 export const zCustomerChangelogStoryGetChangelogStoriesResponse = z.array(zCustomerGetChangeLogStoriesForCustomerViewModel);
 
 export const zCustomerChangelogStoryUpdateChangelogStoryAsViewedPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -6566,11 +6566,11 @@ export const zCustomerConfigGetAppConfigResponse = z.record(z.string(), z.string
  */
 export const zCustomerContractedBankAccountGetContractedBankAccountsforCustomerResponse = z.array(zCustomerGetContractedBankAccountsForCustomerViewModel);
 
-export const zCustomerCustomerBlockDeleteBlockActionsBody = z.array(z.uuid());
+export const zCustomerCustomerBlockDeleteBlockActionsBody = z.array(z.guid());
 
 export const zCustomerCustomerBlockGetBlocksCustomerCustomerBlocksQuery = z.object({
     NameQuery: z.string().optional(),
-    ActionId: z.uuid().optional(),
+    ActionId: z.guid().optional(),
     PageIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional(),
     PageSize: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }).optional()
 });
@@ -6591,10 +6591,10 @@ export const zCustomerCustomerBlockCreateBlockListBody = zCustomerCreateBlockFor
 /**
  * OK
  */
-export const zCustomerCustomerBlockCreateBlockListResponse = z.array(z.uuid());
+export const zCustomerCustomerBlockCreateBlockListResponse = z.array(z.guid());
 
 export const zCustomerCustomerBlockGetBlocksCustomerCustomerBlocksByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -6603,7 +6603,7 @@ export const zCustomerCustomerBlockGetBlocksCustomerCustomerBlocksByIdPath = z.o
 export const zCustomerCustomerBlockGetBlocksCustomerCustomerBlocksByIdResponse = zCustomerGetBlockByIdForCustomerViewModel;
 
 export const zCustomerCustomerBlockDeleteBlockedCustomerPath = z.object({
-    blockedCustomerId: z.uuid()
+    blockedCustomerId: z.guid()
 });
 
 export const zCustomerFaqGetFaqsForCustomerHeaders = z.object({
@@ -6643,10 +6643,10 @@ export const zCustomerFeedbackCreateFeedbackBody = zCustomerCreateFeedbackForCus
 /**
  * OK
  */
-export const zCustomerFeedbackCreateFeedbackResponse = z.uuid();
+export const zCustomerFeedbackCreateFeedbackResponse = z.guid();
 
 export const zCustomerFeedbackGetFeedbackByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -6690,7 +6690,7 @@ export const zCustomerFriendCreateFriendBody = zCustomerCreateFriendForCustomerM
 /**
  * OK
  */
-export const zCustomerFriendCreateFriendResponse = z.uuid();
+export const zCustomerFriendCreateFriendResponse = z.guid();
 
 export const zCustomerFriendCreateInviteListBody = z.array(z.string());
 
@@ -6700,7 +6700,7 @@ export const zCustomerFriendCreateInviteListBody = z.array(z.string());
 export const zCustomerFriendCreateInviteListResponse = z.array(zCustomerCreateInviteListForCustomerViewModel);
 
 export const zCustomerFriendDeleteFriendPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zCustomerOrganizationCategoryGetOrganizationCategoriesForCustomerQuery = z.object({
@@ -6721,7 +6721,7 @@ export const zCustomerOrganizationCategoryGetOrganizationCategoriesForCustomerRe
 });
 
 export const zCustomerOrganizationGetOrganizationsPath = z.object({
-    organizationCategoryId: z.uuid()
+    organizationCategoryId: z.guid()
 });
 
 export const zCustomerOrganizationGetOrganizationsQuery = z.object({
@@ -6777,7 +6777,7 @@ export const zCustomerProductGetProductPurchaseHistoriesResponse = z.object({
 });
 
 export const zCustomerProductGetProductByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -6802,12 +6802,12 @@ export const zCustomerStoryGetStoriesHeaders = z.object({
 export const zCustomerStoryGetStoriesResponse = z.array(zCustomerGetStoryCategoriesForCustomerViewModel);
 
 export const zCustomerStoryUpdateStoryAsViewedPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zCustomerTransactionGetTransactionsQuery = z.object({
-    AccountId: z.uuid().optional(),
-    CardId: z.uuid().optional(),
+    AccountId: z.guid().optional(),
+    CardId: z.guid().optional(),
     SearchQuery: z.string().optional(),
     TransactionType: z.union([
         z.literal(0),
@@ -6842,7 +6842,7 @@ export const zCustomerTransactionGetTransactionsResponse = z.object({
 });
 
 export const zCustomerTransactionGetTransactionByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -6869,8 +6869,8 @@ export const zCustomerTransactionGetReceiptPdfByIdPath = z.object({
 export const zCustomerTransactionGetReceiptPdfByIdResponse = zStream;
 
 export const zCustomerTransferCreateFiatTransferQuery = z.object({
-    AccountId: z.uuid().optional(),
-    FriendId: z.uuid().optional(),
+    AccountId: z.guid().optional(),
+    FriendId: z.guid().optional(),
     IbanHolder: z.string().optional(),
     Iban: z.string().optional(),
     AccountCode: z.string().optional(),
@@ -6884,7 +6884,7 @@ export const zCustomerTransferCreateFiatTransferQuery = z.object({
 export const zCustomerTransferCreateFiatTransferResponse = zCustomerCreateFiatTransferViewModel;
 
 export const zCustomerTransferCreateFiatTransferWithTransferRequestQuery = z.object({
-    TransferRequestId: z.uuid().optional(),
+    TransferRequestId: z.guid().optional(),
     Description: z.string().optional()
 });
 
@@ -6894,8 +6894,8 @@ export const zCustomerTransferCreateFiatTransferWithTransferRequestQuery = z.obj
 export const zCustomerTransferCreateFiatTransferWithTransferRequestResponse = zCustomerCreateFiatTransferWithTransferRequestViewModel;
 
 export const zCustomerTransferCreateFiatWithdrawQuery = z.object({
-    accountId: z.uuid().optional(),
-    bankAccountId: z.uuid().optional()
+    accountId: z.guid().optional(),
+    bankAccountId: z.guid().optional()
 });
 
 /**
@@ -6904,7 +6904,7 @@ export const zCustomerTransferCreateFiatWithdrawQuery = z.object({
 export const zCustomerTransferCreateFiatWithdrawResponse = zCustomerCreateFiatWithdrawViewModel;
 
 export const zCustomerTransferCreateFiatWithdrawWithQrQuery = z.object({
-    accountId: z.uuid().optional()
+    accountId: z.guid().optional()
 });
 
 /**
@@ -6913,8 +6913,8 @@ export const zCustomerTransferCreateFiatWithdrawWithQrQuery = z.object({
 export const zCustomerTransferCreateFiatWithdrawWithQrResponse = zCustomerCreateFiatWithdrawWithQrViewModel;
 
 export const zCustomerTransferCreateFiatDepositQuery = z.object({
-    accountId: z.uuid().optional(),
-    bankCardId: z.uuid().optional()
+    accountId: z.guid().optional(),
+    bankCardId: z.guid().optional()
 });
 
 /**
@@ -6923,8 +6923,8 @@ export const zCustomerTransferCreateFiatDepositQuery = z.object({
 export const zCustomerTransferCreateFiatDepositResponse = zCustomerCreateFiatDepositViewModel;
 
 export const zCustomerTransferCreatePreciousMetalBuyQuery = z.object({
-    senderAccountId: z.uuid().optional(),
-    preciousMetalAccountId: z.uuid().optional()
+    senderAccountId: z.guid().optional(),
+    preciousMetalAccountId: z.guid().optional()
 });
 
 /**
@@ -6933,8 +6933,8 @@ export const zCustomerTransferCreatePreciousMetalBuyQuery = z.object({
 export const zCustomerTransferCreatePreciousMetalBuyResponse = zCustomerCreatePreciousMetalBuyViewModel;
 
 export const zCustomerTransferCreatePreciousMetalSellQuery = z.object({
-    receiverAccountId: z.uuid().optional(),
-    preciousMetalAccountId: z.uuid().optional()
+    receiverAccountId: z.guid().optional(),
+    preciousMetalAccountId: z.guid().optional()
 });
 
 /**
@@ -7102,7 +7102,7 @@ export const zCustomerTransferRequestGetIncomingTransferRequestsResponse = z.obj
 });
 
 export const zCustomerTransferRequestGetTransferRequestsCustomerTransferRequestsByIdPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -7111,8 +7111,8 @@ export const zCustomerTransferRequestGetTransferRequestsCustomerTransferRequests
 export const zCustomerTransferRequestGetTransferRequestsCustomerTransferRequestsByIdResponse = zCustomerGetTransferRequestByIdViewModel;
 
 export const zCustomerTransferRequestCreateTransferRequestQuery = z.object({
-    AccountId: z.uuid().optional(),
-    FriendId: z.uuid().optional(),
+    AccountId: z.guid().optional(),
+    FriendId: z.guid().optional(),
     AccountCode: z.string().optional(),
     Email: z.string().optional(),
     PhoneNumber: z.string().optional()
@@ -7140,13 +7140,13 @@ export const zCustomerTransferRequestCompleteTransferRequestQuery = z.object({
 });
 
 export const zCustomerTransferRequestCancelTransferRequestPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 export const zCustomerTransferRequestDenyTransferRequestBody = zCustomerDenyTransferRequestModel;
 
 export const zCustomerTransferRequestDenyTransferRequestPath = z.object({
-    id: z.uuid()
+    id: z.guid()
 });
 
 /**
@@ -7191,7 +7191,7 @@ export const zCustomerUserFortuneWheelGetUserFortuneWheelsResponse = z.object({
 /**
  * OK
  */
-export const zCustomerUserFortuneWheelSpinFortuneWheelResponse = z.uuid();
+export const zCustomerUserFortuneWheelSpinFortuneWheelResponse = z.guid();
 
 export const zCustomerVerificationAddressVerificationCustomerVerificationsAddressBody = zCustomerAddressVerificationModel;
 
