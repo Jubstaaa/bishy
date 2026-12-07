@@ -9,6 +9,7 @@ import {
 } from '@bishy/dashboard'
 
 import { t } from '@/copy'
+import { yesNo } from '@/enum-options'
 
 export function ReferenceCodeShow() {
     return (
@@ -41,11 +42,7 @@ export function ReferenceCodeShow() {
                 },
                 {
                     label: t('backoffice.referenceCodes.columns.isDefault'),
-                    value: t(
-                        code.isDefault
-                            ? 'backoffice.common.yes'
-                            : 'backoffice.common.no'
-                    ),
+                    value: yesNo(code.isDefault),
                 },
                 {
                     label: t('backoffice.referenceCodes.columns.status'),

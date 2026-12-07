@@ -9,6 +9,7 @@ import {
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { t } from '@/copy'
+import { yesNo } from '@/enum-options'
 import { useCustomer } from '@/pages/customers/use-customer'
 
 type Card = EmployeeGetCardsViewModel
@@ -31,12 +32,7 @@ const columns = [
         header: t('backoffice.customerTabs.cards.number'),
     }),
     column.accessor('isVirtual', {
-        cell: info =>
-            t(
-                info.getValue()
-                    ? 'backoffice.common.yes'
-                    : 'backoffice.common.no'
-            ),
+        cell: info => yesNo(info.getValue()),
         enableSorting: false,
         header: t('backoffice.customerTabs.cards.isVirtual'),
     }),

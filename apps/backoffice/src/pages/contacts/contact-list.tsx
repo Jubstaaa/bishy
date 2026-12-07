@@ -2,6 +2,7 @@ import type { EmployeeGetContactsViewModel } from '@bishy/api'
 
 import {
     dateRangeColumns,
+    filterOnlyColumn,
     formatDateTime,
     ResourceListPage,
 } from '@bishy/dashboard'
@@ -35,6 +36,16 @@ const columns = [
             },
         },
     }),
+    column.accessor('phone', {
+        enableSorting: false,
+        header: t('backoffice.contacts.columns.phone'),
+        meta: {
+            filter: {
+                kind: 'text',
+                label: t('backoffice.contacts.filters.phone'),
+            },
+        },
+    }),
     column.accessor('subject', {
         enableSorting: false,
         header: t('backoffice.contacts.columns.subject'),
@@ -44,6 +55,10 @@ const columns = [
                 label: t('backoffice.contacts.filters.subject'),
             },
         },
+    }),
+    filterOnlyColumn<Contact>('message', {
+        kind: 'text',
+        label: t('backoffice.contacts.filters.message'),
     }),
     column.accessor('createDate', {
         cell: info => formatDateTime(info.getValue()),

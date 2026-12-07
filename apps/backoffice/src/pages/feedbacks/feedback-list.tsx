@@ -61,6 +61,11 @@ const columns = [
         from: t('dashboard.table.dateFrom'),
         to: t('dashboard.table.dateTo'),
     }),
+    ...dateRangeColumns<Feedback>({
+        from: t('dashboard.table.updatedFrom'),
+        ids: { from: 'updatedFrom', to: 'updatedTo' },
+        to: t('dashboard.table.updatedTo'),
+    }),
 ]
 
 export function FeedbackList({ scope }: { scope?: ListScope }) {

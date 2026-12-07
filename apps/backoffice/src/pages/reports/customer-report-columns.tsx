@@ -17,7 +17,7 @@ import {
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { t } from '@/copy'
-import { TRANSACTION_TYPES } from '@/enum-options'
+import { TRANSACTION_TYPES, YES_NO, yesNo } from '@/enum-options'
 
 export interface ReportFilterSources {
     cardTypes: EmployeeGetCardTypesViewModel[]
@@ -28,11 +28,6 @@ export interface ReportFilterSources {
 type Report = EmployeeGetCustomerReportsViewModel
 
 const column = createColumnHelper<Report>()
-
-const YES_NO: FilterMetaOption[] = [
-    { label: t('backoffice.customerReports.filters.yes'), value: true },
-    { label: t('backoffice.customerReports.filters.no'), value: false },
-]
 
 const OPERATING_SYSTEMS: FilterMetaOption[] = [
     t('backoffice.operatingSystems.none'),
@@ -54,12 +49,6 @@ function remoteOptions<T extends { id: string }>(
 
 function select(id: string, label: string, options: FilterMetaOption[]) {
     return filterOnlyColumn<Report>(id, { kind: 'select', label, options })
-}
-
-function yesNo(value: boolean) {
-    return value
-        ? t('backoffice.customerReports.filters.yes')
-        : t('backoffice.customerReports.filters.no')
 }
 
 function yesNoFilter(label: string) {

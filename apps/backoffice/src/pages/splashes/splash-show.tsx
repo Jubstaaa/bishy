@@ -9,6 +9,7 @@ import {
 } from '@bishy/dashboard'
 
 import { t } from '@/copy'
+import { yesNo } from '@/enum-options'
 
 export function SplashShow() {
     return (
@@ -41,11 +42,7 @@ export function SplashShow() {
                 },
                 {
                     label: t('backoffice.splashes.columns.onlyUseTime'),
-                    value: t(
-                        splash.onlyUseTime
-                            ? 'backoffice.common.yes'
-                            : 'backoffice.common.no'
-                    ),
+                    value: yesNo(splash.onlyUseTime),
                 },
                 {
                     label: t('backoffice.splashes.columns.status'),

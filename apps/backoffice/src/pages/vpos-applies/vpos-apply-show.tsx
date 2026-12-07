@@ -8,6 +8,7 @@ import {
 } from '@bishy/dashboard'
 
 import { t } from '@/copy'
+import { yesNo } from '@/enum-options'
 
 const FIELDS = [
     'companyName',
@@ -41,11 +42,7 @@ export function VposApplyShow() {
                 })),
                 {
                     label: t('backoffice.vposApplies.columns.isUsingVpos'),
-                    value: t(
-                        apply.isUsingVpos
-                            ? 'backoffice.common.yes'
-                            : 'backoffice.common.no'
-                    ),
+                    value: yesNo(apply.isUsingVpos),
                 },
                 {
                     label: t('backoffice.vposApplies.columns.providerCompany'),

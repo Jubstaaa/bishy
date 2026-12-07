@@ -3,7 +3,7 @@ import type { CommunicationCampaignFilter } from '@bishy/api'
 import { formatDateTime, formatNumber } from '@bishy/dashboard'
 
 import { t } from '@/copy'
-import { TRANSACTION_TYPES } from '@/enum-options'
+import { TRANSACTION_TYPES, yesNo } from '@/enum-options'
 
 const DATES = new Set<keyof CommunicationCampaignFilter>([
     'endCreateDate',
@@ -46,10 +46,7 @@ function display(
     key: keyof CommunicationCampaignFilter,
     value: boolean | null | number | string | undefined
 ): string {
-    if (typeof value === 'boolean')
-        return value
-            ? t('backoffice.customerReports.filters.yes')
-            : t('backoffice.customerReports.filters.no')
+    if (typeof value === 'boolean') return yesNo(value)
     if (typeof value === 'number')
         return key === 'transactionType'
             ? (TRANSACTION_TYPES.find(option => option.value === value)

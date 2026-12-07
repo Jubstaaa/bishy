@@ -1,6 +1,11 @@
 import type { EmployeeGetNotificationTemplateConfigsViewModel } from '@bishy/api'
 
-import { formatDateTime, ResourceListPage, StatusChip } from '@bishy/dashboard'
+import {
+    formatDateTime,
+    ResourceListPage,
+    StatusChip,
+    statusFilter,
+} from '@bishy/dashboard'
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { t } from '@/copy'
@@ -13,6 +18,14 @@ const columns = [
     column.accessor('title', {
         enableSorting: false,
         header: t('backoffice.notificationTemplateConfigs.columns.title'),
+        meta: {
+            filter: {
+                kind: 'text',
+                label: t(
+                    'backoffice.notificationTemplateConfigs.filters.title'
+                ),
+            },
+        },
     }),
     column.accessor('sound', {
         enableSorting: false,
@@ -28,6 +41,11 @@ const columns = [
         cell: info => <StatusChip status={info.getValue()} />,
         enableSorting: false,
         header: t('backoffice.notificationTemplateConfigs.columns.status'),
+        meta: {
+            filter: statusFilter(
+                t('backoffice.notificationTemplateConfigs.filters.status')
+            ),
+        },
     }),
     column.accessor('createDate', {
         cell: info => formatDateTime(info.getValue()),

@@ -17,11 +17,15 @@ describe('request logs', () => {
         expect((await axe(document.body)).violations).toEqual([])
     })
 
-    it('sends the path filter to the API', async () => {
-        const paths: (null | string)[] = []
+    it.each([
+        ['Yol', 'PathQuery', 'Transfers'],
+        ['Cihaz', 'DeviceNameQuery', 'iPhone'],
+        ['User agent', 'UserAgentQuery', 'okhttp'],
+    ])('sends the %s filter to the API', async (label, key, value) => {
+        const queries: URLSearchParams[] = []
         app.server.use(
             http.get(`${API_URL}/Employee/Logs`, ({ request }) => {
-                paths.push(new URL(request.url).searchParams.get('PathQuery'))
+                queries.push(new URL(request.url).searchParams)
                 return HttpResponse.json({
                     hasNextPage: false,
                     itemCount: 0,
@@ -36,11 +40,11 @@ describe('request logs', () => {
         await screen.findByText('Kayıt bulunamadı')
 
         await userEvent.type(
-            screen.getByRole('searchbox', { name: 'Yol' }),
-            'Transfers{Enter}'
+            screen.getByRole('searchbox', { name: label }),
+            `${value}{Enter}`
         )
 
-        await expect.poll(() => paths.at(-1)).toBe('Transfers')
+        await expect.poll(() => queries.at(-1)?.get(key)).toBe(value)
     })
 
     it('shows the request and response bodies of a log', async () => {

@@ -18,9 +18,22 @@ import {
     UserNoteType,
     UserType,
 } from '@bishy/api'
-import { enumOptions, type StatusTone } from '@bishy/dashboard'
+import {
+    enumOptions,
+    type FilterMetaOption,
+    type StatusTone,
+} from '@bishy/dashboard'
 
 import { t } from '@/copy'
+
+export function yesNo(value: boolean): string {
+    return t(value ? 'backoffice.common.yes' : 'backoffice.common.no')
+}
+
+export const YES_NO: FilterMetaOption[] = [
+    { label: yesNo(true), value: true },
+    { label: yesNo(false), value: false },
+]
 
 export interface ToneOption {
     label: string
