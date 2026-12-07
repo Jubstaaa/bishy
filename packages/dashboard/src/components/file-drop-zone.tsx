@@ -30,7 +30,7 @@ export function FileDropZone({
     return (
         <FileUpload
             accept={accept}
-            label={inputLabel}
+            aria-label={inputLabel}
             maxSize={maxSize}
             onAccept={([file]) => {
                 if (file) onFile(file)

@@ -10,6 +10,7 @@ import {
     Sparkles,
     Store,
     Target,
+    Warehouse,
 } from 'lucide-react'
 
 import { t } from '@/copy'
@@ -48,6 +49,17 @@ export const appContentMenu: ResourceProps[] = [
         },
         name: 'products',
         show: '/products/show/:id',
+    },
+    {
+        create: '/product-stocks/create',
+        edit: '/product-stocks/edit/:id',
+        list: '/product-stocks',
+        meta: {
+            icon: <Warehouse size={ICON_SIZE} />,
+            label: t('backoffice.productStocks.title'),
+        },
+        name: 'productStocks',
+        show: '/product-stocks/show/:id',
     },
     {
         create: '/story-categories/create',

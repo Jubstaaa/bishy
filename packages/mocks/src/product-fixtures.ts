@@ -1,9 +1,11 @@
 import type {
     EmployeeGetProductByIdViewModel,
     EmployeeGetProductPurchaseHistoriesViewModel,
+    EmployeeGetProductStockByIdViewModel,
+    EmployeeGetProductStocksViewModel,
 } from '@bishy/api'
 
-import { EntityStatus, ProductType } from '@bishy/api'
+import { DeliveryStatus, EntityStatus, ProductType } from '@bishy/api'
 
 import { customers } from './fixtures'
 
@@ -54,5 +56,38 @@ export const purchaseHistoryRows: PurchaseHistoryRow[] = [
         name: 'Hediye kartı 500 TL',
         purchaseAmount: 500,
         purchaseDate: '2026-05-02T10:30:00Z',
+    },
+]
+
+export type ProductStockRow = EmployeeGetProductStockByIdViewModel &
+    EmployeeGetProductStocksViewModel
+
+const giftCard = {
+    productCode: 'GIFT-500',
+    productDarkImageUrl: image('hediye-dark'),
+    productId: '9a000000-0000-4000-8000-000000000001',
+    productLightImageUrl: image('hediye-light'),
+    productName: 'Hediye kartı 500 TL',
+}
+
+export const productStockRows: ProductStockRow[] = [
+    {
+        ...stamp,
+        ...giftCard,
+        deliveryStatus: DeliveryStatus.NONE,
+        id: '9c000000-0000-4000-8000-000000000001',
+        value: 'BISHY-500-AAAA',
+    },
+    {
+        ...stamp,
+        ...giftCard,
+        customerAccountCode: customers[0]?.accountCode ?? '',
+        customerEmail: customers[0]?.email ?? '',
+        customerFullName: 'Ayşe Yılmaz',
+        customerId: customers[0]?.id ?? '',
+        customerPhone: customers[0]?.phone ?? '',
+        deliveryStatus: DeliveryStatus.DELIVERED,
+        id: '9c000000-0000-4000-8000-000000000002',
+        value: 'BISHY-500-BBBB',
     },
 ]

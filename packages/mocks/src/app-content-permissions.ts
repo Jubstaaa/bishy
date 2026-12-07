@@ -7,6 +7,7 @@ export const APP_CONTENT_PERMISSIONS = [
         'Currency',
         'FortuneWheel',
         'Product',
+        'ProductStock',
         'Splash',
         'Story',
         'StoryCategory',

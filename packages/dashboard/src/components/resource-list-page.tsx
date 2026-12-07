@@ -1,5 +1,6 @@
 import type { BaseRecord } from '@refinedev/core'
 import type { ColumnDef } from '@tanstack/react-table'
+import type { ReactNode } from 'react'
 
 import { CanAccess } from '@refinedev/core'
 import { useState } from 'react'
@@ -21,6 +22,7 @@ export interface ListScope {
 }
 
 export function ResourceListPage<T extends BaseRecord>({
+    actions,
     basePath,
     columns,
     creatable = false,
@@ -32,6 +34,7 @@ export function ResourceListPage<T extends BaseRecord>({
     scope,
     title,
 }: {
+    actions?: ReactNode
     basePath?: string
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- TanStack Table types column arrays that mix value types with any
     columns: ColumnDef<T, any>[]
@@ -56,6 +59,7 @@ export function ResourceListPage<T extends BaseRecord>({
                 <PageHeader
                     actions={
                         <>
+                            {actions}
                             {list?.download ? (
                                 <DownloadButton
                                     download={list.download}

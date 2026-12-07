@@ -37,6 +37,18 @@ const StoryShow = lazyPage(
     () => import('@/pages/stories/story-show'),
     'StoryShow'
 )
+const ProductStockForm = lazyPage(
+    () => import('@/pages/product-stocks/product-stock-form'),
+    'ProductStockForm'
+)
+const ProductStockList = lazyPage(
+    () => import('@/pages/product-stocks/product-stock-list'),
+    'ProductStockList'
+)
+const ProductStockShow = lazyPage(
+    () => import('@/pages/product-stocks/product-stock-show'),
+    'ProductStockShow'
+)
 const ProductForm = lazyPage(
     () => import('@/pages/products/product-form'),
     'ProductForm'
@@ -127,6 +139,12 @@ export const appContentRoutes = (
             <Route element={<StoryForm mode="create" />} path="create" />
             <Route element={<StoryShow />} path="show/:id" />
             <Route element={<StoryForm mode="edit" />} path="edit/:id" />
+        </Route>
+        <Route path="/product-stocks">
+            <Route element={<ProductStockList />} index />
+            <Route element={<ProductStockForm mode="create" />} path="create" />
+            <Route element={<ProductStockForm mode="edit" />} path="edit/:id" />
+            <Route element={<ProductStockShow />} path="show/:id" />
         </Route>
         <Route path="/products">
             <Route element={<ProductList />} index />
