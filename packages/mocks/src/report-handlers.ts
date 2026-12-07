@@ -32,6 +32,7 @@ export function reportHandlers(path: Path, guarded: Guarded): HttpHandler[] {
                     row.type === Number(query.get('Type'))
             )
         ),
+        download(path, guarded, '/Employee/Reports/Dashboard', () => []),
         ...['/Employee/Sms', '/Employee/Notifications'].map(route =>
             download(path, guarded, route, () => [])
         ),
