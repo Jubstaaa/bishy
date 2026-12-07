@@ -779,19 +779,6 @@ export const zEmployeeGetPermissionGroupsViewModel = z.object({
     permissions: z.array(zEmployeeGetPermissionsViewModel)
 });
 
-export const zEmployeeGetProductStockByIdViewModel = z.object({
-    id: z.uuid(),
-    productId: z.uuid(),
-    customerFullName: z.string().nullish(),
-    customerAccountCode: z.string().nullish(),
-    customerPhone: z.string().nullish(),
-    customerEmail: z.string().nullish(),
-    productName: z.string(),
-    deliveryStatus: zDeliveryStatus,
-    productCode: z.string(),
-    value: z.string().nullish()
-});
-
 export const zEmployeeUpdateCallRequestModel = z.object({
     callRequestStatus: zCallRequestStatus,
     callCount: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' })
@@ -1201,6 +1188,20 @@ export const zEmployeeGetOrganizationCategoryByIdLocalizationsViewModel = z.obje
     status: zEntityStatus
 });
 
+export const zEmployeeGetProductStockByIdViewModel = z.object({
+    id: z.uuid(),
+    productId: z.uuid(),
+    customerFullName: z.string().nullish(),
+    customerAccountCode: z.string().nullish(),
+    customerPhone: z.string().nullish(),
+    customerEmail: z.string().nullish(),
+    productName: z.string(),
+    deliveryStatus: zDeliveryStatus,
+    productCode: z.string(),
+    value: z.string().nullish(),
+    status: zEntityStatus
+});
+
 export const zEmployeeGetReferenceCodeByIdViewModel = z.object({
     id: z.uuid(),
     userId: z.uuid(),
@@ -1505,7 +1506,7 @@ export const zEmployeeUpdateProductLocalizationModel = z.object({
 
 export const zEmployeeUpdateProductStockModel = z.object({
     productId: z.uuid(),
-    value: z.string(),
+    value: z.string().nullish(),
     status: zEntityStatus
 });
 
