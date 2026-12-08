@@ -1,0 +1,6 @@
+{
+    "name": "bishy",
+    "dockerComposeFile": "../compose.yaml",
+    "service": "dev",
+    "workspaceFolder": "/app"
+}
