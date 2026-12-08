@@ -43,7 +43,7 @@ cp apps/web/.env.example apps/web/.env.local
 docker compose up --watch
 ```
 
-This installs the dependencies inside the container and runs `turbo dev`: the landing on http://localhost:3000, the email preview on http://localhost:3010, and the back office, merchant and customer dashboards on http://localhost:5174, 5175 and 5176. Saving a file reloads the app. The first run also installs the lefthook `pre-push` hook, which runs `bun run verify` (format, lint, typecheck, test, knip, jscpd, depcruise, build, size and the landing's CSP check) in the container before every push; if the hook is missing, write it with `docker compose run --rm dev bunx lefthook install`. Run the same checks by hand with:
+This installs the dependencies inside the container and runs `turbo dev`: the landing on http://localhost:3000, the email preview on http://localhost:3010, and the back office, merchant and customer dashboards on http://localhost:5174, 5175 and 5176. Saving a file reloads the app. The first run also installs the lefthook hooks, which run in the container: before every commit ESLint and Prettier fix the staged files, and before every push `bun run typecheck` runs; if the hooks are missing, write them with `docker compose run --rm dev bunx lefthook install`. CI is the full check; `bun run verify` runs the same steps locally (format, lint, typecheck, test, knip, jscpd, depcruise, build, size and the landing's CSP check), so run it before pushing a large change:
 
 ```sh
 docker compose run --rm dev bun run verify
@@ -110,12 +110,13 @@ The web app has no server code, so the backend has to provide:
 
 Every app is an assets-only Cloudflare Worker (no script, no bindings) on the `bishy.com.tr` zone.
 
+- Every deploy workflow first runs CI (`ci.yml`) on the same commit and deploys only when it passed.
 - A merge to `main` deploys the landing to `test.bishy.com.tr` and every changed dashboard to its dev Worker, then runs the shared Playwright smoke test against it.
 - A release tag from release-please builds the landing with `.env.production` and promotes it on the `production` GitHub environment. `deploy-dashboards.yml` deploys the dashboards to production on demand.
 - The landing's data is read at build time, so a back-office change reaches the site with the next deploy: `gh workflow run deploy-dev.yml`, or `gh workflow run deploy.yml --ref <tag>` for production.
 - The Rollback workflow serves the previous production version or a given version id.
 
-Deploy jobs are skipped until the repository variable `CLOUDFLARE_DEPLOY` is `true`. They need the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, and release-please needs the GitHub App (`APP_ID`, `APP_PRIVATE_KEY`). The zone needs image transformations enabled and a rule that lets the build runner reach `API_URL`.
+Deploy jobs are skipped until the repository variable `CLOUDFLARE_DEPLOY` is `true`. They need the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, and release-please needs the GitHub App (`APP_CLIENT_ID` variable, `APP_PRIVATE_KEY` secret). The zone needs image transformations enabled and a rule that lets the build runner reach `API_URL`.
 
 ## License
 
