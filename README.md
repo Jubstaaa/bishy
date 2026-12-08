@@ -36,13 +36,20 @@ flowchart LR
 
 ## Getting started
 
-Requirements: Node 26 (see `.node-version`) and Bun 1.4.
+Requires Docker only.
 
 ```sh
-bun install
 cp apps/web/.env.example apps/web/.env.local
-bun run dev
+docker compose up --watch
 ```
+
+This installs the dependencies inside the container and runs `turbo dev`: the landing on http://localhost:3000, the email preview on http://localhost:3010, and the back office, merchant and customer dashboards on http://localhost:5174, 5175 and 5176. Saving a file reloads the app. The first run also installs the lefthook `pre-push` hook, which runs `bun run verify` (format, lint, typecheck, test, knip, jscpd, depcruise, build, size and the landing's CSP check) in the container before every push; if the hook is missing, write it with `docker compose run --rm dev bunx lefthook install`. Run the same checks by hand with:
+
+```sh
+docker compose run --rm dev bun run verify
+```
+
+Run any other command in the container the same way, for example `docker compose run --rm dev bun run api:sync`.
 
 ### Environment
 
@@ -63,15 +70,15 @@ The dashboards validate theirs at start (`mountDashboard`); each mode has a comm
 
 ## Development
 
-`bun run lint`, `typecheck`, `test`, `knip`, `jscpd`, `depcruise` and `build` are the CI gate; run `bun run size` after a build. Other commands:
+`bun run verify` runs the CI gate: `format:check`, `lint`, `typecheck`, `test`, `knip`, `jscpd`, `depcruise`, `build`, `size` and `test:export`. Other commands, each run with `docker compose run --rm dev`:
 
-| Command                              | What it does                                                    |
-| ------------------------------------ | --------------------------------------------------------------- |
-| `bun run test:export`                | Check the landing's built pages against their CSP               |
-| `bun run api:sync`                   | Regenerate the API client from the backend spec (needs secrets) |
-| `bun run content:manifest`           | Record a deliberate edit of a legal document                    |
-| `bun run --cwd apps/<app> build:dev` | Build a dashboard with `.env.dev`                               |
-| `bun run --cwd apps/<app> preview`   | Serve a build with `wrangler dev`, honouring `_headers`         |
+| Command                                         | What it does                                                                                                                           |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `bun run test:export`                           | Check the landing's built pages against their CSP                                                                                      |
+| `bun run api:sync`                              | Regenerate the API client from the backend spec (needs secrets)                                                                        |
+| `bun run content:manifest`                      | Record a deliberate edit of a legal document                                                                                           |
+| `bun run --cwd apps/<app> build:dev`            | Build a dashboard with `.env.dev`                                                                                                      |
+| `bun run --cwd apps/<app> preview --ip 0.0.0.0` | Serve a build with `wrangler dev`, honouring `_headers`; add `-p 127.0.0.1:8787:8787` after `run` to reach it on http://localhost:8787 |
 
 Design decisions that the code does not show:
 

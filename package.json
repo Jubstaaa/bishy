@@ -37,7 +37,8 @@
         "test": "turbo run test --concurrency=1",
         "test:export": "bun run --cwd apps/web test:export",
         "typecheck": "turbo run typecheck //#typecheck:root --continue",
-        "typecheck:root": "tsc --noEmit"
+        "typecheck:root": "tsc --noEmit",
+        "verify": "bun run format:check && bun run lint && bun run typecheck && bun run test && bun run knip && bun run jscpd && bun run depcruise && bun run build && bun run size && bun run test:export"
     },
     "overrides": {
         "cross-spawn": "^7.1.0",
@@ -54,6 +55,7 @@
         "eslint": "^10.15.0",
         "jscpd": "^5.4.3",
         "knip": "^6.49.0",
+        "lefthook": "^2.3.2",
         "prettier": "^3.10.1",
         "size-limit": "^14.3.0",
         "turbo": "^2.11.13",

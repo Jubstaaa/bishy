@@ -57,7 +57,7 @@ export function dashboardViteConfig({
                 }),
             ],
             resolve: { tsconfigPaths: true },
-            server: { port },
+            server: { host: process.env.VITE_HOST ?? 'localhost', port },
         }
     })
 }
