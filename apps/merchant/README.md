@@ -4,7 +4,7 @@ The brand (merchant) panel of Bishy, a second app on the shared dashboard packag
 
 ## Getting started
 
-Develop against the real API (`https://api.bishy.com.tr`, a `test-api` host is planned): `bun run --cwd apps/merchant dev`, port 5175. The auth cookies are host-only and `SameSite=Strict` on the API host, so sign-in works from the deployed test hostnames (`test-brand.bishy.com.tr`); on `localhost` the browser treats the API as cross-site and drops them. MSW handlers in `packages/mocks` are used by the tests only. It is a second app on the shared packages: `src/resources.ts` (resource map), `src/refine-resources.tsx` (routes and menu), `src/routes.tsx`, the brand pages and the copy (`merchant` namespace of `packages/i18n`). Hostnames come later (`test-brand.bishy.com.tr`, `brand.bishy.com.tr`); no route is attached.
+Develop against the test API (`https://testapi.bishy.com.tr`, set in `.env.development` and `.env.dev`; production builds use `https://api.bishy.com.tr` from `.env.production`): `bun run --cwd apps/merchant dev`, port 5175. The auth cookies are host-only and `SameSite=Strict` on the API host, so sign-in works from the deployed test hostnames (`test-brand.bishy.com.tr`); on `localhost` the browser treats the API as cross-site and drops them. MSW handlers in `packages/mocks` are used by the tests only. It is a second app on the shared packages: `src/resources.ts` (resource map), `src/refine-resources.tsx` (routes and menu), `src/routes.tsx`, the brand pages and the copy (`merchant` namespace of `packages/i18n`). Hostnames come later (`test-brand.bishy.com.tr`, `brand.bishy.com.tr`); no route is attached.
 
 ## What the brand API looks like
 

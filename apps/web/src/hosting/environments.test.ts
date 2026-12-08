@@ -64,3 +64,12 @@ describe('worker names', () => {
         ])
     })
 })
+
+describe('backends', () => {
+    it('builds the dev deployment against the test API, never production data', () => {
+        expect(dotenv('.env.dev').API_URL).toBe('https://testapi.bishy.com.tr')
+        expect(dotenv('.env.production').API_URL).toBe(
+            'https://api.bishy.com.tr'
+        )
+    })
+})
