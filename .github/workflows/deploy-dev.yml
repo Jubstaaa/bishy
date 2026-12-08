@@ -32,7 +32,7 @@ jobs:
             - run: bun install --frozen-lockfile
             - run: bun --env-file=.env.dev run build
               working-directory: apps/web
-            - uses: Jubstaaa/deploy-actions/cloudflare@b2bd7974efdc748974bf30f7d34f8ef394110e0b # v4.5.0
+            - uses: Jubstaaa/deploy-actions/cloudflare@e36bf09109fff85c36fce6cb92fadce51d5adacc # v4.8.0
               env:
                   CLOUDFLARE_ENV: dev
               with:
@@ -44,7 +44,7 @@ jobs:
         needs: deploy
         permissions:
             contents: read
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@b2bd7974efdc748974bf30f7d34f8ef394110e0b # v4.5.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@e36bf09109fff85c36fce6cb92fadce51d5adacc # v4.8.0
         with:
             base-urls: https://test.bishy.com.tr
             wait-for-url: 60
