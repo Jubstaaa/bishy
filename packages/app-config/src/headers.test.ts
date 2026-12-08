@@ -1,8 +1,27 @@
 import { describe, expect, it } from 'vitest'
 
-import { contentSecurityPolicy, headerRules, renderHeaders } from './headers.ts'
+import {
+    contentSecurityPolicy,
+    headerRules,
+    renderHeaders,
+    securityHeaders,
+} from './headers.ts'
 
 const API_ORIGIN = 'https://api.example.test'
+const QR_SCANNER = { qrScanner: true }
+
+function emittedHeaders(plugin: ReturnType<typeof securityHeaders>): string {
+    let source = ''
+    const emitFile = (file: { source: string }) => {
+        source = file.source
+    }
+    Reflect.apply(plugin.generateBundle as () => void, { emitFile }, [])
+    return source
+}
+
+function permissionsPolicy(text: string): string {
+    return /Permissions-Policy: (?<policy>.*)/u.exec(text)?.groups?.policy ?? ''
+}
 
 describe('security headers', () => {
     it('lets the page talk to itself and the API only', () => {
@@ -34,5 +53,35 @@ describe('security headers', () => {
         expect(renderHeaders(headerRules(API_ORIGIN))).toContain(
             'X-Robots-Tag: noindex, nofollow'
         )
+    })
+
+    it('denies the camera and WebAssembly to apps that do not scan', () => {
+        const text = renderHeaders(headerRules(API_ORIGIN))
+        expect(permissionsPolicy(text)).toContain('camera=()')
+        expect(text).not.toContain('wasm-unsafe-eval')
+    })
+
+    it('lets the QR scanner open the camera on its own origin only', () => {
+        const policy = permissionsPolicy(
+            renderHeaders(headerRules(API_ORIGIN, QR_SCANNER))
+        )
+        expect(policy).toContain('camera=(self)')
+        expect(policy).toContain('microphone=()')
+        expect(policy.match(/=\(self\)/gu)).toHaveLength(1)
+    })
+
+    it('lets the QR scanner compile its WebAssembly decoder', () => {
+        expect(contentSecurityPolicy(API_ORIGIN, QR_SCANNER)).toContain(
+            "script-src 'self' 'wasm-unsafe-eval';"
+        )
+    })
+
+    it('emits the scanner permissions into the built _headers file', () => {
+        const text = emittedHeaders(
+            securityHeaders(`${API_ORIGIN}/v1`, QR_SCANNER)
+        )
+        expect(text).toContain(`connect-src 'self' ${API_ORIGIN};`)
+        expect(permissionsPolicy(text)).toContain('camera=(self)')
+        expect(text).toContain("'wasm-unsafe-eval'")
     })
 })
