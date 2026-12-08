@@ -3,6 +3,12 @@
     "extends": ["github>Jubstaaa/configs"],
     "packageRules": [
         {
+            "description": "Overrides only patch a transitive version that a parent pins: the parents' pins decide the major, so only minor and patch updates of overrides are proposed.",
+            "enabled": false,
+            "matchDepTypes": ["overrides"],
+            "matchUpdateTypes": ["major"]
+        },
+        {
             "allowedVersions": "<8",
             "matchPackageNames": ["react-router"]
         },
