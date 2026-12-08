@@ -55,7 +55,7 @@ jobs:
               working-directory: apps/${{ inputs.app }}
             - name: Deploy to the dev Worker
               if: ${{ inputs.environment == 'dev' }}
-              uses: Jubstaaa/deploy-actions/cloudflare@e36bf09109fff85c36fce6cb92fadce51d5adacc # v4.8.0
+              uses: Jubstaaa/deploy-actions/cloudflare@5e150264384c1658b750b02ae6e191ee8c8cf92f # v4.9.1
               env:
                   CLOUDFLARE_ENV: dev
               with:
@@ -64,7 +64,7 @@ jobs:
                   working-directory: apps/${{ inputs.app }}
             - name: Deploy to the production Worker
               if: ${{ inputs.environment == 'production' }}
-              uses: Jubstaaa/deploy-actions/cloudflare@e36bf09109fff85c36fce6cb92fadce51d5adacc # v4.8.0
+              uses: Jubstaaa/deploy-actions/cloudflare@5e150264384c1658b750b02ae6e191ee8c8cf92f # v4.9.1
               with:
                   api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
                   account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -75,7 +75,7 @@ jobs:
         if: ${{ inputs.environment == 'dev' }}
         permissions:
             contents: read
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@e36bf09109fff85c36fce6cb92fadce51d5adacc # v4.8.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@5e150264384c1658b750b02ae6e191ee8c8cf92f # v4.9.1
         with:
             base-urls: https://test-${{ fromJSON('{"backoffice":"employee","customer":"app","merchant":"brand"}')[inputs.app] }}.bishy.com.tr
             wait-for-url: 60
