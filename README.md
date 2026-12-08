@@ -90,7 +90,12 @@ Design decisions that the code does not show:
 - **CSP on a static host.** The landing's policy is split: `_headers` holds what a `<meta>` policy cannot, and each page carries a `<meta>` policy with the hashes of its inline scripts. Nonces need a server, and the hashes overflow Cloudflare's 2,000-character header line.
 - **Landing data.** Pages load their API data at build time. When the API is unreachable the build logs `Build warning: <section> could not be loaded from the API` and ships that section empty, so check the deploy log.
 - **Consent.** There is no analytics. The Meta pixel loads only after the visitor accepts the consent banner, and never on the sales contract page, whose query string carries personal data.
-- **Dependency overrides.** The root `overrides` lift a vulnerable version that a dependency pins exactly (`cross-spawn`, `js-yaml`, `postcss-selector-parser`, `ws`). Each can go once `bun audit` is clean without it.
+- **Dependency overrides.** `overrides` in `package.json` lift a vulnerable version that one dependency holds back, and each is scoped to that dependency. Each can go once `bun audit` is clean without it, and Renovate proposes only their minor and patch updates, because the parents decide the major.
+    - `@hey-api/json-schema-ref-parser` > `js-yaml` 4.x: the parser pins 4.2.0; `@lhci/utils` keeps its own 5.x.
+    - `@hey-api/shared` > `cross-spawn` 7.x: the package pins 7.0.6.
+    - `@lhci/cli` > `chrome-launcher` 1.x: 0.13 pulls `rimraf` 3 and a vulnerable `glob` 7; the CLI only calls `Launcher.getInstallations()`.
+    - `@tailwindcss/typography` > `postcss-selector-parser` 6.x: the plugin pins 6.0.10.
+    - `archiver-node` > `readdir-glob` 4.x and `minimatch` 11.x: `archiver-node` 8.0.9 and its `readdir-glob` 3 ask for a vulnerable `minimatch` 10; `readdir-glob` 4 is its own fix.
 
 ## Backend requirements
 

@@ -41,10 +41,22 @@
         "verify": "bun run format:check && bun run lint && bun run typecheck && bun run test && bun run knip && bun run jscpd && bun run depcruise && bun run build && bun run size && bun run test:export"
     },
     "overrides": {
-        "cross-spawn": "^7.1.0",
-        "js-yaml": "^4.3.2",
-        "postcss-selector-parser": "^6.1.6",
-        "ws": "^8.23.1"
+        "@hey-api/json-schema-ref-parser": {
+            "js-yaml": "^4.3.2"
+        },
+        "@hey-api/shared": {
+            "cross-spawn": "^7.1.0"
+        },
+        "@lhci/cli": {
+            "chrome-launcher": "^1.2.3"
+        },
+        "@tailwindcss/typography": {
+            "postcss-selector-parser": "^6.1.6"
+        },
+        "archiver-node": {
+            "minimatch": "^11.0.8",
+            "readdir-glob": "^4.0.0"
+        }
     },
     "devDependencies": {
         "@jubstaa/config": "^3.16.0",
