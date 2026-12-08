@@ -44,7 +44,7 @@ jobs:
         needs: deploy
         permissions:
             contents: read
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@d78fde23767911d024976120dd3a8f32ef29d64a # v6.0.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@657b62bdfbe6ba4bb3b9ed67168f12bac77b6249 # v6.1.0
         with:
             base-urls: https://test.bishy.com.tr
             wait-for-url: 60
