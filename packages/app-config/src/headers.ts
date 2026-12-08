@@ -1,5 +1,9 @@
 import type { Plugin } from 'vite'
 
+export interface AppCapabilities {
+    qrScanner?: boolean
+}
+
 export interface Header {
     key: string
     value: string
@@ -10,7 +14,7 @@ export interface HeaderRule {
     source: string
 }
 
-const PERMISSIONS = [
+const FEATURES = [
     'accelerometer',
     'autoplay',
     'camera',
@@ -23,10 +27,10 @@ const PERMISSIONS = [
     'publickey-credentials-get',
     'usb',
 ]
-    .map(feature => `${feature}=()`)
-    .join(', ')
 
-export function baseSecurityHeaders(): Header[] {
+export function baseSecurityHeaders(
+    capabilities: AppCapabilities = {}
+): Header[] {
     return [
         {
             key: 'Strict-Transport-Security',
@@ -34,14 +38,20 @@ export function baseSecurityHeaders(): Header[] {
         },
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-        { key: 'Permissions-Policy', value: PERMISSIONS },
+        {
+            key: 'Permissions-Policy',
+            value: permissionsPolicy(capabilities),
+        },
         { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
         { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
         { key: 'X-Frame-Options', value: 'DENY' },
     ]
 }
 
-export function contentSecurityPolicy(apiOrigin: string): string {
+export function contentSecurityPolicy(
+    apiOrigin: string,
+    { qrScanner = false }: AppCapabilities = {}
+): string {
     return [
         "default-src 'self'",
         "object-src 'none'",
@@ -53,20 +63,25 @@ export function contentSecurityPolicy(apiOrigin: string): string {
         "img-src 'self' data: blob: https:",
         "media-src 'self' blob: https:",
         `connect-src 'self' ${apiOrigin}`,
-        "script-src 'self'",
+        qrScanner
+            ? "script-src 'self' 'wasm-unsafe-eval'"
+            : "script-src 'self'",
         'upgrade-insecure-requests',
     ].join('; ')
 }
 
-export function headerRules(apiOrigin: string): HeaderRule[] {
+export function headerRules(
+    apiOrigin: string,
+    capabilities: AppCapabilities = {}
+): HeaderRule[] {
     return [
         {
             headers: [
                 {
                     key: 'Content-Security-Policy',
-                    value: contentSecurityPolicy(apiOrigin),
+                    value: contentSecurityPolicy(apiOrigin, capabilities),
                 },
-                ...baseSecurityHeaders(),
+                ...baseSecurityHeaders(capabilities),
                 { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
             ],
             source: '/*',
@@ -90,16 +105,28 @@ export function renderHeaders(rules: readonly HeaderRule[]): string {
         .concat('\n')
 }
 
-export function securityHeaders(apiUrl: string): Plugin {
+export function securityHeaders(
+    apiUrl: string,
+    capabilities: AppCapabilities = {}
+): Plugin {
     return {
         apply: 'build',
         generateBundle() {
             this.emitFile({
                 fileName: '_headers',
-                source: renderHeaders(headerRules(new URL(apiUrl).origin)),
+                source: renderHeaders(
+                    headerRules(new URL(apiUrl).origin, capabilities)
+                ),
                 type: 'asset',
             })
         },
         name: 'bishy-security-headers',
     }
+}
+
+function permissionsPolicy({ qrScanner = false }: AppCapabilities): string {
+    return FEATURES.map(
+        feature =>
+            `${feature}=(${qrScanner && feature === 'camera' ? 'self' : ''})`
+    ).join(', ')
 }

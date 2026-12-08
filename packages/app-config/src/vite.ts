@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type UserConfigFnObject } from 'vite'
 
-import { securityHeaders } from './headers.ts'
+import { type AppCapabilities, securityHeaders } from './headers.ts'
 
 const UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000
 
@@ -19,9 +19,11 @@ const chunkGroups = [
 ] as const
 
 export function dashboardViteConfig({
+    capabilities = {},
     port,
     root,
 }: {
+    capabilities?: AppCapabilities
     port: number
     root: string
 }): UserConfigFnObject {
@@ -45,7 +47,7 @@ export function dashboardViteConfig({
             plugins: [
                 react(),
                 tailwindcss(),
-                securityHeaders(apiUrl),
+                securityHeaders(apiUrl, capabilities),
                 webUpdateNotice({
                     checkInterval: UPDATE_CHECK_INTERVAL_MS,
                     customVersion: build,
