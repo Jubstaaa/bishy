@@ -7,7 +7,7 @@ type Query = Record<string, boolean | number | string>
 const DEFAULT_PAGE_SIZE = 20
 const MAX_PAGE_SIZE = 100
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/u
-const DATE_BOUND = /(Start|End)\w*Date$/u
+const DATE_BOUND = /Start|End/u
 const START_OF_DAY = 'T00:00:00.000'
 const END_OF_DAY = 'T23:59:59.999'
 
@@ -75,7 +75,9 @@ function toQueryValue(
     param: string,
     value: boolean | number | string
 ): boolean | number | string {
-    const bound = DATE_BOUND.exec(param)?.[1]
+    const bound = param.endsWith('Date')
+        ? DATE_BOUND.exec(param)?.[0]
+        : undefined
     if (!bound || typeof value !== 'string' || !DATE_ONLY.test(value))
         return value
     return new Date(
