@@ -121,7 +121,7 @@ function PaymentReceipt({
                 <span className="truncate text-zinc-500">
                     {brand?.title ?? t('home.cashback.discount')}
                 </span>
-                <span className="font-semibold text-sky-600">
+                <span className="font-semibold text-sky-700">
                     {t('home.cashback.receipt.back')}
                 </span>
             </p>

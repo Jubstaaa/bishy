@@ -28,6 +28,7 @@
     --surface: var(--color-zinc-50);
     --surface-edge: var(--color-white);
     --grid-line: oklch(0.141 0.005 285.823 / 6%);
+    --primary-ink: oklch(0.5 0.17 253.9);
 }
 
 .dark {
@@ -50,6 +51,7 @@
     --surface: color-mix(in oklab, var(--color-zinc-800) 55%, #000);
     --surface-edge: oklch(1 0 0 / 5%);
     --grid-line: oklch(1 0 0 / 6%);
+    --primary-ink: var(--color-sky-400);
 }
 
 @theme inline {
@@ -57,6 +59,7 @@
         var(--font-geist), var(--font-geist-ext), ui-sans-serif, system-ui,
         sans-serif;
     --color-glow: var(--glow);
+    --color-primary-ink: var(--primary-ink);
     --color-surface: var(--surface);
     --color-surface-edge: var(--surface-edge);
     --color-grid-line: var(--grid-line);
