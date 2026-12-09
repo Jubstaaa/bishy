@@ -25,6 +25,7 @@ const columns = [
                 kind: 'text',
                 label: t('backoffice.smsTemplates.filters.content'),
             },
+            wrap: true,
         },
     }),
     column.accessor('userType', {

@@ -19,7 +19,7 @@ const columns: ColumnDef<Row>[] = [
     {
         accessorKey: 'name',
         header: 'Ad',
-        meta: { filter: { kind: 'text', label: 'Ad filtresi' } },
+        meta: { filter: { kind: 'text', label: 'Ad filtresi' }, wrap: true },
     },
     {
         accessorKey: 'id',
@@ -68,6 +68,13 @@ describe('DataTable', () => {
     it('renders the rows', () => {
         render(<Harness data={[{ id: '1', name: 'Zeynep' }]} />)
         expect(screen.getByText('Zeynep')).toBeTruthy()
+    })
+
+    it('lets a long text column wrap while the others stay on one line', () => {
+        render(<Harness data={[{ id: '1', name: 'Ada' }]} />)
+        const [name, status] = screen.getAllByRole('cell')
+        expect(name?.className).toContain('whitespace-normal')
+        expect(status?.className).not.toContain('whitespace-normal')
     })
 
     it('renders loading skeleton rows', () => {

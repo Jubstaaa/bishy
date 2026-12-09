@@ -14,7 +14,7 @@ export function DownloadButton({
 }: {
     download: DownloadOperation
     label?: string
-    query: Record<string, boolean | number | string>
+    query?: Record<string, boolean | number | string>
 }) {
     const mutation = useMutation({
         meta: { silent: true },

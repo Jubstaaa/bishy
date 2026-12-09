@@ -35,6 +35,7 @@ const columns = [
                 kind: 'text',
                 label: t('backoffice.feedbackTemplates.filters.message'),
             },
+            wrap: true,
         },
     }),
     column.accessor('type', {

@@ -36,6 +36,7 @@ const columns = [
                 kind: 'text',
                 label: t('backoffice.communicationLogs.filters.content'),
             },
+            wrap: true,
         },
     }),
     filterOnlyColumn<Notification>('isRead', {

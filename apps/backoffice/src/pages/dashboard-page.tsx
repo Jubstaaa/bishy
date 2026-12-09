@@ -72,7 +72,6 @@ function DailyReports({ data, isError, onRetry }: Source) {
                         call: employeeReportGetDashboardInfoDownload,
                         fileName: t('backoffice.dashboard.export.fileName'),
                     }}
-                    query={{}}
                 />
             </div>
             <KpiGrid

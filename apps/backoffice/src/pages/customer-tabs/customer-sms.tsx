@@ -23,6 +23,7 @@ const columns = [
                 kind: 'text',
                 label: t('backoffice.messaging.sms.columns.content'),
             },
+            wrap: true,
         },
     }),
     column.accessor('createDate', {

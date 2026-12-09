@@ -27,6 +27,7 @@ function textColumn(key: 'code' | 'description' | 'name') {
                 kind: 'text',
                 label: t(`backoffice.products.filters.${key}`),
             },
+            wrap: key === 'description',
         },
     })
 }

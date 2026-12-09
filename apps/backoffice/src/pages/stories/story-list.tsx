@@ -27,6 +27,7 @@ const columns = [
                 kind: 'text',
                 label: t('backoffice.stories.filters.content'),
             },
+            wrap: true,
         },
     }),
     column.accessor('imageUrl', {
