@@ -1,18 +1,26 @@
+import type { Locale } from '@bishy/i18n'
 import type { ReactElement } from 'react'
 
-import { getTranslator } from '@bishy/i18n'
+import { getTranslator } from '@bishy/i18n/catalog'
 import { Button } from '@bishy/ui/components/button'
 import Link from 'next/link'
 
 import { GLOW_BUTTON } from '@/components/layout/surfaces'
 import { MaskIcon } from '@/features/product/mask-icon'
 import { accent, accentOnNewLine } from '@/features/product/rich-text'
-import { PhotoPanel, ShowcaseCard } from '@/features/product/showcase-card'
+import { MockPanel, ShowcaseCard } from '@/features/product/showcase-card'
+import { CheckoutMock, SupportMock } from '@/features/product/ui-mocks'
 
 const REASONS = ['fast', 'safe', 'flexible', 'price'] as const
 
-export function PayLinkHighlights({ form }: { form: string }): ReactElement {
-    const t = getTranslator()
+export function PayLinkHighlights({
+    form,
+    locale,
+}: {
+    form: string
+    locale: Locale
+}): ReactElement {
+    const t = getTranslator(locale)
     return (
         <div className="container mx-auto grid grid-cols-1 gap-5 px-4 md:px-8 lg:grid-cols-12">
             <ShowcaseCard
@@ -23,7 +31,7 @@ export function PayLinkHighlights({ form }: { form: string }): ReactElement {
                         <li className="flex gap-3" key={key}>
                             <span
                                 aria-hidden
-                                className="mt-0.5 icon-[lucide--circle-check] size-5 shrink-0 text-glow"
+                                className="mt-0.5 icon-[lucide--circle-check] size-5 shrink-0 text-primary"
                             />
                             <p className="flex flex-col gap-1">
                                 <span className="font-semibold">
@@ -66,24 +74,17 @@ export function PayLinkHighlights({ form }: { form: string }): ReactElement {
                     <Link href={form}>{t('payLink.cost.button')}</Link>
                 </Button>
             </ShowcaseCard>
-            <PhotoPanel
-                alt={t('payLink.cost.imageAlt')}
-                className="lg:col-span-7"
-                src="/images/pay_with_link-2.webp"
-            />
+            <MockPanel className="lg:col-span-7">
+                <CheckoutMock locale={locale} />
+            </MockPanel>
             <ShowcaseCard
                 className="lg:col-span-12"
                 description={t('payLink.communication.description')}
-                image={{
-                    alt: t('payLink.communication.imageAlt'),
-                    height: 1529,
-                    src: '/images/vpos-3.webp',
-                    width: 894,
-                }}
                 split
                 title={t.rich('payLink.communication.title', {
                     span: accent,
-                })}>
+                })}
+                visual={<SupportMock locale={locale} />}>
                 <p className="font-semibold tracking-wide">
                     {t.rich('payLink.communication.subTitle', {
                         span: accent,

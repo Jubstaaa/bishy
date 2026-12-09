@@ -1,3 +1,5 @@
+import type { Locale } from '@bishy/i18n'
+
 import {
     commonAccountGetAccountLimits,
     customerCardTypeGetCardTypes,
@@ -12,12 +14,15 @@ const EMPTY_LIMITS: Limits = { fees: [], limits: [] }
 const PAGE = { pageIndex: 1, pageSize: 20 } as const
 const WEB_PLATFORM = 1
 
-export function loadCardTypes(baseUrl: string): Promise<CardType[]> {
+export function loadCardTypes(
+    baseUrl: string,
+    locale: Locale
+): Promise<CardType[]> {
     return section(
         'card types',
         async () => {
             const { data } = await customerCardTypeGetCardTypes({
-                ...requestOptions(baseUrl),
+                ...requestOptions(baseUrl, locale),
                 query: PAGE,
             })
             return data.items
@@ -26,12 +31,15 @@ export function loadCardTypes(baseUrl: string): Promise<CardType[]> {
     )
 }
 
-export function loadCashbacks(baseUrl: string): Promise<Cashback[]> {
+export function loadCashbacks(
+    baseUrl: string,
+    locale: Locale
+): Promise<Cashback[]> {
     return section(
         'cashbacks',
         async () => {
             const { data } = await customerCashbackGetCashbacks({
-                ...requestOptions(baseUrl),
+                ...requestOptions(baseUrl, locale),
                 query: PAGE,
             })
             return data.items
@@ -40,14 +48,14 @@ export function loadCashbacks(baseUrl: string): Promise<Cashback[]> {
     )
 }
 
-export function loadFaqs(baseUrl: string): Promise<Faq[]> {
+export function loadFaqs(baseUrl: string, locale: Locale): Promise<Faq[]> {
     return section(
         'FAQs',
         async () => {
             const { data } = await customerFaqGetFaqsForCustomer({
-                ...requestOptions(baseUrl),
+                ...requestOptions(baseUrl, locale),
                 headers: {
-                    'Accept-Language': 'tr',
+                    'Accept-Language': locale,
                     'Platform-Type': WEB_PLATFORM,
                 },
             })
@@ -57,12 +65,12 @@ export function loadFaqs(baseUrl: string): Promise<Faq[]> {
     )
 }
 
-export function loadLimits(baseUrl: string): Promise<Limits> {
+export function loadLimits(baseUrl: string, locale: Locale): Promise<Limits> {
     return section(
         'fees and limits',
         async () => {
             const { data } = await commonAccountGetAccountLimits(
-                requestOptions(baseUrl)
+                requestOptions(baseUrl, locale)
             )
             return limitsResponseSchema.parse(data)
         },
@@ -70,7 +78,10 @@ export function loadLimits(baseUrl: string): Promise<Limits> {
     )
 }
 
-function requestOptions(baseUrl: string): {
+function requestOptions(
+    baseUrl: string,
+    locale: Locale
+): {
     baseUrl: string
     headers: Record<string, string>
     parseAs: 'json'
@@ -79,7 +90,7 @@ function requestOptions(baseUrl: string): {
     return {
         baseUrl,
         headers: {
-            'Accept-Language': 'tr',
+            'Accept-Language': locale,
             'Platform-Type': String(WEB_PLATFORM),
         },
         parseAs: 'json',

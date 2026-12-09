@@ -7,13 +7,12 @@ import type { ContactFormValues } from '@/features/contact/contact-fields'
 
 import { vposFormSchema } from '@/features/vpos/vpos-fields'
 import { toPayload, type VposValues } from '@/features/vpos/vpos-flow'
+import { documentLocale } from '@/i18n/locale-path'
 
 export type Outcome =
     'idle' | 'rate-limited' | 'rejected' | 'sent' | 'unavailable'
 
 export type Result = Exclude<Outcome, 'idle'>
-
-const HEADERS = { 'Accept-Language': 'tr' }
 
 export function outcomeFor(status: number): Result {
     if (status >= 200 && status < 300) {
@@ -33,7 +32,7 @@ export async function submitContact(
         const { response } = await commonContactCreateContact({
             baseUrl: apiUrl,
             body: values,
-            headers: HEADERS,
+            headers: { 'Accept-Language': documentLocale() },
         })
         return response === undefined
             ? 'unavailable'
@@ -55,7 +54,7 @@ export async function submitVpos(
         const { response } = await commonVposApplyCreateVposApply({
             baseUrl: apiUrl,
             body: body.data,
-            headers: HEADERS,
+            headers: { 'Accept-Language': documentLocale() },
         })
         return response === undefined
             ? 'unavailable'

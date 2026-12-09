@@ -2,6 +2,7 @@ import { campaignDocuments } from '@bishy/content/slugs'
 import { describe, expect, it } from 'vitest'
 
 import { CONTRACT_PATH } from '@/features/documents/contract'
+import { BILINGUAL_PATHS, localePath } from '@/i18n/locale-path'
 import { ROUTES } from '@/site/site'
 
 import { edgeFiles } from './edge-files'
@@ -117,14 +118,14 @@ describe('_redirects', () => {
         expect(order.indexOf('/tr/minted-docs/*')).toBeLessThan(
             order.indexOf('/tr/*')
         )
-        expect(order.indexOf('/en/minted-docs/*')).toBeLessThan(
-            order.indexOf('/en/*')
-        )
     })
 
     it('only points at pages that exist', () => {
         const known = new Set([
-            ...ROUTES.map(route => route.path),
+            ...ROUTES.flatMap(route => [
+                route.path,
+                localePath('en', route.path),
+            ]),
             ...campaignDocuments.map(document => `/docs/${document.slug}`),
         ])
         const targets = redirects
@@ -138,9 +139,13 @@ describe('_redirects', () => {
 
     it('maps every old public URL, with and without the locale prefix', () => {
         const map = new Map(redirects.map(r => [r.source, r.destination]))
-        for (const prefix of ['', '/tr', '/en']) {
+        for (const prefix of ['', '/tr']) {
             expect(map.get(`${prefix}/contact`)).toBe('/iletisim')
             expect(map.get(`${prefix}/money-transfer`)).toBe('/')
+        }
+        expect(map.get('/en/contact')).toBe('/en/iletisim')
+        expect(map.get('/en/money-transfer')).toBe('/en')
+        for (const prefix of ['', '/tr', '/en']) {
             expect(map.get(`${prefix}/cookie-policy`)).toBe('/cerez-politikasi')
             expect(map.get(`${prefix}/privacy-policy`)).toBe(
                 '/aydinlatma-metni'
@@ -149,12 +154,21 @@ describe('_redirects', () => {
                 '/kullanim-sozlesmesi'
             )
         }
-        for (const locale of ['tr', 'en']) {
-            expect(map.get(`/${locale}`)).toBe('/')
-            expect(map.get(`/${locale}/*`)).toBe('/:splat')
-        }
+        expect(map.get('/tr')).toBe('/')
+        expect(map.get('/tr/*')).toBe('/:splat')
+        expect(map.get('/en/blogs/*')).toBe('/blogs/:splat')
+        expect(map.get('/en/kvkk')).toBe('/kvkk')
         for (const route of ROUTES) {
             expect(map.has(route.path), route.path).toBe(false)
+        }
+    })
+
+    it('never redirects away from an English page', () => {
+        const sources = redirects.map(redirect => redirect.source)
+        expect(sources).not.toContain('/en')
+        expect(sources).not.toContain('/en/*')
+        for (const path of BILINGUAL_PATHS) {
+            expect(sources).not.toContain(localePath('en', path))
         }
     })
 })

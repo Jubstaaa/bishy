@@ -8,7 +8,6 @@ export const vpos = {
     communication: {
         description:
             'POS süreçlerindeki en büyük üye işyeri şikayetlerinden biri, iletişimde yaşanan kesintiler. Bishy ekibi olarak sorularınıza hızlı ve etkili çözümler sunarak her zaman yanınızda olmayı hedefliyoruz.',
-        imageAlt: 'Bishy müşteri destek temsilcisi',
         subTitle:
             'Çünkü burada işinizi büyütmek için harika <span>bishy</span> var.',
         title: 'Kesintisiz İletişim ile İşiniz Çok Rahat',
@@ -16,7 +15,6 @@ export const vpos = {
     cost: {
         description:
             'Bishy Sanal POS’un uygun komisyon oranları ile işinize değer katın.',
-        imageAlt: 'Kasada kartlı ödeme alan esnaf',
         title: 'Sanal POS ile <span>Maliyet Azaltma</span>',
     },
     form: {
@@ -90,7 +88,6 @@ export const vpos = {
         button: 'Hemen Başvur',
         description:
             'Bishy’nin sanal POS çözümleri; hızlı ve güvenli ödeme işlemleri, esnek taksit seçenekleri ve kolay entegrasyon imkanı sunar. Global ödeme kabulüyle dünya çapında hizmet verebilir, kullanıcı dostu arayüzümüzle sorunsuz bir ödeme deneyimi yaşayabilirsiniz.',
-        imageAlt: 'Telefonunda Bishy dijital fişini gösteren esnaf',
         title: 'Hızlı ve Güvenli <span>Ödeme Alın</span>',
     },
     safePayment: {

@@ -46,7 +46,7 @@ describe('committed assets', () => {
     })
 
     it('stay below one MiB, or two MiB for the documents under docs', () => {
-        expect(maxBytes('images/hero.webp')).toBe(MAX_COMMITTED_BYTES)
+        expect(maxBytes('images/card.webp')).toBe(MAX_COMMITTED_BYTES)
         expect(maxBytes('docs/brosur.pdf')).toBe(MAX_DOCUMENT_BYTES)
         for (const entry of committed) {
             expect(entry.size, entry.key).toBeLessThanOrEqual(
@@ -59,16 +59,12 @@ describe('committed assets', () => {
         for (const key of [
             'images/company-logo.png',
             'images/company-logo.webp',
-            'images/hero.webp',
             'images/apple-logo-en.png',
             'images/google-logo-en.png',
             'images/card.webp',
             'images/cashback.webp',
-            'images/cashback_mockup.webp',
-            'images/lock.png',
             'images/qr.png',
-            'images/vpos-2.jpg',
-            'images/pay_with_link_hero.webp',
+            'images/vpos-1.webp',
             'docs/hakem-heyeti-brosur.pdf',
             'docs/internet-sitesinde-alacak-bilgilendirme-metni-.docx',
             'apple-touch-icon.png',

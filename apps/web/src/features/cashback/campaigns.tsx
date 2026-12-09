@@ -1,6 +1,7 @@
+import type { Locale } from '@bishy/i18n'
 import type { ReactElement } from 'react'
 
-import { getTranslator } from '@bishy/i18n'
+import { getTranslator } from '@bishy/i18n/catalog'
 import Image from 'next/image'
 
 import type { Cashback } from '@/lib/api-types'
@@ -10,10 +11,12 @@ import { formatDiscount } from '@/lib/format'
 
 export function Campaigns({
     cashbacks,
+    locale,
 }: {
     cashbacks: readonly Cashback[]
+    locale: Locale
 }): ReactElement {
-    const t = getTranslator()
+    const t = getTranslator(locale)
     return (
         <section
             aria-labelledby="campaigns"
@@ -45,9 +48,9 @@ export function Campaigns({
                                 {cashback.lightImageUrl.thumbnail && (
                                     <Image
                                         alt={cashback.title}
-                                        className="absolute top-0 left-1/2 z-10 size-14 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-card p-3 shadow-md ring-1 ring-border"
+                                        className="absolute top-0 left-1/2 z-10 h-12 w-28 -translate-x-1/2 -translate-y-1/2 rounded-xl bg-white object-cover shadow-md ring-1 ring-border"
                                         height={100}
-                                        sizes="56px"
+                                        sizes="112px"
                                         src={cashback.lightImageUrl.thumbnail}
                                         width={100}
                                     />
@@ -57,7 +60,10 @@ export function Campaigns({
                                         {t.rich('cashback.itemDescription', {
                                             discount: () => (
                                                 <strong>
-                                                    {formatDiscount(cashback)}
+                                                    {formatDiscount(
+                                                        cashback,
+                                                        locale
+                                                    )}
                                                 </strong>
                                             ),
                                             title: () => (

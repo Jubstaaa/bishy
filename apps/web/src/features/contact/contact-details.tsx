@@ -1,16 +1,15 @@
+import type { Locale } from '@bishy/i18n'
 import type { ReactElement } from 'react'
 
-import { getTranslator } from '@bishy/i18n'
+import { getTranslator } from '@bishy/i18n/catalog'
 
 import { SOCIAL_LINKS } from '@/site/navigation'
-
-const t = getTranslator()
 
 const MAP_URL = 'https://maps.app.goo.gl/7dei9fmyjD2nLHfN9'
 const ROW =
     'group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-colors hover:border-white/25 hover:bg-white/[0.07]'
 const ICON =
-    'flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand text-white shadow-[0_0_30px_-8px] shadow-brand'
+    'flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary'
 const SOCIAL_ICONS: Record<string, string> = {
     Facebook: 'icon-[fa6-brands--facebook-f]',
     Instagram: 'icon-[fa6-brands--instagram]',
@@ -19,7 +18,8 @@ const SOCIAL_ICONS: Record<string, string> = {
     YouTube: 'icon-[fa6-brands--youtube]',
 }
 
-export function ContactDetails(): ReactElement {
+export function ContactDetails({ locale }: { locale: Locale }): ReactElement {
+    const t = getTranslator(locale)
     const contacts = [
         {
             className: 'text-lg font-semibold',

@@ -1,0 +1,82 @@
+import type { backofficeTemplates as source } from '../tr/backoffice-templates'
+import type { Translated } from '../types'
+
+export const backofficeTemplates = {
+    fieldTypes: {
+        amount: 'Amount',
+        date: 'Date',
+        dateTime: 'Date and time',
+        name: 'Name',
+        percentage: 'Percentage',
+        time: 'Time',
+    },
+    notificationTemplateConfigs: {
+        columns: {
+            androidChannelId: 'Android channel ID',
+            createDate: 'Created',
+            sound: 'Sound',
+            status: 'Status',
+            title: 'Title',
+        },
+        create: { title: 'Add notification template setting' },
+        edit: { title: 'Edit notification template setting' },
+        filters: { status: 'Status', title: 'Title' },
+        show: { title: 'Notification template setting details' },
+        title: 'Notification template settings',
+    },
+    notificationTemplates: {
+        columns: {
+            content: 'Content',
+            createDate: 'Created',
+            notificationTemplateConfigId: 'Template setting',
+            platformType: 'Platform',
+            status: 'Status',
+            title: 'Title',
+            type: 'Type',
+            userType: 'User type',
+        },
+        create: { title: 'Add notification template' },
+        edit: { title: 'Edit notification template' },
+        filters: {
+            platformType: 'Platform',
+            status: 'Status',
+            title: 'Title',
+            type: 'Type',
+            userType: 'User type',
+        },
+        show: { title: 'Notification template details' },
+        title: 'Notification templates',
+    },
+    notificationTypes: {
+        announcement: 'Announcement',
+        callRequest: 'Call request',
+        celebration: 'Celebration',
+        feedback: 'Feedback',
+        fortuneWheelSpin: 'Wheel spin',
+        newReference: 'New referral',
+        none: 'General',
+        transaction: 'Transaction',
+        transferRequest: 'Transfer request',
+    },
+    templateParameters: {
+        columns: {
+            createDate: 'Created',
+            databaseField: 'Database field',
+            fieldType: 'Field type',
+            isAutomated: 'Automated',
+            name: 'Name',
+            status: 'Status',
+            tag: 'Tag',
+        },
+        create: { title: 'Add template parameter' },
+        edit: { title: 'Edit template parameter' },
+        filters: {
+            isAutomated: 'Automated',
+            name: 'Name',
+            status: 'Status',
+            tag: 'Tag',
+        },
+        show: { title: 'Template parameter details' },
+        title: 'Template parameters',
+    },
+} as const satisfies Translated<typeof source>

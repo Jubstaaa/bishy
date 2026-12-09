@@ -18,27 +18,27 @@ describe('rootMetadata', () => {
     it('is indexable only in production', () => {
         expect(indexable(env('production'))).toBe(true)
         expect(indexable(env('dev'))).toBe(false)
-        expect(rootMetadata(env('dev')).robots).toEqual({
+        expect(rootMetadata(env('dev'), 'tr').robots).toEqual({
             follow: false,
             index: false,
         })
-        expect(rootMetadata(env('production')).robots).toEqual({
+        expect(rootMetadata(env('production'), 'tr').robots).toEqual({
             follow: true,
             index: true,
         })
     })
 
     it('anchors every relative url on the configured host', () => {
-        expect(String(rootMetadata(env('production')).metadataBase)).toBe(
+        expect(String(rootMetadata(env('production'), 'tr').metadataBase)).toBe(
             'https://bishy.com.tr/'
         )
-        expect(String(rootMetadata(env('dev')).metadataBase)).toBe(
+        expect(String(rootMetadata(env('dev'), 'tr').metadataBase)).toBe(
             'https://test.bishy.com.tr/'
         )
     })
 
     it('shares the old company logo and ships the old favicon set', () => {
-        const metadata = rootMetadata(env('production'))
+        const metadata = rootMetadata(env('production'), 'tr')
         expect(metadata.openGraph?.images).toEqual([
             {
                 alt: 'Bishy',
@@ -54,7 +54,7 @@ describe('rootMetadata', () => {
     })
 
     it('carries a title template, Open Graph and Twitter cards', () => {
-        const metadata = rootMetadata(env('production'))
+        const metadata = rootMetadata(env('production'), 'tr')
         expect(metadata.title).toMatchObject({
             default: 'Bishy',
             template: '%s | Bishy',
@@ -71,6 +71,7 @@ describe('pageMetadata', () => {
     it('sets a canonical path and mirrors the title in Open Graph', () => {
         const metadata = pageMetadata({
             description: 'd',
+            locale: 'tr',
             path: '/iletisim',
             title: 'İletişim',
         })
@@ -79,5 +80,27 @@ describe('pageMetadata', () => {
             title: 'İletişim',
             url: '/iletisim',
         })
+    })
+
+    it('points a bilingual page at its English counterpart', () => {
+        const metadata = pageMetadata({ locale: 'en', path: '/vpos' })
+        expect(metadata.alternates).toEqual({
+            canonical: '/en/vpos',
+            languages: {
+                'en': '/en/vpos',
+                'tr': '/vpos',
+                'x-default': '/vpos',
+            },
+        })
+        expect(metadata.openGraph).toMatchObject({
+            locale: 'en_US',
+            url: '/en/vpos',
+        })
+    })
+
+    it('lists no languages for a page that exists only in Turkish', () => {
+        expect(
+            pageMetadata({ locale: 'tr', path: '/kvkk' }).alternates
+        ).toEqual({ canonical: '/kvkk' })
     })
 })

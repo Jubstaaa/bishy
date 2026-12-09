@@ -7,7 +7,8 @@
     ],
     "type": "module",
     "exports": {
-        ".": "./src/index.ts"
+        ".": "./src/index.ts",
+        "./catalog": "./src/catalog.ts"
     },
     "scripts": {
         "lint": "eslint --max-warnings 0 .",
@@ -15,6 +16,7 @@
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {
+        "deepmerge-ts": "^8.0.2",
         "use-intl": "^4.15.1"
     },
     "devDependencies": {

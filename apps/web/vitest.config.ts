@@ -10,6 +10,9 @@ export default defineConfig({
             exclude: [
                 'src/features/scene/card-faces.ts',
                 'src/features/scene/card-scene.tsx',
+                'src/features/story/flying-props.tsx',
+                'src/features/story/phone-model.tsx',
+                'src/features/story/phone-scene.tsx',
             ],
             include: ['src/**'],
             provider: 'v8',

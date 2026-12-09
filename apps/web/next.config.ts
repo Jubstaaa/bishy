@@ -27,7 +27,7 @@ export default function config(phase: string): NextConfig {
                 env?.SITE_URL.startsWith('https://') === true
             ),
         },
-        experimental: { sri: { algorithm: 'sha256' } },
+        experimental: { globalNotFound: true, sri: { algorithm: 'sha256' } },
         images: {
             loader: 'custom',
             loaderFile: './src/lib/image-loader.ts',

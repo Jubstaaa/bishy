@@ -9,6 +9,7 @@ import {
     CardTitle,
 } from '@bishy/ui/components/card'
 
+import { PreferenceToggles } from '../components/preference-toggles'
 import { t } from '../copy'
 import { legalLinks } from '../kit-labels'
 
@@ -28,7 +29,10 @@ export function AuthLayout({
 }) {
     return (
         <main
-            className={`flex min-h-dvh items-center justify-center p-4 font-sans ${BRAND_BACKGROUND}`}>
+            className={`relative flex min-h-dvh items-center justify-center p-4 font-sans ${BRAND_BACKGROUND}`}>
+            <div className="absolute top-4 right-4 flex items-center gap-1">
+                <PreferenceToggles />
+            </div>
             <div className="flex w-full max-w-md flex-col gap-6">
                 <div className="flex flex-col items-center gap-2">
                     <Wordmark alt={t('common.appName')} className="h-12" />

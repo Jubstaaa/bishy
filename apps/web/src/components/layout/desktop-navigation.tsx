@@ -24,7 +24,7 @@ export default function DesktopNavigation({
             <NavigationMenuList>
                 {menus.map(menu => (
                     <NavigationMenuItem key={menu.label}>
-                        <NavigationMenuTrigger className="bg-transparent text-base text-muted-foreground">
+                        <NavigationMenuTrigger className="bg-transparent text-sm text-muted-foreground hover:bg-transparent hover:text-foreground">
                             {menu.label}
                         </NavigationMenuTrigger>
                         <NavigationMenuContent>

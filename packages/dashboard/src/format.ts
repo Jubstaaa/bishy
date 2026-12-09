@@ -1,5 +1,7 @@
 import { DiscountType } from '@bishy/api'
-const LOCALE = 'tr-TR'
+import { storedLocale } from '@bishy/i18n'
+
+const LOCALE = storedLocale() === 'en' ? 'en-GB' : 'tr-TR'
 const MISSING = '-'
 
 const dateTime = new Intl.DateTimeFormat(LOCALE, {
@@ -7,6 +9,10 @@ const dateTime = new Intl.DateTimeFormat(LOCALE, {
     timeStyle: 'short',
 })
 const number = new Intl.NumberFormat(LOCALE)
+const percent = new Intl.NumberFormat(LOCALE, {
+    maximumFractionDigits: 2,
+    style: 'percent',
+})
 
 export function formatDateTime(value: null | string | undefined): string {
     return value ? dateTime.format(new Date(value)) : MISSING
@@ -56,6 +62,6 @@ export function formatDiscount({
     discountType,
 }: Discount): string {
     return discountType === DiscountType.PERCENTAGE
-        ? `%${formatNumber(discount)}`
+        ? percent.format(discount / 100)
         : formatAmount(discount, currency)
 }

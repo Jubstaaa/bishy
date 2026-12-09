@@ -1,9 +1,10 @@
-import { getTranslator } from '@bishy/i18n'
+import { getTranslator } from '@bishy/i18n/catalog'
 import { zodResolver } from '@hookform/resolvers/zod'
 
 import { z } from '@/features/forms/zod'
+import { documentLocale } from '@/i18n/locale-path'
 
-const t = getTranslator()
+const t = getTranslator(documentLocale())
 const REQUIRED = { error: t('vpos.form.required') }
 export const INVALID = { error: t('vpos.form.invalid') }
 

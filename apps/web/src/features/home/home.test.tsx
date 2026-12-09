@@ -1,10 +1,12 @@
 import { cleanup, render } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 
 import { SiteFooter } from '@/components/layout/site-footer'
 import { SiteHeader } from '@/components/layout/site-header'
 import { Home, type HomeData } from '@/features/home/home'
+
+vi.mock('next/navigation', () => ({ usePathname: () => '/' }))
 
 const currency = {
     code: 'TRY',
@@ -37,18 +39,27 @@ const full: HomeData = {
             title: 'Nakit iade',
         },
     ],
+    faqs: [
+        {
+            ...meta,
+            answer: 'Evet, uygulama ücretsiz.',
+            id: 'f',
+            question: 'Bishy ücretsiz mi?',
+            sequence: 1,
+        },
+    ],
 }
 
-const empty: HomeData = { cashbacks: [] }
+const empty: HomeData = { cashbacks: [], faqs: [] }
 
 function page(data: HomeData) {
     return render(
         <>
-            <SiteHeader />
+            <SiteHeader locale="tr" />
             <main id="main">
-                <Home data={data} />
+                <Home data={data} locale="tr" />
             </main>
-            <SiteFooter />
+            <SiteFooter locale="tr" />
         </>
     )
 }
@@ -84,46 +95,40 @@ describe('Home', () => {
         expect((await axe(container)).violations).toEqual([])
     })
 
-    it('names each cashback logo once for assistive technology and repeats them as a looping decoration', () => {
+    it('shows each cashback brand with its discount', () => {
         const { container } = page(full)
-        const named = [
-            ...container.querySelectorAll('#cashback-strip ~ div img'),
-        ].filter(logo => logo.getAttribute('alt') !== '')
-        expect(named.map(logo => logo.getAttribute('alt'))).toEqual([
-            'Nakit iade',
-        ])
-        expect(
-            container.querySelectorAll('#cashback-strip ~ div ul[aria-hidden]')
-        ).toHaveLength(1)
+        const rows = [
+            ...container.querySelectorAll(
+                '[aria-labelledby="cashback-title"] li'
+            ),
+        ].map(row => row.textContent)
+        expect(rows).toEqual(['Nakit iadeNakit iade%5'])
     })
 
-    it('does not list FAQs on the home page', () => {
+    it('answers the first questions and links the rest', () => {
         const { container } = page(full)
-        expect(container.querySelector('#sss')).toBeNull()
-        expect(container.querySelector('details')).toBeNull()
+        const faq = container.querySelector('[aria-labelledby="faq-title"]')
+        expect(faq?.textContent).toContain('Bishy ücretsiz mi?')
+        expect(faq?.querySelector('a[href="/faq"]')).not.toBeNull()
     })
 
-    it('links the solutions that have a page', () => {
+    it('links the merchant products', () => {
         const { container } = page(full)
         const hrefs = [
-            ...container.querySelectorAll('[aria-labelledby="solutions"] ul a'),
+            ...container.querySelectorAll(
+                '[aria-labelledby="merchant-title"] a'
+            ),
         ].map(link => link.getAttribute('href'))
-        expect(hrefs).toEqual([
-            '/pay-with-link',
-            '/vpos',
-            '/cashback',
-            '/vpos',
-            '/bishy-card',
-        ])
+        expect(hrefs).toEqual(['/vpos', '/pay-with-link'])
     })
 
     it('keeps the static sections and drops the data sections when the API returned nothing', async () => {
         const { container } = page(empty)
-        expect(container.querySelector('#cashback-strip')).toBeNull()
-        expect(container.querySelector('#solutions')).not.toBeNull()
+        expect(container.querySelector('#faq-title')).toBeNull()
+        expect(container.querySelector('#wallet-title')).not.toBeNull()
         expect(
             container.querySelectorAll('a[href^="https://apps.apple.com"]')
-        ).toHaveLength(2)
+        ).toHaveLength(4)
         expect(container.querySelector('h1')).not.toBeNull()
         expect((await axe(container)).violations).toEqual([])
     })

@@ -49,12 +49,6 @@
     },
     {
         "contentType": "image/webp",
-        "key": "images/cashback_mockup.webp",
-        "sha256": "7c93355d5765daef14b759732c4cc5d67867b46e0fa279b76f59fae03a85bc91",
-        "size": 70402
-    },
-    {
-        "contentType": "image/webp",
         "key": "images/cashback.webp",
         "sha256": "d8160c69636078f7d306bfddfc8a18512b44aa2ed9b971f44ce31270f8e5215f",
         "size": 44786
@@ -78,12 +72,6 @@
         "size": 4698
     },
     {
-        "contentType": "image/webp",
-        "key": "images/hero.webp",
-        "sha256": "7daa80beeb123decc4bc1dc943cf7ee3098ba0b4b711c5a6afd107df7e8bb7aa",
-        "size": 80366
-    },
-    {
         "contentType": "image/svg+xml",
         "key": "images/icons/bar-chart-square-down.svg",
         "sha256": "0d0ebe19e237583a09aa195bc729127fe8803a877a47fd0ac62ed6d1cd2f7ee9",
@@ -102,46 +90,10 @@
         "size": 89200
     },
     {
-        "contentType": "image/webp",
-        "key": "images/landing_cashback.webp",
-        "sha256": "30cfb7858ca4516f2828144ac83afd1ce3a185be90116e050a041f0678500504",
-        "size": 42586
-    },
-    {
-        "contentType": "image/webp",
-        "key": "images/landing_features.webp",
-        "sha256": "8ea5d8df67db6c050a7993fd0f74b78be8810f40e8409329ea83ea2743713c9f",
-        "size": 97898
-    },
-    {
-        "contentType": "image/png",
-        "key": "images/lock.png",
-        "sha256": "68309197c466f9435b498510edb93268e9797db330c9d3a8c73dcfe139a551c5",
-        "size": 71912
-    },
-    {
         "contentType": "image/png",
         "key": "images/mastercard.png",
         "sha256": "f0cb601de44cf4697cc738bdaf3e841248fcbc2a1ac88e9ed2e729d4a9f7e013",
         "size": 16613
-    },
-    {
-        "contentType": "image/webp",
-        "key": "images/merchant.webp",
-        "sha256": "05eb6a4f3561a9b3961e82610a8912867264f8339c4d27d09f0b34ed556bad40",
-        "size": 10990
-    },
-    {
-        "contentType": "image/webp",
-        "key": "images/pay_with_link_hero.webp",
-        "sha256": "ef72c44ffd297c31741689f972a5212c0f2a0399c2678e2a6389dd8a318f8cee",
-        "size": 132016
-    },
-    {
-        "contentType": "image/webp",
-        "key": "images/pay_with_link-2.webp",
-        "sha256": "4d1ababd3818f1df8d6dcf38756d49275dd914f57ec7492d002ac6f5dbead3e5",
-        "size": 53420
     },
     {
         "contentType": "image/png",
@@ -151,27 +103,33 @@
     },
     {
         "contentType": "image/webp",
-        "key": "images/vpos_hero.webp",
-        "sha256": "09450fe086ec3793f3c73ffaa2ec506b3602df8f3b69b205f63c92839bd3003b",
-        "size": 45612
-    },
-    {
-        "contentType": "image/webp",
         "key": "images/vpos-1.webp",
         "sha256": "631adeed5946b6bb7a724aafe2a7754b8d17577ff157d1b7f7717f68f8f41720",
         "size": 57050
     },
     {
-        "contentType": "image/jpeg",
-        "key": "images/vpos-2.jpg",
-        "sha256": "5b1cd102191c99e4d0eea6b77f8a3c65df7becb972c965bc3be97a241a95dcd7",
-        "size": 67615
+        "contentType": "application/octet-stream",
+        "key": "models/gold-coin.glb",
+        "sha256": "2e456f3cc9c43899b133103e96b3049ac8d17a81cbbc1fa59ce524349cc374b6",
+        "size": 135492
     },
     {
-        "contentType": "image/webp",
-        "key": "images/vpos-3.webp",
-        "sha256": "772fdc713a053b7da496fbfdc3f5d14a37fbf6b0837e6cf3860336b69afdb712",
-        "size": 75562
+        "contentType": "application/octet-stream",
+        "key": "models/iphone.glb",
+        "sha256": "068dc692dd981ac5f76ae0613254a7b601a593bd6b79b8f511c7f63238272044",
+        "size": 736736
+    },
+    {
+        "contentType": "application/octet-stream",
+        "key": "models/paper-shopping-bag.glb",
+        "sha256": "1759425359297ec40f83f01e07467a6376fd4c6f67d9b85e0d1ad9a956cc22dd",
+        "size": 172780
+    },
+    {
+        "contentType": "application/octet-stream",
+        "key": "models/steel-padlock.glb",
+        "sha256": "e7b0331b417fed2a07cb6547ffa385f04127d371c496bb6b10c7c2432c026403",
+        "size": 175976
     },
     {
         "contentType": "image/png",

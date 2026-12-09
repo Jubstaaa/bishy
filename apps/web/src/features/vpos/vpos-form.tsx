@@ -1,8 +1,9 @@
 'use client'
 
+import type { Locale } from '@bishy/i18n'
 import type { ReactElement } from 'react'
 
-import { getTranslator } from '@bishy/i18n'
+import { getTranslator } from '@bishy/i18n/catalog'
 import { Button } from '@bishy/ui/components/button'
 import { FieldError, FieldLegend, FieldSet } from '@bishy/ui/components/field'
 import { Label } from '@bishy/ui/components/label'
@@ -78,27 +79,22 @@ const VPOS_FIELDS: readonly TextSpec[] = [
     { inputMode: 'decimal', name: 'vposRate' },
 ]
 
-export function VposForm({ apiUrl }: { apiUrl: string }): ReactElement {
-    const t = getTranslator()
-    const form = useVposForm(apiUrl)
+export function VposForm({
+    apiUrl,
+    locale,
+}: {
+    apiUrl: string
+    locale: Locale
+}): ReactElement {
+    const t = getTranslator(locale)
+    const form = useVposForm(apiUrl, locale)
     const { control, last, step } = form
     const key = STEPS[step] ?? 'company'
     const using = useWatch({ control, name: 'isUsingVpos' }) === 'yes'
 
     return (
         <>
-            <ol
-                aria-label={t('vpos.form.progress')}
-                className="mb-8 flex flex-wrap gap-2">
-                {STEPS.map((name, index) => (
-                    <li
-                        aria-current={index === step ? 'step' : undefined}
-                        className={`rounded-full border px-4 py-1.5 text-sm ${index === step ? 'border-primary bg-primary font-semibold text-primary-foreground' : index < step ? 'border-primary/30 bg-primary/10 text-glow' : 'text-muted-foreground'}`}
-                        key={name}>
-                        {index + 1}. {t(`vpos.form.steps.${name}.title`)}
-                    </li>
-                ))}
-            </ol>
+            <StepProgress locale={locale} step={step} />
             <form
                 className="flex flex-col gap-5"
                 noValidate
@@ -112,13 +108,21 @@ export function VposForm({ apiUrl }: { apiUrl: string }): ReactElement {
                     </p>
                 </div>
                 {step === 0 && (
-                    <Fields control={control} specs={COMPANY_FIELDS} />
+                    <Fields
+                        control={control}
+                        locale={locale}
+                        specs={COMPANY_FIELDS}
+                    />
                 )}
                 {step === 1 && (
                     <>
-                        <IndustrySelect control={control} />
-                        <Fields control={control} specs={SALES_FIELDS} />
-                        <ProviderChoice control={control} />
+                        <IndustrySelect control={control} locale={locale} />
+                        <Fields
+                            control={control}
+                            locale={locale}
+                            specs={SALES_FIELDS}
+                        />
+                        <ProviderChoice control={control} locale={locale} />
                         {using && (
                             <TextControl
                                 control={control}
@@ -128,7 +132,13 @@ export function VposForm({ apiUrl }: { apiUrl: string }): ReactElement {
                         )}
                     </>
                 )}
-                {last && <Fields control={control} specs={VPOS_FIELDS} />}
+                {last && (
+                    <Fields
+                        control={control}
+                        locale={locale}
+                        specs={VPOS_FIELDS}
+                    />
+                )}
                 <div className="flex gap-3 pt-2">
                     <Button
                         className={BUTTON}
@@ -173,12 +183,14 @@ export function VposForm({ apiUrl }: { apiUrl: string }): ReactElement {
 
 function Fields({
     control,
+    locale,
     specs,
 }: {
     control: ReturnType<typeof useForm<VposValues>>['control']
+    locale: Locale
     specs: readonly TextSpec[]
 }): ReactElement {
-    const t = getTranslator()
+    const t = getTranslator(locale)
     return (
         <>
             {specs.map(({ inputMode, name, type }) => (
@@ -197,10 +209,12 @@ function Fields({
 
 function IndustrySelect({
     control,
+    locale,
 }: {
     control: ReturnType<typeof useForm<VposValues>>['control']
+    locale: Locale
 }): ReactElement {
-    const t = getTranslator()
+    const t = getTranslator(locale)
     const id = useId()
     return (
         <Controller
@@ -245,10 +259,12 @@ function IndustrySelect({
 
 function ProviderChoice({
     control,
+    locale,
 }: {
     control: ReturnType<typeof useForm<VposValues>>['control']
+    locale: Locale
 }): ReactElement {
-    const t = getTranslator()
+    const t = getTranslator(locale)
     const id = useId()
     return (
         <Controller
@@ -260,7 +276,7 @@ function ProviderChoice({
                     data-invalid={fieldState.invalid ? true : undefined}>
                     <FieldLegend className="mb-0" variant="label">
                         {t('vpos.form.fields.isUsingVpos')}
-                        <span aria-hidden className="text-glow">
+                        <span aria-hidden className="text-primary">
                             *
                         </span>
                     </FieldLegend>
@@ -289,5 +305,29 @@ function ProviderChoice({
                 </FieldSet>
             )}
         />
+    )
+}
+
+function StepProgress({
+    locale,
+    step,
+}: {
+    locale: Locale
+    step: number
+}): ReactElement {
+    const t = getTranslator(locale)
+    return (
+        <ol
+            aria-label={t('vpos.form.progress')}
+            className="mb-8 flex flex-wrap gap-2">
+            {STEPS.map((name, index) => (
+                <li
+                    aria-current={index === step ? 'step' : undefined}
+                    className={`rounded-full border px-4 py-1.5 text-sm ${index === step ? 'border-primary bg-primary font-semibold text-primary-foreground' : index < step ? 'border-primary/30 bg-primary/10 text-primary' : 'text-muted-foreground'}`}
+                    key={name}>
+                    {index + 1}. {t(`vpos.form.steps.${name}.title`)}
+                </li>
+            ))}
+        </ol>
     )
 }

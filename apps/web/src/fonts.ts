@@ -1,6 +1,6 @@
 import localFont from 'next/font/local'
 
-export const mavenPro = localFont({
+export const geist = localFont({
     declarations: [
         {
             prop: 'unicode-range',
@@ -8,12 +8,12 @@ export const mavenPro = localFont({
         },
     ],
     display: 'swap',
-    src: '../node_modules/@fontsource-variable/maven-pro/files/maven-pro-latin-wght-normal.woff2',
-    variable: '--font-maven-pro',
-    weight: '400 900',
+    src: '../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2',
+    variable: '--font-geist',
+    weight: '100 900',
 })
 
-export const mavenProExt = localFont({
+export const geistExt = localFont({
     adjustFontFallback: false,
     declarations: [
         {
@@ -23,7 +23,7 @@ export const mavenProExt = localFont({
     ],
     display: 'swap',
     preload: false,
-    src: '../node_modules/@fontsource-variable/maven-pro/files/maven-pro-latin-ext-wght-normal.woff2',
-    variable: '--font-maven-pro-ext',
-    weight: '400 900',
+    src: '../node_modules/@fontsource-variable/geist/files/geist-latin-ext-wght-normal.woff2',
+    variable: '--font-geist-ext',
+    weight: '100 900',
 })

@@ -1,6 +1,7 @@
+import type { Locale } from '@bishy/i18n'
 import type { ReactElement } from 'react'
 
-import { getTranslator } from '@bishy/i18n'
+import { getTranslator } from '@bishy/i18n/catalog'
 import {
     Tabs,
     TabsContent,
@@ -15,10 +16,16 @@ import { formatAmount } from '@/lib/format'
 const CARD = 'rounded-2xl border bg-card p-6 shadow-sm'
 const TRIGGER = 'h-full rounded-full px-5 text-sm data-[state=active]:shadow-sm'
 const FREE = 'text-emerald-400'
-const PAID = 'text-glow'
+const PAID = 'text-primary'
 
-export function FeesAndLimits({ data }: { data: Limits }): ReactElement {
-    const t = getTranslator()
+export function FeesAndLimits({
+    data,
+    locale,
+}: {
+    data: Limits
+    locale: Locale
+}): ReactElement {
+    const t = getTranslator(locale)
     if (data.fees.length === 0 && data.limits.length === 0) {
         return (
             <p
@@ -54,6 +61,7 @@ export function FeesAndLimits({ data }: { data: Limits }): ReactElement {
                                     {fee.description}
                                 </p>
                                 <Amount
+                                    locale={locale}
                                     symbol={fee.currency.symbol}
                                     value={fee.amount}
                                 />
@@ -74,12 +82,14 @@ export function FeesAndLimits({ data }: { data: Limits }): ReactElement {
                             <dl className="flex flex-col gap-3">
                                 <Row
                                     label={t('fees.monthly')}
+                                    locale={locale}
                                     symbol={limit.currency.symbol}
                                     value={limit.monthly}
                                 />
                                 {limit.daily !== limit.monthly && (
                                     <Row
                                         label={t('fees.daily')}
+                                        locale={locale}
                                         symbol={limit.currency.symbol}
                                         value={limit.daily}
                                     />
@@ -94,39 +104,44 @@ export function FeesAndLimits({ data }: { data: Limits }): ReactElement {
 }
 
 function Amount({
+    locale,
     symbol,
     value,
 }: {
+    locale: Locale
     symbol: string
     value: null | number | undefined
 }): ReactElement {
     return (
         <p
             className={`shrink-0 text-right text-lg font-semibold ${value === 0 ? FREE : PAID}`}>
-            {amountLabel(value, symbol)}
+            {amountLabel(value, symbol, locale)}
         </p>
     )
 }
 
 function amountLabel(
     amount: null | number | undefined,
-    symbol: string
+    symbol: string,
+    locale: Locale
 ): string {
-    const t = getTranslator()
+    const t = getTranslator(locale)
     if (amount === 0) {
         return t('fees.free')
     }
     return amount === null || amount === undefined
         ? t('fees.unlimited')
-        : formatAmount(amount, symbol)
+        : formatAmount(amount, symbol, locale)
 }
 
 function Row({
     label,
+    locale,
     symbol,
     value,
 }: {
     label: string
+    locale: Locale
     symbol: string
     value: null | number | undefined
 }): ReactElement {
@@ -135,7 +150,7 @@ function Row({
             <dt className="text-sm text-muted-foreground">{label}</dt>
             <dd
                 className={`font-semibold ${value === 0 || value === null ? FREE : PAID}`}>
-                {amountLabel(value, symbol)}
+                {amountLabel(value, symbol, locale)}
             </dd>
         </div>
     )

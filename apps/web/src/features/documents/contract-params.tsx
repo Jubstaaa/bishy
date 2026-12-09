@@ -1,6 +1,6 @@
 'use client'
 
-import { getTranslator } from '@bishy/i18n'
+import { getTranslator } from '@bishy/i18n/catalog'
 import { useSearchParams } from 'next/navigation'
 import { type ReactElement, Suspense } from 'react'
 

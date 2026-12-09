@@ -121,10 +121,11 @@ describe('content security policy', () => {
         }
     })
 
-    it('lets the browser reach only itself, the Meta pixel and the API origin', () => {
+    it('lets the browser reach only itself, its blob URLs, the Meta pixel and the API origin', () => {
         const pixel = [
             'connect-src',
             "'self'",
+            'blob:',
             'https://connect.facebook.net',
             'https://www.facebook.com',
         ]

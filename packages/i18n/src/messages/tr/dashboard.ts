@@ -249,6 +249,8 @@ export const dashboard = {
         openMenu: 'Menüyü aç',
         profile: 'Profilim',
         skipToContent: 'İçeriğe geç',
+        switchLanguage: 'Switch to English',
+        toggleTheme: 'Temayı değiştir',
         userMenu: 'Kullanıcı menüsü',
     },
     status: {

@@ -1,13 +1,14 @@
+import type { Locale } from '@bishy/i18n'
 import type { ReactElement } from 'react'
 
-import { getTranslator } from '@bishy/i18n'
+import { getTranslator } from '@bishy/i18n/catalog'
 import { buttonVariants } from '@bishy/ui/components/button'
 import Link from 'next/link'
 
 import { ConsentChoice, ConsentGate } from '@/features/consent/consent-controls'
 
-export function ConsentBanner(): ReactElement {
-    const t = getTranslator()
+export function ConsentBanner({ locale }: { locale: Locale }): ReactElement {
+    const t = getTranslator(locale)
     return (
         <ConsentGate>
             <section
