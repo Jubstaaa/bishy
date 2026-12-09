@@ -136,7 +136,7 @@ function Row({
             </span>
             <span className="flex-1 text-sm">{title}</span>
             <span
-                className={`text-sm font-semibold ${positive ? 'text-solution-green' : ''}`}>
+                className={`text-sm font-semibold ${positive ? 'text-green-700 dark:text-green-400' : ''}`}>
                 {amount}
             </span>
         </li>

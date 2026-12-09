@@ -40,7 +40,7 @@ export function CheckoutMock({ locale }: { locale: Locale }): ReactElement {
                 <ul className="mt-1 grid grid-cols-3 gap-2 text-center text-sm">
                     {INSTALLMENTS.map((key, index) => (
                         <li
-                            className={`rounded-xl border px-2 py-2 ${index === 1 ? 'border-primary bg-primary/10 font-semibold text-primary' : ''}`}
+                            className={`rounded-xl border px-2 py-2 ${index === 1 ? 'border-primary bg-primary/10 font-semibold text-primary-ink' : ''}`}
                             key={key}>
                             {t(`mocks.checkout.options.${key}`)}
                         </li>
@@ -70,14 +70,14 @@ export function PayLinkMock({ locale }: { locale: Locale }): ReactElement {
                 <div
                     className={`${PANEL} max-w-[85%] self-end rounded-ee-md p-0`}>
                     <div className="rounded-t-2xl bg-primary/10 px-4 py-5">
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-foreground/75">
                             {t('mocks.link.description')}
                         </p>
                         <p className="text-3xl font-semibold tracking-tight">
                             {t('mocks.link.amount')}
                         </p>
                     </div>
-                    <p className="flex items-center gap-2 px-4 py-3 text-sm text-primary">
+                    <p className="flex items-center gap-2 px-4 py-3 text-sm text-primary-ink">
                         <span className="icon-[lucide--link] size-4" />
                         {t('mocks.link.url')}
                     </p>
