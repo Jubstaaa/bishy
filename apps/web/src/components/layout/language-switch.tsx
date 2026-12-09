@@ -23,11 +23,11 @@ export function LanguageSwitch({ locale }: { locale: Locale }): ReactElement {
     return (
         <Button asChild className="rounded-full" size="sm" variant="ghost">
             <Link
-                aria-label={other.name}
                 href={localePath(other.code, isBilingual(path) ? path : '/')}
                 hrefLang={other.code}
                 lang={other.code}>
                 {other.short}
+                <span className="sr-only"> {other.name}</span>
             </Link>
         </Button>
     )

@@ -8,14 +8,15 @@ test.use({
     },
 })
 
-test('the home hero swaps the card photo for the 3D card after the first pointer move', async ({
+test('the home keeps its still phone when WebGL is drawn by a software rasteriser', async ({
     baseURL,
     page,
 }) => {
     await authorize(page, baseURL ?? '')
     await page.goto('/')
     await page.mouse.move(400, 300)
-    await expect(page.locator('[data-scene="ready"] canvas')).toBeVisible({
+    await expect(page.locator('[data-scene="still"]')).toBeAttached({
         timeout: 20_000,
     })
+    await expect(page.locator('canvas')).toHaveCount(0)
 })
