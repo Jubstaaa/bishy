@@ -1,5 +1,6 @@
 'use client'
 
+import type { Locale } from '@bishy/i18n'
 import type { ReactElement } from 'react'
 
 import dynamic from 'next/dynamic'
@@ -16,9 +17,11 @@ const NEAR_FORM = { rootMargin: '600px', triggerOnce: true }
 
 export function LazyVposForm({
     apiUrl,
+    locale,
     title,
 }: {
     apiUrl: string
+    locale: Locale
     title: string
 }): ReactElement {
     const { inView, ref } = useInView(NEAR_FORM)
@@ -33,7 +36,7 @@ export function LazyVposForm({
                 {title}
             </h2>
             <div className="min-h-[640px]" ref={ref}>
-                {inView ? <VposForm apiUrl={apiUrl} /> : null}
+                {inView ? <VposForm apiUrl={apiUrl} locale={locale} /> : null}
             </div>
         </section>
     )

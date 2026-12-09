@@ -4,10 +4,11 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { CONTRACT_PATH } from '@/features/documents/contract'
+import { BILINGUAL_PATHS } from '@/i18n/locale-path'
 
 import { ROUTES } from './site'
 
-const APP = join(import.meta.dirname, '..', 'app')
+const APP = join(import.meta.dirname, '..', 'app', '(tr)')
 const legalPaths = new Set(legalDocuments.map(doc => `/${doc.slug}`))
 
 describe('ROUTES', () => {
@@ -24,6 +25,20 @@ describe('ROUTES', () => {
                       'page.tsx'
                   )
             expect(existsSync(file), route.path).toBe(true)
+        }
+    })
+
+    it('has an English page for every bilingual path', () => {
+        for (const path of BILINGUAL_PATHS) {
+            const english = join(
+                APP,
+                '..',
+                '(en)',
+                'en',
+                ...path.split('/').filter(Boolean),
+                'page.tsx'
+            )
+            expect(existsSync(english), path).toBe(true)
         }
     })
 

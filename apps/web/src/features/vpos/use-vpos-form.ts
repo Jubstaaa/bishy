@@ -1,4 +1,6 @@
-import { getTranslator } from '@bishy/i18n'
+import type { Locale } from '@bishy/i18n'
+
+import { getTranslator } from '@bishy/i18n/catalog'
 import { useState } from 'react'
 import { type FieldErrors, type Resolver, useForm } from 'react-hook-form'
 
@@ -13,7 +15,10 @@ import {
 
 export const STEPS = ['company', 'details', 'vpos'] as const
 
-export function useVposForm(apiUrl: string): {
+export function useVposForm(
+    apiUrl: string,
+    locale: Locale
+): {
     advance: () => Promise<void>
     back: () => void
     control: ReturnType<typeof useForm<VposValues>>['control']
@@ -23,7 +28,7 @@ export function useVposForm(apiUrl: string): {
     submit: ReturnType<ReturnType<typeof useForm<VposValues>>['handleSubmit']>
     submitting: boolean
 } {
-    const t = getTranslator()
+    const t = getTranslator(locale)
     const [step, setStep] = useState(0)
     const [outcome, setOutcome] = useState<Outcome>('idle')
 

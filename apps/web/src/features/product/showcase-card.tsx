@@ -11,30 +11,17 @@ export interface ShowcaseImage {
     width: number
 }
 
-export function PhotoPanel({
-    alt,
+export function MockPanel({
+    children,
     className = '',
-    position = 'object-center',
-    src,
 }: {
-    alt: string
+    children: ReactNode
     className?: string
-    position?: 'object-center' | 'object-right'
-    src: string
 }): ReactElement {
     return (
-        <SpotlightCard className={`min-h-80 ${className}`}>
-            <Image
-                alt={alt}
-                className={`object-cover ${position} transition-transform duration-700 group-hover:scale-[1.03]`}
-                fill
-                sizes="(min-width: 1024px) 60vw, 100vw"
-                src={src}
-            />
-            <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent"
-            />
+        <SpotlightCard
+            className={`min-h-80 items-center justify-center bg-muted/60 p-8 ${className}`}>
+            {children}
         </SpotlightCard>
     )
 }
@@ -48,6 +35,7 @@ export function ShowcaseCard({
     image,
     split = false,
     title,
+    visual,
 }: {
     children?: ReactNode
     className?: string
@@ -57,17 +45,18 @@ export function ShowcaseCard({
     image?: ShowcaseImage
     split?: boolean
     title: ReactNode
+    visual?: ReactNode
 }): ReactElement {
     return (
         <SpotlightCard
             className={`justify-between gap-8 p-8 lg:p-10 ${split ? 'lg:flex-row lg:items-center' : ''} ${className}`}>
             <div className="relative flex flex-col gap-5">
                 {icon ? (
-                    <span className="flex size-14 items-center justify-center rounded-2xl border border-glow/25 bg-glow/10 text-glow">
+                    <span className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                         {icon}
                     </span>
                 ) : null}
-                <Heading className="text-2xl leading-tight font-semibold tracking-tight text-balance lg:text-3xl">
+                <Heading className="text-2xl leading-tight font-medium tracking-tight text-balance">
                     {title}
                 </Heading>
                 {description ? (
@@ -80,10 +69,6 @@ export function ShowcaseCard({
             {image ? (
                 <div
                     className={`relative -mx-2 -mb-10 flex justify-center lg:-mb-12 ${split ? 'lg:my-0 lg:w-2/5 lg:shrink-0' : ''}`}>
-                    <div
-                        aria-hidden="true"
-                        className="absolute inset-x-10 bottom-0 h-2/3 rounded-full bg-brand/25 blur-3xl"
-                    />
                     <Image
                         alt={image.alt}
                         className="relative max-h-80 w-auto object-contain transition-transform duration-700 group-hover:-translate-y-2 group-hover:scale-[1.03]"
@@ -92,6 +77,12 @@ export function ShowcaseCard({
                         src={image.src}
                         width={image.width}
                     />
+                </div>
+            ) : null}
+            {visual ? (
+                <div
+                    className={`flex justify-center ${split ? 'lg:w-2/5 lg:shrink-0' : ''}`}>
+                    {visual}
                 </div>
             ) : null}
         </SpotlightCard>

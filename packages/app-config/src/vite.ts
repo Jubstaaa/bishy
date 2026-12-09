@@ -1,6 +1,7 @@
 import { webUpdateNotice } from '@plugin-web-update-notification/vite'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import { join } from 'node:path'
 import { defineConfig, loadEnv, type UserConfigFnObject } from 'vite'
 
 import { type AppCapabilities, securityHeaders } from './headers.ts'
@@ -56,6 +57,7 @@ export function dashboardViteConfig({
                     versionType: 'custom',
                 }),
             ],
+            publicDir: join(import.meta.dirname, '..', 'public'),
             resolve: { tsconfigPaths: true },
             server: { host: process.env.VITE_HOST ?? 'localhost', port },
         }

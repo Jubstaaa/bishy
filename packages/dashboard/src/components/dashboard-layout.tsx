@@ -17,6 +17,7 @@ import { t } from '../copy'
 import { Brand } from './brand'
 import { IconButton } from './icon-button'
 import { MobileDrawer } from './mobile-drawer'
+import { PreferenceToggles } from './preference-toggles'
 
 export interface DashboardLayoutProps {
     appName: string
@@ -78,7 +79,10 @@ export function DashboardLayout({
                         />
                     )}
                     <div className="min-w-0 flex-1">{header}</div>
-                    <div className="flex items-center gap-2">{userMenu}</div>
+                    <div className="flex items-center gap-1">
+                        <PreferenceToggles />
+                        {userMenu}
+                    </div>
                 </header>
                 <main
                     className={`mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-6 lg:px-8 ${hasBottomNavigation ? 'pb-[calc(4rem+env(safe-area-inset-bottom)+1.5rem)] lg:pb-6' : ''}`}

@@ -1,0 +1,122 @@
+import type { backofficeSupport as source } from '../tr/backoffice-support'
+import type { Translated } from '../types'
+
+export const backofficeSupport = {
+    callRequests: {
+        columns: {
+            callCount: 'Call count',
+            callRequestStatus: 'Status',
+            createDate: 'Request date',
+            name: 'Full name',
+            phone: 'Phone',
+            updateDate: 'Last updated',
+        },
+        edit: {
+            callCount: 'Call count',
+            callRequestStatus: 'Status',
+            title: 'Edit call request',
+        },
+        filters: { name: 'Full name', phone: 'Phone', status: 'Status' },
+        show: { title: 'Call request details' },
+        status: {
+            busy: 'Busy',
+            called: 'Called',
+            pending: 'Pending',
+            unanswered: 'No answer',
+        },
+        title: 'Call requests',
+    },
+    contacts: {
+        columns: {
+            createDate: 'Date',
+            email: 'Email',
+            message: 'Message',
+            name: 'Full name',
+            phone: 'Phone',
+            subject: 'Subject',
+        },
+        filters: {
+            email: 'Email',
+            message: 'Message',
+            name: 'Full name',
+            phone: 'Phone',
+            subject: 'Subject',
+        },
+        show: { title: 'Contact message' },
+        title: 'Contact messages',
+    },
+    feedbacks: {
+        columns: {
+            accountCode: 'Account code',
+            customer: 'Customer',
+            date: 'Date',
+            defaultResponse: 'Canned response',
+            feedbackStatus: 'Status',
+            message: 'Message',
+            phone: 'Phone',
+            response: 'Response',
+            title: 'Title',
+            updateDate: 'Last updated',
+        },
+        edit: {
+            confirmDescription:
+                'The response is sent to the customer as a notification and can’t be undone.',
+            confirmLabel: 'Send response',
+            confirmTitle: 'Send response?',
+            response: 'Response',
+            title: 'Respond to feedback',
+        },
+        filters: {
+            accountCode: 'Account code',
+            customer: 'Customer',
+            status: 'Status',
+        },
+        show: {
+            defaultResponseConfirmDescription:
+                'The canned response is sent to the customer as a notification and can’t be undone.',
+            defaultResponseConfirmLabel: 'Send canned response',
+            defaultResponseConfirmTitle: 'Send canned response?',
+            reply: 'Reply',
+            sendDefaultResponse: 'Send canned response',
+            sendSms: 'Send SMS',
+            title: 'Feedback details',
+        },
+        status: { inProgress: 'Pending', resolved: 'Responded' },
+        title: 'Feedback',
+    },
+    notificationRequests: {
+        columns: {
+            createDate: 'Request date',
+            customer: 'Customer',
+            image: 'Image',
+            requestedProduct: 'Requested product',
+            status: 'Status',
+        },
+        filters: { customer: 'Customer', status: 'Status' },
+        title: 'Notification requests',
+    },
+    vposApplies: {
+        columns: {
+            address: 'Address',
+            averageSales: 'Average sale',
+            balanceTransferDay: 'Balance transfer day',
+            companyIndustry: 'Industry',
+            companyName: 'Company',
+            createDate: 'Application date',
+            dailySalesVolume: 'Daily sales volume',
+            email: 'Email',
+            fullName: 'Contact person',
+            isUsingVpos: 'Uses another Virtual POS',
+            minMaxProductPrice: 'Product price range',
+            monthlySalesVolume: 'Monthly sales volume',
+            phone: 'Phone',
+            providerCompany: 'Current Virtual POS provider',
+            taxNumber: 'Tax number',
+            vposRate: 'Virtual POS rate',
+            website: 'Website',
+        },
+        filters: { company: 'Company', name: 'Contact person' },
+        show: { title: 'Virtual POS application' },
+        title: 'Virtual POS applications',
+    },
+} as const satisfies Translated<typeof source>

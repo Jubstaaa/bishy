@@ -45,8 +45,12 @@ describe('builders', () => {
         })
     })
 
-    it('builds the website in Turkish', () => {
-        expect(websiteJsonLd(env)).toMatchObject({ inLanguage: 'tr-TR' })
+    it('builds the website in the language of the page', () => {
+        expect(websiteJsonLd(env, 'tr')).toMatchObject({ inLanguage: 'tr-TR' })
+        expect(websiteJsonLd(env, 'en')).toMatchObject({
+            inLanguage: 'en-US',
+            url: 'https://bishy.com.tr/en',
+        })
     })
 
     it('builds the mobile application from the store links of the site settings', () => {
@@ -77,7 +81,7 @@ describe('builders', () => {
 
     it('numbers breadcrumb items from one with absolute urls', () => {
         expect(
-            breadcrumbJsonLd(env, [
+            breadcrumbJsonLd(env, 'tr', [
                 { name: 'Ana sayfa', path: '/' },
                 { name: 'İletişim', path: '/iletisim' },
             ])

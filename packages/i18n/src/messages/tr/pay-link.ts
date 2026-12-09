@@ -2,7 +2,6 @@ export const payLink = {
     communication: {
         description:
             'Bishy’de destek ihtiyaç duyduğun anda başlar. Müşteri hizmetlerimizle her zaman iletişimde kalabilir, işlemlerini güvenle sürdürebilirsin.',
-        imageAlt: 'Bishy müşteri destek temsilcisi',
         subTitle:
             'Çünkü burada işinizi büyütmek için harika <span>bishy</span> var.',
         title: 'Kesintisiz Destek, <span>Hızlı Çözüm</span>',
@@ -11,14 +10,12 @@ export const payLink = {
         button: 'Hemen Başvur',
         description:
             'Tahsilat süreçlerini kolaylaştırmak senin elinde. Müşterine tek bir bağlantı gönder, hızlı ve güvenli ödeme al.',
-        imageAlt: 'Telefonundaki ödeme bağlantısını gösteren iki esnaf',
         title: 'bishy ile <span>Ödeme Bağlantın</span> Hazır',
     },
     hero: {
         button: 'Hemen Başvur',
         description:
             'Ödeme almak için IBAN ya da hesap bilgisi paylaşmana gerek yok. Bishy ile anında bir ödeme bağlantısı oluşturabilir ve müşterilerine güvenli bir ödeme seçeneği sunabilirsin.',
-        imageAlt: 'Tablet kullanan bir çiçekçi',
         title: 'Kolay ve Güvenli <span>Ödeme Deneyimi</span>',
     },
     reasons: {
@@ -65,7 +62,7 @@ export const payLink = {
             },
             share: {
                 description:
-                    'Bishy Sanal POS ile tahsilatlarınızı ertesi iş günü hesabınıza aktararak nakit akışınızı hızlandırın.',
+                    'Linki WhatsApp, SMS, e-posta ya da sosyal medya üzerinden müşterine gönder.',
                 title: 'Müşterinle Paylaş',
             },
         },

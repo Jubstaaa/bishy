@@ -1,3 +1,4 @@
+import { storedLocale } from '@bishy/i18n'
 import { type ComponentType, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { z } from 'zod'
@@ -23,6 +24,7 @@ export function mountDashboard<TServices extends object>({
     createServices: (apiUrl: string) => TServices
     env: unknown
 }): void {
+    document.documentElement.lang = storedLocale()
     configureZod()
     window.addEventListener('vite:preloadError', reloadOnceOnPreloadError())
     const root = document.getElementById('root')

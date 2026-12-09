@@ -1,106 +1,158 @@
 export const home = {
-    cashbackStrip: 'Cashback ile kazanmak harika <span>bishy</span>',
-    cta: 'Cüzdan İndir',
-    features: {
-        accounts: {
-            alt: 'Bishy puan, platin, gümüş, altın ve Türk lirası hesapları',
-            description:
-                'Harcamalarını avantajlı hale getir. Anlaşmalı mağazalarda Bishy ile ödeme yap, anında cashback kazan, kazandığın tutarı istediğin gibi değerlendir.',
-            title: 'Bishy ile Dijital Cüzdanını Zenginleştir',
+    cashback: {
+        discount: 'Nakit iade',
+        list: {
+            body: 'Kazandığın tutar cüzdanına düşer, dilediğin gibi harcarsın.',
+            strong: 'Anında nakit iade.',
+        },
+        photo: {
+            body: 'Anlaşmalı mağazada QR ya da Bishy Card ile öde, işlem saniyeler içinde biter.',
+            strong: 'Kasada temassız öde.',
+        },
+        receipt: {
+            amount: '₺248,50',
+            back: '+ ₺12,43 iade',
+            paid: 'Ödeme tamamlandı',
+        },
+        subtitle: 'İadesi anında cüzdanında.',
+        title: 'Ödemeyi Bishy ile yap.',
+    },
+    cta: {
+        body: 'Hesabını birkaç dakikada aç, ilk ödemende cashback kazanmaya başla.',
+        qr: 'Telefonunla okut',
+        qrAlt: 'Bishy uygulamasını indirmek için QR kodu',
+        title: "Bishy'i indir, harcadıkça kazan",
+    },
+    faq: {
+        all: 'Tüm soruları gör',
+        contact: 'Destek ekibimize yaz',
+        more: 'Aradığını bulamadın mı?',
+        title: 'Sıkça sorulan sorular',
+    },
+    hero: {
+        body: "Anlaşmalı markalarda nakit iade, her an ücretsiz para transferi ve Bishy Card tek uygulamada. iOS ve Android'de ücretsiz.",
+        brands: 'Bishy ile nakit iade veren markalar',
+        cashbackLink: 'Markaları gör',
+        phoneAlt:
+            'Bishy uygulamasının ana ekranı: bakiye, cashback ve son işlemler',
+        title: 'Harcadıkça kazandıran',
+        titleStrong: 'dijital cüzdan',
+    },
+    merchant: {
+        body: 'Sanal POS ile internetten, fiziki POS ile kasadan, ödeme linkiyle de mesajdan tahsilat yap. Hepsi tek panelde.',
+        detail: 'Vergi levhalı işletme ya da bireysel satıcı fark etmez, başvurunu birkaç adımda tamamla.',
+        link: 'Link ile ödeme al',
+        panel: {
+            link: 'Link ile ödeme',
+            linkAmount: '₺3.120',
+            pos: 'Fiziki POS',
+            posAmount: '₺8.940',
+            today: 'Bugünkü tahsilat',
+            total: '₺24.580',
+            vpos: 'Sanal POS',
+            vposAmount: '₺12.520',
+        },
+        title: 'İşletmen için ödeme almanın en kısa yolu.',
+        vpos: "Sanal POS'u incele",
+    },
+    story: {
+        app: {
+            body: "QR'ı okut, Bishy'i iOS ya da Android'e indir. Hesabını birkaç dakikada aç, ilk ödemende cashback'in hazır.",
+            eyebrow: 'Hemen başla',
+            title: 'Cüzdanın cebinde, kazancın elinde',
         },
         cashback: {
-            alt: 'Bishy uygulamasında cashback kampanyaları',
-            description:
-                'Harcamalarını avantajlı hale getir. Anlaşmalı mağazalarda Bishy ile ödeme yap, anında cashback kazan, kazandığın tutarı istediğin gibi değerlendir.',
-            title: 'Bishy ile Harcadıkça Kazan',
+            body: 'Anlaşmalı markalarda Bishy ile öde, iade anında cüzdanına geçsin. Kazandığını harca, biriktir ya da gönder.',
+            eyebrow: 'Cashback',
+            title: 'Her alışveriş biraz geri döner',
         },
-        merchant: {
-            alt: 'Bishy ile yapılan ödemenin dijital fişi',
-            description:
-                'Tek entegrasyonla tüm banka kartlarından güvenli, hızlı ve uygun komisyonlarla online ödeme alın.',
-            title: 'Bishy Sanal POS',
+        layers: {
+            biometric: 'Biyometrik giriş',
+            encryption: 'Uçtan uca şifreleme',
+            fraud: '7/24 fraud izleme',
+            kvkk: 'KVKK uyumlu veri işleme',
         },
-        world: {
-            alt: 'Bishy uygulamasının avantajlı özellikleri',
-            description:
-                'Hızlı, güvenli ve avantajlı finansal işlemler için Bishy seninle.',
-            title: "Bishy'nin Avantajlı Dünyasıyla Tanış",
-        },
-    },
-    getApp: {
-        description: "Bishy'i iOS ve Android'e indirmek için QR'ı tarayın",
-        qrAlt: 'Bishy uygulamasını indirmek için QR kodu',
-        title: 'Bishy istiyoruz',
-    },
-    highlights: {
-        about: 'Bishy<span>, finansal işlemlerinizi kolay, hızlı ve güvenli bir şekilde yönetmeniz için tasarlandı. Dijital cüzdan, para transferi, sanal kart, cashback ve yatırım fırsatları ile paranızın kontrolü tamamen sizde</span>',
-        aboutAlt: 'Bishy uygulaması ana ekranı',
-        cashback:
-            'Harcadıkça <span>Kazandıran</span> Cashback <span>Avantajları</span>',
-        cashbackAlt: 'Telefon ekranında cashback kampanyaları',
-        smart: '<spanInverted>Dijital</spanInverted> <span>Dünyada</span> <spanInverted>Akıllı</spanInverted> <span>Finans</span> <spanInverted>Yönetimi</spanInverted>',
-        support:
-            'Bishy ile Her Zaman Yanındayız <span>Bishy’nin 7/24 hizmet veren destek ekibi, sorularına hızlı ve etkili çözümler sunar.</span>',
-    },
-    infoTitle:
-        'Bishy ile Binlerce kişi Ödemelerinde Yeni Bir Döneme Adım Atıyor',
-    security: {
-        description:
-            'Bishy ile tüm işlemlerini en üst düzey güvenlik önlemleriyle gerçekleştir.',
-        title: 'Üst Düzey Güvenlik & Fraud Koruması',
-    },
-    solutions: {
-        items: {
-            bulk: {
-                description:
-                    'Tek seferde birden fazla kişiye ödeme yap. İşletmen veya bireysel ihtiyaçların için kolayca toplu transfer gerçekleştir.',
-                title: 'Toplu Para Gönder',
+        screen: {
+            accounts: 'Hesaplar',
+            accountTypes: {
+                gold: 'Altın',
+                lira: 'TL',
+                platinum: 'Platin',
+                silver: 'Gümüş',
             },
-            cashback: {
-                description:
-                    'Bishy ile alışverişlerin kazanca dönüşüyor. Yüzlerce anlaşmalı marka ve mağazada harcamalar yaparak cashback kazanabilir, nakit iade avantajından yararlanabilirsin.',
-                title: 'Cashback ile Harcadıkça Kazan',
+            actions: {
+                pay: 'QR Öde',
+                request: 'İste',
+                send: 'Gönder',
+                topUp: 'Yükle',
+            },
+            balance: 'Toplam bakiye',
+            cashbackEarned: 'Bu ay kazandığın',
+            cashbackTitle: 'Cashback',
+            download: "Bishy'i indir",
+            greeting: 'Merhaba',
+            recent: 'Son işlemler',
+            secured: 'Kimliğin doğrulandı',
+            securedHint: 'Yüz tanıma ile giriş yapıldı',
+            sent: 'Gönderildi',
+            sentHint: '0 ₺ ücret · 7/24',
+            transactions: {
+                coffee: 'Kahve',
+                market: 'Market',
+                transfer: 'Elif K.',
+            },
+        },
+        scrollHint: 'Kaydır',
+        security: {
+            body: 'Telefonunun içinden geçen her katman korumalı: biyometrik giriş, şifreli bağlantı ve her işlemi izleyen fraud sistemi.',
+            eyebrow: 'Güvenlik',
+            title: 'Görmediğin katmanlar da seni korur',
+        },
+        transfer: {
+            body: "Bishy'den Bishy'ye ya da IBAN'a, gece gündüz ücretsiz. Para saniyeler içinde karşı tarafta.",
+            eyebrow: '7/24 transfer',
+            title: 'Para göndermek mesaj atmak kadar kolay',
+        },
+    },
+    wallet: {
+        details: {
+            bulk: {
+                body: 'Tek seferde birden fazla kişiye ödeme yap.',
+                title: 'Toplu transfer.',
             },
             link: {
-                description:
-                    'Vergi levhalı veya bireysel fark etmeksizin, müşterilerinden tek bir link ile kolayca ödeme al. Satışlarını Bishy ile hızlandır.',
-                title: 'Link ile Ödeme Al',
+                body: 'Müşterine bir link gönder, ödemeyi al.',
+                title: 'Link ile ödeme.',
             },
-            physicalPos: {
-                description:
-                    'İş yerin için güvenilir ve avantajlı POS çözümleri. Uygun komisyon oranlarıyla ödemelerini kolayca al.',
-                title: 'Fiziki POS',
+            security: {
+                body: 'Her işlem güçlü güvenlik önlemleriyle korunur.',
+                title: 'Güvenli işlem.',
             },
-            safe: {
-                description:
-                    'Bütün finansal işlemlerinde en üst düzey güvenlik. Bishy’nin güçlü altyapısıyla ödemelerini hızlı ve sorunsuz yap.',
-                title: 'Güvenli İşlemler',
-            },
-            transfer: {
-                description:
-                    'Bishy ile kesintisiz, hızlı ve güvenli para transferi yap.',
-                title: '7/24 Para Transferi',
-            },
-            virtualCard: {
-                description:
-                    'Bishy Sanal Kart ile güvenli ve pratik alışverişin keyfini çıkar. Fiziksel karta ihtiyaç duymadan anında sanal kart oluştur, online alışverişlerinde güvenle ödeme yap.',
-                title: 'Bishy Sanal Kart',
-            },
-            virtualPos: {
-                description:
-                    'İnternet üzerinden ödeme almak artık çok kolay. Sanal POS ile her yerden ödeme al ve işini büyüt.',
-                title: 'Sanal POS',
-            },
-            wallet: {
-                description:
-                    'Bishy ile anında para çek, para gönder ve dijital cüzdanınla finansal özgürlüğünü yaşa.',
-                title: 'Dijital Cüzdan',
+            support: {
+                body: 'Destek ekibimiz sorularına 7/24 yanıt verir.',
+                title: '7/24 destek.',
             },
         },
-        title: 'Akıllı Ödeme Çözümleri',
+        items: {
+            card: {
+                alt: 'Bishy Card',
+                body: 'Sanal kartını anında oluştur, internette güvenle harca.',
+                title: 'Bishy Card.',
+            },
+            transfer: {
+                amount: '₺750,00',
+                body: "Bishy'den Bishy'ye ya da IBAN'a, gece gündüz.",
+                recipient: 'Hatice A.',
+                sent: 'Gönderildi',
+                title: '7/24 para transferi.',
+            },
+            wallet: {
+                alt: 'Bishy puan, altın, gümüş, platin ve Türk lirası hesapları',
+                body: 'Türk lirası, altın, gümüş, platin ve puan hesapların bir arada.',
+                title: 'Tüm hesapların tek yerde.',
+            },
+        },
+        subtitle: 'Paranın tamamı elinin altında.',
+        title: 'Tek uygulama.',
     },
-    subtitle:
-        'Her an, her yerde ücretsiz para transferi yap, Bishy Card ile ücretsiz harcama özgürlüğünün tadını çıkar, internette ve dünyada dilediğin gibi harca, anında nakit avantajını yakala.',
-    title1: 'Benim Param,',
-    title2: 'Benim Mağazam',
 } as const

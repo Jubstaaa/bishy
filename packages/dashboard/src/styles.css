@@ -1,3 +1,39 @@
 @import '@fontsource-variable/maven-pro';
 @import '@bishy/ui/globals.css';
 @source './';
+
+.dark {
+    color-scheme: dark;
+    --brand: oklch(0.7 0.17 253);
+    --background: oklch(0.16 0.005 260);
+    --foreground: oklch(0.96 0 0);
+    --card: oklch(0.21 0.006 260);
+    --card-foreground: oklch(0.96 0 0);
+    --popover: oklch(0.21 0.006 260);
+    --popover-foreground: oklch(0.96 0 0);
+    --primary: oklch(0.66 0.17 253);
+    --primary-foreground: oklch(1 0 0);
+    --secondary: oklch(0.27 0.006 260);
+    --secondary-foreground: oklch(0.96 0 0);
+    --muted: oklch(0.27 0.006 260);
+    --muted-foreground: oklch(0.71 0.01 260);
+    --accent: oklch(0.3 0.05 253);
+    --accent-foreground: oklch(0.88 0.07 253);
+    --destructive: oklch(0.7 0.19 22);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.66 0.17 253);
+    --chart-1: oklch(0.66 0.17 253);
+    --chart-2: oklch(0.76 0.16 145);
+    --chart-3: oklch(0.8 0.13 60);
+    --chart-4: oklch(0.74 0.17 345);
+    --chart-5: oklch(0.7 0.18 300);
+    --sidebar: oklch(0.19 0.006 260);
+    --sidebar-foreground: oklch(0.96 0 0);
+    --sidebar-primary: oklch(0.66 0.17 253);
+    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-accent: oklch(0.3 0.05 253);
+    --sidebar-accent-foreground: oklch(0.88 0.07 253);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.66 0.17 253);
+}

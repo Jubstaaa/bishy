@@ -1,7 +1,7 @@
 import type { MDXComponents } from 'mdx/types'
 import type { ComponentType, ReactElement, ReactNode } from 'react'
 
-import { getTranslator } from '@bishy/i18n'
+import { getTranslator } from '@bishy/i18n/catalog'
 
 import { AuroraSection } from '@/components/effects/aurora-section'
 import { GLASS_PANEL } from '@/components/layout/surfaces'
@@ -37,7 +37,7 @@ export function DocumentPage({
                         <Content components={components} />
                     </div>
                     <JsonLd
-                        data={breadcrumbJsonLd(getEnv(), [
+                        data={breadcrumbJsonLd(getEnv(), 'tr', [
                             { name: t('nav.home'), path: '/' },
                             ...crumbs,
                         ])}

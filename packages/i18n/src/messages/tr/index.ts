@@ -2,11 +2,13 @@ import { about } from './about'
 import { auth } from './auth'
 import { backoffice } from './backoffice'
 import { cashback } from './cashback'
+import { common } from './common'
 import { customer } from './customer'
 import { dashboard } from './dashboard'
 import { errors } from './errors'
 import { home } from './home'
 import { merchant } from './merchant'
+import { mocks } from './mocks'
 import { payLink } from './pay-link'
 import { vpos } from './vpos'
 
@@ -26,12 +28,7 @@ export const tr = {
         types: 'Kart Türleri',
     },
     cashback,
-    common: {
-        appName: 'Bishy',
-        loading: 'Yükleniyor',
-        next: 'Sonraki',
-        previous: 'Önceki',
-    },
+    common,
     consent: {
         accept: 'Kabul et',
         decline: 'Reddet',
@@ -89,6 +86,7 @@ export const tr = {
         kvkk: 'KVKK',
         legal: 'Hukuki',
         mastercard: 'Mastercard',
+        modelCredit: '3D telefon modeli: MajdyModels (CC BY 4.0)',
         privacy: 'Gizlilik Sözleşmesi',
         products: 'Bishy',
         security: 'Bilgi Güvenliği',
@@ -123,6 +121,7 @@ export const tr = {
         vposDescription:
             'Bishy sanal POS çözümleri ile hızlı ve güvenli ödeme al, esnek taksit seçeneklerinden ve kolay entegrasyondan yararlan.',
     },
+    mocks,
     nav: {
         about: 'Hakkımızda',
         blog: 'Blog',
@@ -143,6 +142,7 @@ export const tr = {
         press: 'Basında Biz',
         projects: 'Sosyal Sorumluluk Projeleri',
         skip: 'Ana içeriğe geç',
+        theme: 'Açık ya da koyu temaya geç',
         vpos: 'Sanal POS',
     },
     notFound: {

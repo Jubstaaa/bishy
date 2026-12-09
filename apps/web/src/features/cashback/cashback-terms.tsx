@@ -1,6 +1,7 @@
+import type { Locale } from '@bishy/i18n'
 import type { ReactElement } from 'react'
 
-import { getTranslator } from '@bishy/i18n'
+import { getTranslator } from '@bishy/i18n/catalog'
 
 import { SECTION_TITLE, SURFACE_CARD } from '@/components/layout/surfaces'
 
@@ -13,8 +14,8 @@ const TERMS = [
     'cancel',
 ] as const
 
-export function CashbackTerms(): ReactElement {
-    const t = getTranslator()
+export function CashbackTerms({ locale }: { locale: Locale }): ReactElement {
+    const t = getTranslator(locale)
     return (
         <section
             aria-labelledby="terms"
@@ -23,7 +24,7 @@ export function CashbackTerms(): ReactElement {
                 {t('cashback.terms.title')}
             </h2>
             <div className={`${SURFACE_CARD} mx-auto max-w-3xl p-8 lg:p-10`}>
-                <ul className="flex list-disc flex-col gap-4 pl-5 marker:text-glow">
+                <ul className="flex list-disc flex-col gap-4 pl-5 marker:text-primary">
                     {TERMS.map(key => (
                         <li className="text-muted-foreground" key={key}>
                             {t(`cashback.terms.items.${key}`)}

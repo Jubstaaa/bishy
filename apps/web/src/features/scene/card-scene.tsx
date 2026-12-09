@@ -34,6 +34,45 @@ const ORBITS = [
 ] as const
 const FACE_OFFSET = CARD.depth / 2 + 0.001
 
+export function BishyCard({
+    onReady,
+}: {
+    onReady?: () => void
+}): null | ReactElement {
+    const [faces, setFaces] = useState<CardFaces>()
+    useEffect(() => {
+        let current: CardFaces | undefined
+        void drawCardFaces().then(drawn => {
+            current = drawn
+            setFaces(drawn)
+            onReady?.()
+        })
+        return () => {
+            current?.front.dispose()
+            current?.back.dispose()
+        }
+    }, [onReady])
+    if (!faces) return null
+    return (
+        <group rotation={[0.08, -0.35, 0.06]}>
+            <RoundedBox
+                args={[CARD.width, CARD.height, CARD.depth]}
+                radius={CARD.radius}
+                smoothness={6}>
+                <meshPhysicalMaterial
+                    clearcoat={1}
+                    color="#f4f6f9"
+                    iridescence={0.8}
+                    metalness={0.15}
+                    roughness={0.25}
+                />
+            </RoundedBox>
+            <Face map={faces.front} z={FACE_OFFSET} />
+            <Face back map={faces.back} z={-FACE_OFFSET} />
+        </group>
+    )
+}
+
 export default function CardScene({
     active,
     eventSource,
@@ -84,7 +123,7 @@ export default function CardScene({
                     floatIntensity={0.8}
                     rotationIntensity={0.35}
                     speed={1.3}>
-                    <Card onReady={onReady} />
+                    <BishyCard onReady={onReady} />
                 </Float>
                 {ORBITS.map(orbit => (
                     <Orbit key={orbit.radius} {...orbit} />
@@ -99,41 +138,6 @@ export default function CardScene({
                 speed={0.35}
             />
         </Canvas>
-    )
-}
-
-function Card({ onReady }: { onReady: () => void }): null | ReactElement {
-    const [faces, setFaces] = useState<CardFaces>()
-    useEffect(() => {
-        let current: CardFaces | undefined
-        void drawCardFaces().then(drawn => {
-            current = drawn
-            setFaces(drawn)
-            onReady()
-        })
-        return () => {
-            current?.front.dispose()
-            current?.back.dispose()
-        }
-    }, [onReady])
-    if (!faces) return null
-    return (
-        <group rotation={[0.08, -0.35, 0.06]}>
-            <RoundedBox
-                args={[CARD.width, CARD.height, CARD.depth]}
-                radius={CARD.radius}
-                smoothness={6}>
-                <meshPhysicalMaterial
-                    clearcoat={1}
-                    color="#f4f6f9"
-                    iridescence={0.8}
-                    metalness={0.15}
-                    roughness={0.25}
-                />
-            </RoundedBox>
-            <Face map={faces.front} z={FACE_OFFSET} />
-            <Face back map={faces.back} z={-FACE_OFFSET} />
-        </group>
     )
 }
 

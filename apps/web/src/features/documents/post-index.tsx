@@ -63,7 +63,7 @@ export function PostIndex({
                                 ) : null}
                                 <span
                                     aria-hidden
-                                    className="mt-auto icon-[lucide--arrow-up-right] size-5 text-glow transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                    className="mt-auto icon-[lucide--arrow-up-right] size-5 text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                                 />
                             </li>
                         ))}

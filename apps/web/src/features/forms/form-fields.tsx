@@ -57,7 +57,7 @@ export function RequiredField({
             data-invalid={error === undefined ? undefined : true}>
             <FieldLabel htmlFor={id}>
                 {label}
-                <span aria-hidden className="text-glow">
+                <span aria-hidden className="text-primary">
                     *
                 </span>
             </FieldLabel>

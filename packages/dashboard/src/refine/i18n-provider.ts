@@ -1,5 +1,7 @@
 import type { I18nProvider } from '@refinedev/core'
 
+import { storedLocale } from '@bishy/i18n'
+
 import { t } from '../copy'
 
 const ACTION_LABELS: Record<string, string> = {
@@ -22,7 +24,7 @@ export function createI18nProvider(
 ): I18nProvider {
     return {
         changeLocale: () => Promise.resolve(),
-        getLocale: () => 'tr',
+        getLocale: storedLocale,
         translate: (key, _options, defaultMessage) =>
             ACTION_LABELS[key] ?? resourceLabels[key] ?? defaultMessage ?? key,
     }

@@ -1,43 +1,60 @@
+import type { Locale } from '@bishy/i18n'
 import type { Metadata } from 'next'
 
 import type { Env } from '@/env'
 
-import { LOGO_PATH, LOGO_SIZE, SITE_DESCRIPTION, SITE_NAME } from '@/site/site'
+import { isBilingual, localePath } from '@/i18n/locale-path'
+import { LOGO_PATH, LOGO_SIZE, SITE_NAME, siteDescription } from '@/site/site'
 
 export interface PageSeo {
     description?: string
+    locale: Locale
     path: string
     title?: string
 }
 
 const SHARE_IMAGE = { ...LOGO_SIZE, alt: SITE_NAME, url: LOGO_PATH }
 
+const OPEN_GRAPH_LOCALE: Record<Locale, string> = { en: 'en_US', tr: 'tr_TR' }
+
 export function indexable(env: Pick<Env, 'DEPLOY_ENV'>): boolean {
     return env.DEPLOY_ENV === 'production'
 }
 
-export function pageMetadata({ description, path, title }: PageSeo): Metadata {
+export function pageMetadata({
+    description,
+    locale,
+    path,
+    title,
+}: PageSeo): Metadata {
+    const url = localePath(locale, path)
+    const languages = languageAlternates(path)
     return {
-        alternates: { canonical: path },
+        alternates: { canonical: url, ...(languages ? { languages } : {}) },
         ...(description ? { description } : {}),
         openGraph: {
             ...(description ? { description } : {}),
             ...(title ? { title } : {}),
             images: [SHARE_IMAGE],
-            locale: 'tr_TR',
+            locale: OPEN_GRAPH_LOCALE[locale],
             siteName: SITE_NAME,
             type: 'website',
-            url: path,
+            url,
         },
         ...(title ? { title } : {}),
     }
 }
 
-export function rootMetadata(env: Env): Metadata {
+export function rootMetadata(env: Env, locale: Locale): Metadata {
+    const description = siteDescription(locale)
+    const url = localePath(locale, '/')
     return {
-        alternates: { canonical: '/' },
+        alternates: {
+            canonical: url,
+            languages: languageAlternates('/'),
+        },
         applicationName: SITE_NAME,
-        description: SITE_DESCRIPTION,
+        description,
         icons: [
             {
                 rel: 'icon',
@@ -53,13 +70,13 @@ export function rootMetadata(env: Env): Metadata {
         ],
         metadataBase: new URL(env.SITE_URL),
         openGraph: {
-            description: SITE_DESCRIPTION,
+            description,
             images: [SHARE_IMAGE],
-            locale: 'tr_TR',
+            locale: OPEN_GRAPH_LOCALE[locale],
             siteName: SITE_NAME,
             title: SITE_NAME,
             type: 'website',
-            url: '/',
+            url,
         },
         robots: indexable(env)
             ? { follow: true, index: true }
@@ -67,9 +84,19 @@ export function rootMetadata(env: Env): Metadata {
         title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
         twitter: {
             card: 'summary_large_image',
-            description: SITE_DESCRIPTION,
+            description,
             images: [SHARE_IMAGE],
             title: SITE_NAME,
         },
     }
+}
+
+function languageAlternates(path: string): Record<string, string> | undefined {
+    return isBilingual(path)
+        ? {
+              'en': localePath('en', path),
+              'tr': path,
+              'x-default': path,
+          }
+        : undefined
 }

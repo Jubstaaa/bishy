@@ -1,4 +1,4 @@
-import { getMessages } from '@bishy/i18n'
+import { getMessages } from '@bishy/i18n/catalog'
 import {
     cleanup,
     fireEvent,

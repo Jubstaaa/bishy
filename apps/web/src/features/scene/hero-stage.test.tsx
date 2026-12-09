@@ -1,8 +1,6 @@
 import { fireEvent, render, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { HeroStage } from '@/features/scene/hero-stage'
-
 vi.mock('@/features/scene/card-scene', () => ({
     default: () => <canvas data-testid="scene" />,
 }))
@@ -16,7 +14,9 @@ function mediaQueries(matching: readonly string[]) {
     }))
 }
 
-function stage() {
+async function stage() {
+    vi.resetModules()
+    const { HeroStage } = await import('@/features/scene/hero-stage')
     return render(
         <HeroStage fallback={<span aria-label="Bishy Kart" role="img" />}>
             <h1>Benim Param</h1>
@@ -47,7 +47,7 @@ describe('HeroStage', () => {
             '(min-width: 1024px)',
             '(prefers-reduced-motion: reduce)',
         ])
-        const { container, getByRole } = stage()
+        const { container, getByRole } = await stage()
         await vi.runAllTimersAsync()
         expect(container.querySelector('canvas')).toBeNull()
         expect(getByRole('img', { name: 'Bishy Kart' })).toBeTruthy()
@@ -57,7 +57,7 @@ describe('HeroStage', () => {
         vi.useFakeTimers()
         webGl2(true)
         mediaQueries([])
-        const { container } = stage()
+        const { container } = await stage()
         await vi.runAllTimersAsync()
         expect(container.querySelector('canvas')).toBeNull()
     })
@@ -66,7 +66,7 @@ describe('HeroStage', () => {
         vi.useFakeTimers()
         webGl2(false)
         mediaQueries(['(min-width: 1024px)'])
-        const { container } = stage()
+        const { container } = await stage()
         await vi.runAllTimersAsync()
         expect(container.querySelector('canvas')).toBeNull()
     })
@@ -74,7 +74,7 @@ describe('HeroStage', () => {
     it('adds the 3D scene, hidden from assistive technology, on the first pointer move on a capable wide screen', async () => {
         webGl2(true)
         mediaQueries(['(min-width: 1024px)'])
-        const { findByTestId } = stage()
+        const { findByTestId } = await stage()
         fireEvent.pointerMove(window)
         const scene = await findByTestId('scene')
         expect(scene.closest('[aria-hidden="true"]')).not.toBeNull()
@@ -84,7 +84,7 @@ describe('HeroStage', () => {
         vi.useFakeTimers()
         webGl2(true)
         mediaQueries(['(min-width: 1024px)'])
-        const { container } = stage()
+        const { container } = await stage()
         await vi.advanceTimersByTimeAsync(4900)
         expect(container.querySelector('canvas')).toBeNull()
         await vi.advanceTimersByTimeAsync(200)

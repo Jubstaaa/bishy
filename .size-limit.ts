@@ -8,8 +8,8 @@ interface Budget {
 
 const DASHBOARDS: Record<string, string> = {
     backoffice: '410 kB',
-    customer: '365 kB',
-    merchant: '385 kB',
+    customer: '355 kB',
+    merchant: '375 kB',
 }
 
 const LAZY_CHUNK_LIMIT = '150 kB'

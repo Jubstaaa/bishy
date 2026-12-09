@@ -1,3 +1,4 @@
+import type { Locale } from '@bishy/i18n'
 import type { MetadataRoute } from 'next'
 
 import {
@@ -7,7 +8,7 @@ import {
     pressReleases,
     socialResponsibilityProjects,
 } from '@bishy/content/slugs'
-import { getTranslator } from '@bishy/i18n'
+import { getTranslator } from '@bishy/i18n/catalog'
 
 export interface SiteRoute {
     changeFrequency: NonNullable<
@@ -17,10 +18,11 @@ export interface SiteRoute {
     priority: number
 }
 
-const t = getTranslator()
+export const SITE_NAME = getTranslator()('meta.title')
 
-export const SITE_NAME = t('meta.title')
-export const SITE_DESCRIPTION = t('meta.description')
+export function siteDescription(locale: Locale): string {
+    return getTranslator(locale)('meta.description')
+}
 export const LOGO_PATH = '/images/company-logo.png'
 export const HEADER_LOGO_PATH = '/images/company-logo.webp'
 export const LOGO_SIZE = { height: 486, width: 1216 } as const

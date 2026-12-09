@@ -19,6 +19,7 @@
         "hooks": "@bishy/ui/hooks"
     },
     "registries": {
-        "@diceui": "https://diceui.com/r/{style}/{name}.json"
+        "@diceui": "https://diceui.com/r/{style}/{name}.json",
+        "@magicui": "https://magicui.design/r/{name}.json"
     }
 }

@@ -3,7 +3,7 @@ import type { ReactElement, ReactNode } from 'react'
 import { GRADIENT_TEXT } from '@/components/layout/surfaces'
 
 export const accent = (chunks: ReactNode): ReactElement => (
-    <span className="text-glow">{chunks}</span>
+    <span className="text-primary">{chunks}</span>
 )
 
 export const accentOnNewLine = (chunks: ReactNode): ReactElement => (

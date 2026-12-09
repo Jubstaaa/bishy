@@ -111,10 +111,10 @@ describe('landing loaders', () => {
         vi.stubGlobal('fetch', fetchMock)
 
         const [cashbacks, cardTypes, faqs, limits] = await Promise.all([
-            loadCashbacks(BASE),
-            loadCardTypes(BASE),
-            loadFaqs(BASE),
-            loadLimits(BASE),
+            loadCashbacks(BASE, 'tr'),
+            loadCardTypes(BASE, 'tr'),
+            loadFaqs(BASE, 'tr'),
+            loadLimits(BASE, 'tr'),
         ])
 
         expect(cashbacks.map(item => item.title)).toEqual(['Kampanya'])
@@ -128,6 +128,14 @@ describe('landing loaders', () => {
         }
     })
 
+    it('asks the API for English content on English pages', async () => {
+        const fetchMock = respondWith(payloads)
+        vi.stubGlobal('fetch', fetchMock)
+        await loadFaqs(BASE, 'en')
+        const [request] = fetchMock.mock.calls[0] as [Request]
+        expect(request.headers.get('Accept-Language')).toBe('en')
+    })
+
     it('return empty data and warn when the API is unreachable', async () => {
         const warn = vi
             .spyOn(console, 'warn')
@@ -137,10 +145,10 @@ describe('landing loaders', () => {
             vi.fn(() => Promise.reject(new Error('offline')))
         )
 
-        await expect(loadCashbacks(BASE)).resolves.toEqual([])
-        await expect(loadCardTypes(BASE)).resolves.toEqual([])
-        await expect(loadFaqs(BASE)).resolves.toEqual([])
-        await expect(loadLimits(BASE)).resolves.toEqual({
+        await expect(loadCashbacks(BASE, 'tr')).resolves.toEqual([])
+        await expect(loadCardTypes(BASE, 'tr')).resolves.toEqual([])
+        await expect(loadFaqs(BASE, 'tr')).resolves.toEqual([])
+        await expect(loadLimits(BASE, 'tr')).resolves.toEqual({
             fees: [],
             limits: [],
         })
@@ -164,10 +172,10 @@ describe('landing loaders', () => {
             )
         )
 
-        await expect(loadCashbacks(BASE)).resolves.toEqual([])
-        await expect(loadCardTypes(BASE)).resolves.toEqual([])
-        await expect(loadFaqs(BASE)).resolves.toEqual([])
-        await expect(loadLimits(BASE)).resolves.toEqual({
+        await expect(loadCashbacks(BASE, 'tr')).resolves.toEqual([])
+        await expect(loadCardTypes(BASE, 'tr')).resolves.toEqual([])
+        await expect(loadFaqs(BASE, 'tr')).resolves.toEqual([])
+        await expect(loadLimits(BASE, 'tr')).resolves.toEqual({
             fees: [],
             limits: [],
         })
@@ -181,7 +189,7 @@ describe('landing loaders', () => {
             respondWith({ '/Customer/Faqs': payloads['/Customer/Faqs'] })
         )
 
-        await expect(loadFaqs(BASE)).resolves.toHaveLength(1)
-        await expect(loadCashbacks(BASE)).resolves.toEqual([])
+        await expect(loadFaqs(BASE, 'tr')).resolves.toHaveLength(1)
+        await expect(loadCashbacks(BASE, 'tr')).resolves.toEqual([])
     })
 })

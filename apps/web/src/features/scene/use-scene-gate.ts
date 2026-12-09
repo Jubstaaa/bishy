@@ -1,25 +1,38 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 
 const MIN_CORES = 4
 const WIDE_SCREEN = '(min-width: 1024px)'
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 const FALLBACK_DELAY_MS = 5000
+const EAGER_DELAY_MS = 300
 const WAKE_EVENTS = ['pointermove', 'scroll', 'keydown'] as const
+
+interface GateOptions {
+    eager?: boolean
+    wideOnly?: boolean
+}
 
 interface SaveDataNavigator extends Navigator {
     connection?: { saveData?: boolean }
 }
 
-export function useSceneGate(): boolean {
+export function useSceneGate({
+    eager = false,
+    wideOnly = true,
+}: GateOptions = {}): boolean {
+    const supported = useSceneSupport(wideOnly)
     const [ready, setReady] = useState(false)
     useEffect(() => {
-        if (!canRender()) return undefined
+        if (supported !== true) return undefined
         const show = () => {
             setReady(true)
         }
-        const timer = setTimeout(show, FALLBACK_DELAY_MS)
+        const timer = setTimeout(
+            show,
+            eager ? EAGER_DELAY_MS : FALLBACK_DELAY_MS
+        )
         for (const event of WAKE_EVENTS) {
             window.addEventListener(event, show, { once: true, passive: true })
         }
@@ -29,14 +42,22 @@ export function useSceneGate(): boolean {
                 window.removeEventListener(event, show)
             }
         }
-    }, [])
+    }, [eager, supported])
     return ready
 }
 
-function canRender(): boolean {
+export function useSceneSupport(wideOnly = true): boolean | undefined {
+    return useSyncExternalStore(
+        subscribeToNothing,
+        () => canRender(wideOnly),
+        () => undefined
+    )
+}
+
+function canRender(wideOnly: boolean): boolean {
     const { connection, hardwareConcurrency } = navigator as SaveDataNavigator
     return (
-        window.matchMedia(WIDE_SCREEN).matches &&
+        (!wideOnly || window.matchMedia(WIDE_SCREEN).matches) &&
         !window.matchMedia(REDUCED_MOTION).matches &&
         connection?.saveData !== true &&
         hardwareConcurrency >= MIN_CORES &&
@@ -44,7 +65,18 @@ function canRender(): boolean {
     )
 }
 
+function subscribeToNothing(): () => void {
+    return () => undefined
+}
+
+let webGl2: boolean | undefined
+
 function hasWebGl2(): boolean {
+    webGl2 ??= probeWebGl2()
+    return webGl2
+}
+
+function probeWebGl2(): boolean {
     try {
         return document.createElement('canvas').getContext('webgl2') !== null
     } catch {

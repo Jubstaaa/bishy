@@ -1,3 +1,3 @@
-import { getTranslator } from '@bishy/i18n'
+import { loadTranslator, storedLocale } from '@bishy/i18n'
 
-export const t = getTranslator()
+export const t = await loadTranslator(storedLocale(), 'customer')

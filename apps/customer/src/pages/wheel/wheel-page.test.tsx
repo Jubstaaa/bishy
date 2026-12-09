@@ -26,8 +26,10 @@ describe('fortune wheel', () => {
             query =>
                 ({
                     addEventListener: vi.fn(),
+                    addListener: vi.fn(),
                     matches: query.includes('reduced-motion'),
                     removeEventListener: vi.fn(),
+                    removeListener: vi.fn(),
                 }) as unknown as MediaQueryList
         )
         app.mock.state.signedIn = true

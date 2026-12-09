@@ -1,6 +1,7 @@
+import type { Locale } from '@bishy/i18n'
 import type { ReactElement } from 'react'
 
-import { getTranslator } from '@bishy/i18n'
+import { getTranslator } from '@bishy/i18n/catalog'
 import Image from 'next/image'
 
 import type { CardType } from '@/lib/api-types'
@@ -9,10 +10,12 @@ import { SpotlightCard } from '@/components/effects/spotlight-card'
 
 export function CardTypes({
     cardTypes,
+    locale,
 }: {
     cardTypes: readonly CardType[]
+    locale: Locale
 }): ReactElement {
-    const t = getTranslator()
+    const t = getTranslator(locale)
     const visible = cardTypes.filter(cardType => cardType.imageUrl.large)
     return (
         <section

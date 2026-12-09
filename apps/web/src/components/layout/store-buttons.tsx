@@ -24,7 +24,7 @@ export function StoreButtons(): ReactElement {
                 store.href ? (
                     <Button
                         asChild
-                        className="h-12 rounded-xl border-white/20 bg-white/5 px-4 text-white backdrop-blur hover:bg-white/10 hover:text-white"
+                        className="h-12 rounded-xl border-border bg-surface px-4 text-foreground backdrop-blur hover:bg-accent hover:text-accent-foreground"
                         key={store.name}
                         size="lg"
                         variant="outline">

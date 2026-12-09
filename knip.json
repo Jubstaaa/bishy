@@ -9,7 +9,7 @@
             "entry": ["scripts/*.ts"],
             "ignoreDependencies": [
                 "eslint-config-next",
-                "@fontsource-variable/maven-pro",
+                "@fontsource-variable/geist",
                 "@iconify-json/*",
                 "remark-frontmatter",
                 "remark-mdx-frontmatter"

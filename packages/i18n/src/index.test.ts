@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { defaultLocale, getMessages, getTranslator, locales } from './index'
+import { getMessages, getTranslator } from './catalog'
+import { defaultLocale, loadTranslator, locales } from './index'
 import { customerAccount } from './messages/tr/customer-account'
 import { customerFriends } from './messages/tr/customer-friends'
 import { customerInstruments } from './messages/tr/customer-instruments'
@@ -10,13 +11,40 @@ import { customerShared } from './messages/tr/customer-shared'
 import { customerSupport } from './messages/tr/customer-support'
 
 describe('i18n', () => {
-    it('is Turkish only', () => {
-        expect(locales).toEqual(['tr'])
+    it('defaults to Turkish and offers English', () => {
+        expect(locales).toEqual(['tr', 'en'])
         expect(defaultLocale).toBe('tr')
     })
 
+    it('translates panel copy to English', () => {
+        expect(getTranslator('en')('common.next')).toBe('Next')
+    })
+
+    it('falls back to Turkish for keys English does not cover', () => {
+        expect(getTranslator('en')('press.title')).toBe('Basında Biz')
+    })
+
+    it('translates the public site into English', () => {
+        expect(getTranslator('en')('home.faq.title')).toBe(
+            'Frequently asked questions'
+        )
+    })
+
     it('translates a typed key', () => {
-        expect(getTranslator()('home.cta')).toBe('Cüzdan İndir')
+        expect(getTranslator()('home.faq.title')).toBe('Sıkça sorulan sorular')
+    })
+
+    it('loads one language at a time, English with the Turkish fallback', async () => {
+        expect((await loadTranslator('tr', 'shared'))('common.next')).toBe(
+            'Sonraki'
+        )
+        const english = await loadTranslator('en', 'merchant')
+        expect(english('common.next')).toBe('Next')
+        expect(english('merchant.dashboard.kpis.unread')).not.toBe(
+            (await loadTranslator('tr', 'merchant'))(
+                'merchant.dashboard.kpis.unread'
+            )
+        )
     })
 
     it('exposes the catalog for providers', () => {

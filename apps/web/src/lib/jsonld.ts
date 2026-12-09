@@ -1,3 +1,4 @@
+import type { Locale } from '@bishy/i18n'
 import type {
     Article,
     BreadcrumbList,
@@ -11,6 +12,7 @@ import type {
 import type { Env } from '@/env'
 import type { Faq } from '@/lib/api-types'
 
+import { localePath } from '@/i18n/locale-path'
 import { LOGO_PATH } from '@/site/site'
 import { SITE_SETTINGS } from '@/site/site-settings'
 
@@ -60,6 +62,7 @@ export function articleJsonLd(env: Env, post: Post): WithContext<Article> {
 
 export function breadcrumbJsonLd(
     env: Env,
+    locale: Locale,
     crumbs: readonly Crumb[]
 ): WithContext<BreadcrumbList> {
     return {
@@ -67,7 +70,7 @@ export function breadcrumbJsonLd(
         '@type': 'BreadcrumbList',
         'itemListElement': crumbs.map((crumb, index) => ({
             '@type': 'ListItem',
-            'item': `${env.SITE_URL}${crumb.path}`,
+            'item': `${env.SITE_URL}${localePath(locale, crumb.path)}`,
             'name': crumb.name,
             'position': index + 1,
         })),
@@ -123,12 +126,12 @@ export function serializeJsonLd(data: object): string {
     )
 }
 
-export function websiteJsonLd(env: Env): WithContext<WebSite> {
+export function websiteJsonLd(env: Env, locale: Locale): WithContext<WebSite> {
     return {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        'inLanguage': 'tr-TR',
+        'inLanguage': locale === 'en' ? 'en-US' : 'tr-TR',
         'name': 'Bishy',
-        'url': env.SITE_URL,
+        'url': `${env.SITE_URL}${localePath(locale, '/')}`,
     }
 }

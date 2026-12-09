@@ -1,35 +1,65 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import '@bishy/ui/tokens.css';
-@source '../../../../packages/ui/src/components/{accordion,button,field,input,label,navigation-menu,radio-group,select,sheet,tabs,textarea}.tsx';
+@import 'devices.css/dist/devices.min.css' layer(components);
+@source '../../../../packages/ui/src/components/{accordion,animated-beam,theme-toggle,border-beam,button,field,globe,input,label,marquee,navigation-menu,radio-group,select,sheet,tabs,textarea}.tsx';
 @plugin "@iconify/tailwind4";
+
+@custom-variant dark (&:is(.dark *));
 @plugin "@tailwindcss/typography";
 
 :root {
+    color-scheme: light;
+    --background: var(--color-white);
+    --foreground: var(--color-zinc-950);
+    --card: var(--color-zinc-50);
+    --card-foreground: var(--color-zinc-950);
+    --popover: var(--color-white);
+    --popover-foreground: var(--color-zinc-950);
+    --secondary: var(--color-zinc-100);
+    --secondary-foreground: var(--color-zinc-950);
+    --muted: var(--color-zinc-100);
+    --muted-foreground: var(--color-zinc-500);
+    --accent: var(--color-zinc-100);
+    --accent-foreground: var(--color-zinc-950);
+    --border: oklch(0.141 0.005 285.823 / 8%);
+    --input: oklch(0.141 0.005 285.823 / 12%);
+    --glow: var(--color-sky-500);
+    --surface: var(--color-zinc-50);
+    --surface-edge: var(--color-white);
+    --grid-line: oklch(0.141 0.005 285.823 / 6%);
+}
+
+.dark {
     color-scheme: dark;
-    --background: oklch(0.145 0.035 260);
-    --foreground: oklch(0.96 0.008 250);
-    --card: oklch(0.19 0.04 258);
-    --card-foreground: oklch(0.96 0.008 250);
-    --popover: oklch(0.19 0.04 258);
-    --popover-foreground: oklch(0.96 0.008 250);
-    --secondary: oklch(0.24 0.045 258);
-    --secondary-foreground: oklch(0.96 0.008 250);
-    --muted: oklch(0.22 0.04 258);
-    --muted-foreground: oklch(0.76 0.03 255);
-    --accent: oklch(0.27 0.06 255);
-    --accent-foreground: oklch(0.88 0.08 240);
-    --border: oklch(1 0 0 / 11%);
-    --input: oklch(1 0 0 / 16%);
-    --ring: oklch(0.72 0.15 245);
-    --glow: oklch(0.8 0.12 236);
+    --background: var(--color-zinc-950);
+    --foreground: var(--color-white);
+    --card: color-mix(in oklab, var(--color-zinc-800) 55%, #000);
+    --card-foreground: var(--color-white);
+    --popover: var(--color-zinc-950);
+    --popover-foreground: var(--color-white);
+    --secondary: var(--color-zinc-800);
+    --secondary-foreground: var(--color-white);
+    --muted: var(--color-zinc-800);
+    --muted-foreground: var(--color-zinc-400);
+    --accent: var(--color-zinc-800);
+    --accent-foreground: var(--color-white);
+    --border: oklch(1 0 0 / 7.5%);
+    --input: oklch(1 0 0 / 12%);
+    --glow: var(--color-sky-400);
+    --surface: color-mix(in oklab, var(--color-zinc-800) 55%, #000);
+    --surface-edge: oklch(1 0 0 / 5%);
+    --grid-line: oklch(1 0 0 / 6%);
 }
 
 @theme inline {
     --font-sans:
-        var(--font-maven-pro), var(--font-maven-pro-ext), ui-sans-serif,
-        system-ui, sans-serif;
+        var(--font-geist), var(--font-geist-ext), ui-sans-serif, system-ui,
+        sans-serif;
     --color-glow: var(--glow);
+    --color-surface: var(--surface);
+    --color-surface-edge: var(--surface-edge);
+    --color-grid-line: var(--grid-line);
     --color-night: oklch(0.12 0.03 262);
     --color-solution-green: #48bc51;
     --color-solution-orange: #ff9a72;
@@ -52,14 +82,11 @@
 }
 
 @theme {
-    --animate-marquee: marquee 80s linear infinite;
+    --animate-marquee: marquee var(--duration) linear infinite;
+    --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
     --animate-float: float 7s ease-in-out infinite;
     --animate-float-slow: float 9s ease-in-out -3s infinite;
-    --animate-aurora: aurora 18s ease-in-out infinite alternate;
-    --animate-grid-flow: grid-flow 6s linear infinite;
     --animate-scan: scan 4s ease-in-out infinite;
-    --animate-spin-slow: spin 24s linear infinite;
-    --animate-shine: shine 6s linear infinite;
 
     @keyframes float {
         0%,
@@ -72,23 +99,20 @@
     }
 
     @keyframes marquee {
+        from {
+            transform: translateX(0);
+        }
         to {
-            transform: translateX(-50%);
+            transform: translateX(calc(-100% - var(--gap)));
         }
     }
 
-    @keyframes aurora {
-        0% {
-            transform: translate3d(-6%, -4%, 0) rotate(0deg) scale(1);
+    @keyframes marquee-vertical {
+        from {
+            transform: translateY(0);
         }
-        100% {
-            transform: translate3d(6%, 5%, 0) rotate(14deg) scale(1.15);
-        }
-    }
-
-    @keyframes grid-flow {
         to {
-            background-position: 0 64px;
+            transform: translateY(calc(-100% - var(--gap)));
         }
     }
 
@@ -104,12 +128,6 @@
         }
         50% {
             transform: translateY(120%);
-        }
-    }
-
-    @keyframes shine {
-        to {
-            background-position: 200% center;
         }
     }
 }
