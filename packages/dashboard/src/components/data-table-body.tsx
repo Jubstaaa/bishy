@@ -55,11 +55,10 @@ export function DataTableBody<T>({
                     key={row.id}>
                     {row.getVisibleCells().map((cell, index) => (
                         <TableCell
-                            className={
-                                index > 0 && interactive
-                                    ? '[&_a]:relative [&_a]:z-10 [&_button]:relative [&_button]:z-10'
-                                    : undefined
-                            }
+                            className={cellClass(
+                                index > 0 && interactive,
+                                cell.column.columnDef.meta?.wrap === true
+                            )}
                             key={cell.id}>
                             {index === 0 ? (
                                 <RowTarget
@@ -112,6 +111,16 @@ function RowTarget({
 }
 
 const EMPTY_CELL = '-'
+
+function cellClass(raised: boolean, wrap: boolean): string | undefined {
+    const classes = [
+        raised
+            ? '[&_a]:relative [&_a]:z-10 [&_button]:relative [&_button]:z-10'
+            : '',
+        wrap ? 'min-w-72 whitespace-normal' : '',
+    ].filter(Boolean)
+    return classes.length > 0 ? classes.join(' ') : undefined
+}
 
 function cellContent<T>(cell: Cell<T, unknown>, isRowHeader: boolean) {
     const value = cell.getValue()

@@ -21,5 +21,6 @@ declare module '@tanstack/react-table' {
     interface ColumnMeta<TData, TValue> {
         filter?: FilterMeta
         filterOnly?: boolean
+        wrap?: boolean
     }
 }

@@ -32,9 +32,6 @@ const columns = [
         },
     }),
     column.accessor('content', {
-        cell: info => (
-            <span className="whitespace-normal">{info.getValue()}</span>
-        ),
         enableSorting: false,
         header: t('merchant.notifications.columns.content'),
         meta: {
@@ -42,6 +39,7 @@ const columns = [
                 kind: 'text',
                 label: t('merchant.notifications.filters.content'),
             },
+            wrap: true,
         },
     }),
     column.accessor('isRead', {

@@ -84,6 +84,7 @@ function noteColumns(employees: FilterMetaOption[]) {
                     kind: 'text',
                     label: t('backoffice.customerTabs.notes.columns.content'),
                 },
+                wrap: true,
             },
         }),
         column.accessor('type', {

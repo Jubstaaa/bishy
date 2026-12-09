@@ -46,6 +46,7 @@ const columns = [
                 kind: 'text',
                 label: t('backoffice.transactions.filters.search'),
             },
+            wrap: true,
         },
     }),
     column.accessor(row => `${row.senderName} → ${row.receiverName}`, {

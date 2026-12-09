@@ -5,13 +5,16 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { DownloadButton } from './download-button'
 
 function renderButton(
-    call: Parameters<typeof DownloadButton>[0]['download']['call']
+    call: Parameters<typeof DownloadButton>[0]['download']['call'],
+    query: null | Parameters<typeof DownloadButton>[0]['query'] = {
+        Status: 1,
+    }
 ) {
     return render(
         <QueryClientProvider client={new QueryClient()}>
             <DownloadButton
                 download={{ call, fileName: 'Rapor.xlsx' }}
-                query={{ Status: 1 }}
+                query={query ?? undefined}
             />
         </QueryClientProvider>
     )
@@ -44,6 +47,28 @@ describe('DownloadButton', () => {
             throwOnError: true,
         })
         expect(createObjectURL).toHaveBeenCalledWith(blob)
+    })
+
+    it('sends no query to an endpoint that takes no parameters', async () => {
+        const call = vi.fn().mockResolvedValue({ data: new Blob(['x']) })
+        vi.stubGlobal('URL', {
+            createObjectURL: vi.fn(() => 'blob:x'),
+            revokeObjectURL: vi.fn(),
+        })
+        vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(
+            () => undefined
+        )
+        renderButton(call, null)
+
+        fireEvent.click(screen.getByRole('button', { name: 'Excel indir' }))
+
+        await waitFor(() => {
+            expect(call).toHaveBeenCalledWith({
+                parseAs: 'blob',
+                query: undefined,
+                throwOnError: true,
+            })
+        })
     })
 
     it('shows a busy button while downloading', async () => {
