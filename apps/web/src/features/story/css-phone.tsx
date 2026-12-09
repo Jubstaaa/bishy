@@ -29,7 +29,7 @@ export function CssPhone({
         still ? 0 : poseAt(value).rotation[0] * DEGREES
     )
     return (
-        <div className="[perspective:1600px]">
+        <div className="[perspective:1600px]" data-scene="still">
             <motion.div
                 className="relative [transform-style:preserve-3d]"
                 style={{
