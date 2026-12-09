@@ -31,7 +31,7 @@ export function FormStatus({
     return outcome === 'idle' ? null : (
         <p
             aria-live="polite"
-            className={`rounded-xl px-4 py-3 text-sm ${outcome === 'sent' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-destructive/10 text-destructive'} ${className ?? ''}`}
+            className={`rounded-xl px-4 py-3 text-sm ${outcome === 'sent' ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300' : 'bg-destructive/10 text-destructive'} ${className ?? ''}`}
             role="status">
             {messages[outcome]}
         </p>

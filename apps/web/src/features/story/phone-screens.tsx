@@ -99,7 +99,7 @@ function CashbackScreen({ brands, copy }: ScreenProps): ReactElement {
                                 src={brand.logo}
                             />
                         </span>
-                        <span className="text-sm font-semibold text-primary">
+                        <span className="text-sm font-semibold text-primary-ink">
                             {brand.discount}
                         </span>
                     </li>

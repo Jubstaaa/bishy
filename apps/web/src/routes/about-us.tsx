@@ -39,7 +39,7 @@ export function AboutPage({ locale }: { locale: Locale }): ReactElement {
             <AuroraSection floor labelledBy="history">
                 <div className="container mx-auto flex flex-col items-center gap-14 px-6 pb-20 text-center md:px-12 lg:pb-28">
                     <div className="flex flex-col items-center gap-6">
-                        <h1 className="rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
+                        <h1 className="rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary-ink">
                             {t('about.title')}
                         </h1>
                         <h2 className={HERO_TITLE} id="history">

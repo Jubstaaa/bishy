@@ -172,7 +172,7 @@ function Chips({
                                 src={brand.logo}
                             />
                         </span>
-                        <span className="text-lg font-bold whitespace-nowrap text-primary">
+                        <span className="text-lg font-bold whitespace-nowrap text-primary-ink">
                             {brand.discount}
                         </span>
                     </div>
