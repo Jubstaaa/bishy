@@ -24,7 +24,7 @@ export function NotificationBell() {
             {unread > 0 ? (
                 <span
                     aria-hidden="true"
-                    className="absolute -top-0.5 -right-0.5 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] leading-4 font-semibold text-white ring-2 ring-white">
+                    className="absolute -top-0.5 -right-0.5 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] leading-4 font-semibold text-primary-foreground ring-2 ring-white">
                     {unread}
                 </span>
             ) : null}

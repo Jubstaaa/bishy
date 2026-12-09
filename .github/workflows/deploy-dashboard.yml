@@ -75,7 +75,7 @@ jobs:
         if: ${{ inputs.environment == 'dev' }}
         permissions:
             contents: read
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@657b62bdfbe6ba4bb3b9ed67168f12bac77b6249 # v6.1.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
         with:
             base-urls: https://test-${{ fromJSON('{"backoffice":"employee","customer":"app","merchant":"brand"}')[inputs.app] }}.bishy.com.tr
             wait-for-url: 60

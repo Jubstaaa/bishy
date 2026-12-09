@@ -19,7 +19,7 @@ export function WizardSteps({
                 {labels.map((label, position) => (
                     <li
                         aria-current={position === index ? 'step' : undefined}
-                        className="flex-1 rounded-full bg-muted px-3 py-1 text-center text-xs font-medium text-muted-foreground aria-[current=step]:bg-primary aria-[current=step]:text-white"
+                        className="flex-1 rounded-full bg-muted px-3 py-1 text-center text-xs font-medium text-muted-foreground aria-[current=step]:bg-primary aria-[current=step]:text-primary-foreground"
                         key={label}>
                         {label}
                     </li>
