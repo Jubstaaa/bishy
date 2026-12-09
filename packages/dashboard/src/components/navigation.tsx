@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
 import {
+    SidebarGroup,
     SidebarMenu,
     SidebarMenuBadge,
     SidebarMenuButton,
@@ -40,16 +41,22 @@ export function Navigation({
 
 export function NavigationLink({
     item: { badge, icon, label, to },
+    onNavigate,
     variant = 'sidebar',
 }: {
     item: NavItem
+    onNavigate?: (() => void) | undefined
     variant?: NavVariant
 }) {
     const isActive = useMatch({ end: to === '/', path: to }) !== null
     if (variant === 'bottom')
         return (
             <li>
-                <NavLink className={BOTTOM_LINK} end={to === '/'} to={to}>
+                <NavLink
+                    className={BOTTOM_LINK}
+                    end={to === '/'}
+                    onClick={onNavigate}
+                    to={to}>
                     {icon}
                     {label}
                     {badge}
@@ -59,7 +66,7 @@ export function NavigationLink({
     return (
         <SidebarMenuItem>
             <SidebarMenuButton asChild isActive={isActive}>
-                <NavLink end={to === '/'} to={to}>
+                <NavLink end={to === '/'} onClick={onNavigate} to={to}>
                     {icon}
                     <span>{label}</span>
                 </NavLink>
@@ -84,5 +91,9 @@ export function NavigationList({
                 </ul>
             </nav>
         )
-    return <SidebarMenu>{children}</SidebarMenu>
+    return (
+        <SidebarGroup>
+            <SidebarMenu>{children}</SidebarMenu>
+        </SidebarGroup>
+    )
 }

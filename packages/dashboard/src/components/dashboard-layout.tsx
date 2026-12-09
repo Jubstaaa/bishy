@@ -3,7 +3,6 @@ import type { CSSProperties, ReactNode } from 'react'
 import {
     Sidebar,
     SidebarContent,
-    SidebarGroup,
     SidebarHeader,
     SidebarProvider,
 } from '@bishy/ui/components/sidebar'
@@ -57,7 +56,7 @@ export function DashboardLayout({
                     </SidebarHeader>
                     <SidebarContent>
                         <nav aria-label={t('dashboard.shell.mainNavigation')}>
-                            <SidebarGroup>{navigation('sidebar')}</SidebarGroup>
+                            {navigation('sidebar')}
                         </nav>
                     </SidebarContent>
                 </Sidebar>

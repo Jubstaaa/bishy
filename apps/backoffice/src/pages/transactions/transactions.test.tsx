@@ -50,13 +50,27 @@ describe('transactions', () => {
         const navigation = await screen.findByRole('navigation', {
             name: 'Ana gezinme',
         })
+        const support = await within(navigation).findByRole('button', {
+            name: /Destek/,
+        })
         expect(
-            await within(navigation).findByLabelText(
+            await within(support).findByLabelText(
                 'Yanıt bekleyen geri bildirim'
             )
         ).toBeTruthy()
         expect(
-            within(navigation).getByLabelText('Yeni arama talebi').textContent
+            within(support).getByLabelText('Yeni arama talebi').textContent
         ).toBe('1')
+
+        await userEvent.click(support)
+        const feedbacks = within(navigation)
+            .getByRole('link', { name: 'Geri bildirimler' })
+            .closest('li')
+        expect(feedbacks).not.toBeNull()
+        expect(
+            within(feedbacks as HTMLElement).getByLabelText(
+                'Yanıt bekleyen geri bildirim'
+            )
+        ).toBeTruthy()
     })
 })

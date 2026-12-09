@@ -1,7 +1,6 @@
-import type { ResourceProps } from '@refinedev/core'
-
 import {
     BellRing,
+    LifeBuoy,
     Mail,
     MessageSquare,
     PhoneCall,
@@ -11,54 +10,62 @@ import {
 import { t } from '@/copy'
 import { NewCallRequestBadge, UnresolvedFeedbackBadge } from '@/menu-badges'
 import { ICON_SIZE } from '@/menu-groups/icon-size'
+import { menuGroup } from '@/menu-groups/menu-group'
 
-export const supportMenu: ResourceProps[] = [
+export const supportMenu = menuGroup(
+    'supportGroup',
     {
-        edit: '/feedbacks/edit/:id',
-        list: '/feedbacks',
-        meta: {
-            badge: UnresolvedFeedbackBadge,
-            icon: <MessageSquare size={ICON_SIZE} />,
-            label: t('backoffice.resources.feedbacks'),
-        },
-        name: 'feedbacks',
-        show: '/feedbacks/show/:id',
+        icon: <LifeBuoy size={ICON_SIZE} />,
+        label: t('backoffice.menuGroups.support'),
     },
-    {
-        edit: '/call-requests/edit/:id',
-        list: '/call-requests',
-        meta: {
-            badge: NewCallRequestBadge,
-            icon: <PhoneCall size={ICON_SIZE} />,
-            label: t('backoffice.resources.callRequests'),
+    [
+        {
+            edit: '/feedbacks/edit/:id',
+            list: '/feedbacks',
+            meta: {
+                badge: UnresolvedFeedbackBadge,
+                icon: <MessageSquare size={ICON_SIZE} />,
+                label: t('backoffice.resources.feedbacks'),
+            },
+            name: 'feedbacks',
+            show: '/feedbacks/show/:id',
         },
-        name: 'callRequests',
-        show: '/call-requests/show/:id',
-    },
-    {
-        list: '/contacts',
-        meta: {
-            icon: <Mail size={ICON_SIZE} />,
-            label: t('backoffice.resources.contacts'),
+        {
+            edit: '/call-requests/edit/:id',
+            list: '/call-requests',
+            meta: {
+                badge: NewCallRequestBadge,
+                icon: <PhoneCall size={ICON_SIZE} />,
+                label: t('backoffice.resources.callRequests'),
+            },
+            name: 'callRequests',
+            show: '/call-requests/show/:id',
         },
-        name: 'contacts',
-        show: '/contacts/show/:id',
-    },
-    {
-        list: '/notification-requests',
-        meta: {
-            icon: <BellRing size={ICON_SIZE} />,
-            label: t('backoffice.resources.notificationRequests'),
+        {
+            list: '/contacts',
+            meta: {
+                icon: <Mail size={ICON_SIZE} />,
+                label: t('backoffice.resources.contacts'),
+            },
+            name: 'contacts',
+            show: '/contacts/show/:id',
         },
-        name: 'notificationRequests',
-    },
-    {
-        list: '/vpos-applies',
-        meta: {
-            icon: <ShoppingBasket size={ICON_SIZE} />,
-            label: t('backoffice.resources.vposApplies'),
+        {
+            list: '/notification-requests',
+            meta: {
+                icon: <BellRing size={ICON_SIZE} />,
+                label: t('backoffice.resources.notificationRequests'),
+            },
+            name: 'notificationRequests',
         },
-        name: 'vposApplies',
-        show: '/vpos-applies/show/:id',
-    },
-]
+        {
+            list: '/vpos-applies',
+            meta: {
+                icon: <ShoppingBasket size={ICON_SIZE} />,
+                label: t('backoffice.resources.vposApplies'),
+            },
+            name: 'vposApplies',
+            show: '/vpos-applies/show/:id',
+        },
+    ]
+)

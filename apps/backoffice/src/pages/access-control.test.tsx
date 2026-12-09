@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
 import { useMockedApp } from '@/testing'
@@ -15,9 +16,15 @@ describe('access control', () => {
         const navigation = screen.getByRole('navigation', {
             name: 'Ana gezinme',
         })
+        await userEvent.click(
+            await within(navigation).findByRole('button', {
+                name: 'Banka ve kurumlar',
+            })
+        )
         expect(
             await within(navigation).findByRole('link', { name: 'Bankalar' })
         ).toBeTruthy()
+
         expect(
             within(navigation).queryByRole('link', { name: 'Müşteriler' })
         ).toBeNull()

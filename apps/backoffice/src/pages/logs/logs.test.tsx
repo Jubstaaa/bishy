@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
@@ -51,8 +51,9 @@ describe('request logs', () => {
         app.mock.state.signedIn = true
         app.open('/logs/show/9d000000-0000-4000-8000-000000000002')
         expect(await screen.findByText('{"error":"Unknown"}')).toBeTruthy()
-        expect(screen.getByText('Hata')).toBeTruthy()
-        expect(screen.getByText('Erişim')).toBeTruthy()
+        const main = screen.getByRole('main')
+        expect(within(main).getByText('Hata')).toBeTruthy()
+        expect(within(main).getByText('Erişim')).toBeTruthy()
         expect((await axe(document.body)).violations).toEqual([])
     })
 })

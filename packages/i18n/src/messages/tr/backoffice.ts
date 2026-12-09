@@ -119,6 +119,16 @@ export const backoffice = {
         description: 'Çalışan hesabınla devam et.',
         title: 'Yönetim paneline giriş',
     },
+    menuGroups: {
+        access: 'Erişim',
+        appContent: 'Uygulama içeriği',
+        banking: 'Banka ve kurumlar',
+        customers: 'Müşteriler',
+        messaging: 'İletişim',
+        reports: 'Raporlar',
+        store: 'Mağaza',
+        support: 'Destek',
+    },
     profile: {
         details: {
             email: 'E-posta',
