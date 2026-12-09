@@ -13,7 +13,14 @@ concurrency:
     cancel-in-progress: false
 
 jobs:
+    ci:
+        uses: ./.github/workflows/ci.yml
+        permissions:
+            contents: read
+            pull-requests: read
+
     deploy:
+        needs: ci
         if: ${{ vars.CLOUDFLARE_DEPLOY == 'true' }}
         runs-on: ubuntu-latest
         timeout-minutes: 20
@@ -32,7 +39,7 @@ jobs:
             - run: bun install --frozen-lockfile
             - run: bun --env-file=.env.dev run build
               working-directory: apps/web
-            - uses: Jubstaaa/deploy-actions/cloudflare@d78fde23767911d024976120dd3a8f32ef29d64a # v6.0.0
+            - uses: Jubstaaa/deploy-actions/cloudflare@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
               env:
                   CLOUDFLARE_ENV: dev
               with:

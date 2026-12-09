@@ -25,7 +25,7 @@ export function Security(): ReactElement {
             </div>
             <div
                 aria-hidden="true"
-                className="relative mx-auto aspect-square w-full max-w-md">
+                className="relative mx-auto aspect-square w-full max-w-md overflow-hidden">
                 {RINGS.map(ring => (
                     <div
                         className={`absolute ${ring} rounded-full border border-glow/20`}
