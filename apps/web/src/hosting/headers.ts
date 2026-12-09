@@ -77,7 +77,7 @@ export function securityHeaders(options: HeaderOptions): Header[] {
 }
 
 function connectSrc(apiOrigin: string | undefined): string {
-    return ["connect-src 'self'", PIXEL_SCRIPTS, PIXEL_EVENTS, apiOrigin]
+    return ["connect-src 'self' blob:", PIXEL_SCRIPTS, PIXEL_EVENTS, apiOrigin]
         .filter(source => source !== undefined)
         .join(' ')
 }

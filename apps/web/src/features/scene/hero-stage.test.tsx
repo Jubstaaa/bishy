@@ -24,12 +24,19 @@ async function stage() {
     )
 }
 
-function webGl2(available: boolean) {
+const HARDWARE =
+    'ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)'
+const SWIFTSHADER =
+    'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)'
+
+function webGl2(available: boolean, renderer = HARDWARE) {
+    const context = {
+        getExtension: () => ({ UNMASKED_RENDERER_WEBGL: 0x9246 }),
+        getParameter: () => renderer,
+        RENDERER: 0x1f01,
+    } as unknown as WebGL2RenderingContext
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(
-        (kind: string) =>
-            available && kind === 'webgl2'
-                ? ({} as WebGL2RenderingContext)
-                : null
+        (kind: string) => (available && kind === 'webgl2' ? context : null)
     )
 }
 
@@ -65,6 +72,15 @@ describe('HeroStage', () => {
     it('keeps only the card image without WebGL 2', async () => {
         vi.useFakeTimers()
         webGl2(false)
+        mediaQueries(['(min-width: 1024px)'])
+        const { container } = await stage()
+        await vi.runAllTimersAsync()
+        expect(container.querySelector('canvas')).toBeNull()
+    })
+
+    it('keeps only the card image when WebGL 2 is drawn by a software rasteriser', async () => {
+        vi.useFakeTimers()
+        webGl2(true, SWIFTSHADER)
         mediaQueries(['(min-width: 1024px)'])
         const { container } = await stage()
         await vi.runAllTimersAsync()

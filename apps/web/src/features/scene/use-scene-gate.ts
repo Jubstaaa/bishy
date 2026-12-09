@@ -61,7 +61,7 @@ function canRender(wideOnly: boolean): boolean {
         !window.matchMedia(REDUCED_MOTION).matches &&
         connection?.saveData !== true &&
         hardwareConcurrency >= MIN_CORES &&
-        hasWebGl2()
+        hasGpu()
     )
 }
 
@@ -69,16 +69,28 @@ function subscribeToNothing(): () => void {
     return () => undefined
 }
 
-let webGl2: boolean | undefined
+const SOFTWARE_RENDERER = /swiftshader|llvmpipe|softpipe|basic render/i
 
-function hasWebGl2(): boolean {
-    webGl2 ??= probeWebGl2()
-    return webGl2
+let gpu: boolean | undefined
+
+function hasGpu(): boolean {
+    gpu ??= probeGpu()
+    return gpu
 }
 
-function probeWebGl2(): boolean {
+function probeGpu(): boolean {
     try {
-        return document.createElement('canvas').getContext('webgl2') !== null
+        const gl = document.createElement('canvas').getContext('webgl2', {
+            failIfMajorPerformanceCaveat: true,
+        })
+        if (gl === null) return false
+        const info = gl.getExtension('WEBGL_debug_renderer_info')
+        const renderer: unknown = gl.getParameter(
+            info?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER
+        )
+        return !(
+            typeof renderer === 'string' && SOFTWARE_RENDERER.test(renderer)
+        )
     } catch {
         return false
     }
