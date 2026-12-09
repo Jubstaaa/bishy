@@ -24,7 +24,7 @@ export function NotificationItem({
                 <p className="font-medium">
                     {item.title}
                     {item.isRead ? null : (
-                        <span className="ml-2 rounded-full bg-primary px-2 py-0.5 text-xs text-white">
+                        <span className="ml-2 rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground">
                             {t('customer.notifications.unread')}
                         </span>
                     )}
