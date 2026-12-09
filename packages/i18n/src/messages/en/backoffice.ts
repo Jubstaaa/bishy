@@ -121,6 +121,16 @@ export const backoffice = {
         description: 'Continue with your employee account.',
         title: 'Sign in to the admin panel',
     },
+    menuGroups: {
+        access: 'Access',
+        appContent: 'App content',
+        banking: 'Banks and organizations',
+        customers: 'Customers',
+        messaging: 'Messaging',
+        reports: 'Reports',
+        store: 'Store',
+        support: 'Support',
+    },
     profile: {
         details: {
             email: 'Email',

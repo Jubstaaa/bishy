@@ -1,41 +1,53 @@
-import type { ResourceProps } from '@refinedev/core'
-
-import { Bell, Calendar, MessageSquareText, Search } from 'lucide-react'
+import {
+    Bell,
+    Calendar,
+    ChartNoAxesCombined,
+    MessageSquareText,
+    Search,
+} from 'lucide-react'
 
 import { t } from '@/copy'
 import { ICON_SIZE } from '@/menu-groups/icon-size'
+import { menuGroup } from '@/menu-groups/menu-group'
 
-export const reportsMenu: ResourceProps[] = [
+export const reportsMenu = menuGroup(
+    'reportsGroup',
     {
-        list: '/customer-reports',
-        meta: {
-            icon: <Search size={ICON_SIZE} />,
-            label: t('backoffice.resources.customerReports'),
-        },
-        name: 'customerReports',
+        icon: <ChartNoAxesCombined size={ICON_SIZE} />,
+        label: t('backoffice.menuGroups.reports'),
     },
-    {
-        list: '/customer-event-reports',
-        meta: {
-            icon: <Calendar size={ICON_SIZE} />,
-            label: t('backoffice.resources.customerEventReports'),
+    [
+        {
+            list: '/customer-reports',
+            meta: {
+                icon: <Search size={ICON_SIZE} />,
+                label: t('backoffice.resources.customerReports'),
+            },
+            name: 'customerReports',
         },
-        name: 'customerEventReports',
-    },
-    {
-        list: '/sms-logs',
-        meta: {
-            icon: <MessageSquareText size={ICON_SIZE} />,
-            label: t('backoffice.resources.smsLogs'),
+        {
+            list: '/customer-event-reports',
+            meta: {
+                icon: <Calendar size={ICON_SIZE} />,
+                label: t('backoffice.resources.customerEventReports'),
+            },
+            name: 'customerEventReports',
         },
-        name: 'smsLogs',
-    },
-    {
-        list: '/notification-logs',
-        meta: {
-            icon: <Bell size={ICON_SIZE} />,
-            label: t('backoffice.resources.notificationLogs'),
+        {
+            list: '/sms-logs',
+            meta: {
+                icon: <MessageSquareText size={ICON_SIZE} />,
+                label: t('backoffice.resources.smsLogs'),
+            },
+            name: 'smsLogs',
         },
-        name: 'notificationLogs',
-    },
-]
+        {
+            list: '/notification-logs',
+            meta: {
+                icon: <Bell size={ICON_SIZE} />,
+                label: t('backoffice.resources.notificationLogs'),
+            },
+            name: 'notificationLogs',
+        },
+    ]
+)
