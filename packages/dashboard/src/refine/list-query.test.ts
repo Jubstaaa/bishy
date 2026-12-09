@@ -44,3 +44,22 @@ describe('filterQuery', () => {
         expect(listQuery(list, {})).toEqual({ PageIndex: 1, PageSize: 20 })
     })
 })
+
+describe('date bounds', () => {
+    it('reads the bound from a long parameter name in linear time', () => {
+        const param = `${'Start'.repeat(50_000)}x`
+        const started = performance.now()
+
+        const query = filterQuery(
+            { ...list, filters: { long: param } },
+            {
+                filters: [
+                    { field: 'long', operator: 'eq', value: '2026-06-01' },
+                ],
+            }
+        )
+
+        expect(query).toEqual({ [param]: '2026-06-01' })
+        expect(performance.now() - started).toBeLessThan(100)
+    })
+})
