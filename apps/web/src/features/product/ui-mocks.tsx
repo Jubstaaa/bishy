@@ -199,7 +199,7 @@ export function SettlementMock({ locale }: { locale: Locale }): ReactElement {
                     <dt className="text-muted-foreground">
                         {t('mocks.settlement.net')}
                     </dt>
-                    <dd className="text-3xl font-semibold tracking-tight text-primary">
+                    <dd className="text-3xl font-semibold tracking-tight text-primary-ink">
                         {t('mocks.settlement.netValue')}
                     </dd>
                 </div>

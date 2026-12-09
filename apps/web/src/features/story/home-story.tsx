@@ -95,7 +95,7 @@ function ChapterText({
 }): ReactElement {
     return (
         <div className="flex flex-col items-center gap-5 text-center lg:items-start lg:text-left">
-            <p className="text-sm font-medium text-primary">{eyebrow}</p>
+            <p className="text-sm font-medium text-primary-ink">{eyebrow}</p>
             <h2 className="max-w-xl text-4xl font-medium tracking-tight text-balance lg:text-6xl">
                 {title}
             </h2>

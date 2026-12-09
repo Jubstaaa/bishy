@@ -85,7 +85,7 @@ function BrandList({
                             <span className="block text-xs text-muted-foreground">
                                 {t('home.cashback.discount')}
                             </span>
-                            <span className="block text-sm font-semibold text-primary">
+                            <span className="block text-sm font-semibold text-primary-ink">
                                 {brand.discount}
                             </span>
                         </span>

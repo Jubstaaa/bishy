@@ -35,7 +35,7 @@ export function HomeFaqs({
                         {t('home.faq.title')}
                     </h2>
                     <Link
-                        className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                        className="inline-flex items-center gap-1 text-sm font-medium text-primary-ink hover:underline"
                         href={localePath(locale, '/faq')}>
                         {t('home.faq.all')}
                         <span
@@ -63,7 +63,7 @@ export function HomeFaqs({
                     <p className="mt-6 text-muted-foreground">
                         {t('home.faq.more')}{' '}
                         <Link
-                            className="font-medium text-primary hover:underline"
+                            className="font-medium text-primary-ink hover:underline"
                             href={localePath(locale, '/iletisim')}>
                             {t('home.faq.contact')}
                         </Link>
