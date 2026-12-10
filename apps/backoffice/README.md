@@ -4,7 +4,7 @@ The employee back office of Bishy, on Refine and the shared dashboard packages.
 
 ## Getting started
 
-Develop against the real API (`https://api.bishy.com.tr`, a `test-api` host is planned): `bun run --cwd apps/backoffice dev`, port 5174. The auth cookies are host-only and `SameSite=Strict` on the API host, so sign-in works from the deployed test hostnames (`test-employee.bishy.com.tr`); on `localhost` the browser treats the API as cross-site and drops them. MSW handlers in `packages/mocks` are used by the tests only.
+Develop against the test API (`https://testapi.bishy.com.tr`, set in `.env.development` and `.env.dev`; production builds use `https://api.bishy.com.tr` from `.env.production`): `bun run --cwd apps/backoffice dev`, port 5174. The auth cookies are host-only and `SameSite=Strict` on the API host, so sign-in works from the deployed test hostnames (`test-employee.bishy.com.tr`); on `localhost` the browser treats the API as cross-site and drops them. MSW handlers in `packages/mocks` are used by the tests only.
 
 The app contains only its resource map (`src/resources.ts`), its pages, its routes and its login copy; the Refine tree, services, login page, 404 page, bootstrap, Vite, Vitest and ESLint setup and the `_headers` plugin live in `packages/dashboard` and `packages/app-config`. Adding a resource is an entry in the map (operation, filter and sort parameters, permissions), an entry in `src/refine-resources.tsx` (route and menu label) and the pages.
 
