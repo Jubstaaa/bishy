@@ -42,7 +42,7 @@ jobs:
             - run: bun --env-file=.env.production run build
               working-directory: apps/web
             - id: upload
-              uses: Jubstaaa/deploy-actions/cloudflare@9aa13499d2d2d49bc3994a87456b7347c8bf4ffc # v7.0.0
+              uses: Jubstaaa/deploy-actions/cloudflare@bfa7defe91209ebc235f9d48267ca008161ad82e # v7.0.1
               with:
                   api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
                   account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -69,3 +69,26 @@ jobs:
                   VERSION: ${{ needs.upload.outputs.version }}
               run: bunx wrangler versions deploy "$VERSION@100%" --yes
               working-directory: apps/web
+
+    smoke:
+        needs: promote
+        if: ${{ needs.promote.result == 'success' }}
+        permissions:
+            contents: read
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@bfa7defe91209ebc235f9d48267ca008161ad82e # v7.0.1
+        with:
+            base-urls: https://bishy.com.tr
+            wait-for-url: 60
+            paths: |
+                /
+                /iletisim
+                /cashback
+                /vpos
+                /pay-with-link
+                /bishy-card
+                /faq
+                /kvkk
+            header-name: Authorization
+            ignore-platform-csp-violations: true
+        secrets:
+            header-value: ${{ secrets.SMOKE_ACCESS_TOKEN }}

@@ -13,7 +13,7 @@ permissions:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@9aa13499d2d2d49bc3994a87456b7347c8bf4ffc # v7.0.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@bfa7defe91209ebc235f9d48267ca008161ad82e # v7.0.1
         with:
             node-version-file: .node-version
             scripts: |
@@ -22,7 +22,7 @@ jobs:
             env: |
                 API_URL=http://127.0.0.1:9
 
-    web-changed:
+    changes:
         if: github.event_name == 'pull_request'
         runs-on: ubuntu-latest
         timeout-minutes: 2
@@ -30,6 +30,7 @@ jobs:
             pull-requests: read
         outputs:
             web: ${{ steps.filter.outputs.web }}
+            dashboards: ${{ steps.filter.outputs.dashboards }}
         steps:
             - id: filter
               uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
@@ -44,26 +45,95 @@ jobs:
                         - package.json
                         - bun.lock
                         - .github/workflows/ci.yml
+                      dashboards:
+                        - apps/backoffice/**
+                        - apps/customer/**
+                        - apps/merchant/**
+                        - packages/**
+                        - package.json
+                        - bun.lock
+                        - .github/workflows/ci.yml
 
     lighthouse:
-        needs: web-changed
-        if: needs.web-changed.outputs.web == 'true'
-        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@9aa13499d2d2d49bc3994a87456b7347c8bf4ffc # v7.0.0
+        needs: changes
+        if: needs.changes.outputs.web == 'true'
+        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@bfa7defe91209ebc235f9d48267ca008161ad82e # v7.0.1
         with:
             node-version-file: .node-version
             app-directory: apps/web
             env: |
                 API_URL=http://127.0.0.1:9
+                CF_IMAGE_DELIVERY=false
                 DEPLOY_ENV=production
                 SITE_URL=http://localhost:3000
 
+    smoke-web:
+        needs: changes
+        if: needs.changes.outputs.web == 'true'
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@bfa7defe91209ebc235f9d48267ca008161ad82e # v7.0.1
+        with:
+            node-version-file: .node-version
+            working-directory: apps/web
+            build-script: build
+            start-command: bunx serve out --listen 3001
+            start-url: http://localhost:3001
+            base-urls: https://localhost:3000
+            paths: |
+                /
+                /iletisim
+                /cashback
+                /vpos
+                /pay-with-link
+                /bishy-card
+                /faq
+                /kvkk
+            env: |
+                API_URL=http://127.0.0.1:9
+                CF_IMAGE_DELIVERY=false
+                DEPLOY_ENV=production
+                SITE_URL=https://localhost:3000
+
+    smoke-dashboards:
+        needs: changes
+        if: needs.changes.outputs.dashboards == 'true'
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - app: backoffice
+                      port: 5174
+                      user-type: Employee
+                    - app: merchant
+                      port: 5175
+                      user-type: Brand
+                    - app: customer
+                      port: 5176
+                      user-type: Customer
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@bfa7defe91209ebc235f9d48267ca008161ad82e # v7.0.1
+        with:
+            node-version-file: .node-version
+            working-directory: apps/${{ matrix.app }}
+            build-script: build
+            # The dev port of each app, which the API allows by CORS: a signed-out
+            # login page asks the API for the profile and gets a 401.
+            start-command: bunx vite preview --port ${{ matrix.port }} --strictPort
+            base-urls: http://localhost:${{ matrix.port }}
+            paths: /login
+            expected-statuses: |
+                401:/${{ matrix.user-type }}/Users/Profile
+                401:/Auth/Cookie/RefreshToken
+            # localhost is cross-site to the API, so Firefox reports the SameSite
+            # cookies that the signed-out logout clears as rejected; on the
+            # deployed *.bishy.com.tr hosts they are same-site.
+            ignored-errors: has been rejected because it is in a cross-site context
+
     check:
         if: always()
-        needs: [gate, web-changed, lighthouse]
+        needs: [gate, changes, lighthouse, smoke-web, smoke-dashboards]
         runs-on: ubuntu-latest
         timeout-minutes: 2
         steps:
             - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
               with:
-                  allowed-skips: web-changed, lighthouse
+                  allowed-skips: changes, lighthouse, smoke-web, smoke-dashboards
                   jobs: ${{ toJSON(needs) }}

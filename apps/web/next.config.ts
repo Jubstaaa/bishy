@@ -23,9 +23,7 @@ export default function config(phase: string): NextConfig {
 
     return withMDX({
         env: {
-            CF_IMAGE_DELIVERY: String(
-                env?.SITE_URL.startsWith('https://') === true
-            ),
+            CF_IMAGE_DELIVERY: String(env?.CF_IMAGE_DELIVERY === true),
         },
         experimental: { globalNotFound: true, sri: { algorithm: 'sha256' } },
         images: {

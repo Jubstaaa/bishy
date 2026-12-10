@@ -16,6 +16,7 @@ import {
 
 const env: Env = {
     API_URL: 'https://api.example.com',
+    CF_IMAGE_DELIVERY: false,
     DEPLOY_ENV: 'production',
     SITE_URL: 'https://bishy.com.tr',
 }
