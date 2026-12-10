@@ -13,7 +13,7 @@ permissions:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@e36d3e3e6cf19216687886570530bd54fd468fa1 # v6.3.3
         with:
             node-version-file: .node-version
             scripts: |
@@ -48,7 +48,7 @@ jobs:
     lighthouse:
         needs: web-changed
         if: needs.web-changed.outputs.web == 'true'
-        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@e36d3e3e6cf19216687886570530bd54fd468fa1 # v6.3.3
         with:
             node-version-file: .node-version
             app-directory: apps/web

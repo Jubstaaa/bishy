@@ -55,7 +55,7 @@ jobs:
               working-directory: apps/${{ inputs.app }}
             - name: Deploy to the dev Worker
               if: ${{ inputs.environment == 'dev' }}
-              uses: Jubstaaa/deploy-actions/cloudflare@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
+              uses: Jubstaaa/deploy-actions/cloudflare@e36d3e3e6cf19216687886570530bd54fd468fa1 # v6.3.3
               env:
                   CLOUDFLARE_ENV: dev
               with:
@@ -64,7 +64,7 @@ jobs:
                   working-directory: apps/${{ inputs.app }}
             - name: Deploy to the production Worker
               if: ${{ inputs.environment == 'production' }}
-              uses: Jubstaaa/deploy-actions/cloudflare@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
+              uses: Jubstaaa/deploy-actions/cloudflare@e36d3e3e6cf19216687886570530bd54fd468fa1 # v6.3.3
               with:
                   api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
                   account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
