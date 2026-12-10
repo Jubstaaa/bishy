@@ -120,6 +120,10 @@ jobs:
             expected-statuses: |
                 401:/${{ matrix.user-type }}/Users/Profile
                 401:/Auth/Cookie/RefreshToken
+            # localhost is cross-site to the API, so Firefox reports the SameSite
+            # cookies that the signed-out logout clears as rejected; on the
+            # deployed *.bishy.com.tr hosts they are same-site.
+            ignored-errors: has been rejected because it is in a cross-site context
 
     check:
         if: always()
