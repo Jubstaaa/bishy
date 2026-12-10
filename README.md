@@ -55,11 +55,12 @@ Run any other command in the container the same way, for example `docker compose
 
 The landing validates these with Zod when the build starts (`apps/web/src/env.ts`). `.env.dev` and `.env.production` hold the non-secret values of each deployment and are committed.
 
-| Variable     | Purpose                                                     | Example                    |
-| ------------ | ----------------------------------------------------------- | -------------------------- |
-| `API_URL`    | Backend base URL; also the origin the browser forms post to | `https://api.bishy.com.tr` |
-| `SITE_URL`   | Canonical origin of this deployment                         | `https://bishy.com.tr`     |
-| `DEPLOY_ENV` | `production` is indexable, `dev` sends `noindex` everywhere | `dev`                      |
+| Variable            | Purpose                                                                                                                             | Example                    |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| `API_URL`           | Backend base URL; also the origin the browser forms post to                                                                         | `https://api.bishy.com.tr` |
+| `SITE_URL`          | Canonical origin of this deployment                                                                                                 | `https://bishy.com.tr`     |
+| `DEPLOY_ENV`        | `production` is indexable, `dev` sends `noindex` everywhere                                                                         | `dev`                      |
+| `CF_IMAGE_DELIVERY` | `true` serves images through Cloudflare image transformations (`/cdn-cgi/image`), which only the deployed zone has; default `false` | `true`                     |
 
 The dashboards validate theirs at start (`mountDashboard`); each mode has a committed `.env.<mode>` file.
 

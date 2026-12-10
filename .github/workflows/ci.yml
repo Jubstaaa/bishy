@@ -63,6 +63,7 @@ jobs:
             app-directory: apps/web
             env: |
                 API_URL=http://127.0.0.1:9
+                CF_IMAGE_DELIVERY=false
                 DEPLOY_ENV=production
                 SITE_URL=http://localhost:3000
 
@@ -88,6 +89,7 @@ jobs:
                 /kvkk
             env: |
                 API_URL=http://127.0.0.1:9
+                CF_IMAGE_DELIVERY=false
                 DEPLOY_ENV=production
                 SITE_URL=https://localhost:3000
 
