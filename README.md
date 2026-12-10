@@ -112,7 +112,9 @@ Every app is an assets-only Cloudflare Worker (no script, no bindings) on the `b
 
 - Every deploy workflow first runs CI (`ci.yml`) on the same commit and deploys only when it passed.
 - A merge to `main` deploys the landing to `test.bishy.com.tr` and every changed dashboard to its dev Worker, then runs the shared Playwright smoke test against it.
-- A release tag from release-please builds the landing with `.env.production` and promotes it on the `production` GitHub environment. `deploy-dashboards.yml` deploys the dashboards to production on demand.
+- A release tag from release-please builds the landing with `.env.production`, promotes it on the `production` GitHub environment, then runs the same smoke test against `bishy.com.tr`. `deploy-dashboards.yml` deploys the dashboards to production on demand; they have no production hostname yet, so nothing is smoke-tested there.
+- Pull requests that touch the landing smoke-test its local build over HTTPS on the Lighthouse pages; pull requests that touch a dashboard smoke-test the login page of each dashboard's local build, served on the dev port the API allows by CORS.
+- The smoke tests run in Desktop Chrome, Firefox and Safari, Pixel 7 and iPhone 15. The deployed sites are behind a Cloudflare challenge, which the smoke passes with the `SMOKE_ACCESS_TOKEN` secret in an `Authorization` header.
 - The landing's data is read at build time, so a back-office change reaches the site with the next deploy: `gh workflow run deploy-dev.yml`, or `gh workflow run deploy.yml --ref <tag>` for production.
 - The Rollback workflow serves the previous production version or a given version id.
 
